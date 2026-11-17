@@ -3,7 +3,7 @@
 (function () {
   var raiz = document.documentElement;
 
-  // 1. Tema oscuro / claro. Se guarda en este navegador con la misma llave de lacuraduria.net.
+  // 1. Tema claro (el de entrada) / oscuro. Se guarda en este navegador con la misma llave de lacuraduria.net.
   var botonTema = document.getElementById('tema');
   if (botonTema) {
     botonTema.addEventListener('click', function () {
@@ -105,6 +105,27 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     piezas.forEach(function (p) { ojo.observe(p); });
+  }
+
+  // 6. Barra fija de la preventa: sale al pasar el hero; se aparta en Planes y en el pie.
+  var fija = document.getElementById('preventa-fija');
+  if (fija && 'IntersectionObserver' in window) {
+    var aLaVista = {};
+    var vigilar = function (nombre, el) {
+      if (!el) return;
+      new IntersectionObserver(function (entradas) {
+        aLaVista[nombre] = entradas[0].isIntersecting;
+        var mostrar = !aLaVista.hero && !aLaVista.planes && !aLaVista.pie;
+        fija.classList.toggle('visible', mostrar);
+        // Sin esto, el foco del teclado entraría a un botón que no se ve.
+        if (mostrar) fija.removeAttribute('inert'); else fija.setAttribute('inert', '');
+      }).observe(el);
+    };
+    aLaVista.hero = true;
+    fija.setAttribute('inert', '');
+    vigilar('hero', document.querySelector('.hero'));
+    vigilar('planes', document.querySelector('.planes'));
+    vigilar('pie', document.getElementById('pie'));
   }
 
   if (window.lcVista) window.lcVista('landing-reticula');

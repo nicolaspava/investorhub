@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,14 +19,14 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
-    try { if (localStorage.getItem('lc-tema') === 'claro') d.setAttribute('data-tema', 'claro'); } catch (e) {}
+    try { if (localStorage.getItem('lc-tema') === 'oscuro') d.setAttribute('data-tema', 'oscuro'); } catch (e) {}
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261116">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261116c">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
     <div class="barra-acciones">
       <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema oscuro y claro"><i aria-hidden="true"></i></button>
       <a class="boton ocultar-movil" href="https://lacuraduria.net/login" data-evento="sign_up_click">Ingresar</a>
-      <a class="boton boton-coral" href="#planes" data-evento="cta_click">Ser Founder</a>
+      <a class="boton boton-coral" href="/precios" data-evento="checkout_start">Reservar cupo</a>
       <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="barra-nav" aria-label="Abrir el menú">≡</button>
     </div>
   </div>
@@ -58,13 +58,14 @@
     <div class="cab mono"><span class="dato">00 / Empresa de medios y tecnología para la cultura</span><span>Bogotá · 4.6097° N · 74.0817° W</span></div>
     <div class="hero">
       <div class="hero-texto">
+        <a class="pildora mono" href="/precios" data-evento="checkout_start">Preventa abierta · 50 cupos fundadores →</a>
         <h1 class="titulo t-xl">Navega y gestiona la oferta cultural.</h1>
         <p class="bajada">La Curaduría es un catálogo cultural 360° y el software que lo alimenta. El público descubre eventos, artistas, espacios e historias. Los proyectos culturales publican, construyen audiencia y abren oportunidades.</p>
         <div class="hero-botones">
-          <a class="boton boton-coral" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear cuenta gratis <span class="flecha" aria-hidden="true">→</span></a>
-          <a class="boton" href="#implica" data-evento="cta_click">Qué implica cada paso</a>
+          <a class="boton boton-coral boton-grande" href="/precios" data-evento="checkout_start">Reservar cupo · $100.000 <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear cuenta gratis</a>
         </div>
-        <p class="mono hero-nota">Registrarte y publicar es gratis · Plan Founder: 50 cupos</p>
+        <p class="mono hero-nota">Un año de Studio Q por $200.000, en dos pagos · Registrarte y publicar es gratis</p>
       </div>
 
       <div class="hero-vista">
@@ -113,6 +114,24 @@
       <a class="pilar" href="#catalogo"><span class="pilar-cab mono"><i class="circulo c-verde"></i>03</span><span class="titulo t-m">Eventos</span><p>La cartelera de la ciudad, en lista y en mapa.</p></a>
       <a class="pilar" href="#catalogo"><span class="pilar-cab mono"><i class="circulo c-amarillo"></i>04</span><span class="titulo t-m">Marketplace</span><p>Una tienda para la obra y el merch de los proyectos.</p></a>
     </div>
+
+    <aside class="preventa negro" aria-label="Preventa Plan Founder">
+      <div class="preventa-texto">
+        <span class="mono coral">Preventa · Plan Founder</span>
+        <h2 class="titulo t-l">Un año de Studio Q Pro por $200.000.</h2>
+        <p class="bajada">Reservas hoy con la mitad y recibes desde ya los beneficios de fundador. El año completo empieza con el lanzamiento, en marzo de 2027.</p>
+        <ul class="preventa-datos mono">
+          <li>50 cupos</li>
+          <li>Dos pagos de $100.000</li>
+          <li>Sin cobros automáticos</li>
+          <li>5 días hábiles de retracto</li>
+        </ul>
+      </div>
+      <div class="preventa-accion">
+        <a class="boton boton-coral boton-grande" href="/precios" data-evento="checkout_start">Reservar cupo · $100.000 <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="enlace" href="#planes">Ver qué incluye</a>
+      </div>
+    </aside>
   </section>
 
   <!-- 01 · CÓMO FUNCIONA -->
@@ -175,7 +194,7 @@
         <h2 class="titulo t-l">Encuentra algo que valga la pena vivir.</h2>
         <p class="bajada">Eventos, artistas, espacios y contenidos de la escena en un solo lugar, para explorar más allá de lo que aparece en tu feed. Funciona en el computador y en el teléfono, sin instalar nada.</p>
         <div class="producto-botones">
-          <a class="boton boton-coral" href="https://lacuraduria.net" target="_blank" rel="noopener" data-evento="cta_click">Explorar el catálogo <span class="flecha" aria-hidden="true">↗</span></a>
+          <a class="boton" href="https://lacuraduria.net" target="_blank" rel="noopener" data-evento="cta_click">Explorar el catálogo <span class="flecha" aria-hidden="true">↗</span></a>
           <a class="boton" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear cuenta</a>
         </div>
       </div>
@@ -207,15 +226,15 @@
   </section>
 
   <!-- 03 · STUDIO Q -->
-  <section class="seccion" id="studio">
+  <section class="seccion banda" id="studio">
     <div class="cab mono"><span class="dato">03 / Studio Q · para quienes gestionan la cultura</span><span>Gratis para empezar · Pro desde marzo de 2027</span></div>
     <div class="producto al-reves">
       <div class="producto-texto">
         <h2 class="titulo t-l">Tu proyecto cultural, en un solo lugar.</h2>
         <p class="bajada">El software para artistas, espacios y gestores. Organizas tu presencia, publicas tu oferta y la gente te encuentra en el catálogo. Lo que publicas aquí es lo que el público ve allá.</p>
         <div class="producto-botones">
-          <a class="boton boton-coral" href="https://lacuraduria.net/publicar" data-evento="sign_up_click">Crear mi página gratis <span class="flecha" aria-hidden="true">→</span></a>
-          <a class="boton" href="#planes" data-evento="cta_click">Ver el Plan Founder</a>
+          <a class="boton boton-coral" href="/precios" data-evento="checkout_start">Reservar cupo · $100.000 <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton" href="https://lacuraduria.net/publicar" data-evento="sign_up_click">Crear mi página gratis</a>
         </div>
       </div>
       <div class="producto-vista">
@@ -313,7 +332,7 @@
   </section>
 
   <!-- 05 · QUÉ IMPLICA -->
-  <section class="seccion" id="implica">
+  <section class="seccion banda" id="implica">
     <div class="cab mono"><span class="dato">05 / Qué implica cada paso</span><span>Registrarte · Publicar · Suscribirte · Comprar</span></div>
     <div class="cuerpo">
       <div class="intro">
@@ -336,7 +355,7 @@
         <div class="pc-bloque"><span class="mono">Qué implica</span><p>Lo que publicas sale de inmediato y eres responsable de su contenido. Reclamar una página que ya existe sí pasa por revisión.</p></div>
         <div class="pc-pie"><a class="boton boton-ancho" href="https://lacuraduria.net/publicar" data-evento="sign_up_click">Publicar</a></div>
       </article>
-      <article class="paso-compra destacado">
+      <article class="paso-compra destacado negro">
         <div class="pc-cab"><span class="mono coral">C · Plan Founder · 50 cupos</span><h3 class="titulo t-m">Suscribirte</h3><p class="pc-precio">$200.000<small>COP · un año</small></p></div>
         <div class="pc-bloque"><span class="mono">Qué haces</span><p>Reservas con $100.000 por Mercado Pago y pagas los otros $100.000 antes de marzo de 2027.</p></div>
         <div class="pc-bloque"><span class="mono">Qué recibes</span><ul><li>Beneficios de fundador desde hoy</li><li>Las betas antes que nadie</li><li>Un año de Studio Q Pro desde el lanzamiento</li></ul></div>
@@ -375,7 +394,7 @@
         </ul>
         <div class="plan-pie"><a class="boton boton-ancho" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear cuenta gratis</a></div>
       </article>
-      <article class="plan plan-founder">
+      <article class="plan plan-founder negro">
         <div class="plan-cab"><span class="mono coral">Pro · Founder</span><span class="mono cupos">50 cupos</span></div>
         <p class="plan-precio">$200.000<small>COP · un año · dos pagos de $100.000</small></p>
         <p class="suave">Unos $16.700 al mes. El año empieza con el lanzamiento, en marzo de 2027.</p>
@@ -404,7 +423,7 @@
   </section>
 
   <!-- 07 · TRAYECTORIA -->
-  <section class="seccion" id="trayectoria">
+  <section class="seccion banda" id="trayectoria">
     <div class="cab mono"><span class="dato">07 / Trayectoria</span><span>2025 — 2026</span></div>
     <div class="cuerpo">
       <div class="intro"><h2 class="titulo t-l">Dos años construyendo con respaldo institucional.</h2></div>
@@ -465,7 +484,10 @@
   <!-- 10 · CIERRE -->
   <section id="cierre">
     <div class="cab mono"><span class="dato">10 / Elige tu camino</span><span>Media Tech Cultural</span></div>
-    <div class="cierre-titulo"><h2 class="titulo t-xl">¡Cambia el algoritmo por la curaduría!</h2></div>
+    <div class="cierre-titulo">
+      <h2 class="titulo t-xl">¡Cambia el algoritmo por la curaduría!</h2>
+      <a class="boton boton-coral boton-grande" href="/precios" data-evento="checkout_start">Reservar mi cupo de fundador · $100.000 <span class="flecha" aria-hidden="true">→</span></a>
+    </div>
     <div class="caminos">
       <a class="camino" href="https://lacuraduria.net" target="_blank" rel="noopener" data-evento="cta_click"><span class="mono dato">Catálogo Q</span><span class="titulo t-l">Quiero descubrir <span aria-hidden="true">↗</span></span><p>Explora la cartelera, el mapa y la radio. Gratis.</p></a>
       <a class="camino" href="https://lacuraduria.net/publicar" data-evento="sign_up_click"><span class="mono dato">Studio Q</span><span class="titulo t-l">Quiero gestionar <span aria-hidden="true">→</span></span><p>Crea la página de tu proyecto y empieza a publicar. Gratis.</p></a>
@@ -473,7 +495,14 @@
   </section>
 </main>
 
-<footer class="pie">
+<div class="preventa-fija negro" id="preventa-fija">
+  <div class="preventa-fija-int">
+    <p><b>Preventa Plan Founder</b><span class="mono">50 cupos · un año de Studio Q · dos pagos</span></p>
+    <a class="boton boton-coral" href="/precios" data-evento="checkout_start">Reservar · $100.000 <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<footer class="pie" id="pie">
   <div class="pie-bloque pie-coral">
     <div class="pie-logo" role="img" aria-label="La Curaduría"></div>
     <div>
@@ -518,6 +547,6 @@
 </footer>
 
 <script src="/estilo/medicion.js?v=20261116"></script>
-<script src="/estilo/reticula.js?v=20261116"></script>
+<script src="/estilo/reticula.js?v=20261116c"></script>
 </body>
 </html>
