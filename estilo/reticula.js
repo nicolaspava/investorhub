@@ -35,38 +35,81 @@
 
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 3. Póster del hero: recorre los cuatro pasos de «Crear campaña» escribiendo una respuesta de ejemplo
-  //    en cada uno. Ocupa el lugar del video tipográfico; cuando llegue el video, este bloque se quita.
-  var frase = document.getElementById('pantalla-frase');
-  var pregunta = document.getElementById('pantalla-pregunta');
-  var cuenta = document.getElementById('pantalla-cuenta');
-  var pasos = document.querySelectorAll('#pantalla-pasos li');
-  if (frase && pregunta && pasos.length === 4 && !quieto) {
-    var escenas = [
-      { pregunta: '¿Qué proyecto vas a mover?', frase: 'Mi banda, mi sala, mi festival' },
-      { pregunta: '¿Qué vas a contar?', frase: 'Lanzo mi EP el 12 de marzo' },
-      { pregunta: '¿Qué quieres lograr?', frase: 'Salir en medios y llenar el lanzamiento' },
-      { pregunta: '¿Para cuándo?', frase: 'Diez medios antes del 1 de marzo' }
-    ];
-    var n = 1, i = frase.textContent.length, borrando = true;
-    var mostrarPaso = function () {
-      pregunta.textContent = escenas[n].pregunta;
-      if (cuenta) cuenta.textContent = '0' + (n + 1) + ' / 04';
+  // 3. Demo del hero: el flujo de una campaña en cuatro escenas, con datos de ejemplo.
+  //    Nombre (se escribe) → objetivos (las cifras suben) → acciones (se incluyen una a una y se
+  //    presiona «Lanzar campaña») → gestión (el panel con el avance). Después vuelve a empezar.
+  //    Sin movimiento permitido se queda en la última escena, quieta.
+  var demo = document.getElementById('hero-video');
+  if (demo) {
+    var escenas = demo.querySelectorAll('.demo-escena');
+    var pasos = demo.querySelectorAll('#demo-pasos li');
+    var cuenta = document.getElementById('demo-cuenta');
+    var nombre = document.getElementById('demo-nombre');
+    var campos = demo.querySelectorAll('.demo-campo');
+    var acciones = demo.querySelectorAll('.demo-accion[data-si]');
+    var lanzar = document.getElementById('demo-lanzar');
+    var textoNombre = nombre ? nombre.textContent : '';
+    var miles = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+
+    var ir = function (n) {
+      escenas.forEach(function (e, k) { e.classList.toggle('activa', k === n); });
       pasos.forEach(function (p, k) { p.className = k < n ? 'hecho' : (k === n ? 'activo' : ''); });
+      if (cuenta) cuenta.textContent = (n + 1) + ' / ' + escenas.length;
     };
-    var paso = function () {
-      if (borrando) {
-        i--;
-        frase.textContent = frase.textContent.slice(0, Math.max(i, 0));
-        if (i <= 0) { borrando = false; n = (n + 1) % escenas.length; mostrarPaso(); }
-        return setTimeout(paso, 18);
-      }
-      i++;
-      frase.textContent = escenas[n].frase.slice(0, i);
-      if (i >= escenas[n].frase.length) { borrando = true; return setTimeout(paso, 2400); }
-      setTimeout(paso, 46);
+    // Las cifras de una escena suben desde cero hasta su valor.
+    var contar = function (escena) {
+      escena.querySelectorAll('[data-hasta]').forEach(function (el) {
+        var hasta = Number(el.getAttribute('data-hasta')), inicio = null;
+        var cuadro = function (t) {
+          if (inicio === null) inicio = t;
+          var p = Math.min((t - inicio) / 1100, 1);
+          el.textContent = miles(hasta * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(cuadro);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(cuadro);
+      });
     };
-    setTimeout(paso, 2400);
+
+    if (quieto || escenas.length !== 4 || !nombre || !lanzar) {
+      ir(escenas.length - 1);
+      campos.forEach(function (c) { c.classList.add('visto'); });
+    } else {
+      var ciclo = function () {
+        var t = 0;
+        var luego = function (ms, fn) { t += ms; setTimeout(fn, t); };
+
+        // Escena 1 · nombre de la campaña
+        luego(0, function () {
+          nombre.textContent = '';
+          campos.forEach(function (c) { c.classList.remove('visto'); });
+          acciones.forEach(function (a) { a.classList.remove('activo'); a.textContent = a.getAttribute('data-no'); });
+          ir(0);
+        });
+        luego(350, function () {});
+        textoNombre.split('').forEach(function (_, k) {
+          luego(42, function () { nombre.textContent = textoNombre.slice(0, k + 1); });
+        });
+        campos.forEach(function (c) { luego(320, function () { c.classList.add('visto'); }); });
+
+        // Escena 2 · objetivos
+        luego(1500, function () { ir(1); contar(escenas[1]); });
+
+        // Escena 3 · acciones incluidas y «Lanzar campaña»
+        luego(3000, function () { ir(2); });
+        acciones.forEach(function (a) {
+          luego(520, function () { a.classList.add('activo'); a.textContent = a.getAttribute('data-si'); });
+        });
+        luego(800, function () { lanzar.classList.add('presionado'); });
+        luego(240, function () { lanzar.classList.remove('presionado'); });
+
+        // Escena 4 · gestión
+        luego(450, function () { ir(3); contar(escenas[3]); });
+
+        luego(5600, ciclo);
+      };
+      ciclo();
+    }
   }
 
   // 4. Aparición al bajar.

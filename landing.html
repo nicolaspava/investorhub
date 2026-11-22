@@ -23,12 +23,12 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261122a">
-<!-- Inter y DM Mono llegan después de pintar: el titular no espera a Google Fonts. -->
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261122b">
+<!-- Inter, Inter Tight y JetBrains Mono llegan después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
 
@@ -58,13 +58,13 @@
 
   <!-- 1 · HERO: la oferta completa antes de bajar -->
   <section class="seccion">
-    <div class="cab mono"><span class="dato">00 / La Consola · el software de La Curaduría</span><span>Bogotá · 4.6097° N · 74.0817° W</span></div>
+    <div class="cab mono"><span>00 / La Consola · el software de La Curaduría</span><span>Bogotá · 4.6097° N · 74.0817° W</span></div>
     <div class="hero">
       <div class="hero-texto">
         <h1 class="titulo t-xl">Sé parte de la primera generación de La Consola.</h1>
         <p class="bajada">Crea campañas para tu proyecto cultural con herramientas de gestión, press kit y recursos de ENLACE.</p>
         <div class="hero-precio">
-          <span class="mono coral">Preventa</span>
+          <span class="mono contexto">Preventa</span>
           <p class="titulo t-m">$200.000 COP por un año</p>
           <p>Accedes a las betas durante el desarrollo. Tus doce meses empiezan cuando La Consola salga de beta. Lanzamiento proyectado: marzo de 2027.</p>
         </div>
@@ -72,27 +72,62 @@
           <a class="boton boton-coral boton-grande" href="/precios" data-evento="checkout_start">Comprar preventa <span class="flecha" aria-hidden="true">→</span></a>
           <a class="boton boton-grande" href="https://lacuraduria.net/pro" data-evento="demo_click">Probar una campaña</a>
         </div>
-        <ul class="hero-notas mono">
+        <ul class="hero-notas">
           <li>Dos pagos de $100.000</li>
           <li>Sin cobros automáticos</li>
           <li>5 días hábiles de retracto</li>
         </ul>
       </div>
 
-      <!-- Lugar del video tipográfico del hero. Mientras llega, una secuencia de texto hace de póster:
-           los cuatro pasos de «Crear campaña». Al poner el video, va dentro de #hero-video con el mismo tamaño. -->
+      <!-- Demo del hero: el flujo de una campaña en cuatro escenas (nombre, objetivos, acciones y gestión),
+           con datos de ejemplo. Es el lugar del video: si llega un video, va dentro de #hero-video
+           con el mismo tamaño. Sin JS o sin movimiento se ve la última escena, quieta. -->
       <div class="hero-vista">
-        <figure class="pantalla negro" id="hero-video" aria-label="Así empieza una campaña en La Consola: proyecto, novedad, objetivo, meta y fechas">
-          <div class="pantalla-cab mono"><span class="dato">La Consola · Nueva campaña</span><span id="pantalla-cuenta">02 / 04</span></div>
-          <div class="pantalla-centro">
-            <p class="mono" id="pantalla-pregunta">¿Qué vas a contar?</p>
-            <p class="titulo pantalla-frase"><span id="pantalla-frase" class="v-cursor">Lanzo mi EP el 12 de marzo</span></p>
+        <figure class="pantalla tarjeta" id="hero-video" aria-label="Demo de La Consola con datos de ejemplo: le pones nombre a la campaña, defines los objetivos, eliges las acciones, la lanzas y la gestionas desde su panel">
+          <div class="pantalla-cab mono"><span class="contexto">La Consola · Demo</span><span id="demo-cuenta">4 / 4</span></div>
+          <div class="demo-escenas" aria-hidden="true">
+            <div class="demo-escena" data-escena="nombre">
+              <span class="mono">Nombre de la campaña</span>
+              <p class="titulo demo-nombre"><span id="demo-nombre" class="v-cursor">Lanzamiento del EP «Marea Alta»</span></p>
+              <div class="demo-campos"><span class="demo-campo">Proyecto · Tu banda</span><span class="demo-campo">Fecha · 24 de abril</span></div>
+            </div>
+            <div class="demo-escena" data-escena="objetivos">
+              <span class="mono">Objetivos</span>
+              <div class="demo-objetivos">
+                <div><b data-hasta="5000">5.000</b><span>escuchas</span></div>
+                <div><b data-hasta="800">800</b><span>nuevos seguidores</span></div>
+                <div><b data-hasta="10">10</b><span>medios</span></div>
+              </div>
+            </div>
+            <div class="demo-escena" data-escena="acciones">
+              <span class="mono">Acciones incluidas</span>
+              <div class="demo-acciones">
+                <span class="demo-accion" data-no="+ Prensa" data-si="Prensa incluida">+ Prensa</span>
+                <span class="demo-accion" data-no="+ Booking" data-si="Booking incluido">+ Booking</span>
+                <span class="demo-accion" data-no="+ Redes" data-si="Redes incluidas">+ Redes</span>
+                <span class="demo-accion">+ Patrocinios</span>
+              </div>
+              <span class="boton boton-coral demo-lanzar" id="demo-lanzar">Lanzar campaña →</span>
+            </div>
+            <div class="demo-escena" data-escena="gestion">
+              <div class="demo-titulo"><b class="t-tarjeta">Lanzamiento del EP «Marea Alta»</b><span class="estado estado-ya">En curso</span></div>
+              <div class="demo-metas">
+                <div class="demo-meta"><span>Escuchas</span><span class="mono"><b data-hasta="1240">1.240</b> de 5.000</span><div class="demo-barra"><i style="--w: 25%"></i></div></div>
+                <div class="demo-meta"><span>Nuevos seguidores</span><span class="mono"><b data-hasta="310">310</b> de 800</span><div class="demo-barra"><i style="--w: 39%"></i></div></div>
+                <div class="demo-meta"><span>Medios</span><span class="mono"><b data-hasta="4">4</b> de 10</span><div class="demo-barra"><i style="--w: 40%"></i></div></div>
+              </div>
+              <div class="demo-acciones demo-resumen">
+                <span class="demo-accion activo">Prensa · 4 confirmados</span>
+                <span class="demo-accion activo">Booking · 2 fechas</span>
+                <span class="demo-accion activo">Redes · 6 piezas</span>
+              </div>
+            </div>
           </div>
-          <ol class="pantalla-pasos mono" id="pantalla-pasos" aria-hidden="true">
-            <li class="hecho">Proyecto</li>
-            <li class="activo">Novedad</li>
-            <li>Objetivo</li>
-            <li>Meta y fechas</li>
+          <ol class="pantalla-pasos mono" id="demo-pasos" aria-hidden="true">
+            <li class="hecho">Nombre</li>
+            <li class="hecho">Objetivos</li>
+            <li class="hecho">Acciones</li>
+            <li class="activo">Gestión</li>
           </ol>
         </figure>
       </div>
@@ -100,17 +135,17 @@
 
     <!-- 2 · PRUEBA: quién respalda el proyecto -->
     <ul class="respaldo" aria-label="Respaldo y reconocimientos de La Curaduría">
-      <li><span class="mono dato">2025</span><b>Cámara de Comercio de Bogotá</b><p>Proceso de incubación.</p></li>
-      <li><span class="mono dato">2025</span><b>GoFest</b><p>Seleccionada entre las empresas en incubación, con uno de los pitch ganadores.</p></li>
-      <li><span class="mono dato">2026</span><b>Aceleración BIME</b><p>Seleccionada para el proceso, con la Cámara de Comercio de Bogotá.</p></li>
-      <li><span class="mono dato">2026</span><b>Chapinero en Red</b><p>Ganadora de la invitación cultural de la Secretaría de Cultura.</p></li>
-      <li><span class="mono dato">2026</span><b>Beca de circulación internacional</b><p>Segundo lugar nacional, con 98 puntos.</p></li>
+      <li class="tarjeta"><span class="mono contexto">2025</span><b>Cámara de Comercio de Bogotá</b><p>Proceso de incubación.</p></li>
+      <li class="tarjeta"><span class="mono contexto">2025</span><b>GoFest</b><p>Seleccionada entre las empresas en incubación, con uno de los pitch ganadores.</p></li>
+      <li class="tarjeta"><span class="mono contexto">2026</span><b>Aceleración BIME</b><p>Seleccionada para el proceso, con la Cámara de Comercio de Bogotá.</p></li>
+      <li class="tarjeta"><span class="mono contexto">2026</span><b>Chapinero en Red</b><p>Ganadora de la invitación cultural de la Secretaría de Cultura.</p></li>
+      <li class="tarjeta"><span class="mono contexto">2026</span><b>Beca de circulación internacional</b><p>Segundo lugar nacional, con 98 puntos.</p></li>
     </ul>
   </section>
 
   <!-- 3 · CÓMO FUNCIONA -->
   <section class="seccion" id="como-funciona">
-    <div class="cab mono"><span class="dato">01 / Cómo funciona</span><span>Definir → Preparar → Contactar</span></div>
+    <div class="cab mono"><span>01 / Cómo funciona</span><span>Definir → Elegir → Gestionar</span></div>
     <div class="cuerpo">
       <div class="intro">
         <h2 class="titulo t-l">Tu campaña ya no vive entre chats, correos y carpetas.</h2>
@@ -118,15 +153,15 @@
       </div>
     </div>
     <ol class="pasos">
-      <li class="paso"><span class="mono dato">Paso 1</span><h3 class="titulo t-m">Define la campaña</h3><p>Eliges el proyecto, la novedad, el objetivo y las fechas. En pocos minutos tienes un plan con el que trabajar.</p></li>
-      <li class="paso"><span class="mono dato">Paso 2</span><h3 class="titulo t-m">Prepara tu material</h3><p>Tu press kit sale de tu página en La Curaduría: fotos, bio, música, videos y prensa en un solo enlace.</p></li>
-      <li class="paso"><span class="mono dato">Paso 3</span><h3 class="titulo t-m">Contacta y haz seguimiento</h3><p>Llevas la cuenta de a quién le escribiste y en qué va cada conversación, de «por contactar» a «confirmado».</p></li>
+      <li class="paso tarjeta"><span class="mono contexto">Paso 1</span><h3 class="t-tarjeta">Define la campaña</h3><p>Le pones nombre, fechas y objetivos: cuántas escuchas, cuántos seguidores nuevos, cuántos medios.</p></li>
+      <li class="paso tarjeta"><span class="mono contexto">Paso 2</span><h3 class="t-tarjeta">Elige las acciones</h3><p>Prensa, booking, redes. Tu press kit sale de tu página en La Curaduría: fotos, bio, música, videos y prensa en un solo enlace.</p></li>
+      <li class="paso tarjeta"><span class="mono contexto">Paso 3</span><h3 class="t-tarjeta">Lánzala y gestiónala</h3><p>Desde su panel ves cómo va cada objetivo y en qué va cada conversación, de «por contactar» a «confirmado».</p></li>
     </ol>
   </section>
 
   <!-- 4 · PRODUCTO: qué incluye, con su estado real -->
   <section class="seccion banda" id="producto">
-    <div class="cab mono"><span class="dato">02 / Qué incluye</span><span>Disponible · Beta · En desarrollo</span></div>
+    <div class="cab mono"><span>02 / Qué incluye</span><span>Disponible · Beta · En desarrollo</span></div>
     <div class="producto al-reves">
       <div class="producto-texto">
         <h2 class="titulo t-l">Una campaña, de la idea al resultado.</h2>
@@ -160,16 +195,16 @@
       </div>
     </div>
     <ul class="funciones">
-      <li class="funcion"><div class="funcion-cab"><h3 class="titulo t-s">Página y press kit</h3><span class="estado estado-ya">Disponible</span></div><p>Tu ficha pública con fotos, bio, música, videos y prensa, en un enlace listo para periodistas y programadores.</p></li>
-      <li class="funcion"><div class="funcion-cab"><h3 class="titulo t-s">Herramientas de gestión</h3><span class="estado estado-beta">Beta</span></div><p>Campañas con su plan, sus piezas y su equipo. Contactos y seguimiento están en desarrollo y llegan primero a quienes compran la preventa.</p></li>
-      <li class="funcion"><div class="funcion-cab"><h3 class="titulo t-s">Recursos de ENLACE</h3><span class="estado estado-beta">Beta</span></div><p>Una ruta de siete módulos que acompaña tu campaña: propósito, historia, press kit, medios, propuesta, seguimiento y evaluación.</p></li>
+      <li class="funcion tarjeta"><span class="mono contexto">Disponible hoy</span><h3 class="t-tarjeta">Página y press kit</h3><p>Tu ficha pública con fotos, bio, música, videos y prensa, en un enlace listo para periodistas y programadores.</p></li>
+      <li class="funcion tarjeta"><span class="mono contexto">En beta</span><h3 class="t-tarjeta">Herramientas de gestión</h3><p>Campañas con su plan, sus piezas y su equipo. Contactos y seguimiento están en desarrollo y llegan primero a quienes compran la preventa.</p></li>
+      <li class="funcion tarjeta"><span class="mono contexto">En beta</span><h3 class="t-tarjeta">Recursos de ENLACE</h3><p>Una ruta de siete módulos que acompaña tu campaña: propósito, historia, press kit, medios, propuesta, seguimiento y evaluación.</p></li>
     </ul>
-    <p class="viene"><span class="mono dato">Lo que viene</span>CRM y entrenamiento SEO, proyectados para febrero de 2027. Después del lanzamiento, más tipos de campaña. Las fechas pueden moverse.</p>
+    <p class="viene"><span class="mono contexto">Lo que viene</span>CRM y entrenamiento SEO, proyectados para febrero de 2027. Después del lanzamiento, más tipos de campaña. Las fechas pueden moverse.</p>
   </section>
 
   <!-- 5 · OFERTA -->
   <section class="seccion" id="precio">
-    <div class="cab mono"><span class="dato">03 / Precio · Preventa</span><span>Lanzamiento proyectado: marzo de 2027</span></div>
+    <div class="cab mono"><span>03 / Precio · Preventa</span><span>Lanzamiento proyectado: marzo de 2027</span></div>
     <div class="cuerpo">
       <div class="intro">
         <h2 class="titulo t-l">Un año de La Consola por $200.000 COP.</h2>
@@ -178,7 +213,7 @@
     </div>
     <div class="planes">
       <article class="plan">
-        <div class="plan-cab"><span class="mono dato">Probar · Gratis</span></div>
+        <div class="plan-cab"><span class="mono contexto">Probar · Gratis</span></div>
         <p class="plan-precio">$0<small>Sin tarjeta</small></p>
         <p class="suave">Crea tu cuenta y prueba una campaña antes de comprar.</p>
         <ul class="plan-lista">
@@ -188,8 +223,8 @@
         </ul>
         <div class="plan-pie"><a class="boton boton-ancho" href="https://lacuraduria.net/pro" data-evento="demo_click">Probar una campaña</a></div>
       </article>
-      <article class="plan plan-founder negro">
-        <div class="plan-cab"><span class="mono coral">Preventa · Primera generación</span></div>
+      <article class="plan plan-founder tarjeta">
+        <div class="plan-cab"><span class="mono contexto">Preventa · Primera generación</span></div>
         <p class="plan-precio">$200.000<small>COP · un año · dos pagos de $100.000</small></p>
         <p class="suave">Es una compra anual, no una suscripción con cobros mensuales.</p>
         <ul class="plan-lista">
@@ -205,9 +240,9 @@
       </article>
     </div>
     <ol class="pagos">
-      <li class="pago"><span class="mono pago-punto">Pago 1 · Hoy</span><b>$100.000</b><p>Compras la preventa con la primera mitad. Te llega la confirmación al correo y accedes a las betas disponibles.</p></li>
-      <li class="pago"><span class="mono pago-punto">Pago 2 · Antes de marzo de 2027</span><b>$100.000</b><p>Completas el pago con el mismo correo. No hay cobros automáticos: cada pago lo haces tú.</p></li>
-      <li class="pago"><span class="mono pago-punto">Al salir de beta</span><b>12 meses</b><p>Se activa tu año completo. Cuenta desde la activación, no desde la compra.</p></li>
+      <li class="pago"><span class="mono contexto">Pago 1 · Hoy</span><b>$100.000</b><p>Compras la preventa con la primera mitad. Te llega la confirmación al correo y accedes a las betas disponibles.</p></li>
+      <li class="pago"><span class="mono contexto">Pago 2 · Antes de marzo de 2027</span><b>$100.000</b><p>Completas el pago con el mismo correo. No hay cobros automáticos: cada pago lo haces tú.</p></li>
+      <li class="pago"><span class="mono contexto">Al salir de beta</span><b>12 meses</b><p>Se activa tu año completo. Cuenta desde la activación, no desde la compra.</p></li>
     </ol>
     <div class="planes-nota">
       <span class="mono">5 días hábiles de retracto · Reembolso total si no se lanza antes del 30 de junio de 2027</span>
@@ -217,7 +252,7 @@
 
   <!-- 6 · PREGUNTAS -->
   <section class="seccion" id="preguntas">
-    <div class="cab mono"><span class="dato">04 / Preguntas</span><span>Antes de comprar</span></div>
+    <div class="cab mono"><span>04 / Preguntas</span><span>Antes de comprar</span></div>
     <div class="preguntas">
       <div class="preguntas-lado">
         <h2 class="titulo t-l">Antes de comprar.</h2>
@@ -238,7 +273,7 @@
 
   <!-- 7 · CIERRE -->
   <section id="cierre">
-    <div class="cab mono"><span class="dato">05 / Primera generación</span><span>Media Tech Cultural</span></div>
+    <div class="cab mono"><span>05 / Primera generación</span><span>Media Tech Cultural</span></div>
     <div class="cierre-titulo">
       <h2 class="titulo t-xl">¡Cambia el algoritmo por la curaduría!</h2>
       <div class="cierre-botones">
@@ -250,7 +285,7 @@
   </section>
 </main>
 
-<div class="preventa-fija negro" id="preventa-fija">
+<div class="preventa-fija" id="preventa-fija">
   <div class="preventa-fija-int">
     <p><b>Preventa La Consola</b><span class="mono">$200.000 COP · un año · betas durante el desarrollo</span></p>
     <a class="boton boton-coral" href="/precios" data-evento="checkout_start">Comprar preventa <span class="flecha" aria-hidden="true">→</span></a>
@@ -302,6 +337,6 @@
 </footer>
 
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261122a" defer></script>
+<script src="/estilo/reticula.js?v=20261122b" defer></script>
 </body>
 </html>
