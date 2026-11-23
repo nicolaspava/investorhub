@@ -10,8 +10,19 @@ window.ESTUDIO = {
   supabaseAnon: '',         // anon public key
   conGoogle: true,          // muestra «Entrar con Google» cuando hay cuentas conectadas
 
-  // ── Oferta ──
-  precio: '$200.000 COP',               // preventa (confirmado el 22 nov 2026)
+  // ── Precios (definidos por Nicolás el 22 nov 2026) ──
+  // «regular» es lo que costará cada plan desde el lanzamiento; «preventa», lo que se paga hoy.
+  // El porcentaje de descuento y el ahorro se calculan solos a partir de estos dos números.
+  cuposTotal: 150,
+  planes: {
+    consola:   { regular: 400000, preventa: 200000, cupos: 50,  url: '/precios' },
+    membresia: { regular: 200000, preventa: 100000, cupos: 100, url: '/contacto' },   // todavía sin cobro propio
+    combo:     { regular: 500000, preventa: 230000, url: '/contacto' }                // todavía sin cobro propio
+  },
+  descuentoMinimo: 30,                  // quienes entran en la preventa conservan siempre este descuento o más (por confirmar)
+
+  // ── La Consola: textos de la oferta ──
+  precio: '$200.000 COP',               // preventa de La Consola, como texto
   precioNumero: 200000,                 // el mismo precio, en número: lo usa el simulador de retorno
   periodo: 'por un año',
   pagos: 'Hoy pagas $100.000 y el resto antes de marzo de 2027.',

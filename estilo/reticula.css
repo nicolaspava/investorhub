@@ -605,6 +605,30 @@ body::after {
 /* ── Sostiene el medio: una banda negra de borde a borde ─── */
 .oferta-cifra { font-size: clamp(44px, 5.6vw, 80px); }
 #suscripcion .oferta { margin-top: clamp(32px, 4vw, 56px); }
+
+/* Precios: La Consola y el combo, lado a lado en tarjeta; la Membresía, en una franja debajo.
+   En cada plan: precio regular tachado, precio de preventa en grande, descuento y ahorro. */
+.precios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
+.precio { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3.5vw, 48px); border-radius: var(--r); min-width: 0; }
+.precio-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.precio-para { font-size: 17px; color: var(--ink-dim); }
+.precio-cifras { display: grid; gap: 10px; }
+.precio-antes { font-size: 15px; color: var(--ink-mute); }
+.precio-antes s { margin-left: 6px; font-family: var(--f-titulo); font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-decoration-thickness: 2px; text-decoration-color: var(--coral); font-variant-numeric: tabular-nums; }
+.precio-ahora { font-size: clamp(48px, 6vw, 88px); line-height: .92; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.precio-ahora small { display: block; margin-top: 10px; font-family: var(--f-tarjeta); font-weight: 600; font-size: clamp(15px, 1.4vw, 18px); letter-spacing: 0; line-height: 1.2; color: var(--ink-mute); }
+.precio-ahorro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; color: var(--ink-dim); }
+/* El descuento es lo destacado del plan: va en coral relleno, como la acción principal. */
+.descuento { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--r); background: var(--coral); color: #000; font: 600 14px/1 var(--f-texto); white-space: nowrap; }
+.precio .oferta-lista { gap: 12px; align-content: start; }
+.precio .oferta-lista li { font-size: 15px; }
+.precio-pie { margin-top: auto; padding-top: 8px; display: grid; gap: 12px; }
+.precio-pie .boton { width: 100%; }
+.precio-membresia { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 4vw, 56px); background: var(--surface); }
+.precio-membresia-texto { display: grid; gap: 12px; }
+.precio-membresia .precio-ahora { font-size: clamp(40px, 4.4vw, 64px); }
+.precio-membresia .precio-pie { margin-top: 0; padding-top: 0; }
+.precios-nota { margin-top: 20px; font-size: 14px; color: var(--ink-mute); max-width: 72ch; }
 .medio .marco { display: grid; gap: clamp(28px, 4vw, 56px); }
 .medio .t-l { max-width: 20ch; }
 .medio-texto { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); align-items: start; }
@@ -694,7 +718,7 @@ body::after {
   .recorrido { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--canal) * -1); padding-inline: var(--canal); scroll-padding-inline: var(--canal); }
   .recorrido::-webkit-scrollbar { display: none; }
   .recorrido li { flex: none; width: min(280px, 70vw); scroll-snap-align: start; }
-  .oferta, .planes, .planes .oferta, .preguntas, .crear-seccion, .enlace-pie, .medio-texto, .capacidades, .simulador { grid-template-columns: minmax(0, 1fr); }
+  .oferta, .planes, .planes .oferta, .preguntas, .crear-seccion, .enlace-pie, .medio-texto, .capacidades, .simulador, .precios, .precio-membresia { grid-template-columns: minmax(0, 1fr); }
   .preguntas-lado, .crear-lado, .capacidades-lado, .sim-resultado { position: static; }
   .orbita, .orbita-cierre { width: 420px; left: auto; right: -230px; bottom: auto; top: -270px; }
   /* En una sola columna, la suscripción va antes que el demo. */

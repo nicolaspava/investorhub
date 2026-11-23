@@ -54,7 +54,7 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261122p">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261122r">
 <!-- Inter, Inter Tight y JetBrains Mono llegan después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
       <a href="#producto">Qué hace</a>
       <a href="#simulador">Simulador</a>
       <a href="#enlace">ENLACE</a>
-      <a href="#suscripcion">Suscripción</a>
+      <a href="#suscripcion">Precios</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="barra-acciones">
@@ -338,39 +338,82 @@
     </div>
   </section>
 
-  <!-- 6 · SUSCRIPCIÓN: una sola oferta. Las cifras salen de estudio-config.js. -->
+  <!-- 6 · PRECIOS: tres planes en preventa. En cada uno se ve el precio regular (tachado), el de
+       preventa, el porcentaje de descuento y el ahorro. Los números de esta sección son los de
+       estilo/estudio-config.js (planes): el script los vuelve a escribir desde ahí. -->
   <section class="seccion" id="suscripcion">
     <div class="marco">
       <div class="intro">
-        <h2 class="titulo t-l">Una suscripción. Toda La Consola.</h2>
+        <p class="mono contexto">Preventa para los primeros <span data-var="cuposTotal">150</span> cupos</p>
+        <h2 class="titulo t-l">La mitad de precio para quienes entran primero.</h2>
+        <p class="bajada">Esto es lo que va a costar cada plan desde el lanzamiento, y esto es lo que pagas hoy en preventa.</p>
       </div>
-      <div class="oferta tarjeta aparece">
-        <div class="oferta-precio">
-          <span class="mono contexto">Suscripción Pro, en preventa</span>
-          <p class="titulo oferta-cifra"><span data-var="precio"></span> <small data-var="periodo"></small></p>
-          <dl class="plan-datos">
-            <div><dt>Campañas</dt><dd data-var="pro.campanas"></dd></div>
-            <div><dt>Contactos por campaña</dt><dd data-var="pro.contactos"></dd></div>
-            <div><dt>Almacenamiento</dt><dd data-var="pro.almacenamiento"></dd></div>
-          </dl>
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
-          <p class="oferta-nota">Pago seguro con Mercado Pago. <span data-var="pagos"></span></p>
-        </div>
-        <ul class="oferta-lista">
-          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Gestión de campañas y contactos</b> en un solo panel.</span></li>
-          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Almacenamiento</b> para tus materiales de prensa.</span></li>
-          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Recursos y prompts especializados</b> de ENLACE.</span></li>
-          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Acceso a las betas</b> habilitadas para el plan.</span></li>
-          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Nuevas herramientas</b> de seguimiento y automatización, conforme se publiquen.</span></li>
-        </ul>
+
+      <div class="precios">
+        <article class="precio tarjeta aparece" data-plan="consola">
+          <div class="precio-cab"><span class="mono contexto">La Consola</span><span class="mono"><span data-p="cupos">50</span> cupos</span></div>
+          <p class="precio-para">El software, para quienes gestionan un proyecto cultural.</p>
+          <div class="precio-cifras">
+            <p class="precio-antes">Precio regular <s data-p="regular">$400.000</s></p>
+            <p class="titulo precio-ahora"><span data-p="preventa">$200.000</span> <small>COP por un año</small></p>
+            <p class="precio-ahorro"><b class="descuento" data-p="pct">50 % menos</b><span>Ahorras <span data-p="ahorro">$200.000</span></span></p>
+          </div>
+          <ul class="oferta-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Gestión de campañas y contactos</b> en un solo panel.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Press kit y almacenamiento</b> para tus materiales de prensa.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Recursos y prompts especializados</b> de ENLACE.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Acceso a las betas</b> y a las herramientas nuevas conforme se publiquen.</span></li>
+          </ul>
+          <div class="precio-pie">
+            <a class="boton boton-coral boton-grande" data-p="url" href="/precios" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
+            <p class="oferta-nota">Pago seguro con Mercado Pago. <span data-var="pagos"></span></p>
+          </div>
+        </article>
+
+        <article class="precio tarjeta precio-combo aparece" data-plan="combo">
+          <div class="precio-cab"><span class="mono contexto">La Consola + Membresía</span><span class="mono">El mejor precio</span></div>
+          <p class="precio-para">El software y la membresía, juntos.</p>
+          <div class="precio-cifras">
+            <p class="precio-antes">Precio regular <s data-p="regular">$500.000</s></p>
+            <p class="titulo precio-ahora"><span data-p="preventa">$230.000</span> <small>COP por un año</small></p>
+            <p class="precio-ahorro"><b class="descuento" data-p="pct">54 % menos</b><span>Ahorras <span data-p="ahorro">$270.000</span></span></p>
+          </div>
+          <ul class="oferta-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Todo lo de La Consola.</b></span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Todo lo de la Membresía.</b></span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Sale <span data-p="menosQueSeparados">$70.000</span> más barato que comprar los dos por separado en preventa.</span></li>
+          </ul>
+          <div class="precio-pie">
+            <a class="boton boton-coral boton-grande" data-p="url" href="/contacto" data-evento="checkout_start">Quiero el combo <span class="flecha" aria-hidden="true">→</span></a>
+            <p class="oferta-nota">Te escribimos para completar la compra.</p>
+          </div>
+        </article>
+
+        <article class="precio precio-membresia aparece" data-plan="membresia">
+          <div class="precio-membresia-texto">
+            <div class="precio-cab"><span class="mono contexto">Membresía</span><span class="mono"><span data-p="cupos">100</span> cupos</span></div>
+            <p class="precio-para">Para quienes viven la cultura.</p>
+            <p class="oferta-nota"><span class="por-definir">Por definir</span> Los beneficios de la Membresía se publican aquí antes de abrir su venta.</p>
+          </div>
+          <div class="precio-cifras">
+            <p class="precio-antes">Precio regular <s data-p="regular">$200.000</s></p>
+            <p class="titulo precio-ahora"><span data-p="preventa">$100.000</span> <small>COP por un año</small></p>
+            <p class="precio-ahorro"><b class="descuento" data-p="pct">50 % menos</b><span>Ahorras <span data-p="ahorro">$100.000</span></span></p>
+          </div>
+          <div class="precio-pie">
+            <a class="boton boton-grande" data-p="url" href="/contacto" data-evento="checkout_start">Quiero la membresía <span class="flecha" aria-hidden="true">→</span></a>
+            <p class="oferta-nota">Te escribimos para completar la compra.</p>
+          </div>
+        </article>
       </div>
+
+      <p class="precios-nota">El precio regular es el que tendrá cada plan desde el lanzamiento. Quienes entran en la preventa conservan siempre un descuento del <span data-var="descuentoMinimo">30</span> % o más.</p>
 
       <ol class="pagos">
         <li class="pago"><span class="mono">Lo que recibes hoy</span><b>Las betas</b><p>Compras la preventa y usas las herramientas a medida que se habilitan para el plan.</p></li>
         <li class="pago"><span class="mono">Lo que recibes después</span><b>Lo nuevo</b><p>Cada herramienta nueva de seguimiento y automatización llega a tu plan apenas se publica.</p></li>
-        <li class="pago"><span class="mono">Cuándo empieza tu suscripción</span><b>Al salir de beta</b><p>Tu año cuenta desde que La Consola salga de beta, proyectado para <span data-var="lanzamiento"></span>. Si no se lanza antes del <span data-var="reembolsoHasta"></span>, te devolvemos lo pagado.</p></li>
+        <li class="pago"><span class="mono">Cuándo empieza tu año</span><b>Al salir de beta</b><p>Tu año cuenta desde que La Consola salga de beta, proyectado para <span data-var="lanzamiento"></span>. Si no se lanza antes del <span data-var="reembolsoHasta"></span>, te devolvemos lo pagado.</p></li>
       </ol>
-      <p class="definir-nota" id="definir-nota" hidden>Lo marcado como «Por definir» todavía no está confirmado. Lo publicaremos aquí antes de cobrar por ello.</p>
     </div>
   </section>
 
@@ -413,6 +456,7 @@
         <details class="pregunta" open><summary>¿Cuándo puedo usar el producto?</summary><p>Con la preventa accedes a las betas a medida que se habilitan. Aquí mismo mostraremos el producto en imágenes cuando esté listo. Tu año de suscripción empieza cuando La Consola salga de beta.</p></details>
         <details class="pregunta"><summary>¿Tengo que dejar las redes sociales?</summary><p>No. Las redes siguen siendo un canal más. La Consola te ayuda a no depender solo de ellas: fortaleces tus canales propios, tu relación directa con tu comunidad y tu trabajo con medios especializados.</p></details>
         <details class="pregunta"><summary>¿De dónde salen las cifras del simulador?</summary><p>De lo que tú escribes. El simulador multiplica tus propios números por el aumento que tú supones y lo compara con el precio de la suscripción. No es una promesa de resultados.</p></details>
+        <details class="pregunta"><summary>¿Cuál es el precio regular y cuál el de preventa?</summary><p>Desde el lanzamiento, La Consola costará $400.000 al año, la Membresía $200.000 y el combo $500.000. En preventa pagas $200.000, $100.000 y $230.000. La preventa es para los primeros 150 cupos: 50 de La Consola y 100 de Membresía.</p></details>
         <details class="pregunta"><summary>¿Qué incluye la suscripción?</summary><p>Más capacidad de almacenamiento, gestión ampliada de campañas y contactos, recursos y prompts especializados de ENLACE, acceso a las betas del plan y las herramientas nuevas conforme se publiquen. El alcance exacto de cada punto se confirma antes del lanzamiento.</p></details>
         <details class="pregunta"><summary>¿Qué significa acceder a una beta?</summary><p>Usar una herramienta antes de que esté terminada. Puede cambiar o fallar, y lo que nos cuentes al usarla ayuda a definirla.</p></details>
         <details class="pregunta"><summary>¿Necesito tener un lanzamiento listo?</summary><p>No. Puedes crear la campaña con lo que tengas hoy y completar la meta y la fecha después.</p></details>
@@ -438,7 +482,7 @@
 
 <div class="preventa-fija" id="preventa-fija">
   <div class="preventa-fija-int">
-    <p><b>La Consola de La Curaduría</b><span class="mono"><span data-var="precio"></span> <span data-var="periodo"></span></span></p>
+    <p><b>La Consola de La Curaduría</b><span class="mono">Preventa a mitad de precio para los primeros <span data-var="cuposTotal">150</span> cupos</span></p>
     <a class="boton boton-coral" href="#suscripcion" data-evento="cta_click">Quiero ser parte <span class="flecha" aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -487,8 +531,8 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261122p" defer></script>
+<script src="/estilo/estudio-config.js?v=20261122r" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261122p" defer></script>
+<script src="/estilo/reticula.js?v=20261122r" defer></script>
 </body>
 </html>

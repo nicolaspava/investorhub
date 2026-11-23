@@ -53,6 +53,32 @@
   });
   if (faltan && id('definir-nota')) id('definir-nota').hidden = false;
 
+  // 3a. Precios: cada plan muestra su precio regular, el de preventa, el descuento y el ahorro.
+  //     El descuento y el ahorro se calculan aquí a partir de los dos precios de estudio-config.js,
+  //     para que nunca digan algo distinto de lo que dicen los números.
+  var enPesos = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var planes = C.planes || {};
+  document.querySelectorAll('[data-plan]').forEach(function (el) {
+    var p = planes[el.getAttribute('data-plan')];
+    if (!p) return;
+    var poner = function (clave, texto) { var e = el.querySelector('[data-p="' + clave + '"]'); if (e) e.textContent = texto; };
+    if (p.regular > 0 && p.preventa > 0) {
+      poner('regular', enPesos(p.regular));
+      poner('preventa', enPesos(p.preventa));
+      poner('pct', Math.round((1 - p.preventa / p.regular) * 100) + ' % menos');
+      poner('ahorro', enPesos(p.regular - p.preventa));
+    }
+    if (p.cupos) poner('cupos', p.cupos);
+    var enlace = el.querySelector('[data-p="url"]');
+    if (enlace && p.url) enlace.setAttribute('href', p.url);
+  });
+  // El combo, frente a comprar los dos planes por separado en preventa.
+  if (planes.combo && planes.consola && planes.membresia) {
+    var separados = planes.consola.preventa + planes.membresia.preventa - planes.combo.preventa;
+    var celda = document.querySelector('[data-p="menosQueSeparados"]');
+    if (celda && separados > 0) celda.textContent = enPesos(separados);
+  }
+
   // 3b. Video tipográfico del hero: cuatro escenas que explican qué hace La Consola.
   //     Cada escena dura lo mismo; un reloj las pasa mientras el video está a la vista y llena
   //     la línea del paso en curso. La entrada de cada palabra y de cada detalle la hace el CSS
@@ -290,7 +316,7 @@
     fija.setAttribute('inert', '');
     vigilar('hero', document.querySelector('.hero'));
     vigilar('sim', document.querySelector('.sim-resultado'));
-    vigilar('oferta', document.querySelector('.oferta'));
+    vigilar('oferta', document.querySelector('.precios'));
     vigilar('cierre', document.querySelector('.cierre-botones'));
     vigilar('pie', id('pie'));
   }
