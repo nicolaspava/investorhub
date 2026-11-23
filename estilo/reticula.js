@@ -1,9 +1,11 @@
-/* La Curaduría · landing de La Consola: tema, menú, demo del software, cinta del catálogo,
-   carrusel de ENLACE, aparición al bajar y barra de compra.
+/* La Curaduría · landing de El Estudio: tema, menú, variables comerciales, demo del panel,
+   formulario de la campaña, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
+   barra de la acción principal.
    Sin dependencias y sin escuchar el scroll: todo lo que depende de la posición usa
    IntersectionObserver. Si este archivo no carga, la página se lee completa igual. */
 (function () {
   var raiz = document.documentElement;
+  var C = window.ESTUDIO || {};
   var id = function (n) { return document.getElementById(n); };
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conOjo = 'IntersectionObserver' in window;
@@ -37,183 +39,123 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarMenu(); });
   }
 
-  // 3. Demo del software. Cinco pasos; cada uno muestra una vista de la ventana y tiene su guion:
-  //    una lista de momentos (milisegundos desde que empieza el paso) en los que algo cambia.
-  //    Un solo reloj mueve todo: avanza solo mientras la ventana está a la vista, llena la línea
-  //    del paso y dispara los momentos. Tocar un paso o el menú de la ventana salta a esa vista.
-  var app = id('app');
-  var recorrido = id('recorrido');
-  if (app && recorrido) {
-    var vistas = app.querySelectorAll('.vista');
-    var botones = recorrido.querySelectorAll('.paso-demo');
-    var lineas = recorrido.querySelectorAll('.paso-linea i');
-    var menus = app.querySelectorAll('.app-nav[data-pasos]');
-    var nombre = id('d-nombre'), lanzar = id('d-lanzar'), tarea = id('d-tarea');
-    var fichaA = id('d-ficha-a'), fichaB = id('d-ficha-b'), cuentaA = id('d-cuenta-a'), cuentaB = id('d-cuenta-b');
-    var estado = id('d-estado'), previa = id('d-previa'), copiar = id('d-copiar');
-    var acciones = app.querySelectorAll('[data-accion]');
-    var textoNombre = nombre.textContent;
-    var alInstante = false;   // sin movimiento: cada vista se muestra ya en su estado final
+  // 3. Variables comerciales: cada [data-var] toma su valor de estudio-config.js.
+  //    Lo que no está definido se muestra como «Por definir», a la vista.
+  var faltan = false;
+  document.querySelectorAll('[data-var]').forEach(function (el) {
+    var v = el.getAttribute('data-var').split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, C);
+    if (v === null || v === undefined || v === '') { el.textContent = 'Por definir'; el.classList.add('por-definir'); faltan = true; }
+    else el.textContent = String(v);
+  });
+  document.querySelectorAll('[data-href]').forEach(function (el) {
+    var v = C[el.getAttribute('data-href')];
+    if (v) el.setAttribute('href', v);
+  });
+  if (faltan && id('definir-nota')) id('definir-nota').hidden = false;
 
-    var miles = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
-    // Las cifras de una vista suben desde cero hasta su valor.
-    var contar = function (vista) {
-      vista.querySelectorAll('[data-hasta]').forEach(function (el) {
-        var hasta = Number(el.getAttribute('data-hasta')), inicio = null;
-        if (alInstante) { el.textContent = miles(hasta); return; }
-        var cuadro = function (t) {
-          if (inicio === null) inicio = t;
-          var p = Math.min((t - inicio) / 1100, 1);
-          el.textContent = miles(hasta * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(cuadro);
-        };
-        el.textContent = '0';
-        requestAnimationFrame(cuadro);
-      });
-    };
+  // 4. Demo: el panel de verdad con una campaña de ejemplo. Mientras nadie lo toca y está a la
+  //    vista, pasa solo por las seis pestañas; la línea de cada paso muestra cuánto falta.
+  //    Al primer toque (en la ventana o en un paso) deja de moverse solo y queda en manos de la persona.
+  var raizDemo = id('demo-panel'), recorrido = id('recorrido'), app = id('app');
+  if (raizDemo && recorrido && window.EstudioPanel) {
+    var botones = Array.prototype.slice.call(recorrido.querySelectorAll('.paso-demo'));
+    var lineas = botones.map(function (b) { return b.querySelector('.paso-linea i'); });
+    var orden = botones.map(function (b) { return b.getAttribute('data-pestana'); });
+    var principal = app.querySelector('.app-principal');
+    var DURA = 5200, actual = 0, transcurrido = 0, ultimo = null, andando = false, tocado = false;
 
-    var pasos = [
-      { // Crear la campaña: se escribe el nombre, suben los objetivos, se incluyen las acciones y se lanza.
-        dura: 7000,
-        preparar: function () {
-          nombre.textContent = '';
-          acciones.forEach(function (a) { a.classList.remove('encendida'); });
-          lanzar.classList.remove('presionado');
-          vistas[0].querySelectorAll('[data-hasta]').forEach(function (b) { b.textContent = '0'; });
-        },
-        guion: function () {
-          var g = [];
-          textoNombre.split('').forEach(function (_, k) {
-            g.push([450 + k * 40, function () { nombre.textContent = textoNombre.slice(0, k + 1); }]);
-          });
-          g.push([2100, function () { contar(vistas[0]); }]);
-          acciones.forEach(function (a, k) {
-            g.push([3500 + k * 480, function () { a.classList.add('encendida'); }]);
-          });
-          g.push([5900, function () { lanzar.classList.add('presionado'); }]);
-          g.push([6200, function () { lanzar.classList.remove('presionado'); }]);
-          return g;
-        }
-      },
-      { // El avance: suben las cifras y se marca una tarea.
-        dura: 5600,
-        preparar: function () { tarea.classList.remove('hecha'); },
-        guion: function () {
-          return [
-            [150, function () { contar(vistas[1]); }],
-            [2700, function () { tarea.classList.add('hecha'); }]
-          ];
-        }
-      },
-      { // Contactos: una ficha pasa de «En conversación» a «Confirmado».
-        dura: 5600,
-        preparar: function () {
-          fichaA.hidden = false; fichaA.classList.remove('sale');
-          fichaB.hidden = true; fichaB.classList.remove('llega');
-          cuentaA.textContent = '2'; cuentaB.textContent = '1';
-        },
-        guion: function () {
-          return [
-            [2100, function () { fichaA.classList.add('sale'); }],
-            [2450, function () {
-              fichaA.hidden = true; fichaB.hidden = false; fichaB.classList.add('llega');
-              cuentaA.textContent = '1'; cuentaB.textContent = '2';
-            }]
-          ];
-        }
-      },
-      { // Contenidos: el borrador se publica y aparece como saldrá en el catálogo.
-        dura: 5600,
-        preparar: function () {
-          estado.textContent = 'Borrador'; estado.className = 'estado';
-          previa.classList.remove('lista-ya');
-        },
-        guion: function () {
-          return [[1900, function () {
-            estado.textContent = 'Publicado'; estado.className = 'estado estado-ya';
-            previa.classList.add('lista-ya');
-          }]];
-        }
-      },
-      { // Press kit: se copia el enlace.
-        dura: 5600,
-        preparar: function () {
-          copiar.classList.remove('copiado', 'presionado');
-          copiar.lastElementChild.textContent = 'Copiar enlace';
-        },
-        guion: function () {
-          return [
-            [2200, function () { copiar.classList.add('presionado'); }],
-            [2450, function () {
-              copiar.classList.remove('presionado'); copiar.classList.add('copiado');
-              copiar.lastElementChild.textContent = 'Enlace copiado';
-            }]
-          ];
-        }
-      }
-    ];
-
-    var actual = 0, transcurrido = 0, guion = [], siguiente = 0, ultimo = null, andando = false;
-
-    var mostrar = function (n) {
-      actual = n; transcurrido = 0; siguiente = 0;
-      pasos[n].preparar();
-      guion = pasos[n].guion();
-      vistas.forEach(function (v, k) { v.classList.toggle('activa', k === n); });
+    var marcar = function (pestana) {
+      actual = Math.max(orden.indexOf(pestana), 0);
+      transcurrido = 0;
       botones.forEach(function (b, k) {
-        b.classList.toggle('activo', k === n);
-        b.classList.toggle('visto', k < n);
-        b.setAttribute('aria-current', k === n ? 'step' : 'false');
-        lineas[k].style.transform = '';
+        b.classList.toggle('activo', k === actual);
+        b.classList.toggle('visto', !tocado && k < actual);
+        b.setAttribute('aria-current', k === actual ? 'step' : 'false');
+        lineas[k].style.transform = tocado && k === actual ? 'scaleX(1)' : '';
       });
-      menus.forEach(function (m) {
-        m.classList.toggle('activo', m.getAttribute('data-pasos').split(' ').indexOf(String(n)) > -1);
-      });
-      if (alInstante) { guion.forEach(function (m) { m[1](); }); siguiente = guion.length; }
+      if (principal) principal.scrollTop = 0;
       // En pantallas angostas los pasos van en una fila que se desliza: el paso en curso queda a la vista.
       if (recorrido.scrollWidth > recorrido.clientWidth + 4) {
-        var li = botones[n].parentNode;
+        var li = botones[actual].parentNode;
         var izquierda = li.getBoundingClientRect().left - recorrido.getBoundingClientRect().left + recorrido.scrollLeft;
         recorrido.scrollTo({ left: izquierda - parseFloat(getComputedStyle(recorrido).paddingLeft || 0), behavior: quieto ? 'auto' : 'smooth' });
       }
     };
 
+    raizDemo.textContent = '';
+    var panel = window.EstudioPanel(raizDemo, { ejemplo: true, alIr: marcar });
+    marcar('resumen');
+
+    var soltar = function () { if (tocado) return; tocado = true; andando = false; marcar(orden[actual]); };
+    app.addEventListener('pointerdown', soltar);
+    app.addEventListener('keydown', soltar);
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        soltar();
+        panel.ir(b.getAttribute('data-pestana'));
+        if (window.lcEvento) window.lcEvento('demo_paso', { paso: b.getAttribute('data-pestana') });
+      });
+    });
+
     var cuadro = function (t) {
-      if (!andando) return;
+      if (!andando || tocado) return;
       if (ultimo === null) ultimo = t;
       transcurrido += Math.min(t - ultimo, 100);
       ultimo = t;
-      while (siguiente < guion.length && guion[siguiente][0] <= transcurrido) { guion[siguiente][1](); siguiente++; }
-      lineas[actual].style.transform = 'scaleX(' + Math.min(transcurrido / pasos[actual].dura, 1) + ')';
-      if (transcurrido >= pasos[actual].dura) mostrar((actual + 1) % pasos.length);
+      lineas[actual].style.transform = 'scaleX(' + Math.min(transcurrido / DURA, 1) + ')';
+      if (transcurrido >= DURA) panel.ir(orden[(actual + 1) % orden.length]);
       requestAnimationFrame(cuadro);
     };
-    var arrancar = function () { if (andando || quieto) return; andando = true; ultimo = null; requestAnimationFrame(cuadro); };
-    var parar = function () { andando = false; };
-
-    var saltar = function (n) {
-      mostrar(n);
-      if (window.lcEvento) window.lcEvento('demo_paso', { paso: n + 1 });
-    };
-    botones.forEach(function (b) {
-      b.addEventListener('click', function () { saltar(Number(b.getAttribute('data-paso'))); });
-    });
-    app.querySelectorAll('[data-ir]').forEach(function (b) {
-      b.addEventListener('click', function () { saltar(Number(b.getAttribute('data-ir'))); });
-    });
-
-    if (quieto || !conOjo) {
-      alInstante = true;
-      mostrar(1);
-    } else {
-      mostrar(0);
+    if (!quieto && conOjo) {
       new IntersectionObserver(function (entradas) {
-        if (entradas[0].isIntersecting) arrancar(); else parar();
+        var ver = entradas[0].isIntersecting && !tocado;
+        if (ver && !andando) { andando = true; ultimo = null; requestAnimationFrame(cuadro); }
+        if (!ver) andando = false;
       }, { threshold: 0.4 }).observe(app);
     }
   }
 
-  // 4. El párrafo del catálogo: cada palabra va en su propia etiqueta para que el CSS la entinte
+  // 5. Formulario «Crea tu primera campaña»: valida, guarda el borrador en este navegador y sigue
+  //    en /estudio, donde se pide la cuenta. El borrador se conserva durante el registro.
+  var form = id('campana-form');
+  if (form) {
+    var conCuentas = !!(C.supabaseUrl && C.supabaseAnon);
+    if (!conCuentas && id('campana-nota')) {
+      id('campana-nota').textContent = 'Demo: las cuentas todavía no están conectadas. Por ahora tu campaña se guarda solo en este navegador, no en una cuenta real.';
+    }
+    var revisar = function (campo) {
+      var el = form.elements[campo], error = id('f-' + campo + '-error');
+      var mal = !String(el.value).trim();
+      el.setAttribute('aria-invalid', mal ? 'true' : 'false');
+      if (error) error.hidden = !mal;
+      return !mal;
+    };
+    ['nombre', 'proyecto'].forEach(function (campo) {
+      form.elements[campo].addEventListener('input', function () {
+        if (form.elements[campo].getAttribute('aria-invalid') === 'true') revisar(campo);
+      });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var bien = ['nombre', 'proyecto'].map(revisar);
+      if (!bien[0]) return form.elements.nombre.focus();
+      if (!bien[1]) return form.elements.proyecto.focus();
+      var marcado = form.querySelector('[name="novedad"]:checked');
+      var borrador = {
+        nombre: String(form.elements.nombre.value).trim().slice(0, 120),
+        proyecto: String(form.elements.proyecto.value).trim().slice(0, 80),
+        novedad: marcado ? marcado.value : 'Otra novedad',
+        logros: Array.prototype.map.call(form.querySelectorAll('[name="logros"]:checked'), function (c) { return c.value; }),
+        meta: String(form.elements.meta.value).trim().slice(0, 60),
+        fecha: form.elements.fecha.value
+      };
+      try { localStorage.setItem('estudio:borrador', JSON.stringify(borrador)); } catch (e) {}
+      if (window.lcEvento) window.lcEvento('campana_creada', { novedad: borrador.novedad, logros: borrador.logros.length });
+      location.href = form.getAttribute('action');
+    });
+  }
+
+  // 6. El párrafo grande: cada palabra va en su propia etiqueta para que el CSS la entinte
   //    a medida que el párrafo cruza la pantalla. Solo donde el navegador lo permite.
   var manifiesto = id('manifiesto');
   if (manifiesto && !quieto && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) {
@@ -229,7 +171,7 @@
     });
   }
 
-  // 5. Cinta del catálogo: las tarjetas se repiten una vez para que la vuelta no tenga corte.
+  // 7. Cinta del catálogo: las tarjetas se repiten una vez para que la vuelta no tenga corte.
   //    Sin movimiento permitido se queda quieta y se puede deslizar con el dedo.
   var cinta = id('cinta');
   if (cinta && !quieto) {
@@ -242,7 +184,7 @@
     cinta.classList.add('corre');
   }
 
-  // 6. Carrusel de ENLACE: las flechas avanzan una tarjeta y se apagan en los extremos.
+  // 8. Carrusel de ENLACE: las flechas avanzan una tarjeta y se apagan en los extremos.
   var carrusel = id('carrusel'), antes = id('enlace-antes'), despues = id('enlace-despues');
   if (carrusel && antes && despues) {
     var avance = function () { return carrusel.querySelector('.programa').getBoundingClientRect().width + 16; };
@@ -264,8 +206,10 @@
     }
   }
 
-  // 7. Aparición al bajar. Las piezas hermanas entran una tras otra.
-  ['.enlace-cab .intro', '.programa', '.pago', '.probar', '.preguntas-lado', '.pregunta', '.cierre-titulo', '.cierre-botones', '#reconocimientos .t-l']
+  // 9. Aparición al bajar. Las piezas hermanas entran una tras otra.
+  ['.escenario-titulo', '.crear-lado', '.campana-form', '.enlace-cab .intro', '.programa', '.enlace-pie', '.estados-lista li',
+   '#suscripcion .intro', '.plan-demo', '.pago', '#nosotros .intro', '.reconocimientos li', '.medio .t-l', '.medio-texto',
+   '.preguntas-lado', '.pregunta', '.cierre-titulo', '.cierre-botones']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (p) { p.classList.add('aparece'); });
     });
@@ -285,16 +229,16 @@
     piezas.forEach(function (p) { ojo.observe(p); });
   }
 
-  // 8. Barra fija de compra: sale al pasar el hero; se aparta en el precio, en el cierre y en el pie,
-  //    donde ya hay un botón de compra a la vista.
+  // 10. Barra fija con la acción principal: sale al pasar el hero; se aparta en el formulario,
+  //     en el cierre y en el pie, donde ya hay un botón igual a la vista.
   var fija = id('preventa-fija');
   if (fija && conOjo) {
     var aLaVista = { hero: true };
-    var vigilar = function (nombreZona, el) {
+    var vigilar = function (zona, el) {
       if (!el) return;
       new IntersectionObserver(function (entradas) {
-        aLaVista[nombreZona] = entradas[0].isIntersecting;
-        var ver = !aLaVista.hero && !aLaVista.oferta && !aLaVista.cierre && !aLaVista.pie;
+        aLaVista[zona] = entradas[0].isIntersecting;
+        var ver = !aLaVista.hero && !aLaVista.form && !aLaVista.cierre && !aLaVista.pie;
         fija.classList.toggle('visible', ver);
         // Sin esto, el foco del teclado entraría a un botón que no se ve.
         if (ver) fija.removeAttribute('inert'); else fija.setAttribute('inert', '');
@@ -302,10 +246,10 @@
     };
     fija.setAttribute('inert', '');
     vigilar('hero', document.querySelector('.hero'));
-    vigilar('oferta', document.querySelector('.oferta'));
+    vigilar('form', form);
     vigilar('cierre', document.querySelector('.cierre-botones'));
     vigilar('pie', id('pie'));
   }
 
-  if (window.lcVista) window.lcVista('landing-consola');
+  if (window.lcVista) window.lcVista('landing-estudio');
 })();
