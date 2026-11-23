@@ -1,4 +1,4 @@
-/* El Estudio de La Curaduría · el panel de una campaña.
+/* La Consola de La Curaduría · el panel de una campaña.
    Es el mismo código en la landing (con datos de ejemplo, en memoria) y en /estudio (con la
    campaña de la persona). No sabe dónde se guarda: cada cambio se avisa con alCambiar(doc)
    y quien lo usa decide qué hacer con el documento.
@@ -153,8 +153,8 @@
       '<span class="mono contexto">Suscripción Pro</span>' +
       '<p class="titulo t-m">' + esc(t[0]) + '</p>' +
       '<p class="paywall-texto">' + esc(t[1]) + '</p>' +
-      '<p class="paywall-precio"><b>' + precio + '</b>' + (C.lanzamiento ? '<span>Accedes a las betas del plan. Tu año empieza cuando El Estudio salga de beta, proyectado para ' + esc(C.lanzamiento) + '.</span>' : '') + '</p>' +
-      '<div class="paywall-botones"><a class="boton boton-coral boton-grande" href="' + esc(C.urlCompra || '/precios') + '" data-evento="checkout_start">Quiero ser parte de El Estudio</a>' +
+      '<p class="paywall-precio"><b>' + precio + '</b>' + (C.lanzamiento ? '<span>Accedes a las betas del plan. Tu año empieza cuando La Consola salga de beta, proyectado para ' + esc(C.lanzamiento) + '.</span>' : '') + '</p>' +
+      '<div class="paywall-botones"><a class="boton boton-coral boton-grande" href="' + esc(C.urlCompra || '/precios') + '" data-evento="checkout_start">Quiero ser parte de La Consola</a>' +
       '<button class="boton boton-grande" type="button" data-cerrar>Seguir con el demo</button></div>' +
       '<p class="paywall-nota">Tu trabajo queda como está: no se pierde nada si cierras esta ventana.</p>';
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
@@ -339,7 +339,7 @@
       else if (a === 'exportar') {
         var enlace = document.createElement('a');
         enlace.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }));
-        enlace.download = 'mi-campana-el-estudio.json';
+        enlace.download = 'mi-campana-la-consola.json';
         enlace.click();
         setTimeout(function () { URL.revokeObjectURL(enlace.href); }, 2000);
       }

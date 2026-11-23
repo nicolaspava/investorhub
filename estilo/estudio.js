@@ -1,4 +1,4 @@
-/* El Estudio de La Curaduría · la página /estudio.
+/* La Consola de La Curaduría · la página /estudio.
    Decide qué mostrar (sin campaña, campaña recién creada, panel) y dónde se guarda:
 
    · Modo demo: sin supabaseUrl/supabaseAnon en estudio-config.js, o sin sesión. La campaña

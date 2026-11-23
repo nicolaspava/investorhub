@@ -1,4 +1,4 @@
-/* La Curaduría · landing de El Estudio: tema, menú, variables comerciales, video del hero,
+/* La Curaduría · landing de La Consola: tema, menú, variables comerciales, video del hero,
    simulador de retorno, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
    barra de la acción principal.
    Sin dependencias y sin escuchar el scroll: todo lo que depende de la posición usa
@@ -53,7 +53,7 @@
   });
   if (faltan && id('definir-nota')) id('definir-nota').hidden = false;
 
-  // 3b. Video tipográfico del hero: cuatro escenas que explican qué hace El Estudio.
+  // 3b. Video tipográfico del hero: cuatro escenas que explican qué hace La Consola.
   //     Cada escena dura lo mismo; un reloj las pasa mientras el video está a la vista y llena
   //     la línea del paso en curso. La entrada de cada palabra y de cada detalle la hace el CSS
   //     cuando la escena queda activa. Tocar un paso salta a esa escena y el video sigue desde ahí.

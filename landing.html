@@ -3,15 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Estudio de La Curaduría · Construye comunidad sin volverte esclavo de las redes</title>
-<meta name="description" content="Construye comunidad sin volverte esclavo de las redes sociales: colabora con medios especializados y gestiona las campañas de tu proyecto cultural con El Estudio de La Curaduría.">
+<title>La Consola de La Curaduría · Software de gestión cultural</title>
+<meta name="description" content="La Consola de La Curaduría es un software de gestión cultural. Construye comunidad sin volverte esclavo de las redes sociales: prepara tu press kit, colabora con medios especializados y gestiona las campañas de tu proyecto.">
+<meta name="application-name" content="La Consola de La Curaduría">
+<meta name="author" content="La Curaduría">
+<meta name="theme-color" content="#000000">
 <!-- Borrador en revisión: quitar esta línea cuando reemplace a la portada. -->
 <meta name="robots" content="noindex">
 <meta name="lc-ga4" content="">
 <meta name="lc-ads" content="">
-<meta property="og:title" content="El Estudio de La Curaduría">
-<meta property="og:description" content="Construye comunidad sin volverte esclavo de las redes sociales. Colabora con medios especializados y sé parte de un entorno digital hecho para la cultura.">
-<meta property="og:image" content="/img/compartir.jpg">
+<!-- Lo que se ve al compartir el enlace. La imagen va con dirección completa: las redes no leen rutas relativas.
+     Al publicar, agregar og:url y <link rel="canonical"> con la dirección definitiva de esta página. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Curaduría">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="La Consola de La Curaduría · Software de gestión cultural">
+<meta property="og:description" content="Construye comunidad sin volverte esclavo de las redes sociales. Prepara tu press kit, colabora con medios especializados y gestiona las campañas de tu proyecto cultural.">
+<meta property="og:image" content="https://lacuraduria.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Curaduría">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Consola de La Curaduría · Software de gestión cultural">
+<meta name="twitter:description" content="Construye comunidad sin volverte esclavo de las redes sociales. Prepara tu press kit, colabora con medios especializados y gestiona las campañas de tu proyecto cultural.">
+<meta name="twitter:image" content="https://lacuraduria.com/img/compartir.jpg">
+<!-- Datos para buscadores: qué es el producto y quién lo hace. El precio es el de estudio-config.js. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "La Consola de La Curaduría",
+  "alternateName": "La Consola",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Software de gestión cultural",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "description": "Software de gestión cultural para preparar el press kit, organizar medios y contactos y gestionar las campañas de un proyecto cultural.",
+  "offers": { "@type": "Offer", "price": "200000", "priceCurrency": "COP", "availability": "https://schema.org/PreOrder" },
+  "publisher": { "@type": "Organization", "name": "La Curaduría", "url": "https://lacuraduria.com" }
+}
+</script>
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/img/icono-180.png">
 <!-- El tema se aplica antes de pintar, para que no parpadee. -->
@@ -23,7 +54,7 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261122n">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261122p">
 <!-- Inter, Inter Tight y JetBrains Mono llegan después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +63,8 @@
 </head>
 <body>
 
-<!-- Landing de ventas de El Estudio de La Curaduría.
-     Acción principal en toda la página: «Quiero ser parte de El Estudio» (la suscripción).
+<!-- Landing de ventas de La Consola de La Curaduría.
+     Acción principal en toda la página: «Quiero ser parte de La Consola» (la suscripción).
      Acción secundaria: «Calcular mi retorno» (el simulador).
      Orden y fondos: hero (crema) · qué puedes hacer (negro) · simulador (crema) · ENLACE (gris) ·
      crecimiento (negro) · suscripción (crema) · lo usamos nosotros (gris) · sostiene el medio
@@ -66,20 +97,20 @@
   <section class="hero">
     <div class="marco hero-int">
       <div class="hero-texto">
-        <p class="hero-oferta mono contexto">El Estudio de La Curaduría</p>
+        <p class="hero-oferta mono contexto">La Consola de La Curaduría · Software de gestión cultural</p>
         <h1 class="titulo hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
-        <p class="bajada">Colabora con medios especializados y sé parte de un entorno digital hecho para la cultura. El Estudio te da el panel, el press kit y los recursos para lograrlo.</p>
+        <p class="bajada">Colabora con medios especializados y sé parte de un entorno digital hecho para la cultura. La Consola te da el panel, el press kit y los recursos para lograrlo.</p>
         <div class="hero-botones">
-          <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
           <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
         </div>
       </div>
 
-      <!-- Video tipográfico: qué hace El Estudio, en cuatro escenas que avanzan solas.
+      <!-- Video tipográfico: qué hace La Consola, en cuatro escenas que avanzan solas.
            Cada escena es una frase y un detalle de ejemplo. Los pasos de abajo también se pueden tocar.
            Sin JS o sin movimiento se ve la primera escena, completa y quieta. -->
-      <figure class="video tarjeta" id="video" aria-label="Qué hace El Estudio: construyes tu press kit, te comunicas con medios y creadores de contenido, los invitas a tus eventos o a difundir tu proyecto y les das comisión por las ventas que consigan">
-        <div class="video-cab mono"><span class="contexto">Qué hace El Estudio</span><span id="video-cuenta">1 / 4</span></div>
+      <figure class="video tarjeta" id="video" aria-label="Qué hace La Consola: construyes tu press kit, te comunicas con medios y creadores de contenido, los invitas a tus eventos o a difundir tu proyecto y les das comisión por las ventas que consigan">
+        <div class="video-cab mono"><span class="contexto">Qué hace La Consola</span><span id="video-cuenta">1 / 4</span></div>
         <div class="video-escenas" aria-hidden="true">
           <div class="video-escena">
             <p class="titulo video-frase">Construye tu press kit.</p>
@@ -129,7 +160,7 @@
     <svg class="orbita" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="170"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="298"/><path d="M300 0V600M0 300H600"/><circle class="a" cx="470" cy="300" r="7"/><circle class="b" cx="300" cy="50" r="6"/><circle class="b" cx="123" cy="477" r="6"/></svg>
     <div class="marco capacidades">
       <div class="capacidades-lado">
-        <h2 class="titulo t-l">Qué puedes hacer con El Estudio.</h2>
+        <h2 class="titulo t-l">Qué puedes hacer con La Consola.</h2>
         <p class="bajada">Un panel para llevar tu campaña de principio a fin y trabajar con medios especializados, sin depender del algoritmo.</p>
       </div>
       <ol class="capacidades-lista">
@@ -219,7 +250,7 @@
             <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
             <div><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
           </dl>
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
           <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
         </div>
       </div>
@@ -311,7 +342,7 @@
   <section class="seccion" id="suscripcion">
     <div class="marco">
       <div class="intro">
-        <h2 class="titulo t-l">Una suscripción. Todo El Estudio.</h2>
+        <h2 class="titulo t-l">Una suscripción. Toda La Consola.</h2>
       </div>
       <div class="oferta tarjeta aparece">
         <div class="oferta-precio">
@@ -322,7 +353,7 @@
             <div><dt>Contactos por campaña</dt><dd data-var="pro.contactos"></dd></div>
             <div><dt>Almacenamiento</dt><dd data-var="pro.almacenamiento"></dd></div>
           </dl>
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
           <p class="oferta-nota">Pago seguro con Mercado Pago. <span data-var="pagos"></span></p>
         </div>
         <ul class="oferta-lista">
@@ -337,7 +368,7 @@
       <ol class="pagos">
         <li class="pago"><span class="mono">Lo que recibes hoy</span><b>Las betas</b><p>Compras la preventa y usas las herramientas a medida que se habilitan para el plan.</p></li>
         <li class="pago"><span class="mono">Lo que recibes después</span><b>Lo nuevo</b><p>Cada herramienta nueva de seguimiento y automatización llega a tu plan apenas se publica.</p></li>
-        <li class="pago"><span class="mono">Cuándo empieza tu suscripción</span><b>Al salir de beta</b><p>Tu año cuenta desde que El Estudio salga de beta, proyectado para <span data-var="lanzamiento"></span>. Si no se lanza antes del <span data-var="reembolsoHasta"></span>, te devolvemos lo pagado.</p></li>
+        <li class="pago"><span class="mono">Cuándo empieza tu suscripción</span><b>Al salir de beta</b><p>Tu año cuenta desde que La Consola salga de beta, proyectado para <span data-var="lanzamiento"></span>. Si no se lanza antes del <span data-var="reembolsoHasta"></span>, te devolvemos lo pagado.</p></li>
       </ol>
       <p class="definir-nota" id="definir-nota" hidden>Lo marcado como «Por definir» todavía no está confirmado. Lo publicaremos aquí antes de cobrar por ello.</p>
     </div>
@@ -348,7 +379,7 @@
     <div class="marco">
       <div class="intro">
         <h2 class="titulo t-l">Un producto que también usamos nosotros.</h2>
-        <p class="bajada">La Curaduría desarrolla El Estudio para operar sus propias campañas y su relación con la comunidad. Superestación es cliente actual de hosting y automatización.</p>
+        <p class="bajada">La Curaduría desarrolla La Consola para operar sus propias campañas y su relación con la comunidad. Superestación es cliente actual de hosting y automatización.</p>
       </div>
       <ol class="reconocimientos">
         <li><span class="mono">2026</span><b>Beca de circulación internacional</b><p>Segundo lugar nacional, con 98 puntos.</p></li>
@@ -365,7 +396,7 @@
     <div class="marco">
       <h2 class="titulo t-l">Herramientas para tu proyecto. Sostenibilidad para el periodismo cultural.</h2>
       <div class="medio-texto">
-        <p class="bajada">Tu suscripción contribuye a desarrollar El Estudio y a sostener el trabajo periodístico de La Curaduría: un medio dedicado a descubrir, contar y conectar la cultura.</p>
+        <p class="bajada">Tu suscripción contribuye a desarrollar La Consola y a sostener el trabajo periodístico de La Curaduría: un medio dedicado a descubrir, contar y conectar la cultura.</p>
         <p class="medio-nota">La suscripción compra acceso al software y sus beneficios. Las decisiones editoriales mantienen su independencia.</p>
       </div>
     </div>
@@ -379,13 +410,13 @@
         <p class="bajada">¿No encuentras tu respuesta? <a class="enlace" href="/contacto">Escríbenos</a> y te contestamos.</p>
       </div>
       <div>
-        <details class="pregunta" open><summary>¿Cuándo puedo usar el producto?</summary><p>Con la preventa accedes a las betas a medida que se habilitan. Aquí mismo mostraremos el producto en imágenes cuando esté listo. Tu año de suscripción empieza cuando El Estudio salga de beta.</p></details>
-        <details class="pregunta"><summary>¿Tengo que dejar las redes sociales?</summary><p>No. Las redes siguen siendo un canal más. El Estudio te ayuda a no depender solo de ellas: fortaleces tus canales propios, tu relación directa con tu comunidad y tu trabajo con medios especializados.</p></details>
+        <details class="pregunta" open><summary>¿Cuándo puedo usar el producto?</summary><p>Con la preventa accedes a las betas a medida que se habilitan. Aquí mismo mostraremos el producto en imágenes cuando esté listo. Tu año de suscripción empieza cuando La Consola salga de beta.</p></details>
+        <details class="pregunta"><summary>¿Tengo que dejar las redes sociales?</summary><p>No. Las redes siguen siendo un canal más. La Consola te ayuda a no depender solo de ellas: fortaleces tus canales propios, tu relación directa con tu comunidad y tu trabajo con medios especializados.</p></details>
         <details class="pregunta"><summary>¿De dónde salen las cifras del simulador?</summary><p>De lo que tú escribes. El simulador multiplica tus propios números por el aumento que tú supones y lo compara con el precio de la suscripción. No es una promesa de resultados.</p></details>
         <details class="pregunta"><summary>¿Qué incluye la suscripción?</summary><p>Más capacidad de almacenamiento, gestión ampliada de campañas y contactos, recursos y prompts especializados de ENLACE, acceso a las betas del plan y las herramientas nuevas conforme se publiquen. El alcance exacto de cada punto se confirma antes del lanzamiento.</p></details>
         <details class="pregunta"><summary>¿Qué significa acceder a una beta?</summary><p>Usar una herramienta antes de que esté terminada. Puede cambiar o fallar, y lo que nos cuentes al usarla ayuda a definirla.</p></details>
         <details class="pregunta"><summary>¿Necesito tener un lanzamiento listo?</summary><p>No. Puedes crear la campaña con lo que tengas hoy y completar la meta y la fecha después.</p></details>
-        <details class="pregunta"><summary>¿La suscripción garantiza publicaciones?</summary><p>No. El Estudio te ayuda a preparar, organizar y hacer seguimiento; publicar es decisión de cada medio. La suscripción compra acceso al software, no cobertura.</p></details>
+        <details class="pregunta"><summary>¿La suscripción garantiza publicaciones?</summary><p>No. La Consola te ayuda a preparar, organizar y hacer seguimiento; publicar es decisión de cada medio. La suscripción compra acceso al software, no cobertura.</p></details>
         <details class="pregunta"><summary>¿Cómo administro y exporto mi información?</summary><p>En el panel podrás editar y borrar tus contactos y resultados cuando quieras, y descargar toda tu campaña en un archivo. Para borrar tu cuenta, escríbenos.</p></details>
         <details class="pregunta"><summary>¿Cómo funciona ENLACE?</summary><p>Es nuestro manual de supervivencia: recursos que aparecen dentro del panel, junto a la tarea que estás haciendo. La biblioteca está en preparación y los recursos de hoy son ejemplos de cómo se verá.</p></details>
       </div>
@@ -398,7 +429,7 @@
     <div class="marco cierre">
       <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
       <div class="cierre-botones">
-        <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
         <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
       </div>
     </div>
@@ -407,7 +438,7 @@
 
 <div class="preventa-fija" id="preventa-fija">
   <div class="preventa-fija-int">
-    <p><b>El Estudio de La Curaduría</b><span class="mono"><span data-var="precio"></span> <span data-var="periodo"></span></span></p>
+    <p><b>La Consola de La Curaduría</b><span class="mono"><span data-var="precio"></span> <span data-var="periodo"></span></span></p>
     <a class="boton boton-coral" href="#suscripcion" data-evento="cta_click">Quiero ser parte <span class="flecha" aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -431,7 +462,7 @@
   </div>
   <div class="pie-apilado">
     <div class="pie-bloque pie-verde">
-      <span class="mono">El Estudio</span>
+      <span class="mono">La Consola</span>
       <ul>
         <li><a href="#suscripcion">Suscripción</a></li>
         <li><a href="#simulador">Simulador</a></li>
@@ -456,8 +487,8 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261122n" defer></script>
+<script src="/estilo/estudio-config.js?v=20261122p" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261122n" defer></script>
+<script src="/estilo/reticula.js?v=20261122p" defer></script>
 </body>
 </html>

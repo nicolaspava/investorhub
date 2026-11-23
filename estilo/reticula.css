@@ -1,4 +1,4 @@
-/* La Curaduría · landing de El Estudio (y base de estilos de /estudio)
+/* La Curaduría · landing de La Consola (y base de estilos de /estudio)
    Sigue el sistema de tarjetas y botones de la guía (docs/diseno/sistema-tarjetas.md
    de la webapp, 22 nov 2026). Esta hoja es una copia de esas reglas, no la fuente.
 
@@ -300,7 +300,7 @@ body::after {
 .video { animation-delay: .3s; }
 @keyframes sube { from { opacity: 0; transform: translateY(20px); } }
 
-/* Video tipográfico: cuatro escenas que explican qué hace El Estudio. Cada frase entra
+/* Video tipográfico: cuatro escenas que explican qué hace La Consola. Cada frase entra
    palabra por palabra y después aparece un detalle que la ilustra. La caja no cambia de tamaño. */
 .video {
   aspect-ratio: 16 / 11;

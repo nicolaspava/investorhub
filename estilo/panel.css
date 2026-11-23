@@ -1,4 +1,4 @@
-/* El Estudio de La Curaduría · el panel de una campaña.
+/* La Consola de La Curaduría · el panel de una campaña.
    Se carga después de reticula.css y usa sus mismas variables. Las medidas dependen del
    ancho del propio panel (container queries), no de la pantalla: así sirve igual dentro
    de la ventana del demo y a página completa en /estudio. */

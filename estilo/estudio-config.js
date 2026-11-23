@@ -1,4 +1,4 @@
-/* El Estudio de La Curaduría · variables editables.
+/* La Consola de La Curaduría · variables editables.
    Todo lo comercial y lo que conecta la página con las cuentas vive aquí.
    · Un valor en null se muestra en la página como «Por definir».
    · Este archivo es público (viaja al navegador): aquí solo va la clave «anon» de Supabase,
@@ -17,7 +17,7 @@ window.ESTUDIO = {
   pagos: 'Hoy pagas $100.000 y el resto antes de marzo de 2027.',
   lanzamiento: 'marzo de 2027',         // cuándo sale de beta y empieza a contar el año
   reembolsoHasta: '30 de junio de 2027',
-  urlCompra: '/precios',                // a dónde lleva «Quiero ser parte de El Estudio»
+  urlCompra: '/precios',                // a dónde lleva «Quiero ser parte de La Consola»
 
   // ── Límites (por definir). El demo solo frena en un límite cuando aquí hay un número. ──
   demo: {
