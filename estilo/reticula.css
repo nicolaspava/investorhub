@@ -202,31 +202,85 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Banda de un tono, de borde a borde. */
 .banda { background: var(--surface); }
 
-/* ── 1 · Hero: solo texto ────────────────────────────────── */
+/* ── 1 · Hero: el texto a la izquierda y el video tipográfico a la derecha ── */
 /* Deja 96 px abajo para que la ventana del demo asome en la primera pantalla. */
 .hero { min-height: calc(100dvh - var(--barra) - 96px); display: grid; }
 .hero-int {
   width: 100%;
   display: grid;
-  align-content: center;
-  gap: clamp(20px, 3.2vh, 36px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
   padding-block: clamp(32px, 6vh, 72px) clamp(72px, 10vh, 104px);
 }
-.hero-titulo { font-size: clamp(44px, 6.1vw, 88px); line-height: .96; letter-spacing: -.045em; }
-.hero-pie {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px 48px;
-  align-items: end;
-  padding-top: clamp(20px, 3.2vh, 36px);
-  border-top: 1px solid var(--line-2);
-}
+.hero-texto { display: grid; gap: clamp(18px, 2.8vh, 28px); justify-items: start; }
+.hero-titulo { font-size: clamp(40px, 4.7vw, 68px); line-height: .98; letter-spacing: -.045em; }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Entrada: las tres piezas suben una tras otra. */
-.hero-oferta, .hero-titulo, .hero-pie { animation: sube .9s var(--suave) both; }
+/* Entrada: las piezas suben una tras otra. */
+.hero-oferta, .hero-titulo, .hero-texto .bajada, .hero-botones, .video { animation: sube .9s var(--suave) both; }
 .hero-titulo { animation-delay: .08s; }
-.hero-pie { animation-delay: .2s; }
+.hero-texto .bajada { animation-delay: .16s; }
+.hero-botones { animation-delay: .24s; }
+.video { animation-delay: .3s; }
 @keyframes sube { from { opacity: 0; transform: translateY(20px); } }
+
+/* Video tipográfico: cuatro escenas que explican qué hace El Estudio. Cada frase entra
+   palabra por palabra y después aparece un detalle que la ilustra. La caja no cambia de tamaño. */
+.video {
+  aspect-ratio: 16 / 11;
+  padding: clamp(18px, 2.4vw, 32px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  overflow: hidden;
+}
+.video-cab { display: flex; justify-content: space-between; gap: 12px; }
+.video-escenas { position: relative; min-height: 0; }
+.video-escena {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: clamp(14px, 1.8vw, 24px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--suave), visibility .5s;
+}
+.video-escena.activa, html:not(.js) .video-escena:first-child { opacity: 1; visibility: visible; }
+.video-frase { font-size: clamp(26px, 3.05vw, 44px); line-height: 1.04; letter-spacing: -.04em; }
+/* Cada palabra sube a su turno (--k es su posición en la frase). */
+.js .video-frase .pal { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .7s var(--suave), transform .7s var(--suave); }
+.js .video-escena.activa .pal { opacity: 1; transform: none; transition-delay: calc(.25s + var(--k) * .17s); }
+/* El detalle que ilustra la frase entra cuando la frase ya se leyó. */
+.video-apoyo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; }
+.js .video-apoyo > * { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--suave), transform .6s var(--suave), border-color .5s; }
+.js .video-escena.activa .video-apoyo > * { opacity: 1; transform: none; transition-delay: calc(2s + var(--k, 0) * .4s); }
+.v-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px;
+  border: 1.5px solid var(--coral); border-radius: var(--r);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.v-chip small { font: 500 11px/1 var(--f-mono); color: var(--ink-mute); }
+/* Listo o confirmado: el borde pasa de coral a cian. */
+.video-escena.activa .v-chip.se-conecta { animation: conecta .6s var(--suave) forwards; animation-delay: calc(3.8s + var(--k, 0) * .35s); }
+@keyframes conecta { to { border-color: var(--cian); } }
+.v-cambia { display: inline-grid; }
+.v-cambia > span { grid-area: 1 / 1; }
+.v-cambia > span:last-child { opacity: 0; color: var(--cian); }
+.video-escena.activa .v-cambia > span:first-child { animation: sale .4s forwards 4.2s; }
+.video-escena.activa .v-cambia > span:last-child { animation: entra .5s forwards 4.4s; }
+@keyframes sale { to { opacity: 0; } }
+@keyframes entra { to { opacity: 1; } }
+.v-cifra { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.v-nota { font-size: 14px; color: var(--ink-mute); }
+/* Los cuatro pasos: el que ya pasó queda en cian, el que corre se llena en coral. */
+.video-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.video-pasos button { display: grid; gap: 8px; width: 100%; font: 500 11px/1.3 var(--f-mono); color: var(--ink-mute); transition: color .3s; }
+.video-pasos button:hover, .video-pasos .activo { color: var(--ink); }
+.video-pasos .visto { color: var(--ink-dim); }
+.video-pasos .paso-linea { margin-bottom: 0; height: 3px; }
+.video-pasos .visto .paso-linea i { transform: none; background: var(--cian); }
 
 /* ── 2 · Demo: el escenario negro y la ventana del software ─ */
 .escenario { border-radius: 0; padding-bottom: clamp(56px, 7vw, 104px); }
@@ -556,7 +610,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .menu-boton { display: grid; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--line-2); border-radius: var(--r); font-size: 16px; }
   .barra.abierta .barra-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; margin: 0; gap: 0; background: #000; }
   .barra.abierta .barra-nav a { padding: 16px var(--canal); border-top: 1px solid var(--line); font-size: 15px; }
-  .hero-pie { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-int { grid-template-columns: minmax(0, 1fr); }
+  .hero-titulo { font-size: clamp(40px, 7vw, 68px); }
+  .video-frase { font-size: clamp(26px, 5.4vw, 44px); }
   /* Los pasos del recorrido pasan a una fila que se desliza. */
   .recorrido { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--canal) * -1); padding-inline: var(--canal); scroll-padding-inline: var(--canal); }
   .recorrido::-webkit-scrollbar { display: none; }
@@ -579,6 +635,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   /* En el teléfono la barra es logo y botón de compra. */
   .barra .ocultar-movil, .barra .tema, .barra .menu-boton { display: none; }
   .hero-titulo { letter-spacing: -.04em; }
+  .video { aspect-ratio: 1 / 1; }
+  .v-chip { font-size: 13px; min-height: 32px; padding: 0 10px; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .app-marco { padding: 4px; margin-inline: -8px; }
   .app { height: 540px; }

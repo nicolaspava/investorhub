@@ -23,8 +23,8 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261122e">
-<link rel="stylesheet" href="/estilo/panel.css?v=20261122e">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261122h">
+<link rel="stylesheet" href="/estilo/panel.css?v=20261122h">
 <!-- Inter, Inter Tight y JetBrains Mono llegan después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,15 +64,61 @@
   <!-- 1 · HERO -->
   <section class="hero">
     <div class="marco hero-int">
-      <p class="hero-oferta mono contexto">El Estudio de La Curaduría</p>
-      <h1 class="titulo hero-titulo">Tu próximo lanzamiento merece una campaña.</h1>
-      <div class="hero-pie">
+      <div class="hero-texto">
+        <p class="hero-oferta mono contexto">El Estudio de La Curaduría</p>
+        <h1 class="titulo hero-titulo">Tu próximo lanzamiento merece una campaña.</h1>
         <p class="bajada">Define tus objetivos, prepara tu press kit y organiza tu relación con los medios. Un espacio para impulsar tu proyecto cultural, con herramientas y recursos que te acompañan en cada paso.</p>
         <div class="hero-botones">
           <a class="boton boton-coral boton-grande" href="#crear" data-evento="cta_click">Crear mi campaña <span class="flecha" aria-hidden="true">→</span></a>
           <a class="boton boton-grande" href="#demo" data-evento="demo_click">Explorar el demo</a>
         </div>
       </div>
+
+      <!-- Video tipográfico: qué hace El Estudio, en cuatro escenas que avanzan solas.
+           Cada escena es una frase y un detalle de ejemplo. Los pasos de abajo también se pueden tocar.
+           Sin JS o sin movimiento se ve la primera escena, completa y quieta. -->
+      <figure class="video tarjeta" id="video" aria-label="Qué hace El Estudio: construyes tu press kit, te comunicas con medios y creadores de contenido, los invitas a tus eventos o a difundir tu proyecto y les das comisión por las ventas que consigan">
+        <div class="video-cab mono"><span class="contexto">Qué hace El Estudio</span><span id="video-cuenta">1 / 4</span></div>
+        <div class="video-escenas" aria-hidden="true">
+          <div class="video-escena">
+            <p class="titulo video-frase">Construye tu press kit.</p>
+            <div class="video-apoyo">
+              <span class="v-chip se-conecta" style="--k:0">Bio</span>
+              <span class="v-chip se-conecta" style="--k:1">Fotos</span>
+              <span class="v-chip se-conecta" style="--k:2">Música</span>
+              <span class="v-chip se-conecta" style="--k:3">Comunicado</span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Comunícate con medios y creadores de contenido.</p>
+            <div class="video-apoyo">
+              <span class="v-chip" style="--k:0">Radio universitaria</span>
+              <span class="v-chip" style="--k:1">Revista digital</span>
+              <span class="v-chip" style="--k:2">Canal de reseñas</span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Invítalos a tus eventos o a difundir tu proyecto.</p>
+            <div class="video-apoyo">
+              <span class="v-chip se-conecta" style="--k:0">Concierto de lanzamiento <small class="v-cambia"><span>Invitación enviada</span><span>Confirmó</span></small></span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Y dales comisión por las ventas que consigan.</p>
+            <div class="video-apoyo">
+              <span class="v-cifra" style="--k:0" data-hasta="12">12</span>
+              <span class="v-nota" style="--k:1">entradas vendidas con su enlace</span>
+              <span class="tag" style="--k:2">Próximamente</span>
+            </div>
+          </div>
+        </div>
+        <ol class="video-pasos" id="video-pasos">
+          <li><button type="button"><span class="paso-linea"><i></i></span>Press kit</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Contactos</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Invitar</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Comisión</button></li>
+        </ol>
+      </figure>
     </div>
   </section>
 
@@ -423,9 +469,9 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261122e" defer></script>
+<script src="/estilo/estudio-config.js?v=20261122h" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/panel.js?v=20261122e" defer></script>
-<script src="/estilo/reticula.js?v=20261122e" defer></script>
+<script src="/estilo/panel.js?v=20261122h" defer></script>
+<script src="/estilo/reticula.js?v=20261122h" defer></script>
 </body>
 </html>

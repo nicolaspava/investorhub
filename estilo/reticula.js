@@ -53,6 +53,79 @@
   });
   if (faltan && id('definir-nota')) id('definir-nota').hidden = false;
 
+  // 3b. Video tipográfico del hero: cuatro escenas que explican qué hace El Estudio.
+  //     Cada escena dura lo mismo; un reloj las pasa mientras el video está a la vista y llena
+  //     la línea del paso en curso. La entrada de cada palabra y de cada detalle la hace el CSS
+  //     cuando la escena queda activa. Tocar un paso salta a esa escena y el video sigue desde ahí.
+  var video = id('video');
+  if (video) {
+    var escenasV = Array.prototype.slice.call(video.querySelectorAll('.video-escena'));
+    var pasosV = Array.prototype.slice.call(video.querySelectorAll('#video-pasos button'));
+    var lineasV = pasosV.map(function (b) { return b.querySelector('.paso-linea i'); });
+    var cuentaV = id('video-cuenta');
+    var DURA_V = 7600, actualV = 0, tiempoV = 0, ultimoV = null, andandoV = false, relojCifra = null;
+
+    // Cada frase se parte en palabras para que entren una por una.
+    escenasV.forEach(function (e) {
+      var frase = e.querySelector('.video-frase');
+      var palabras = frase.textContent.trim().split(/\s+/);
+      frase.textContent = '';
+      palabras.forEach(function (p, k) {
+        var s = document.createElement('span');
+        s.className = 'pal';
+        s.style.setProperty('--k', k);
+        s.textContent = p;
+        frase.appendChild(s);
+        if (k < palabras.length - 1) frase.appendChild(document.createTextNode(' '));
+      });
+    });
+
+    var subirCifra = function (el) {
+      var hasta = Number(el.getAttribute('data-hasta')), inicio = null;
+      var paso = function (t) {
+        if (inicio === null) inicio = t;
+        var p = Math.min((t - inicio) / 1400, 1);
+        el.textContent = String(Math.round(hasta * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+
+    var mostrarV = function (n) {
+      actualV = n; tiempoV = 0;
+      escenasV.forEach(function (e, k) { e.classList.toggle('activa', k === n); });
+      pasosV.forEach(function (b, k) {
+        b.classList.toggle('activo', k === n);
+        b.classList.toggle('visto', k < n);
+        b.setAttribute('aria-current', k === n ? 'step' : 'false');
+        lineasV[k].style.transform = quieto && k === n ? 'scaleX(1)' : '';
+      });
+      if (cuentaV) cuentaV.textContent = (n + 1) + ' / ' + escenasV.length;
+      clearTimeout(relojCifra);
+      var cifra = escenasV[n].querySelector('[data-hasta]');
+      if (cifra && !quieto) { cifra.textContent = '0'; relojCifra = setTimeout(function () { subirCifra(cifra); }, 2100); }
+    };
+    var cuadroV = function (t) {
+      if (!andandoV) return;
+      if (ultimoV === null) ultimoV = t;
+      tiempoV += Math.min(t - ultimoV, 100);
+      ultimoV = t;
+      lineasV[actualV].style.transform = 'scaleX(' + Math.min(tiempoV / DURA_V, 1) + ')';
+      if (tiempoV >= DURA_V) mostrarV((actualV + 1) % escenasV.length);
+      requestAnimationFrame(cuadroV);
+    };
+    pasosV.forEach(function (b, k) { b.addEventListener('click', function () { mostrarV(k); }); });
+
+    mostrarV(0);
+    if (!quieto && conOjo) {
+      new IntersectionObserver(function (entradas) {
+        var ver = entradas[0].isIntersecting;
+        if (ver && !andandoV) { andandoV = true; ultimoV = null; requestAnimationFrame(cuadroV); }
+        if (!ver) andandoV = false;
+      }, { threshold: 0.35 }).observe(video);
+    }
+  }
+
   // 4. Demo: el panel de verdad con una campaña de ejemplo. Mientras nadie lo toca y está a la
   //    vista, pasa solo por las seis pestañas; la línea de cada paso muestra cuánto falta.
   //    Al primer toque (en la ventana o en un paso) deja de moverse solo y queda en manos de la persona.

@@ -12,7 +12,7 @@
   var ESTADOS = ['Por contactar', 'Contactado', 'En conversación', 'Confirmado', 'Cerrado'];
   var PESTANAS = [['resumen', 'Resumen'], ['materiales', 'Materiales'], ['contactos', 'Contactos'],
                   ['seguimiento', 'Seguimiento'], ['agenda', 'Agenda'], ['resultados', 'Resultados']];
-  var TIPOS = ['Medio', 'Radio', 'Pódcast', 'Programador', 'Aliado'];
+  var TIPOS = ['Medio', 'Radio', 'Pódcast', 'Creador de contenido', 'Programador', 'Aliado'];
   var MATERIALES = [
     ['bio', 'Biografía', 'Una corta de cinco líneas y una larga, en tercera persona.'],
     ['fotos', 'Fotos de prensa', 'En alta, horizontales y verticales, con el crédito de quien las tomó.'],
