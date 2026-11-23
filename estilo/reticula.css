@@ -290,7 +290,7 @@ body::after {
   padding-block: clamp(32px, 6vh, 72px) clamp(48px, 8vh, 88px);
 }
 .hero-texto { display: grid; gap: clamp(18px, 2.8vh, 28px); justify-items: start; }
-.hero-titulo { font-size: clamp(40px, 4.7vw, 68px); line-height: .98; letter-spacing: -.045em; }
+.hero-titulo { font-size: clamp(40px, 4.2vw, 60px); line-height: .98; letter-spacing: -.045em; }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* Entrada: las piezas suben una tras otra. */
 .hero-oferta, .hero-titulo, .hero-texto .bajada, .hero-botones, .video { animation: sube .9s var(--suave) both; }
