@@ -149,10 +149,16 @@
       (errorEnlace ? '<p class="puerta-error" role="alert">El enlace ya se usó o venció. Pide uno nuevo.</p>' : '') +
       '<h1 class="titulo t-l">Todavía no tienes una campaña.</h1>' +
       '<p class="bajada">Créala en dos minutos: le pones nombre, dices qué vas a promover y qué quieres conseguir.</p>' +
-      '<div><a class="boton boton-coral boton-grande" href="' + rutaLanding + '#crear">Crear mi campaña <span class="flecha">→</span></a></div>' +
+      '<div><button class="boton boton-coral boton-grande" type="button" id="en-blanco">Crear mi campaña <span class="flecha">→</span></button></div>' +
       (conNube ? '<p class="puerta-nota">¿Ya tienes una campaña guardada? Entra con tu correo.</p>' + formularioEntrar('Tu correo') : '') +
       '</div>';
     conectarEntrar();
+    // La landing ya no tiene el formulario: la campaña empieza aquí, en blanco, y se completa en el panel.
+    document.getElementById('en-blanco').addEventListener('click', function () {
+      doc = D.nuevoDoc({ nombre: 'Mi campaña' });
+      escribir(K.doc, doc);
+      if (sesion) { alCambiar(); pintarPanel(); } else pintarPuerta();
+    });
   };
 
   var resumenDe = function (c) {
@@ -219,7 +225,7 @@
       '</div>';
     window.EstudioPanel(document.getElementById('panel'), { doc: doc, alCambiar: alCambiar });
     document.getElementById('nueva').addEventListener('click', function () {
-      if (C.demo && typeof C.demo.campanas === 'number') window.EstudioPaywall('campanas'); else location.href = rutaLanding + '#crear';
+      window.EstudioPaywall('campanas');
     });
     var cc = document.getElementById('crear-cuenta');
     if (cc) cc.addEventListener('click', function () { borrar(K.dentro); pintarPuerta(); window.scrollTo(0, 0); });

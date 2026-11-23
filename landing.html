@@ -23,8 +23,7 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261122h">
-<link rel="stylesheet" href="/estilo/panel.css?v=20261122h">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261122l">
 <!-- Inter, Inter Tight y JetBrains Mono llegan después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,26 +33,28 @@
 <body>
 
 <!-- Landing de ventas de El Estudio de La Curaduría.
-     Acción principal en toda la página: «Crear mi campaña» (lleva al formulario #crear, que
-     guarda el borrador y sigue en /estudio). «Quiero ser parte de El Estudio» es la suscripción.
-     Orden: hero · demo del panel y qué puedes hacer · crear campaña · ENLACE · crecimiento ·
-     suscripción · lo usamos nosotros y reconocimientos · sostiene el medio · preguntas · cierre.
+     Acción principal en toda la página: «Quiero ser parte de El Estudio» (la suscripción).
+     Acción secundaria: «Calcular mi retorno» (el simulador).
+     Orden y fondos: hero (crema) · qué puedes hacer (negro) · simulador (crema) · ENLACE (gris) ·
+     crecimiento (negro) · suscripción (crema) · lo usamos nosotros (gris) · sostiene el medio
+     (negro) · preguntas (crema) · cierre (negro).
      Lo comercial (precio, límites, fechas) sale de estilo/estudio-config.js: los elementos
-     con data-var se llenan desde ahí y dicen «Por definir» cuando falta el dato. -->
+     con data-var se llenan desde ahí y dicen «Por definir» cuando falta el dato.
+     El panel de campaña sigue existiendo en /estudio, pero esta página ya no lleva a él. -->
 
 <header class="barra" id="barra">
   <div class="barra-int">
     <a class="barra-logo" href="#inicio" aria-label="La Curaduría, inicio"><img src="/img/logo-lc.svg" alt="La Curaduría" width="162" height="22"></a>
     <nav class="barra-nav" id="barra-nav" aria-label="Secciones">
-      <a href="#demo">Demo</a>
+      <a href="#producto">Qué hace</a>
+      <a href="#simulador">Simulador</a>
       <a href="#enlace">ENLACE</a>
       <a href="#suscripcion">Suscripción</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="barra-acciones">
       <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema oscuro y claro"><i aria-hidden="true"></i></button>
-      <a class="boton ocultar-movil" href="/estudio.html" data-evento="sign_up_click">Mi campaña</a>
-      <a class="boton boton-coral" href="#crear" data-evento="cta_click">Crear mi campaña</a>
+      <a class="boton boton-coral" href="#suscripcion" data-evento="cta_click">Quiero ser parte</a>
       <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="barra-nav" aria-label="Abrir el menú">≡</button>
     </div>
   </div>
@@ -69,8 +70,8 @@
         <h1 class="titulo hero-titulo">Tu próximo lanzamiento merece una campaña.</h1>
         <p class="bajada">Define tus objetivos, prepara tu press kit y organiza tu relación con los medios. Un espacio para impulsar tu proyecto cultural, con herramientas y recursos que te acompañan en cada paso.</p>
         <div class="hero-botones">
-          <a class="boton boton-coral boton-grande" href="#crear" data-evento="cta_click">Crear mi campaña <span class="flecha" aria-hidden="true">→</span></a>
-          <a class="boton boton-grande" href="#demo" data-evento="demo_click">Explorar el demo</a>
+          <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
         </div>
       </div>
 
@@ -122,111 +123,106 @@
     </div>
   </section>
 
-  <!-- 2 · DEMO: el panel de verdad, con una campaña de ejemplo. Se puede usar: editar el objetivo,
-       agregar un contacto, cambiarle el estado y abrir un recurso de ENLACE. Mientras nadie lo
-       toca, recorre solo las seis pestañas. Debajo, qué se hace en cada una. -->
-  <section class="escenario tarjeta" id="demo" aria-label="Demo de El Estudio">
-    <div class="marco">
-      <div class="app-marco">
-        <div class="app" id="app">
-          <div class="app-cab" aria-hidden="true">
-            <img src="/img/logo-lc.svg" alt="" width="110" height="15">
-            <span class="app-producto">El Estudio</span>
-            <span class="app-aviso mono">Demo con datos de ejemplo</span>
-            <span class="app-avatar">MA</span>
-          </div>
-          <div class="app-cuerpo">
-            <div class="app-lado" aria-hidden="true">
-              <div class="app-proyecto"><span class="caratula"></span><span><b>Marea Alta</b><small>Banda · Bogotá</small></span></div>
-              <span class="app-lado-rotulo">Campañas</span>
-              <span class="app-nav activo"><i class="ic" style="--i:url(/iconos/megaphone-simple.svg)"></i>Prensa</span>
-              <span class="app-nav pronto">Audiencias y redes<em>Pronto</em></span>
-              <span class="app-nav pronto">Booking y eventos<em>Pronto</em></span>
-              <span class="app-nav pronto">Colaboraciones<em>Pronto</em></span>
-              <span class="app-nav pronto">Ventas<em>Pronto</em></span>
-              <span class="app-lado-rotulo">Recursos</span>
-              <span class="app-nav"><i class="ic" style="--i:url(/iconos/graduation-cap.svg)"></i>ENLACE</span>
-            </div>
-            <div class="app-principal">
-              <div class="panel-raiz" id="demo-panel">
-                <p class="p-vacio">El demo necesita JavaScript. Sin él, puedes leer abajo qué se hace en cada pestaña del panel.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- 2 · QUÉ PUEDES HACER: seis capacidades, en texto. Aquí irán las imágenes reales del
+       producto cuando esté listo: cada punto tiene marcado dónde entra la suya. -->
+  <section class="seccion s-negra" id="producto">
+    <svg class="orbita" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="170"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="298"/><path d="M300 0V600M0 300H600"/><circle class="a" cx="470" cy="300" r="7"/><circle class="b" cx="300" cy="50" r="6"/><circle class="b" cx="123" cy="477" r="6"/></svg>
+    <div class="marco capacidades">
+      <div class="capacidades-lado">
+        <h2 class="titulo t-l">Qué puedes hacer con El Estudio.</h2>
+        <p class="bajada">Un panel para llevar tu campaña de principio a fin. Empieza por la prensa.</p>
       </div>
-
-      <h2 class="titulo t-l escenario-titulo">Qué puedes hacer con El Estudio.</h2>
-      <ol class="recorrido" id="recorrido">
-        <li><button class="paso-demo" type="button" data-pestana="resumen"><span class="paso-linea"><i></i></span><b>Define qué quieres lograr</b><span>Un objetivo, una meta y una fecha. Por ejemplo: diez publicaciones antes del lanzamiento.</span></button></li>
-        <li><button class="paso-demo" type="button" data-pestana="materiales"><span class="paso-linea"><i></i></span><b>Prepara tu press kit</b><span>Bio, fotos, música y comunicado, a partir de tu perfil y pensados para periodistas y programadores.</span></button></li>
-        <li><button class="paso-demo" type="button" data-pestana="contactos"><span class="paso-linea"><i></i></span><b>Organiza medios y contactos</b><span>Cada medio con su persona, su tipo y su estado.</span></button></li>
-        <li><button class="paso-demo" type="button" data-pestana="seguimiento"><span class="paso-linea"><i></i></span><b>Registra conversaciones</b><span>Qué se habló y cuál es la próxima acción con cada contacto.</span></button></li>
-        <li><button class="paso-demo" type="button" data-pestana="agenda"><span class="paso-linea"><i></i></span><b>Coordina entrevistas</b><span>Las citas confirmadas, cada una con su fecha.</span></button></li>
-        <li><button class="paso-demo" type="button" data-pestana="resultados"><span class="paso-linea"><i></i></span><b>Revisa los resultados</b><span>Cada publicación con su enlace, frente a la meta que te pusiste.</span></button></li>
+      <ol class="capacidades-lista">
+        <li>
+          <h3 class="titulo">Define qué quieres lograr</h3>
+          <p>Un objetivo, una meta y una fecha. Por ejemplo: diez publicaciones antes del lanzamiento.</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Resumen. <img class="capacidad-foto" src="/img/estudio/resumen.jpg" alt="…" width="1600" height="1000" loading="lazy"> -->
+        </li>
+        <li>
+          <h3 class="titulo">Prepara tu press kit</h3>
+          <p>Bio, fotos, música y comunicado en un solo enlace, a partir de tu perfil y pensado para periodistas y programadores.</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Materiales y press kit público. -->
+        </li>
+        <li>
+          <h3 class="titulo">Organiza medios y contactos</h3>
+          <p>Medios, creadores de contenido, programadores y aliados, cada uno con su persona y su estado.</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Contactos. -->
+        </li>
+        <li>
+          <h3 class="titulo">Registra conversaciones</h3>
+          <p>Qué se habló y cuál es la próxima acción con cada contacto, de «por contactar» a «confirmado».</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Seguimiento. -->
+        </li>
+        <li>
+          <h3 class="titulo">Coordina entrevistas e invitaciones</h3>
+          <p>Las citas confirmadas y las invitaciones a tus eventos, cada una con su fecha.</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Agenda. -->
+        </li>
+        <li>
+          <h3 class="titulo">Revisa publicaciones y resultados</h3>
+          <p>Cada publicación con su enlace, frente a la meta que te pusiste.</p>
+          <!-- IMAGEN DEL PRODUCTO: pestaña Resultados. -->
+        </li>
       </ol>
+    </div>
+    <div class="marco">
+      <p class="pronto-linea"><span class="mono">Hoy</span><span class="tag">Campañas de prensa</span><span class="mono">Próximamente</span><span class="tag tag-gris">Audiencias y redes</span><span class="tag tag-gris">Booking y eventos</span><span class="tag tag-gris">Colaboraciones y patrocinios</span><span class="tag tag-gris">Ventas y comisiones</span></p>
     </div>
   </section>
 
-  <!-- 3 · CREAR LA CAMPAÑA: el formulario con el que empieza todo -->
-  <section class="seccion" id="crear">
-    <div class="marco crear-seccion">
-      <div class="crear-lado">
-        <h2 class="titulo t-l">Crea tu primera campaña.</h2>
-        <p class="bajada">Toma dos minutos. La meta y la fecha se pueden completar después.</p>
-        <ul class="tipos" aria-label="Tipos de campaña">
-          <li class="disponible"><i class="ic" style="--i:url(/iconos/megaphone-simple.svg)"></i>Prensa<span class="tag">Disponible</span></li>
-          <li>Audiencias y redes<span class="tag tag-gris">Próximamente</span></li>
-          <li>Booking y eventos<span class="tag tag-gris">Próximamente</span></li>
-          <li>Colaboraciones y patrocinios<span class="tag tag-gris">Próximamente</span></li>
-          <li>Ventas<span class="tag tag-gris">Próximamente</span></li>
-        </ul>
+  <!-- 3 · SIMULADOR: cuánto podrías ganar. Todo sale de los números y del supuesto de la persona;
+       no promete resultados. El costo de la suscripción viene de estudio-config.js. -->
+  <section class="seccion" id="simulador">
+    <div class="marco">
+      <div class="intro">
+        <h2 class="titulo t-l">Calcula cuánto podrías ganar usando La Curaduría.</h2>
+        <p class="bajada">Pon tus números y tu propio supuesto. El simulador te muestra cuánto tendrías que vender de más para recuperar la suscripción.</p>
       </div>
+      <div class="simulador" id="sim">
+        <form class="sim-datos" id="sim-form" novalidate>
+          <fieldset class="campo-f">
+            <legend>Cómo recibes ingresos</legend>
+            <div class="opciones">
+              <label><input type="radio" name="modo" value="entradas" checked><span>Vendo entradas</span></label>
+              <label><input type="radio" name="modo" value="fechas"><span>Me contratan por fecha</span></label>
+            </div>
+          </fieldset>
+          <div class="sim-campo">
+            <label for="sim-eventos"><span id="sim-eventos-rotulo">Eventos al año</span><output id="sim-eventos-valor" for="sim-eventos">6</output></label>
+            <input id="sim-eventos" type="range" min="1" max="40" step="1" value="6">
+          </div>
+          <div class="sim-campo" id="sim-cantidad-campo">
+            <label for="sim-cantidad"><span>Entradas que vendes por evento</span><output id="sim-cantidad-valor" for="sim-cantidad">80</output></label>
+            <input id="sim-cantidad" type="range" min="10" max="2000" step="10" value="80">
+          </div>
+          <div class="sim-campo">
+            <label for="sim-precio"><span id="sim-precio-rotulo">Precio promedio de la entrada</span><output id="sim-precio-valor" for="sim-precio">$40.000</output></label>
+            <input id="sim-precio" type="range" min="10000" max="300000" step="5000" value="40000">
+          </div>
+          <div class="sim-campo sim-supuesto">
+            <label for="sim-pct"><span id="sim-pct-rotulo">Cuánto más crees que puedes vender con una campaña</span><output id="sim-pct-valor" for="sim-pct">15 %</output></label>
+            <input id="sim-pct" type="range" min="0" max="50" step="1" value="15">
+            <small>Es tu supuesto. Muévelo y mira qué cambia.</small>
+          </div>
+        </form>
 
-      <form class="campana-form" id="campana-form" action="/estudio.html" novalidate>
-        <div class="campo-f">
-          <label for="f-nombre">Nombre de la campaña</label>
-          <input id="f-nombre" name="nombre" type="text" maxlength="120" autocomplete="off" required aria-describedby="f-nombre-ayuda f-nombre-error">
-          <small id="f-nombre-ayuda">Por ejemplo: Lanzamiento de mi nuevo sencillo</small>
-          <p class="campo-error" id="f-nombre-error" role="alert" hidden>Ponle un nombre a tu campaña.</p>
+        <div class="sim-resultado tarjeta" aria-live="polite">
+          <span class="mono contexto">Ingresos adicionales al año</span>
+          <p class="titulo sim-cifra" id="sim-adicional">$0</p>
+          <p class="sim-frase" id="sim-frase"></p>
+          <div class="sim-barras" aria-hidden="true">
+            <div class="sim-barra"><span>Suscripción</span><i id="sim-barra-costo"></i><b id="sim-costo"></b></div>
+            <div class="sim-barra sim-barra-gana"><span>Lo que vendes de más</span><i id="sim-barra-gana"></i><b id="sim-gana"></b></div>
+          </div>
+          <dl class="sim-detalle">
+            <div><dt>Hoy, al año</dt><dd id="sim-base"></dd></div>
+            <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
+            <div><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
+          </dl>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
         </div>
-        <div class="campo-f">
-          <label for="f-proyecto">Proyecto o artista</label>
-          <input id="f-proyecto" name="proyecto" type="text" maxlength="80" autocomplete="organization" required aria-describedby="f-proyecto-error">
-          <p class="campo-error" id="f-proyecto-error" role="alert" hidden>Escribe el nombre de tu proyecto o del artista.</p>
-        </div>
-        <fieldset class="campo-f">
-          <legend>Qué vas a promover</legend>
-          <div class="opciones">
-            <label><input type="radio" name="novedad" value="Sencillo" checked><span>Sencillo</span></label>
-            <label><input type="radio" name="novedad" value="Álbum"><span>Álbum</span></label>
-            <label><input type="radio" name="novedad" value="Concierto"><span>Concierto</span></label>
-            <label><input type="radio" name="novedad" value="Otra novedad"><span>Otra novedad</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="campo-f">
-          <legend>Qué quieres conseguir</legend>
-          <div class="opciones">
-            <label><input type="checkbox" name="logros" value="Publicaciones" checked><span>Publicaciones</span></label>
-            <label><input type="checkbox" name="logros" value="Entrevistas"><span>Entrevistas</span></label>
-            <label><input type="checkbox" name="logros" value="Difusión en radio"><span>Difusión en radio</span></label>
-            <label><input type="checkbox" name="logros" value="Alianzas"><span>Alianzas</span></label>
-          </div>
-        </fieldset>
-        <div class="campo-par">
-          <div class="campo-f">
-            <label for="f-meta">Una meta <span class="opcional">opcional</span></label>
-            <input id="f-meta" name="meta" type="text" maxlength="60" autocomplete="off" aria-describedby="f-meta-ayuda">
-            <small id="f-meta-ayuda">Por ejemplo: 5 publicaciones</small>
-          </div>
-          <div class="campo-f">
-            <label for="f-fecha">Una fecha <span class="opcional">opcional</span></label>
-            <input id="f-fecha" name="fecha" type="date">
-          </div>
-        </div>
-        <button class="boton boton-coral boton-grande" type="submit">Crear mi campaña <span class="flecha" aria-hidden="true">→</span></button>
-        <p class="campana-nota" id="campana-nota">Al continuar te pediremos crear una cuenta o iniciar sesión para guardarla. Lo que escribiste se conserva.</p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -288,7 +284,7 @@
   </section>
 
   <!-- 5 · CRECIMIENTO Y MONETIZACIÓN: a dónde llega la campaña. Tarjetas reales del catálogo. -->
-  <section class="seccion" id="crecimiento">
+  <section class="seccion s-negra" id="crecimiento">
     <div class="marco">
       <p class="titulo manifiesto" id="manifiesto">Una campaña conecta tu proyecto con audiencias, compradores, programadores y aliados. Empieza en tu panel y llega al catálogo de La Curaduría.</p>
       <ul class="estados-lista">
@@ -311,48 +307,35 @@
     </div>
   </section>
 
-  <!-- 6 · SUSCRIPCIÓN: el demo frente a Pro. Las cifras salen de estudio-config.js. -->
+  <!-- 6 · SUSCRIPCIÓN: una sola oferta. Las cifras salen de estudio-config.js. -->
   <section class="seccion" id="suscripcion">
     <div class="marco">
       <div class="intro">
-        <h2 class="titulo t-l">Prueba con el demo. Crece con la suscripción.</h2>
+        <h2 class="titulo t-l">Una suscripción. Todo El Estudio.</h2>
       </div>
-      <div class="planes">
-        <div class="plan-demo">
-          <span class="mono contexto">Demo</span>
-          <p class="plan-nombre">Gratis</p>
-          <p class="plan-texto">Para conocer el recorrido y probar una campaña de prensa.</p>
+      <div class="oferta tarjeta aparece">
+        <div class="oferta-precio">
+          <span class="mono contexto">Suscripción Pro, en preventa</span>
+          <p class="titulo oferta-cifra"><span data-var="precio"></span> <small data-var="periodo"></small></p>
           <dl class="plan-datos">
-            <div><dt>Campañas</dt><dd data-var="demo.campanas"></dd></div>
-            <div><dt>Contactos por campaña</dt><dd data-var="demo.contactos"></dd></div>
-            <div><dt>Almacenamiento</dt><dd data-var="demo.almacenamiento"></dd></div>
+            <div><dt>Campañas</dt><dd data-var="pro.campanas"></dd></div>
+            <div><dt>Contactos por campaña</dt><dd data-var="pro.contactos"></dd></div>
+            <div><dt>Almacenamiento</dt><dd data-var="pro.almacenamiento"></dd></div>
           </dl>
-          <a class="boton boton-grande" href="#crear" data-evento="cta_click">Crear mi campaña</a>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+          <p class="oferta-nota">Pago seguro con Mercado Pago. <span data-var="pagos"></span></p>
         </div>
-        <div class="oferta tarjeta aparece">
-          <div class="oferta-precio">
-            <span class="mono contexto">Suscripción Pro, en preventa</span>
-            <p class="titulo oferta-cifra"><span data-var="precio"></span> <small data-var="periodo"></small></p>
-            <dl class="plan-datos">
-              <div><dt>Campañas</dt><dd data-var="pro.campanas"></dd></div>
-              <div><dt>Contactos por campaña</dt><dd data-var="pro.contactos"></dd></div>
-              <div><dt>Almacenamiento</dt><dd data-var="pro.almacenamiento"></dd></div>
-            </dl>
-            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="/precios" data-evento="checkout_start">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
-            <p class="oferta-nota">Pago seguro con Mercado Pago. <span data-var="pagos"></span></p>
-          </div>
-          <ul class="oferta-lista">
-            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Mayor capacidad de almacenamiento</b> para tus materiales de prensa.</span></li>
-            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Gestión ampliada</b> de campañas y contactos.</span></li>
-            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Recursos y prompts especializados</b> de ENLACE.</span></li>
-            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Acceso a las betas</b> habilitadas para el plan.</span></li>
-            <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Nuevas herramientas</b> de seguimiento y automatización, conforme se publiquen.</span></li>
-          </ul>
-        </div>
+        <ul class="oferta-lista">
+          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Gestión de campañas y contactos</b> en un solo panel.</span></li>
+          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Almacenamiento</b> para tus materiales de prensa.</span></li>
+          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Recursos y prompts especializados</b> de ENLACE.</span></li>
+          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Acceso a las betas</b> habilitadas para el plan.</span></li>
+          <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Nuevas herramientas</b> de seguimiento y automatización, conforme se publiquen.</span></li>
+        </ul>
       </div>
 
       <ol class="pagos">
-        <li class="pago"><span class="mono">Lo que recibes hoy</span><b>Las betas</b><p>Compras la preventa y usas las herramientas que ya están habilitadas para el plan.</p></li>
+        <li class="pago"><span class="mono">Lo que recibes hoy</span><b>Las betas</b><p>Compras la preventa y usas las herramientas a medida que se habilitan para el plan.</p></li>
         <li class="pago"><span class="mono">Lo que recibes después</span><b>Lo nuevo</b><p>Cada herramienta nueva de seguimiento y automatización llega a tu plan apenas se publica.</p></li>
         <li class="pago"><span class="mono">Cuándo empieza tu suscripción</span><b>Al salir de beta</b><p>Tu año cuenta desde que El Estudio salga de beta, proyectado para <span data-var="lanzamiento"></span>. Si no se lanza antes del <span data-var="reembolsoHasta"></span>, te devolvemos lo pagado.</p></li>
       </ol>
@@ -378,7 +361,7 @@
   </section>
 
   <!-- 8 · SOSTIENE EL MEDIO -->
-  <section class="medio tarjeta" id="medio">
+  <section class="seccion s-negra medio" id="medio">
     <div class="marco">
       <h2 class="titulo t-l">Herramientas para tu proyecto. Sostenibilidad para el periodismo cultural.</h2>
       <div class="medio-texto">
@@ -396,23 +379,26 @@
         <p class="bajada">¿No encuentras tu respuesta? <a class="enlace" href="/contacto">Escríbenos</a> y te contestamos.</p>
       </div>
       <div>
-        <details class="pregunta" open><summary>¿Qué puedo probar antes de pagar?</summary><p>El recorrido completo de una campaña de prensa: objetivo, materiales, contactos, seguimiento, agenda y resultados. Los límites del demo todavía se están definiendo; los publicaremos en la comparación de arriba.</p></details>
+        <details class="pregunta" open><summary>¿Cuándo puedo usar el producto?</summary><p>Con la preventa accedes a las betas a medida que se habilitan. Aquí mismo mostraremos el producto en imágenes cuando esté listo. Tu año de suscripción empieza cuando El Estudio salga de beta.</p></details>
+        <details class="pregunta"><summary>¿De dónde salen las cifras del simulador?</summary><p>De lo que tú escribes. El simulador multiplica tus propios números por el aumento que tú supones y lo compara con el precio de la suscripción. No es una promesa de resultados.</p></details>
         <details class="pregunta"><summary>¿Qué incluye la suscripción?</summary><p>Más capacidad de almacenamiento, gestión ampliada de campañas y contactos, recursos y prompts especializados de ENLACE, acceso a las betas del plan y las herramientas nuevas conforme se publiquen. El alcance exacto de cada punto se confirma antes del lanzamiento.</p></details>
         <details class="pregunta"><summary>¿Qué significa acceder a una beta?</summary><p>Usar una herramienta antes de que esté terminada. Puede cambiar o fallar, y lo que nos cuentes al usarla ayuda a definirla.</p></details>
         <details class="pregunta"><summary>¿Necesito tener un lanzamiento listo?</summary><p>No. Puedes crear la campaña con lo que tengas hoy y completar la meta y la fecha después.</p></details>
         <details class="pregunta"><summary>¿La suscripción garantiza publicaciones?</summary><p>No. El Estudio te ayuda a preparar, organizar y hacer seguimiento; publicar es decisión de cada medio. La suscripción compra acceso al software, no cobertura.</p></details>
-        <details class="pregunta"><summary>¿Cómo administro y exporto mi información?</summary><p>Desde el panel editas y borras tus contactos y resultados cuando quieras, y en la pestaña Resultados descargas toda tu campaña en un archivo. Para borrar tu cuenta, escríbenos.</p></details>
+        <details class="pregunta"><summary>¿Cómo administro y exporto mi información?</summary><p>En el panel podrás editar y borrar tus contactos y resultados cuando quieras, y descargar toda tu campaña en un archivo. Para borrar tu cuenta, escríbenos.</p></details>
         <details class="pregunta"><summary>¿Cómo funciona ENLACE?</summary><p>Es nuestro manual de supervivencia: recursos que aparecen dentro del panel, junto a la tarea que estás haciendo. La biblioteca está en preparación y los recursos de hoy son ejemplos de cómo se verá.</p></details>
       </div>
     </div>
   </section>
 
   <!-- 10 · CIERRE -->
-  <section id="cierre">
+  <section class="seccion s-negra" id="cierre">
+    <svg class="orbita orbita-cierre" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="170"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="298"/><path d="M300 0V600M0 300H600"/><circle class="a" cx="130" cy="300" r="7"/><circle class="b" cx="300" cy="550" r="6"/></svg>
     <div class="marco cierre">
       <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
       <div class="cierre-botones">
-        <a class="boton boton-coral boton-grande" href="#crear" data-evento="cta_click">Crear mi campaña <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de El Estudio <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
       </div>
     </div>
   </section>
@@ -420,8 +406,8 @@
 
 <div class="preventa-fija" id="preventa-fija">
   <div class="preventa-fija-int">
-    <p><b>El Estudio de La Curaduría</b><span class="mono">Tu próximo lanzamiento merece una campaña</span></p>
-    <a class="boton boton-coral" href="#crear" data-evento="cta_click">Crear mi campaña <span class="flecha" aria-hidden="true">→</span></a>
+    <p><b>El Estudio de La Curaduría</b><span class="mono"><span data-var="precio"></span> <span data-var="periodo"></span></span></p>
+    <a class="boton boton-coral" href="#suscripcion" data-evento="cta_click">Quiero ser parte <span class="flecha" aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -446,9 +432,9 @@
     <div class="pie-bloque pie-verde">
       <span class="mono">El Estudio</span>
       <ul>
-        <li><a href="#crear">Crear mi campaña</a></li>
-        <li><a href="/estudio.html">Mi campaña</a></li>
         <li><a href="#suscripcion">Suscripción</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#enlace">ENLACE</a></li>
       </ul>
     </div>
     <div class="pie-bloque pie-amarillo">
@@ -469,9 +455,8 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261122h" defer></script>
+<script src="/estilo/estudio-config.js?v=20261122l" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/panel.js?v=20261122h" defer></script>
-<script src="/estilo/reticula.js?v=20261122h" defer></script>
+<script src="/estilo/reticula.js?v=20261122l" defer></script>
 </body>
 </html>

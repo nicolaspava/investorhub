@@ -199,19 +199,95 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .marco { max-width: var(--pagina); margin: 0 auto; padding-inline: var(--canal); }
 .seccion { padding-block: var(--aire); }
 .intro { display: grid; gap: 24px; max-width: 980px; }
-/* Banda de un tono, de borde a borde. */
+/* Tres fondos que se alternan de sección en sección: crema (el de la página), gris y negro. */
 .banda { background: var(--surface); }
+/* Sección negra: adentro rigen los valores oscuros y las tarjetas pasan a grafito. */
+.s-negra {
+  --bg: #000000; --surface: #141416; --surface-2: #1E1E21;
+  --line: #2A2A2C; --line-2: #45454A;
+  --ink: #FFFFF6; --ink-dim: #D6D6CD; --ink-mute: #9A9A92;
+  --coral-texto: #FF736C; --cian-texto: #75E6F9;
+  --tarjeta: #161618;
+  position: relative;
+  overflow: clip;
+  background: #000;
+  color: var(--ink);
+}
+/* En tema oscuro la página ya es negra: la sección «negra» se aclara un paso para que siga alternando. */
+:root[data-tema="oscuro"] .s-negra { background: #1E1E21; --surface: #2A2A2C; --tarjeta: #000000; }
+.s-negra > .marco { position: relative; }
+
+/* Grano: una textura muy leve sobre toda la página, fija y sin estorbar los clics (capa 60). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Diagrama orbital: el gráfico técnico de la marca, grande y al fondo de las secciones negras. */
+.orbita { position: absolute; width: min(760px, 90vw); left: -260px; bottom: -300px; pointer-events: none; animation: gira 160s linear infinite; }
+.orbita circle, .orbita path { fill: none; stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.orbita .a { fill: var(--coral); stroke: none; }
+.orbita .b { fill: var(--cian); stroke: none; }
+.orbita-cierre { left: auto; right: -220px; bottom: auto; top: -260px; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* ── Qué puedes hacer: lista grande sobre negro ──────────── */
+.capacidades { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.capacidades-lado { display: grid; gap: 24px; position: sticky; top: calc(var(--barra) + 40px); }
+.capacidades-lista li { display: grid; gap: 12px; padding: clamp(24px, 3vw, 40px) 0; }
+.capacidades-lista li:first-child { padding-top: 0; }
+.capacidades-lista li + li { border-top: 1px solid var(--line-2); }
+.capacidades-lista h3 { font-size: clamp(26px, 3.1vw, 44px); line-height: 1.04; transition: transform .5s var(--suave); }
+.capacidades-lista li:hover h3 { transform: translateX(10px); }
+.capacidades-lista p { font-size: clamp(16px, 1.3vw, 18px); color: var(--ink-mute); max-width: 46ch; }
+.capacidad-foto { width: 100%; margin-top: 12px; border-radius: var(--r); }
+.pronto-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: clamp(48px, 6vw, 88px); }
+.pronto-linea .mono { margin-right: 4px; }
+.pronto-linea .tag + .mono { margin-left: 16px; }
+
+/* ── Simulador de retorno ────────────────────────────────── */
+.simulador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(40px, 5vw, 72px); }
+.sim-datos { display: grid; gap: clamp(24px, 3vw, 36px); }
+.sim-campo { display: grid; gap: 14px; }
+.sim-campo label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 16px; font-weight: 600; }
+.sim-campo output { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-campo small { font-size: 13px; color: var(--ink-mute); }
+.sim-supuesto { padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--line-2); }
+/* El control deslizante: una línea fina y un cuadro con borde coral, como los botones. */
+.sim-campo input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0; }
+.sim-campo input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--line-2); }
+.sim-campo input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; background: var(--line-2); }
+.sim-campo input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -11px; border-radius: var(--r); border: 1.5px solid var(--coral); background: var(--ink); box-shadow: 0 1px 2px #00000066; transition: transform .2s var(--suave); }
+.sim-campo input[type="range"]::-moz-range-thumb { width: 21px; height: 21px; border-radius: var(--r); border: 1.5px solid var(--coral); background: var(--ink); box-shadow: 0 1px 2px #00000066; }
+.sim-campo input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+.sim-campo input[type="range"]:focus-visible { outline: 2px solid var(--cian-texto); outline-offset: 4px; }
+.sim-resultado { position: sticky; top: calc(var(--barra) + 32px); padding: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 24px); justify-items: start; min-width: 0; overflow: hidden; }
+.sim-cifra { font-size: clamp(40px, 5.2vw, 78px); line-height: .92; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-frase { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; color: var(--ink-dim); max-width: 34ch; min-height: 2.8em; }
+.sim-barras { width: 100%; display: grid; gap: 12px; }
+.sim-barra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; font-size: 13px; color: var(--ink-mute); }
+.sim-barra b { font: 600 14px/1 var(--f-texto); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sim-barra i { grid-column: 1 / -1; order: 3; display: block; height: 10px; border-radius: 2px; background: var(--ink-mute); transform-origin: left; transform: scaleX(var(--w, 0)); transition: transform .6s var(--suave); }
+.sim-barra-gana i { background: var(--cian); }
+.sim-detalle { width: 100%; display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.sim-detalle dt { font: 500 11px/1.4 var(--f-mono); color: var(--ink-mute); }
+.sim-detalle dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sim-aviso { font-size: 13px; color: var(--ink-mute); }
 
 /* ── 1 · Hero: el texto a la izquierda y el video tipográfico a la derecha ── */
-/* Deja 96 px abajo para que la ventana del demo asome en la primera pantalla. */
-.hero { min-height: calc(100dvh - var(--barra) - 96px); display: grid; }
+.hero { min-height: calc(100dvh - var(--barra)); display: grid; }
 .hero-int {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(32px, 5vw, 80px);
   align-items: center;
-  padding-block: clamp(32px, 6vh, 72px) clamp(72px, 10vh, 104px);
+  padding-block: clamp(32px, 6vh, 72px) clamp(48px, 8vh, 88px);
 }
 .hero-texto { display: grid; gap: clamp(18px, 2.8vh, 28px); justify-items: start; }
 .hero-titulo { font-size: clamp(40px, 4.7vw, 68px); line-height: .98; letter-spacing: -.045em; }
@@ -527,7 +603,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .estados-lista p { font-size: 15px; color: var(--ink-mute); }
 
 /* ── Sostiene el medio: una banda negra de borde a borde ─── */
-.medio { border-radius: 0; padding-block: var(--aire); }
+.oferta-cifra { font-size: clamp(44px, 5.6vw, 80px); }
+#suscripcion .oferta { margin-top: clamp(32px, 4vw, 56px); }
 .medio .marco { display: grid; gap: clamp(28px, 4vw, 56px); }
 .medio .t-l { max-width: 20ch; }
 .medio-texto { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); align-items: start; }
@@ -553,7 +630,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reconocimientos p { color: var(--ink-mute); }
 
 /* ── 8 · Cierre ──────────────────────────────────────────── */
-#cierre { padding-block: clamp(72px, 9vw, 144px) var(--aire); border-top: 1px solid var(--line-2); }
+#cierre { padding-block: clamp(96px, 12vw, 184px); }
 .cierre { display: grid; gap: clamp(28px, 4vw, 48px); justify-items: start; }
 .cierre-titulo { font-size: clamp(46px, 8.6vw, 136px); line-height: .92; letter-spacing: -.05em; max-width: 12ch; }
 .cierre-botones { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -617,8 +694,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .recorrido { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--canal) * -1); padding-inline: var(--canal); scroll-padding-inline: var(--canal); }
   .recorrido::-webkit-scrollbar { display: none; }
   .recorrido li { flex: none; width: min(280px, 70vw); scroll-snap-align: start; }
-  .oferta, .planes, .planes .oferta, .preguntas, .crear-seccion, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
-  .preguntas-lado, .crear-lado { position: static; }
+  .oferta, .planes, .planes .oferta, .preguntas, .crear-seccion, .enlace-pie, .medio-texto, .capacidades, .simulador { grid-template-columns: minmax(0, 1fr); }
+  .preguntas-lado, .crear-lado, .capacidades-lado, .sim-resultado { position: static; }
+  .orbita, .orbita-cierre { width: 420px; left: auto; right: -230px; bottom: auto; top: -270px; }
   /* En una sola columna, la suscripción va antes que el demo. */
   .planes .oferta { order: -1; }
   .pie { grid-template-columns: 1fr 1fr; }

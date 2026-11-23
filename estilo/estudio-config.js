@@ -12,6 +12,7 @@ window.ESTUDIO = {
 
   // ── Oferta ──
   precio: '$200.000 COP',               // preventa (confirmado el 22 nov 2026)
+  precioNumero: 200000,                 // el mismo precio, en número: lo usa el simulador de retorno
   periodo: 'por un año',
   pagos: 'Hoy pagas $100.000 y el resto antes de marzo de 2027.',
   lanzamiento: 'marzo de 2027',         // cuándo sale de beta y empieza a contar el año

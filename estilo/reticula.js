@@ -1,5 +1,5 @@
-/* La Curaduría · landing de El Estudio: tema, menú, variables comerciales, demo del panel,
-   formulario de la campaña, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
+/* La Curaduría · landing de El Estudio: tema, menú, variables comerciales, video del hero,
+   simulador de retorno, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
    barra de la acción principal.
    Sin dependencias y sin escuchar el scroll: todo lo que depende de la posición usa
    IntersectionObserver. Si este archivo no carga, la página se lee completa igual. */
@@ -126,106 +126,75 @@
     }
   }
 
-  // 4. Demo: el panel de verdad con una campaña de ejemplo. Mientras nadie lo toca y está a la
-  //    vista, pasa solo por las seis pestañas; la línea de cada paso muestra cuánto falta.
-  //    Al primer toque (en la ventana o en un paso) deja de moverse solo y queda en manos de la persona.
-  var raizDemo = id('demo-panel'), recorrido = id('recorrido'), app = id('app');
-  if (raizDemo && recorrido && window.EstudioPanel) {
-    var botones = Array.prototype.slice.call(recorrido.querySelectorAll('.paso-demo'));
-    var lineas = botones.map(function (b) { return b.querySelector('.paso-linea i'); });
-    var orden = botones.map(function (b) { return b.getAttribute('data-pestana'); });
-    var principal = app.querySelector('.app-principal');
-    var DURA = 5200, actual = 0, transcurrido = 0, ultimo = null, andando = false, tocado = false;
+  // 4. Simulador de retorno. Todo sale de los números de la persona y de su propio supuesto:
+  //    cuánto vende hoy, cuánto más cree que puede vender con una campaña y cuánto cuesta la
+  //    suscripción (estudio-config.js). Muestra los ingresos adicionales, cuánto hay que vender
+  //    de más para recuperar la suscripción y las dos cifras a escala.
+  var sim = id('sim-form');
+  if (sim) {
+    var costo = Number(C.precioNumero) || 0;
+    var pesos = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var veces = function (n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); };
+    var campo = function (n) { return id('sim-' + n); };
+    // Cada modo tiene sus rótulos y sus rangos. Al cambiar de modo, el precio vuelve a un valor de partida.
+    var MODOS = {
+      entradas: { eventos: 'Eventos al año', precio: 'Precio promedio de la entrada', pct: 'Cuánto más crees que puedes vender con una campaña', min: 10000, max: 300000, paso: 5000, inicio: 40000, unidad: ['entrada', 'entradas'] },
+      fechas: { eventos: 'Fechas pagadas al año', precio: 'Pago promedio por fecha', pct: 'Cuántas fechas más crees que puedes conseguir con una campaña', min: 100000, max: 5000000, paso: 50000, inicio: 800000, unidad: ['fecha', 'fechas'] }
+    };
+    var modo = 'entradas';
 
-    var marcar = function (pestana) {
-      actual = Math.max(orden.indexOf(pestana), 0);
-      transcurrido = 0;
-      botones.forEach(function (b, k) {
-        b.classList.toggle('activo', k === actual);
-        b.classList.toggle('visto', !tocado && k < actual);
-        b.setAttribute('aria-current', k === actual ? 'step' : 'false');
-        lineas[k].style.transform = tocado && k === actual ? 'scaleX(1)' : '';
-      });
-      if (principal) principal.scrollTop = 0;
-      // En pantallas angostas los pasos van en una fila que se desliza: el paso en curso queda a la vista.
-      if (recorrido.scrollWidth > recorrido.clientWidth + 4) {
-        var li = botones[actual].parentNode;
-        var izquierda = li.getBoundingClientRect().left - recorrido.getBoundingClientRect().left + recorrido.scrollLeft;
-        recorrido.scrollTo({ left: izquierda - parseFloat(getComputedStyle(recorrido).paddingLeft || 0), behavior: quieto ? 'auto' : 'smooth' });
-      }
+    var calcular = function () {
+      var m = MODOS[modo];
+      var eventos = Number(campo('eventos').value), precio = Number(campo('precio').value), pct = Number(campo('pct').value);
+      var porEvento = modo === 'entradas' ? Number(campo('cantidad').value) : 1;
+      var base = eventos * porEvento * precio;
+      var unidadesMas = Math.round(eventos * porEvento * pct / 100);     // se redondea a entradas o fechas completas
+      var adicional = unidadesMas * precio;
+      var equilibrio = costo && precio ? Math.ceil(costo / precio) : 0;
+
+      campo('eventos-valor').textContent = eventos;
+      campo('cantidad-valor').textContent = porEvento;
+      campo('precio-valor').textContent = pesos(precio);
+      campo('pct-valor').textContent = pct + ' %';
+      campo('adicional').textContent = (adicional > 0 ? '+' : '') + pesos(adicional);
+      campo('base').textContent = pesos(base);
+      campo('total').textContent = pesos(base + adicional);
+      campo('costo').textContent = costo ? pesos(costo) : 'Por definir';
+      campo('gana').textContent = pesos(adicional);
+      campo('retorno').textContent = costo && adicional ? veces(adicional / costo) + ' veces la suscripción' : 'Sin calcular';
+
+      var frase;
+      if (!costo) frase = 'El precio de la suscripción todavía está por definir.';
+      else if (!unidadesMas) frase = 'Con ese supuesto no vendes ' + m.unidad[1] + ' de más. Súbelo y mira qué cambia.';
+      else frase = 'Venderías ' + unidadesMas + ' ' + m.unidad[unidadesMas === 1 ? 0 : 1] + ' más al año. Con ' + equilibrio + ' ' + m.unidad[equilibrio === 1 ? 0 : 1] +
+                   ' ya recuperaste los ' + pesos(costo) + ' de la suscripción.';
+      campo('frase').textContent = frase;
+
+      var tope = Math.max(costo, adicional, 1);
+      campo('barra-costo').style.setProperty('--w', costo / tope);
+      campo('barra-gana').style.setProperty('--w', adicional / tope);
     };
 
-    raizDemo.textContent = '';
-    var panel = window.EstudioPanel(raizDemo, { ejemplo: true, alIr: marcar });
-    marcar('resumen');
-
-    var soltar = function () { if (tocado) return; tocado = true; andando = false; marcar(orden[actual]); };
-    app.addEventListener('pointerdown', soltar);
-    app.addEventListener('keydown', soltar);
-    botones.forEach(function (b) {
-      b.addEventListener('click', function () {
-        soltar();
-        panel.ir(b.getAttribute('data-pestana'));
-        if (window.lcEvento) window.lcEvento('demo_paso', { paso: b.getAttribute('data-pestana') });
-      });
-    });
-
-    var cuadro = function (t) {
-      if (!andando || tocado) return;
-      if (ultimo === null) ultimo = t;
-      transcurrido += Math.min(t - ultimo, 100);
-      ultimo = t;
-      lineas[actual].style.transform = 'scaleX(' + Math.min(transcurrido / DURA, 1) + ')';
-      if (transcurrido >= DURA) panel.ir(orden[(actual + 1) % orden.length]);
-      requestAnimationFrame(cuadro);
+    var ponerModo = function (nuevo) {
+      modo = nuevo;
+      var m = MODOS[modo], precio = campo('precio');
+      campo('eventos-rotulo').textContent = m.eventos;
+      campo('precio-rotulo').textContent = m.precio;
+      campo('pct-rotulo').textContent = m.pct;
+      campo('cantidad-campo').hidden = modo !== 'entradas';
+      precio.min = m.min; precio.max = m.max; precio.step = m.paso; precio.value = m.inicio;
+      campo('eventos').value = modo === 'entradas' ? 6 : 12;
+      calcular();
     };
-    if (!quieto && conOjo) {
-      new IntersectionObserver(function (entradas) {
-        var ver = entradas[0].isIntersecting && !tocado;
-        if (ver && !andando) { andando = true; ultimo = null; requestAnimationFrame(cuadro); }
-        if (!ver) andando = false;
-      }, { threshold: 0.4 }).observe(app);
-    }
-  }
 
-  // 5. Formulario «Crea tu primera campaña»: valida, guarda el borrador en este navegador y sigue
-  //    en /estudio, donde se pide la cuenta. El borrador se conserva durante el registro.
-  var form = id('campana-form');
-  if (form) {
-    var conCuentas = !!(C.supabaseUrl && C.supabaseAnon);
-    if (!conCuentas && id('campana-nota')) {
-      id('campana-nota').textContent = 'Demo: las cuentas todavía no están conectadas. Por ahora tu campaña se guarda solo en este navegador, no en una cuenta real.';
-    }
-    var revisar = function (campo) {
-      var el = form.elements[campo], error = id('f-' + campo + '-error');
-      var mal = !String(el.value).trim();
-      el.setAttribute('aria-invalid', mal ? 'true' : 'false');
-      if (error) error.hidden = !mal;
-      return !mal;
-    };
-    ['nombre', 'proyecto'].forEach(function (campo) {
-      form.elements[campo].addEventListener('input', function () {
-        if (form.elements[campo].getAttribute('aria-invalid') === 'true') revisar(campo);
-      });
+    sim.addEventListener('input', function (ev) {
+      if (ev.target.name === 'modo') ponerModo(ev.target.value); else calcular();
     });
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var bien = ['nombre', 'proyecto'].map(revisar);
-      if (!bien[0]) return form.elements.nombre.focus();
-      if (!bien[1]) return form.elements.proyecto.focus();
-      var marcado = form.querySelector('[name="novedad"]:checked');
-      var borrador = {
-        nombre: String(form.elements.nombre.value).trim().slice(0, 120),
-        proyecto: String(form.elements.proyecto.value).trim().slice(0, 80),
-        novedad: marcado ? marcado.value : 'Otra novedad',
-        logros: Array.prototype.map.call(form.querySelectorAll('[name="logros"]:checked'), function (c) { return c.value; }),
-        meta: String(form.elements.meta.value).trim().slice(0, 60),
-        fecha: form.elements.fecha.value
-      };
-      try { localStorage.setItem('estudio:borrador', JSON.stringify(borrador)); } catch (e) {}
-      if (window.lcEvento) window.lcEvento('campana_creada', { novedad: borrador.novedad, logros: borrador.logros.length });
-      location.href = form.getAttribute('action');
+    sim.addEventListener('change', function (ev) {
+      if (ev.target.type === 'range' && window.lcEvento) window.lcEvento('simulador_uso', { campo: ev.target.id, modo: modo });
     });
+    sim.addEventListener('submit', function (ev) { ev.preventDefault(); });
+    calcular();
   }
 
   // 6. El párrafo grande: cada palabra va en su propia etiqueta para que el CSS la entinte
@@ -280,8 +249,9 @@
   }
 
   // 9. Aparición al bajar. Las piezas hermanas entran una tras otra.
-  ['.escenario-titulo', '.crear-lado', '.campana-form', '.enlace-cab .intro', '.programa', '.enlace-pie', '.estados-lista li',
-   '#suscripcion .intro', '.plan-demo', '.pago', '#nosotros .intro', '.reconocimientos li', '.medio .t-l', '.medio-texto',
+['.capacidades-lado', '.capacidades-lista li', '.pronto-linea', '#simulador .intro', '.sim-datos', '.sim-resultado',
+   '.enlace-cab .intro', '.programa', '.enlace-pie', '.estados-lista li', '#suscripcion .intro', '.pago',
+   '#nosotros .intro', '.reconocimientos li', '.medio .t-l', '.medio-texto',
    '.preguntas-lado', '.pregunta', '.cierre-titulo', '.cierre-botones']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (p) { p.classList.add('aparece'); });
@@ -302,8 +272,8 @@
     piezas.forEach(function (p) { ojo.observe(p); });
   }
 
-  // 10. Barra fija con la acción principal: sale al pasar el hero; se aparta en el formulario,
-  //     en el cierre y en el pie, donde ya hay un botón igual a la vista.
+  // 10. Barra fija con la acción principal: sale al pasar el hero; se aparta en el simulador,
+  //     en la oferta, en el cierre y en el pie, donde ya hay un botón igual a la vista.
   var fija = id('preventa-fija');
   if (fija && conOjo) {
     var aLaVista = { hero: true };
@@ -311,7 +281,7 @@
       if (!el) return;
       new IntersectionObserver(function (entradas) {
         aLaVista[zona] = entradas[0].isIntersecting;
-        var ver = !aLaVista.hero && !aLaVista.form && !aLaVista.cierre && !aLaVista.pie;
+        var ver = !aLaVista.hero && !aLaVista.sim && !aLaVista.oferta && !aLaVista.cierre && !aLaVista.pie;
         fija.classList.toggle('visible', ver);
         // Sin esto, el foco del teclado entraría a un botón que no se ve.
         if (ver) fija.removeAttribute('inert'); else fija.setAttribute('inert', '');
@@ -319,7 +289,8 @@
     };
     fija.setAttribute('inert', '');
     vigilar('hero', document.querySelector('.hero'));
-    vigilar('form', form);
+    vigilar('sim', document.querySelector('.sim-resultado'));
+    vigilar('oferta', document.querySelector('.oferta'));
     vigilar('cierre', document.querySelector('.cierre-botones'));
     vigilar('pie', id('pie'));
   }
