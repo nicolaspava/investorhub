@@ -220,7 +220,78 @@
       if (ev.target.type === 'range' && window.lcEvento) window.lcEvento('simulador_uso', { campo: ev.target.id, modo: modo });
     });
     sim.addEventListener('submit', function (ev) { ev.preventDefault(); });
+    // Al elegir un oficio, el simulador se pone en el modo que le corresponde.
+    document.addEventListener('lc:oficio', function (ev) {
+      var nuevo = ev.detail && ev.detail.sim;
+      if (!MODOS[nuevo] || nuevo === modo) return;
+      var radio = sim.querySelector('[name="modo"][value="' + nuevo + '"]');
+      if (radio) radio.checked = true;
+      ponerModo(nuevo);
+    });
     calcular();
+  }
+
+  // 5. Para quién: el selector de oficios. Elegir un oficio muestra su panel, cambia la frase del
+  //    hero y pone el simulador en el modo que le corresponde. Cada oficio tiene su dirección
+  //    (?para=artistas, equipos, espacios, medios o publico), para llevar a cada público directo
+  //    a lo suyo desde un correo o un anuncio.
+  var listaOficios = id('oficios-lista');
+  if (listaOficios) {
+    var botonesO = Array.prototype.slice.call(listaOficios.querySelectorAll('.oficio-boton'));
+    var panelesO = Array.prototype.slice.call(document.querySelectorAll('.oficio'));
+    var claves = botonesO.map(function (b) { return b.getAttribute('data-oficio'); });
+    var heroBajada = id('hero-bajada');
+
+    var elegir = function (clave, deLaPersona) {
+      var panel = null;
+      panelesO.forEach(function (p) {
+        var es = p.getAttribute('data-oficio') === clave;
+        p.hidden = !es;
+        if (es) panel = p;
+      });
+      botonesO.forEach(function (b) {
+        var es = b.getAttribute('data-oficio') === clave;
+        b.setAttribute('aria-selected', es ? 'true' : 'false');
+        b.tabIndex = es ? 0 : -1;
+      });
+      if (!panel) return;
+      if (heroBajada && panel.getAttribute('data-hero')) heroBajada.textContent = panel.getAttribute('data-hero');
+      if (panel.getAttribute('data-sim')) {
+        document.dispatchEvent(new CustomEvent('lc:oficio', { detail: { sim: panel.getAttribute('data-sim') } }));
+      }
+      if (deLaPersona) {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('para', clave);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+        if (window.lcEvento) window.lcEvento('oficio_elegido', { oficio: clave });
+      }
+    };
+
+    botonesO.forEach(function (b, k) {
+      b.addEventListener('click', function () { elegir(claves[k], true); });
+      // Con el teclado, las flechas pasan de un oficio al siguiente.
+      b.addEventListener('keydown', function (ev) {
+        var paso = (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ? 1 : (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') ? -1 : 0;
+        if (!paso) return;
+        ev.preventDefault();
+        var n = (k + paso + claves.length) % claves.length;
+        elegir(claves[n], true);
+        botonesO[n].focus();
+      });
+    });
+
+    var pedido = null;
+    try { pedido = new URLSearchParams(location.search).get('para'); } catch (e) {}
+    if (claves.indexOf(pedido) > -1) {
+      elegir(pedido, false);
+    } else {
+      // Sin oficio en la dirección: se abre el primero y el hero conserva su frase general.
+      var general = heroBajada ? heroBajada.textContent : '';
+      elegir(claves[0], false);
+      if (heroBajada) heroBajada.textContent = general;
+    }
   }
 
   // 6. El párrafo grande: cada palabra va en su propia etiqueta para que el CSS la entinte
@@ -274,14 +345,8 @@
     }
   }
 
-  // 9. Aparición al bajar. Las piezas hermanas entran una tras otra.
-['.capacidades-lado', '.capacidades-lista li', '.pronto-linea', '#simulador .intro', '.sim-datos', '.sim-resultado',
-   '.enlace-cab .intro', '.programa', '.enlace-pie', '.estados-lista li', '#suscripcion .intro', '.pago',
-   '#nosotros .intro', '.reconocimientos li', '.medio .t-l', '.medio-texto',
-   '.preguntas-lado', '.pregunta', '.cierre-titulo', '.cierre-botones']
-    .forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (p) { p.classList.add('aparece'); });
-    });
+  // 9. Aparición al bajar, solo para las piezas que el HTML marque con «aparece».
+  //    Hoy ninguna: el movimiento de la página es el del hero y el del párrafo grande.
   var piezas = document.querySelectorAll('.aparece');
   if (quieto || !conOjo) {
     piezas.forEach(function (p) { p.classList.add('visto'); });

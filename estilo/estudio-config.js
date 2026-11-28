@@ -15,20 +15,19 @@ window.ESTUDIO = {
   // El porcentaje de descuento y el ahorro se calculan solos a partir de estos dos números.
   cuposTotal: 150,
   planes: {
-    consola:   { regular: 400000, preventa: 200000, cupos: 50,  url: '/precios' },
+    consola:   { regular: 400000, preventa: 200000, cupos: 50,  url: 'https://lacuraduria.net/pricing?utm_source=lacuraduria.com&utm_medium=landing&utm_campaign=consola-fundadores' },   // se paga en la webapp
     membresia: { regular: 200000, preventa: 100000, cupos: 100, url: '/contacto' },   // todavía sin cobro propio
     combo:     { regular: 500000, preventa: 230000, url: '/contacto' }                // todavía sin cobro propio
   },
-  descuentoMinimo: 30,                  // quienes entran en la preventa conservan siempre este descuento o más (por confirmar)
+  descuentoMinimo: 30,                  // los fundadores renuevan con este descuento (así está en lacuraduria.net/pricing)
 
   // ── La Consola: textos de la oferta ──
   precio: '$200.000 COP',               // preventa de La Consola, como texto
   precioNumero: 200000,                 // el mismo precio, en número: lo usa el simulador de retorno
   periodo: 'por un año',
-  pagos: 'Hoy pagas $100.000 y el resto antes de marzo de 2027.',
-  lanzamiento: 'marzo de 2027',         // cuándo sale de beta y empieza a contar el año
-  reembolsoHasta: '30 de junio de 2027',
-  urlCompra: '/precios',                // a dónde lleva «Quiero ser parte de La Consola»
+  pagos: 'Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas.',
+  // El año cuenta desde el pago y hay 5 días hábiles de retracto: ya no hay fecha de lanzamiento ni de reembolso.
+  urlCompra: 'https://lacuraduria.net/pricing?utm_source=lacuraduria.com&utm_medium=landing&utm_campaign=consola-fundadores',   // a dónde lleva «Quiero ser parte de La Consola»
 
   // ── Límites (por definir). El demo solo frena en un límite cuando aquí hay un número. ──
   demo: {
