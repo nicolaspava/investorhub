@@ -761,17 +761,34 @@ b, strong { font-weight: 500; }
   padding: 5px;
   overflow-x: auto;
   scrollbar-width: none;
-  border: 1px solid rgba(255, 255, 246, .12);
+  border: 1px solid rgba(255, 255, 246, .2);
   border-radius: 999px;
-  background: rgba(26, 26, 28, .92);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 246, .1), 0 14px 36px rgba(0, 0, 0, .45);
+  /* Sin desenfoque disponible: un gris firme con el mismo reflejo. */
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .06) 100%),
+    linear-gradient(180deg, #2E2E31, #1C1C1E);
+  /* El vidrio: filo de luz arriba, sombra suave abajo por dentro y sombra larga afuera. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    inset 0 -1px 0 rgba(255, 255, 255, .07),
+    inset 0 0 18px rgba(255, 255, 246, .06),
+    0 18px 44px rgba(0, 0, 0, .55);
 }
 .actores-lista::-webkit-scrollbar { display: none; }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .actores-lista { background: rgba(26, 26, 28, .58); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); }
+  .actores-lista {
+    /* Tres capas: el reflejo en diagonal, un velo claro que se apaga hacia abajo y una base
+       oscura para que el texto se lea aunque pase una foto clara por debajo. */
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .07) 100%),
+      linear-gradient(180deg, rgba(255, 255, 246, .16), rgba(255, 255, 246, .05)),
+      rgba(12, 12, 13, .38);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(28px) saturate(190%);
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .actores-lista { background: rgba(26, 26, 28, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .actores-lista { background: linear-gradient(180deg, #2E2E31, #1C1C1E); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .pastilla {
   position: relative;
@@ -784,16 +801,23 @@ b, strong { font-weight: 500; }
   padding: 0 16px;
   border-radius: 999px;
   font: 500 14px/1 var(--f-texto);
-  color: var(--ink-dim);
+  color: rgba(237, 237, 230, .74);
   white-space: nowrap;
   transition: color .25s;
 }
 .pastilla .ic { width: 15px; height: 15px; }
 .pastilla:hover { color: var(--ink); }
-.pastilla[aria-selected="true"] { color: var(--sobre-elegido); }
-/* La marca del elegido. La mueve el JS; sin JS, el elegido se pinta él mismo. */
-.actores-marca { position: absolute; z-index: 0; top: 5px; left: 0; height: 38px; border-radius: 999px; background: var(--elegido); transition: transform .5s var(--suave), width .5s var(--suave); }
-.actores-lista:not(.con-marca) .pastilla[aria-selected="true"] { background: var(--elegido); }
+.pastilla[aria-selected="true"] { color: #FFFFF6; }
+/* La marca del elegido: otro vidrio, más claro, con su propio filo de luz. La mueve el JS;
+   sin JS, el elegido se pinta él mismo. */
+.actores-marca, .actores-lista:not(.con-marca) .pastilla[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(255, 255, 246, .34), rgba(255, 255, 246, .14));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 246, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 4px 14px rgba(0, 0, 0, .38);
+}
+.actores-marca { position: absolute; z-index: 0; top: 5px; left: 0; height: 38px; border-radius: 999px; transition: transform .5s var(--suave), width .5s var(--suave); }
 
 /* ── Hero: cambia con el actor ───────────────────────────── */
 .hero { min-height: 0; display: block; }
