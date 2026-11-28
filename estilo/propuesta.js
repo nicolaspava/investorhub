@@ -1,7 +1,8 @@
 /* La Curaduría · propuesta de landing: lo que no está en reticula.js.
    1. El instrumento del hero: La Curaduría al centro (la esfera coral) y los cinco actores
-      en órbita. El actor elegido en la cápsula pasa al frente y su señal viaja al centro.
-      Tocar un actor en el dibujo lo elige, igual que en la cápsula.
+      en órbita. El hero es para todos: al llegar, los cinco se ven igual. Cuando la persona
+      elige un actor (en la cápsula, en el dibujo o con ?para=), ese pasa al frente y su señal
+      viaja al centro. Tocar un actor en el dibujo lo elige y baja a la sección «Quién eres».
    2. La luz que sigue al cursor en las celdas de «Lo que La Consola ya hace».
    Sin dependencias. Con «reducir movimiento», el instrumento se dibuja quieto. */
 (function () {
@@ -32,7 +33,7 @@
     ANILLOS.forEach(function (an) { an.meta = an.fase; });
 
     var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
-    var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = true;
+    var elegido = null, yaEligio = false, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = true;
 
     var medir = function () {
       var r = caja.getBoundingClientRect();
@@ -61,11 +62,12 @@
 
     var dibujarNodo = function (n, entrada) {
       var delante = n.d >= 0, es = n === elegido;
+      var aro = es ? n.luz : 0;
       var alfa = (delante ? 1 : 0.42) * entrada;
       var radio = (delante ? 3.4 : 2.6) + n.luz * 1.8;
-      if (n.luz > 0.01) {
-        ctx.beginPath(); ctx.arc(n.x, n.y, 9 + n.luz * 3, 0, 6.2832);
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.34 * n.luz * entrada) + ')'; ctx.lineWidth = 1; ctx.stroke();
+      if (aro > 0.01) {
+        ctx.beginPath(); ctx.arc(n.x, n.y, 9 + aro * 3, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.34 * aro * entrada) + ')'; ctx.lineWidth = 1; ctx.stroke();
       }
       ctx.beginPath(); ctx.arc(n.x, n.y, radio, 0, 6.2832);
       ctx.fillStyle = 'rgba(237,237,230,' + (alfa * (0.5 + 0.5 * n.luz)) + ')'; ctx.fill();
@@ -98,7 +100,8 @@
       nodos.forEach(function (n) {
         var p = punto(ANILLOS[n.anillo], n.a0 + ANILLOS[n.anillo].fase);
         n.x = p.x; n.y = p.y; n.d = p.d;
-        var quiereLuz = n === elegido ? 1 : 0;
+        // Sin nadie elegido, los cinco se ven igual, a media luz.
+        var quiereLuz = elegido ? (n === elegido ? 1 : 0) : 0.55;
         n.luz += (quiereLuz - n.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5));
       });
 
@@ -186,7 +189,8 @@
     // El actor elegido se lee de la cápsula: es la misma fuente que usa el resto de la página.
     var leerElegido = function () {
       var b = lista.querySelector('.pastilla[aria-selected="true"]');
-      var clave = b && b.getAttribute('data-actor');
+      // Hasta que la persona elija, el hero no destaca a nadie.
+      var clave = yaEligio && b && b.getAttribute('data-actor');
       var nuevo = null;
       nodos.forEach(function (n) { if (n.clave === clave) nuevo = n; });
       if (nuevo === elegido) return;
@@ -201,6 +205,9 @@
       }
       if (quieto) arrancar();
     };
+    try { yaEligio = !!new URLSearchParams(location.search).get('para'); } catch (e) {}
+    lista.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.pastilla')) { yaEligio = true; setTimeout(leerElegido, 0); } });
+    lista.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { yaEligio = true; setTimeout(leerElegido, 0); } });
     if ('MutationObserver' in window) {
       new MutationObserver(leerElegido).observe(lista, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
     } else {
@@ -220,7 +227,14 @@
       return mejor;
     };
     lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
-    lienzo.addEventListener('click', function (ev) { var n = cerca(ev); if (n && n !== elegido) n.boton.click(); });
+    lienzo.addEventListener('click', function (ev) {
+      var n = cerca(ev);
+      if (!n) return;
+      n.boton.click();
+      // Elegir en el dibujo lleva a la sección donde se ve lo de ese actor.
+      var quien = id('quien');
+      if (quien) quien.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+    });
 
     medir();
     leerElegido();

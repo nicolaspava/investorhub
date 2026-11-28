@@ -54,19 +54,20 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p5">
+<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p6">
 </head>
 <body>
 
 <!-- PROPUESTA de landing para La Consola de La Curaduría (28 nov 2026).
      Mismo contenido y mismas condiciones comerciales que landing.html; cambia el lenguaje visual
      (estilo/propuesta.css) y la primera pantalla.
-     · La barra lleva el índice de la página. Debajo flota la cápsula de actores, con una palabra
-       por actor. Elegir uno cambia el hero, el instrumento y «Cómo la usas». Enlaces:
-       ?para=artistas | equipos | espacios | medios | publico.
+     · La barra lleva el índice de la página. El hero es para todos y no cambia.
+     · Después del hero viene la sección «Quién eres», con la cápsula de actores (una palabra por
+       actor). De ahí hacia abajo la página cambia con el actor: su titular, sus usos y el modo
+       del simulador. Enlaces: ?para=artistas | equipos | espacios | medios | publico.
      · El comportamiento es el de estilo/reticula.js (el mismo de landing.html); el instrumento
        del hero y la luz de las celdas están en estilo/propuesta.js.
-     · Orden: hero · video y «Cómo la usas» · qué hace · simulador · ENLACE · crecimiento ·
+     · Orden: hero · quién eres y cómo la usas · qué hace (con el video) · simulador · ENLACE · crecimiento ·
        precios · lo usamos nosotros · sostiene el medio · preguntas · cierre.
      Lo comercial sale de estilo/estudio-config.js. -->
 
@@ -89,30 +90,16 @@
 
 <main id="inicio">
 
-  <!-- La primera parte: la cápsula de actores y lo que cambia con ella (el hero y «Cómo la
-       usas»). La cápsula flota bajo la barra mientras pasa esta caja y se va con ella. -->
-  <div class="primera">
-  <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
-    <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Qué haces en la cultura">
-      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artistas</button>
-      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Managers</button>
-      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacios</button>
-      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medios</button>
-      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
-    </div>
-  </nav>
-
-  <!-- 1 · HERO: cambia con el actor elegido en la cápsula. A la derecha, el instrumento:
-       La Curaduría al centro y los cinco actores en órbita; el elegido pasa al frente y su
-       señal viaja al centro. También se puede elegir tocando un actor en el dibujo.
-       Sin JavaScript se ve el hero de artistas y la esfera sola. -->
+  <!-- 1 · HERO: es para todos y no cambia. A la derecha, el instrumento: La Curaduría al centro
+       y los cinco actores en órbita. Tocar un actor en el dibujo lo elige y baja a su sección.
+       Sin JavaScript se ve la esfera sola. -->
   <section class="hero">
     <div class="marco hero-int">
-      <div class="hero-texto" id="hero-texto" aria-live="polite">
+      <div class="hero-texto">
         <p class="hero-linea">La Consola de La Curaduría <span>Software de gestión cultural</span></p>
-        <h1 class="titulo hero-titulo" id="hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
-        <p class="bajada" id="hero-bajada">Lleva cada lanzamiento como una campaña, con objetivos, acciones y cifras. La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.</p>
-        <div class="hero-botones" id="hero-botones">
+        <h1 class="titulo hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
+        <p class="bajada">Para artistas, managers, espacios, medios y público. Gestiona las campañas de tu proyecto, colabora con medios especializados y deja de depender del algoritmo.</p>
+        <div class="hero-botones">
           <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
           <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
@@ -121,65 +108,44 @@
       <figure class="orbita" id="orbita-caja" aria-label="La Curaduría al centro y, a su alrededor, quienes hacen la cultura: artistas, managers, espacios, medios y público.">
         <canvas id="orbita" aria-hidden="true"></canvas>
         <p class="orbita-leyenda" aria-hidden="true">La Curaduría</p>
-        <figcaption class="orbita-pie"><b id="orbita-actor">Artistas y bandas</b><span id="orbita-estado"></span></figcaption>
+        <figcaption class="orbita-pie"><b id="orbita-actor">Para quienes hacen la cultura</b><span id="orbita-estado">Elige quién eres</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 2 · QUÉ HACE Y CÓMO LA USAS: a la izquierda, el video tipográfico (cuatro escenas que
-       avanzan solas; los pasos se pueden tocar). A la derecha, los cuatro usos del actor
-       elegido, cada uno con su estado (Hoy o Pronto). -->
-  <section class="seccion dos">
-    <div class="marco dos-int">
-      <figure class="video" id="video" aria-label="Qué hace La Consola: construyes tu press kit, te comunicas con medios y creadores de contenido, los invitas a tus eventos o a difundir tu proyecto y les das comisión por las ventas que consigan">
-        <div class="video-cab mono"><span>Qué hace La Consola</span><span id="video-cuenta">1 / 4</span></div>
-        <div class="video-escenas" aria-hidden="true">
-          <div class="video-escena">
-            <p class="titulo video-frase">Construye tu press kit.</p>
-            <div class="video-apoyo">
-              <span class="v-chip se-conecta" style="--k:0">Bio</span>
-              <span class="v-chip se-conecta" style="--k:1">Fotos</span>
-              <span class="v-chip se-conecta" style="--k:2">Música</span>
-              <span class="v-chip se-conecta" style="--k:3">Comunicado</span>
-            </div>
-          </div>
-          <div class="video-escena">
-            <p class="titulo video-frase">Comunícate con medios y creadores de contenido.</p>
-            <div class="video-apoyo">
-              <span class="v-chip" style="--k:0">Radio universitaria</span>
-              <span class="v-chip" style="--k:1">Revista digital</span>
-              <span class="v-chip" style="--k:2">Canal de reseñas</span>
-            </div>
-          </div>
-          <div class="video-escena">
-            <p class="titulo video-frase">Invítalos a tus eventos o a difundir tu proyecto.</p>
-            <div class="video-apoyo">
-              <span class="v-chip se-conecta" style="--k:0">Concierto de lanzamiento <small class="v-cambia"><span>Invitación enviada</span><span>Confirmó</span></small></span>
-            </div>
-          </div>
-          <div class="video-escena">
-            <p class="titulo video-frase">Y dales comisión por las ventas que consigan.</p>
-            <div class="video-apoyo">
-              <span class="v-cifra" style="--k:0" data-hasta="12">12</span>
-              <span class="v-nota" style="--k:1">entradas vendidas con su enlace</span>
-              <span class="tag" style="--k:2">Próximamente</span>
-            </div>
-          </div>
+  <!-- 2 · QUIÉN ERES: aquí se elige el actor, y de aquí hacia abajo la página cambia: el
+       titular, la frase y los botones de ese actor, sus cuatro usos (Hoy o Pronto) y el modo
+       del simulador. La cápsula flota bajo la barra mientras pasa esta sección.
+       Cada actor tiene su enlace: ?para=artistas | equipos | espacios | medios | publico.
+       Sin JavaScript se ven los cinco actores, uno tras otro, con su nombre y sus botones. -->
+  <section class="seccion quien" id="quien">
+    <p class="quien-pregunta" id="quien-pregunta">Elige quién eres y mira cómo la usas</p>
+  <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
+    <div class="actores-lista" id="actores-lista" data-sin-subir role="tablist" aria-label="Qué haces en la cultura">
+      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artistas</button>
+      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Managers</button>
+      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacios</button>
+      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medios</button>
+      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
+    </div>
+  </nav>
+    <div class="marco quien-int">
+      <div class="quien-texto" id="hero-texto" aria-live="polite">
+        <p class="mono" id="usos-actor">Artistas y bandas</p>
+        <h2 class="titulo t-l" id="hero-titulo">Cada lanzamiento, una campaña con objetivos y cifras.</h2>
+        <p class="bajada" id="hero-bajada">Para artistas y bandas: La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.</p>
+        <div class="hero-botones" id="hero-botones">
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+          <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
-        <ol class="video-pasos" id="video-pasos">
-          <li><button type="button"><span class="paso-linea"><i></i></span>Press kit</button></li>
-          <li><button type="button"><span class="paso-linea"><i></i></span>Contactos</button></li>
-          <li><button type="button"><span class="paso-linea"><i></i></span>Invitar</button></li>
-          <li><button type="button"><span class="paso-linea"><i></i></span>Comisión</button></li>
-        </ol>
-      </figure>
+      </div>
 
       <div class="usos" id="usos">
-      <div class="usos-cab"><h2>Cómo la usas</h2><span class="mono" id="usos-actor">Artistas y bandas</span></div>
+      <div class="usos-cab"><h3>Cómo la usas</h3></div>
 
       <article class="actor" id="actor-artistas" role="tabpanel" aria-labelledby="tab-artistas" data-actor="artistas" data-nombre="Artistas y bandas" data-sim="fechas"
-        data-titulo="Construye comunidad sin volverte esclavo de las redes sociales."
-        data-bajada="Lleva cada lanzamiento como una campaña, con objetivos, acciones y cifras. La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.">
+        data-titulo="Cada lanzamiento, una campaña con objetivos y cifras."
+        data-bajada="Para artistas y bandas: La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.">
         <h3 class="actor-titulo">Artistas y bandas</h3>
         <ul class="usos-lista">
           <li><span class="tag tag-hoy">Hoy</span><b>Tu página y tu música en la radio</b><p>Tu música, tus videos y tus fechas en un solo lugar. Gratis.</p></li>
@@ -260,14 +226,57 @@
     </div>
   </section>
 
-  </div>
-
   <!-- 3 · QUÉ HACE: lo que La Consola ya hace y lo que viene, cada cosa con su estado.
        Aquí irán las imágenes reales del producto: cada punto tiene marcado dónde entra la suya. -->
   <section class="seccion celdas-sec" id="producto">
     <div class="marco celdas-cab">
-      <h2 class="titulo t-l">Lo que La Consola ya hace, y lo que viene.</h2>
-      <p class="bajada">Un panel para gestionar tu proyecto sin depender del algoritmo. Lo que viene está incluido en tu plan.</p>
+      <div class="celdas-texto">
+        <h2 class="titulo t-l">Lo que La Consola ya hace, y lo que viene.</h2>
+        <p class="bajada">Un panel para gestionar tu proyecto sin depender del algoritmo. Lo que viene está incluido en tu plan.</p>
+      </div>
+      <!-- Video tipográfico: cuatro escenas que avanzan solas; los pasos se pueden tocar. -->
+      <figure class="video" id="video" aria-label="Qué hace La Consola: construyes tu press kit, te comunicas con medios y creadores de contenido, los invitas a tus eventos o a difundir tu proyecto y les das comisión por las ventas que consigan">
+        <div class="video-cab mono"><span>Qué hace La Consola</span><span id="video-cuenta">1 / 4</span></div>
+        <div class="video-escenas" aria-hidden="true">
+          <div class="video-escena">
+            <p class="titulo video-frase">Construye tu press kit.</p>
+            <div class="video-apoyo">
+              <span class="v-chip se-conecta" style="--k:0">Bio</span>
+              <span class="v-chip se-conecta" style="--k:1">Fotos</span>
+              <span class="v-chip se-conecta" style="--k:2">Música</span>
+              <span class="v-chip se-conecta" style="--k:3">Comunicado</span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Comunícate con medios y creadores de contenido.</p>
+            <div class="video-apoyo">
+              <span class="v-chip" style="--k:0">Radio universitaria</span>
+              <span class="v-chip" style="--k:1">Revista digital</span>
+              <span class="v-chip" style="--k:2">Canal de reseñas</span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Invítalos a tus eventos o a difundir tu proyecto.</p>
+            <div class="video-apoyo">
+              <span class="v-chip se-conecta" style="--k:0">Concierto de lanzamiento <small class="v-cambia"><span>Invitación enviada</span><span>Confirmó</span></small></span>
+            </div>
+          </div>
+          <div class="video-escena">
+            <p class="titulo video-frase">Y dales comisión por las ventas que consigan.</p>
+            <div class="video-apoyo">
+              <span class="v-cifra" style="--k:0" data-hasta="12">12</span>
+              <span class="v-nota" style="--k:1">entradas vendidas con su enlace</span>
+              <span class="tag" style="--k:2">Próximamente</span>
+            </div>
+          </div>
+        </div>
+        <ol class="video-pasos" id="video-pasos">
+          <li><button type="button"><span class="paso-linea"><i></i></span>Press kit</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Contactos</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Invitar</button></li>
+          <li><button type="button"><span class="paso-linea"><i></i></span>Comisión</button></li>
+        </ol>
+      </figure>
     </div>
     <ul class="celdas" id="celdas">
       <li class="celda">
@@ -638,7 +647,7 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261128f" defer></script>
-<script src="/estilo/propuesta.js?v=20261128p5" defer></script>
+<script src="/estilo/reticula.js?v=20261128g" defer></script>
+<script src="/estilo/propuesta.js?v=20261128p6" defer></script>
 </body>
 </html>

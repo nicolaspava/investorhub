@@ -9,9 +9,9 @@
    Lo propio de esta página:
    · La retícula se ve: dos rieles verticales de arriba a abajo y una cruz donde cada sección
      los cruza. Las secciones se separan con una línea, no con otro fondo.
-   · La barra lleva el índice de la página. Debajo flota la cápsula de actores (vidrio, una
-     palabra por actor): acompaña la primera pantalla y «Cómo la usas», que es lo que cambia
-     con el actor, y se va con ellas.
+   · La barra lleva el índice de la página. El hero es para todos.
+   · Después del hero, la sección «Quién eres»: la cápsula de actores (vidrio, una palabra por
+     actor) y lo que cambia con ella. La cápsula flota bajo la barra mientras pasa esa sección.
    · La letra es Geist en títulos y texto, y Geist Mono en datos (decisión de Nicolás, 28 nov).
      El pie conserva Space Grotesk, como en la webapp.
    · El hero lleva el instrumento: La Curaduría al centro y los cinco actores en órbita
@@ -132,9 +132,9 @@ b, strong { font-weight: 500; }
 
 /* La cápsula de actores: flota bajo la barra, centrada. Un óvalo de vidrio con un óvalo por
    actor; el elegido es otro vidrio, más claro, que se desliza. Es lo único con relieve de
-   vidrio de la página. Se queda pegada mientras pasan el hero y «Cómo la usas» (su caja es
-   .primera) y se va con ellos: más abajo no tapa nada. */
-.actores { position: sticky; top: calc(var(--barra) + 12px); z-index: 45; display: flex; justify-content: center; padding: 14px var(--canal) 0; pointer-events: none; }
+   vidrio de la página. Vive en la sección «Quién eres»: se queda pegada mientras esa sección
+   pasa y se va con ella, así que más abajo no tapa nada. */
+.actores { position: sticky; top: calc(var(--barra) + 12px); z-index: 45; display: flex; justify-content: center; padding: 0 var(--canal); pointer-events: none; }
 .actores-lista {
   position: relative; pointer-events: auto; display: flex; gap: 2px; max-width: 100%; padding: 4px;
   border: 1px solid rgba(255, 255, 246, .2); border-radius: 999px;
@@ -185,7 +185,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 
 /* ── 1 · Hero: el texto y el instrumento ─────────────────── */
 .hero { position: relative; }
-.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(24px, 4vh, 48px) clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra) - 64px), 720px); }
+.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra)), 760px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
@@ -199,7 +199,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-botones { animation-delay: .21s; }
 @keyframes llega { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 /* Al cambiar de actor, el texto nuevo entra con un fundido corto. */
-.hero-texto.cambia > * { animation: entra-texto .45s var(--suave) both; }
+.quien-texto.cambia > * { animation: entra-texto .45s var(--suave) both; }
 @keyframes entra-texto { from { opacity: 0; transform: translateY(8px); } }
 
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja propuesta.js. */
@@ -213,16 +213,16 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 /* Sin lienzo (sin JavaScript): la esfera sola. */
 html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0, #FF6A62 7%, #C2342D 12%, transparent 12.4%), radial-gradient(circle, rgba(255, 106, 98, .2), transparent 46%); }
 
-/* ── 2 · Cómo la usas: el video y los usos del actor, en dos paneles ── */
-.seccion.dos { padding-block: 0; }
-.dos-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding-inline: 0; }
-.dos-int > * { padding: clamp(32px, 4vw, 56px) var(--canal); min-width: 0; }
-.dos-int > * + * { border-left: 1px solid var(--linea); }
+/* ── 2 · Quién eres: la cápsula y lo que cambia con el actor ── */
+.seccion.quien { padding-top: clamp(32px, 4vw, 56px); }
+.quien-pregunta { margin-bottom: 16px; text-align: center; font-size: 14px; color: var(--tinta-3); }
+.quien-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(44px, 5.5vw, 80px); }
+.quien-texto { display: grid; gap: 20px; justify-items: start; }
 
 /* Video tipográfico: cuatro escenas. Cada frase entra palabra por palabra y luego su detalle. */
-.video { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; min-height: 420px; overflow: hidden; }
+.video { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; min-height: 340px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r-panel); background: var(--panel); box-shadow: inset 0 0 0 1px var(--linea); overflow: hidden; }
 .video-cab { display: flex; justify-content: space-between; gap: 12px; }
-.video-escenas { position: relative; min-height: 220px; }
+.video-escenas { position: relative; min-height: 190px; }
 .video-escena { position: absolute; inset: 0; display: grid; align-content: center; gap: clamp(14px, 1.6vw, 22px); opacity: 0; visibility: hidden; transition: opacity .5s var(--suave), visibility .5s; }
 .video-escena.activa, html:not(.js) .video-escena:first-child { opacity: 1; visibility: visible; }
 .video-frase { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.06; letter-spacing: calc(-.04em * var(--t-k)); }
@@ -253,8 +253,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 
 /* Los usos del actor: una fila por uso, como una tabla. Estado · qué · para qué. */
 .usos { display: grid; align-content: start; }
-.usos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 20px; }
-.usos-cab h2 { font: var(--t-peso) clamp(22px, 2vw, 28px)/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); }
+.usos-cab { padding-bottom: 16px; }
+.usos-cab h3 { font: 500 14px/1.4 var(--f-texto); color: var(--tinta-3); }
 .actor-titulo { font: var(--t-peso) 22px/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); padding: 28px 0 12px; }
 .js .actor-titulo, .js .actor-botones { display: none; }
 .actor-botones { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
@@ -264,7 +264,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 
 /* ── 3 · Qué hace: seis celdas en la retícula ────────────── */
 .seccion.celdas-sec { padding-bottom: 0; }
-.celdas-cab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); align-items: end; padding-bottom: clamp(40px, 5vw, 72px); }
+.celdas-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding-bottom: clamp(40px, 5vw, 72px); }
+.celdas-texto { display: grid; gap: 20px; }
 .celdas { width: var(--ancho); margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linea); border-top: 1px solid var(--linea); }
 .celda { position: relative; display: grid; gap: 10px; align-content: start; min-height: 232px; padding: 28px clamp(24px, 3vw, 48px) 32px; background: var(--negro); overflow: hidden; }
 /* La luz sigue al cursor dentro de la celda (propuesta.js pone --mx y --my). */
@@ -472,8 +473,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .barra.abierta .barra-nav a { padding: 15px max(var(--canal), calc((100% - var(--ancho)) / 2 + var(--canal))); border-top: 1px solid var(--linea); font-size: 15px; color: var(--tinta); }
   .hero-int { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
-  .dos-int, .celdas-cab, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
-  .dos-int > * + * { border-left: 0; border-top: 1px solid var(--linea); }
+  .quien-int, .celdas-cab, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .celdas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preguntas-lado, .sim-resultado { position: static; }
   .pie { grid-template-columns: 1fr 1fr; }
@@ -498,7 +498,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .hero-titulo { font-size: clamp(36px, 9.6vw, 52px); }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
-  .video { min-height: 360px; }
+  .video { min-height: 330px; }
   .usos-lista li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; }
   .celdas { grid-template-columns: minmax(0, 1fr); }
   .celda { min-height: 0; padding: 24px 20px 28px; }
