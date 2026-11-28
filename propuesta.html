@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro">
+<html lang="es" data-tema="oscuro" data-letra="geist">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,11 +50,16 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
+    // Juego de letras en revisión: ?letra=geist | bricolage | space | antes (se recuerda en este navegador).
+    try {
+      var l = new URLSearchParams(location.search).get('letra') || localStorage.getItem('lc-letra');
+      if (/^(geist|bricolage|space|antes)$/.test(l)) d.setAttribute('data-letra', l);
+    } catch (e) {}
   })();
 </script>
-<link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p3">
+<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p4">
 <!-- Inter llega después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -585,6 +590,15 @@
   </section>
 </main>
 
+<!-- CONTROL DE REVISIÓN (se quita cuando Nicolás elija la letra): cambia el juego de letras. -->
+<div class="letras" id="letras" role="group" aria-label="Letra de la página, para comparar">
+  <span>Letra</span>
+  <button type="button" data-letra="geist">Geist</button>
+  <button type="button" data-letra="bricolage">Bricolage</button>
+  <button type="button" data-letra="space">Space 700</button>
+  <button type="button" data-letra="antes">Antes</button>
+</div>
+
 <footer class="pie" id="pie">
   <div class="pie-bloque pie-coral">
     <div class="pie-logo" role="img" aria-label="La Curaduría"></div>
@@ -632,6 +646,6 @@
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
 <script src="/estilo/reticula.js?v=20261128f" defer></script>
-<script src="/estilo/propuesta.js?v=20261128p2" defer></script>
+<script src="/estilo/propuesta.js?v=20261128p4" defer></script>
 </body>
 </html>

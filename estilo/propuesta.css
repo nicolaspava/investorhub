@@ -18,6 +18,8 @@
    Capas (z-index): 2 rieles · 50 barra. */
 
 @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/fuentes/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -36,8 +38,15 @@
   --r: 8px;
   --r-panel: 12px;
 
-  --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* La letra. Cuatro juegos para comparar (los cambia el control «Letra», abajo a la izquierda,
+     o ?letra=geist | bricolage | space | antes). Cada juego dice: familia de títulos, familia
+     de texto, peso de los títulos, cuánto se aprietan (--t-k multiplica el espaciado de cada
+     título) y cuánto crecen los titulares grandes (--t-escala). */
+  --f-titulo: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --t-peso: 600;
+  --t-k: 1;
+  --t-escala: 1.1;
   --f-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --ancho: min(1280px, 100% - 48px);   /* de riel a riel */
@@ -46,6 +55,10 @@
   --aire: clamp(80px, 9vw, 136px);
   --suave: cubic-bezier(.16, 1, .3, 1);
 }
+
+:root[data-letra="bricolage"] { --f-titulo: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: .7; --t-escala: 1.12; }
+:root[data-letra="space"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: 1.1; --t-escala: 1; }
+:root[data-letra="antes"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif; --t-peso: 500; --t-k: 1; --t-escala: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 24px); -webkit-text-size-adjust: 100%; background: var(--negro); }
@@ -61,9 +74,9 @@ b, strong { font-weight: 500; }
 ::selection { background: var(--coral); color: #1A0403; }
 
 /* ── Letra ───────────────────────────────────────────────── */
-.titulo { font-family: var(--f-titulo); font-weight: 500; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
-.t-l { font-size: clamp(34px, 4.1vw, 58px); line-height: 1.02; }
-.t-m { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.15; letter-spacing: -.03em; }
+.titulo { font-family: var(--f-titulo); font-weight: var(--t-peso); letter-spacing: calc(-.045em * var(--t-k)); font-optical-sizing: auto; line-height: 1; text-wrap: balance; }
+.t-l { font-size: clamp(32px, calc(3.5vw * var(--t-escala)), calc(48px * var(--t-escala))); line-height: 1.04; }
+.t-m { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.15; letter-spacing: calc(-.03em * var(--t-k)); }
 .t-tarjeta { font: 500 16px/1.3 var(--f-texto); letter-spacing: -.005em; }
 .bajada { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--tinta-2); max-width: 54ch; text-wrap: pretty; }
 /* Geist Mono es para datos: fechas, cupos, precios, estados. Sin mayúsculas forzadas. */
@@ -161,12 +174,12 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 
 /* ── 1 · Hero: el texto y el instrumento ─────────────────── */
 .hero { position: relative; }
-.hero-int { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra)), 780px); }
+.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra)), 780px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
 .hero-linea span { color: var(--tinta-3); font-weight: 400; }
-.hero-titulo { font-size: clamp(40px, 4.5vw, 62px); line-height: 1; letter-spacing: -.05em; }
+.hero-titulo { font-size: clamp(40px, calc(4.5vw * var(--t-escala)), calc(62px * var(--t-escala))); line-height: 1; letter-spacing: calc(-.05em * var(--t-k)); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* Una sola entrada, al cargar: el texto llega y el instrumento se dibuja. */
 .hero-linea, .hero-titulo, .hero-texto .bajada, .hero-botones { animation: llega 1s var(--suave) both; }
@@ -201,7 +214,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .video-escenas { position: relative; min-height: 220px; }
 .video-escena { position: absolute; inset: 0; display: grid; align-content: center; gap: clamp(14px, 1.6vw, 22px); opacity: 0; visibility: hidden; transition: opacity .5s var(--suave), visibility .5s; }
 .video-escena.activa, html:not(.js) .video-escena:first-child { opacity: 1; visibility: visible; }
-.video-frase { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.06; letter-spacing: -.04em; }
+.video-frase { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.06; letter-spacing: calc(-.04em * var(--t-k)); }
 .js .video-frase .pal { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .7s var(--suave), transform .7s var(--suave); }
 .js .video-escena.activa .pal { opacity: 1; transform: none; transition-delay: calc(.25s + var(--k) * .17s); }
 .video-apoyo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
@@ -230,8 +243,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 /* Los usos del actor: una fila por uso, como una tabla. Estado · qué · para qué. */
 .usos { display: grid; align-content: start; }
 .usos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 20px; }
-.usos-cab h2 { font: 500 clamp(22px, 2vw, 28px)/1.1 var(--f-titulo); letter-spacing: -.04em; }
-.actor-titulo { font: 500 22px/1.1 var(--f-titulo); letter-spacing: -.04em; padding: 28px 0 12px; }
+.usos-cab h2 { font: var(--t-peso) clamp(22px, 2vw, 28px)/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); }
+.actor-titulo { font: var(--t-peso) 22px/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); padding: 28px 0 12px; }
 .js .actor-titulo, .js .actor-botones { display: none; }
 .actor-botones { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
 .usos-lista li { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--linea); }
@@ -249,7 +262,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .celda > * { position: relative; }
 .celda-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
 .celda-cab .ic { width: 20px; height: 20px; color: var(--tinta-3); }
-.celda h3 { font: 500 clamp(20px, 1.9vw, 25px)/1.12 var(--f-titulo); letter-spacing: -.035em; }
+.celda h3 { font: var(--t-peso) clamp(20px, 1.9vw, 25px)/1.12 var(--f-titulo); letter-spacing: calc(-.035em * var(--t-k)); }
 .celda p { font-size: 15px; line-height: 1.5; color: var(--tinta-3); max-width: 36ch; }
 .celda.viene h3 { color: var(--tinta-2); }
 
@@ -280,7 +293,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .sim-campo input[type="range"]:focus-visible { outline: 2px solid var(--cian); outline-offset: 4px; }
 .tarjeta { background: var(--panel); border-radius: var(--r-panel); box-shadow: inset 0 0 0 1px var(--linea); }
 .sim-resultado { position: sticky; top: calc(var(--barra) + 32px); padding: clamp(24px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 1.8vw, 22px); justify-items: start; min-width: 0; overflow: hidden; }
-.sim-cifra { font-size: clamp(40px, 5vw, 76px); line-height: .95; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-cifra { font-size: clamp(40px, 5vw, 76px); line-height: .95; letter-spacing: calc(-.055em * var(--t-k)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sim-frase { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--tinta-2); max-width: 36ch; min-height: 2.9em; }
 .sim-barras { width: 100%; display: grid; gap: 12px; }
 .sim-barra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; font-size: 13px; color: var(--tinta-3); }
@@ -354,7 +367,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .precio-cifras { display: grid; gap: 10px; }
 .precio-antes { font-size: 14px; color: var(--tinta-3); }
 .precio-antes s { margin-left: 6px; font: 500 16px/1 var(--f-mono); letter-spacing: -.03em; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
-.precio-ahora { font-size: clamp(46px, 5.4vw, 80px); line-height: .94; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.precio-ahora { font-size: clamp(46px, 5.4vw, 80px); line-height: .94; letter-spacing: calc(-.055em * var(--t-k)); font-variant-numeric: tabular-nums; }
 .precio-ahora small { display: block; margin-top: 10px; font: 500 12.5px/1.3 var(--f-mono); letter-spacing: 0; color: var(--tinta-3); }
 .precio-ahorro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--tinta-2); }
 .oferta-lista { display: grid; gap: 11px; align-content: start; padding-top: 20px; border-top: 1px solid var(--linea); }
@@ -375,13 +388,13 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .pagos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 5vw, 64px); }
 .pago { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 1px solid var(--linea-2); }
 .pago .mono { text-transform: lowercase; }
-.pago b { font: 500 clamp(22px, 2.1vw, 28px)/1.1 var(--f-titulo); letter-spacing: -.04em; }
+.pago b { font: var(--t-peso) clamp(22px, 2.1vw, 28px)/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); }
 .pago p { font-size: 14.5px; color: var(--tinta-3); max-width: 38ch; }
 
 /* ── 8 · Lo usamos nosotros ──────────────────────────────── */
 .reconocimientos { margin-top: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--linea); }
 .reconocimientos li { display: grid; grid-template-columns: 88px minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--linea); transition: background-color .25s; }
-.reconocimientos b { font: 500 clamp(19px, 1.9vw, 25px)/1.15 var(--f-titulo); letter-spacing: -.035em; }
+.reconocimientos b { font: var(--t-peso) clamp(19px, 1.9vw, 25px)/1.15 var(--f-titulo); letter-spacing: calc(-.035em * var(--t-k)); }
 .reconocimientos p { font-size: 15px; color: var(--tinta-3); }
 
 /* ── 9 · Sostiene el medio ───────────────────────────────── */
@@ -407,7 +420,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 /* El borde de una esfera coral muy grande asoma por abajo: la misma del hero, de cerca. */
 #cierre > .cierre-luz { position: absolute; left: 50%; bottom: 0; width: 2400px; height: 2400px; margin-left: -1200px; transform: translateY(calc(100% - clamp(72px, 9vw, 132px))); border-radius: 50%; background: radial-gradient(circle at 50% 0, rgba(255, 106, 98, .34), rgba(255, 106, 98, .06) 9%, transparent 16%), #050505; box-shadow: inset 0 1px 0 rgba(255, 150, 142, .9), 0 -1px 60px rgba(255, 106, 98, .22), 0 -40px 160px rgba(255, 106, 98, .1); pointer-events: none; }
 .cierre { position: relative; display: grid; gap: clamp(28px, 4vw, 44px); justify-items: start; }
-.cierre-titulo { font-size: clamp(44px, 7.6vw, 116px); line-height: .94; letter-spacing: -.055em; max-width: 12ch; }
+.cierre-titulo { font-size: clamp(44px, 7.6vw, 116px); line-height: .94; letter-spacing: calc(-.055em * var(--t-k)); max-width: 12ch; }
 .cierre-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ── Pie Fibonacci: 13 · 8 · 5 · 3, de borde a borde ─────── */
@@ -427,6 +440,14 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .pie-logo { width: min(100%, 520px); aspect-ratio: 1795 / 244; background: #000; -webkit-mask: url('/img/logo-lc.svg') left center / contain no-repeat; mask: url('/img/logo-lc.svg') left center / contain no-repeat; }
 .pie-lema { font: 700 clamp(20px, 2vw, 26px)/1.1 var(--f-titulo); letter-spacing: -.02em; }
 .pie-coral small { font: 500 11px/1.5 var(--f-texto); display: block; margin-top: 12px; }
+
+/* ── Control de revisión: cambia el juego de letras. SOLO para comparar; se quita al decidir. ── */
+.letras { position: fixed; z-index: 60; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--linea-2); border-radius: 10px; background: rgba(10, 10, 10, .92); font: 500 12px/1 'Geist Mono', ui-monospace, monospace; color: var(--tinta-3); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+.letras > span { padding: 0 8px 0 6px; }
+.letras button { height: 28px; padding: 0 10px; border-radius: 6px; color: var(--tinta-2); transition: background-color .2s, color .2s; }
+.letras button:hover { color: var(--tinta); }
+.letras button[aria-pressed="true"] { background: var(--tinta); color: #0A0A0A; }
+@media print { .letras { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -485,4 +506,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .reconocimientos li { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; }
   .reconocimientos p { grid-column: 2; }
   .pie-bloque { padding: 20px 16px; }
+  .letras { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
+  .letras > span { display: none; }
+  .letras button { flex: 1; padding: 0 4px; text-align: center; }
 }

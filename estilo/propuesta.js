@@ -237,6 +237,28 @@
     if (document.fonts && document.fonts.load) document.fonts.load('500 12px "Geist Mono"').then(function () { if (quieto) requestAnimationFrame(dibujar); });
   }
 
+  // ── Control de revisión: el juego de letras. Se quita cuando se elija una. ─────────
+  var letras = id('letras');
+  if (letras) {
+    var raiz = document.documentElement;
+    var botonesLetra = Array.prototype.slice.call(letras.querySelectorAll('button'));
+    var marcarLetra = function () {
+      var actual = raiz.getAttribute('data-letra');
+      botonesLetra.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-letra') === actual ? 'true' : 'false'); });
+    };
+    botonesLetra.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-letra');
+        raiz.setAttribute('data-letra', l);
+        try { localStorage.setItem('lc-letra', l); } catch (e) {}
+        marcarLetra();
+        // La marca de la cápsula se mide de nuevo: el ancho de las palabras cambió.
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+    marcarLetra();
+  }
+
   // ── 2. La luz de las celdas ────────────────────────────────────────────────────────
   var celdas = id('celdas');
   if (celdas && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
