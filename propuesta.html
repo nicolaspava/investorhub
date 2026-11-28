@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-tema="oscuro" data-letra="geist">
+<html lang="es" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,30 +50,20 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
-    // Juego de letras en revisión: ?letra=geist | bricolage | space | antes (se recuerda en este navegador).
-    try {
-      var l = new URLSearchParams(location.search).get('letra') || localStorage.getItem('lc-letra');
-      if (/^(geist|bricolage|space|antes)$/.test(l)) d.setAttribute('data-letra', l);
-    } catch (e) {}
   })();
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p4">
-<!-- Inter llega después de pintar: el titular no espera a Google Fonts. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p5">
 </head>
 <body>
 
 <!-- PROPUESTA de landing para La Consola de La Curaduría (28 nov 2026).
      Mismo contenido y mismas condiciones comerciales que landing.html; cambia el lenguaje visual
      (estilo/propuesta.css) y la primera pantalla.
-     · La cápsula de actores vive en la barra, con una palabra por actor. Elegir uno cambia el
-       hero, el instrumento y «Cómo la usas». Enlaces: ?para=artistas | equipos | espacios |
-       medios | publico.
+     · La barra lleva el índice de la página. Debajo flota la cápsula de actores, con una palabra
+       por actor. Elegir uno cambia el hero, el instrumento y «Cómo la usas». Enlaces:
+       ?para=artistas | equipos | espacios | medios | publico.
      · El comportamiento es el de estilo/reticula.js (el mismo de landing.html); el instrumento
        del hero y la luz de las celdas están en estilo/propuesta.js.
      · Orden: hero · video y «Cómo la usas» · qué hace · simulador · ENLACE · crecimiento ·
@@ -83,24 +73,34 @@
 <header class="barra" id="barra">
   <div class="barra-int">
     <a class="barra-logo" href="#inicio" aria-label="La Curaduría, inicio"><img src="/img/logo-lc.svg" alt="La Curaduría" width="162" height="22"></a>
-    <!-- La cápsula de actores: una palabra por actor. -->
-    <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
-      <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Qué haces en la cultura">
-        <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artistas</button>
-        <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Managers</button>
-        <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacios</button>
-        <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medios</button>
-        <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
-      </div>
+    <nav class="barra-nav" id="barra-nav" aria-label="Secciones de la página">
+      <a href="#producto">Qué hace</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#enlace">ENLACE</a>
+      <a href="#suscripcion">Precios</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="barra-acciones">
-      <a class="barra-enlace" href="#suscripcion">Precios</a>
       <a class="boton boton-marfil" href="#suscripcion" data-evento="cta_click">Quiero ser parte</a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="barra-nav" aria-label="Abrir el índice">≡</button>
     </div>
   </div>
 </header>
 
 <main id="inicio">
+
+  <!-- La primera parte: la cápsula de actores y lo que cambia con ella (el hero y «Cómo la
+       usas»). La cápsula flota bajo la barra mientras pasa esta caja y se va con ella. -->
+  <div class="primera">
+  <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
+    <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Qué haces en la cultura">
+      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artistas</button>
+      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Managers</button>
+      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacios</button>
+      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medios</button>
+      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
+    </div>
+  </nav>
 
   <!-- 1 · HERO: cambia con el actor elegido en la cápsula. A la derecha, el instrumento:
        La Curaduría al centro y los cinco actores en órbita; el elegido pasa al frente y su
@@ -259,6 +259,8 @@
       </div>
     </div>
   </section>
+
+  </div>
 
   <!-- 3 · QUÉ HACE: lo que La Consola ya hace y lo que viene, cada cosa con su estado.
        Aquí irán las imágenes reales del producto: cada punto tiene marcado dónde entra la suya. -->
@@ -590,15 +592,6 @@
   </section>
 </main>
 
-<!-- CONTROL DE REVISIÓN (se quita cuando Nicolás elija la letra): cambia el juego de letras. -->
-<div class="letras" id="letras" role="group" aria-label="Letra de la página, para comparar">
-  <span>Letra</span>
-  <button type="button" data-letra="geist">Geist</button>
-  <button type="button" data-letra="bricolage">Bricolage</button>
-  <button type="button" data-letra="space">Space 700</button>
-  <button type="button" data-letra="antes">Antes</button>
-</div>
-
 <footer class="pie" id="pie">
   <div class="pie-bloque pie-coral">
     <div class="pie-logo" role="img" aria-label="La Curaduría"></div>
@@ -646,6 +639,6 @@
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
 <script src="/estilo/reticula.js?v=20261128f" defer></script>
-<script src="/estilo/propuesta.js?v=20261128p4" defer></script>
+<script src="/estilo/propuesta.js?v=20261128p5" defer></script>
 </body>
 </html>

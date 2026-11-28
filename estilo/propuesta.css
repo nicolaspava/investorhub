@@ -3,23 +3,25 @@
 
    El lenguaje es el que Nicolás aprobó para La Consola (docs/diseno/consola-lenguaje.md en la
    webapp): negro puro, una sola capa de panel (#0A0A0A), líneas al 8 y al 14 %, títulos en
-   Space Grotesk 500, texto en Inter, datos en Geist Mono, botones planos, estados teñidos
+   Geist, datos en Geist Mono, botones planos, estados teñidos
    con punto y etiquetas en minúscula.
 
    Lo propio de esta página:
    · La retícula se ve: dos rieles verticales de arriba a abajo y una cruz donde cada sección
      los cruza. Las secciones se separan con una línea, no con otro fondo.
-   · La cápsula de actores (vidrio, una palabra por actor) vive dentro de la barra: siempre a
-     la mano y sin tapar el contenido.
+   · La barra lleva el índice de la página. Debajo flota la cápsula de actores (vidrio, una
+     palabra por actor): acompaña la primera pantalla y «Cómo la usas», que es lo que cambia
+     con el actor, y se va con ellas.
+   · La letra es Geist en títulos y texto, y Geist Mono en datos (decisión de Nicolás, 28 nov).
+     El pie conserva Space Grotesk, como en la webapp.
    · El hero lleva el instrumento: La Curaduría al centro y los cinco actores en órbita
      (estilo/propuesta.js). Es la única pieza con volumen y con luz coral.
    · Un coral por pantalla: la compra. El botón de la barra va en marfil.
 
-   Capas (z-index): 2 rieles · 50 barra. */
+   Capas (z-index): 2 rieles · 45 cápsula de actores · 50 barra. */
 
 @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Bricolage Grotesque'; src: url('/fuentes/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -38,10 +40,8 @@
   --r: 8px;
   --r-panel: 12px;
 
-  /* La letra. Cuatro juegos para comparar (los cambia el control «Letra», abajo a la izquierda,
-     o ?letra=geist | bricolage | space | antes). Cada juego dice: familia de títulos, familia
-     de texto, peso de los títulos, cuánto se aprietan (--t-k multiplica el espaciado de cada
-     título) y cuánto crecen los titulares grandes (--t-escala). */
+  /* La letra: Geist. --t-peso es el peso de los títulos, --t-k multiplica el espaciado de
+     cada título y --t-escala agranda los titulares grandes. */
   --f-titulo: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --t-peso: 600;
@@ -56,9 +56,6 @@
   --suave: cubic-bezier(.16, 1, .3, 1);
 }
 
-:root[data-letra="bricolage"] { --f-titulo: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: .7; --t-escala: 1.12; }
-:root[data-letra="space"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: 1.1; --t-escala: 1; }
-:root[data-letra="antes"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif; --t-peso: 500; --t-k: 1; --t-escala: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 24px); -webkit-text-size-adjust: 100%; background: var(--negro); }
@@ -119,7 +116,7 @@ b, strong { font-weight: 500; }
 .descuento { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--tinta); color: #0A0A0A; font: 500 12px/1 var(--f-mono); white-space: nowrap; }
 .por-definir { font: 500 11.5px/1.4 var(--f-mono); color: var(--tinta-3); padding: 2px 6px; border: 1px dashed var(--linea-2); border-radius: 6px; white-space: nowrap; }
 
-/* ── Barra: logo · cápsula de actores · compra ───────────── */
+/* ── Barra: logo · índice de la página · compra ──────────── */
 .barra { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--linea); background: rgba(0, 0, 0, .9); }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .barra { background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
@@ -127,36 +124,50 @@ b, strong { font-weight: 500; }
 .barra-int { width: var(--ancho); margin-inline: auto; min-height: var(--barra); padding-inline: var(--canal); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
 .barra-logo { justify-self: start; display: block; }
 .barra-logo img { height: 20px; width: auto; }
-.barra-acciones { justify-self: end; display: flex; align-items: center; gap: 20px; }
-.barra-enlace { font-size: 14px; font-weight: 500; color: var(--tinta-3); text-decoration: none; transition: color .2s; }
-.barra-enlace:hover { color: var(--tinta); }
+.barra-nav { display: flex; gap: clamp(18px, 2.2vw, 32px); }
+.barra-nav a { padding: 8px 0; font-size: 14px; font-weight: 500; color: var(--tinta-3); text-decoration: none; white-space: nowrap; transition: color .2s; }
+.barra-nav a:hover { color: var(--tinta); }
+.barra-acciones { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.menu-boton { display: none; }
 
-/* La cápsula: un óvalo de vidrio con un óvalo por actor. El elegido es otro vidrio, más
-   claro, que se desliza. Es lo único con relieve de vidrio de la página. */
+/* La cápsula de actores: flota bajo la barra, centrada. Un óvalo de vidrio con un óvalo por
+   actor; el elegido es otro vidrio, más claro, que se desliza. Es lo único con relieve de
+   vidrio de la página. Se queda pegada mientras pasan el hero y «Cómo la usas» (su caja es
+   .primera) y se va con ellos: más abajo no tapa nada. */
+.actores { position: sticky; top: calc(var(--barra) + 12px); z-index: 45; display: flex; justify-content: center; padding: 14px var(--canal) 0; pointer-events: none; }
 .actores-lista {
-  position: relative; display: flex; gap: 2px; padding: 4px;
-  border: 1px solid rgba(255, 255, 246, .18); border-radius: 999px;
+  position: relative; pointer-events: auto; display: flex; gap: 2px; max-width: 100%; padding: 4px;
+  border: 1px solid rgba(255, 255, 246, .2); border-radius: 999px;
+  /* Sin desenfoque disponible: un gris firme con el mismo reflejo. */
   background:
-    linear-gradient(115deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .06) 100%),
-    linear-gradient(180deg, rgba(255, 255, 246, .14), rgba(255, 255, 246, .04)),
-    rgba(18, 18, 19, .6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .5);
+    linear-gradient(115deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .06) 100%),
+    linear-gradient(180deg, #2E2E31, #1C1C1E);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(255, 255, 255, .07), inset 0 0 18px rgba(255, 255, 246, .06), 0 18px 44px rgba(0, 0, 0, .55);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .actores-lista {
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .07) 100%),
+      linear-gradient(180deg, rgba(255, 255, 246, .16), rgba(255, 255, 246, .05)),
+      rgba(12, 12, 13, .38);
+    -webkit-backdrop-filter: blur(28px) saturate(190%); backdrop-filter: blur(28px) saturate(190%);
+  }
 }
 .pastilla {
   position: relative; z-index: 1; flex: none;
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  height: 34px; padding: 0 14px; border-radius: 999px;
-  font: 500 13.5px/1 var(--f-texto); color: rgba(237, 237, 230, .7); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  font: 500 14px/1 var(--f-texto); color: rgba(237, 237, 230, .74); white-space: nowrap;
   transition: color .25s;
 }
-.pastilla .ic { width: 14px; height: 14px; }
+.pastilla .ic { width: 15px; height: 15px; }
 .pastilla:hover { color: var(--tinta); }
 .pastilla[aria-selected="true"] { color: #FFFFF6; }
 .actores-marca, .actores-lista:not(.con-marca) .pastilla[aria-selected="true"] {
-  background: linear-gradient(180deg, rgba(255, 255, 246, .32), rgba(255, 255, 246, .13));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 246, .24), inset 0 1px 0 rgba(255, 255, 255, .55), 0 4px 14px rgba(0, 0, 0, .38);
+  background: linear-gradient(180deg, rgba(255, 255, 246, .34), rgba(255, 255, 246, .14));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 246, .26), inset 0 1px 0 rgba(255, 255, 255, .6), 0 4px 14px rgba(0, 0, 0, .38);
 }
-.actores-marca { position: absolute; z-index: 0; top: 4px; left: 0; height: 34px; border-radius: 999px; transition: transform .5s var(--suave), width .5s var(--suave); }
+.actores-marca { position: absolute; z-index: 0; top: 4px; left: 0; height: 36px; border-radius: 999px; transition: transform .5s var(--suave), width .5s var(--suave); }
 
 /* ── La retícula: rieles y cruces ────────────────────────── */
 main { position: relative; }
@@ -174,7 +185,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 
 /* ── 1 · Hero: el texto y el instrumento ─────────────────── */
 .hero { position: relative; }
-.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra)), 780px); }
+.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(24px, 4vh, 48px) clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra) - 64px), 720px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
@@ -438,16 +449,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .pie-amarillo { background: var(--p-yellow); }
 .pie-rosado { background: var(--p-pink); }
 .pie-logo { width: min(100%, 520px); aspect-ratio: 1795 / 244; background: #000; -webkit-mask: url('/img/logo-lc.svg') left center / contain no-repeat; mask: url('/img/logo-lc.svg') left center / contain no-repeat; }
-.pie-lema { font: 700 clamp(20px, 2vw, 26px)/1.1 var(--f-titulo); letter-spacing: -.02em; }
+.pie-lema { font: 700 clamp(20px, 2vw, 26px)/1.1 'Space Grotesk', var(--f-titulo); letter-spacing: -.02em; }
 .pie-coral small { font: 500 11px/1.5 var(--f-texto); display: block; margin-top: 12px; }
-
-/* ── Control de revisión: cambia el juego de letras. SOLO para comparar; se quita al decidir. ── */
-.letras { position: fixed; z-index: 60; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--linea-2); border-radius: 10px; background: rgba(10, 10, 10, .92); font: 500 12px/1 'Geist Mono', ui-monospace, monospace; color: var(--tinta-3); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
-.letras > span { padding: 0 8px 0 6px; }
-.letras button { height: 28px; padding: 0 10px; border-radius: 6px; color: var(--tinta-2); transition: background-color .2s, color .2s; }
-.letras button:hover { color: var(--tinta); }
-.letras button[aria-pressed="true"] { background: var(--tinta); color: #0A0A0A; }
-@media print { .letras { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -456,15 +459,17 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 }
 @media (prefers-reduced-transparency: reduce) {
   .barra { background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .actores-lista { background: linear-gradient(180deg, #2E2E31, #1C1C1E); }
+  .actores-lista { background: linear-gradient(180deg, #2E2E31, #1C1C1E); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* ── Tableta ─────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   :root { --canal: 32px; }
-  .barra-enlace { display: none; }
-  .pastilla { padding: 0 11px; }
-  .pastilla .ic { display: none; }
+  .barra-int { grid-template-columns: minmax(0, 1fr) auto; }
+  .barra-nav { display: none; }
+  .menu-boton { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--linea-2); border-radius: var(--r); font-size: 16px; line-height: 1; }
+  .barra.abierta .barra-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: #000; border-bottom: 1px solid var(--linea); }
+  .barra.abierta .barra-nav a { padding: 15px max(var(--canal), calc((100% - var(--ancho)) / 2 + var(--canal))); border-top: 1px solid var(--linea); font-size: 15px; color: var(--tinta); }
   .hero-int { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
   .dos-int, .celdas-cab, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
@@ -481,16 +486,15 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 @media (max-width: 760px) {
   :root { --ancho: 100%; --canal: 20px; --barra: 56px; }
   main::before, .seccion::before, .seccion::after { display: none; }
-  /* La barra pasa a dos filas: logo y compra arriba, la cápsula debajo a todo el ancho. */
-  .barra-int { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-block: 0 10px; }
-  .barra-logo, .barra-acciones { height: var(--barra); display: flex; align-items: center; }
+  .barra-int { gap: 12px; }
   .barra-logo img { height: 17px; }
-  .barra .actores { grid-column: 1 / -1; grid-row: 2; }
+  /* En el teléfono la cápsula no se queda pegada: con la barra arriba, taparía demasiado. */
+  .actores { position: static; padding: 12px var(--canal) 0; }
   .actores-lista { width: 100%; }
-  .pastilla { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 12.5px; height: 32px; }
-  .actores-marca { height: 32px; }
-  html { scroll-padding-top: 128px; }
-  .hero-int { padding-block: 32px 40px; gap: 40px; }
+  .pastilla { flex: 1 1 0; min-width: 0; gap: 0; padding: 0 4px; font-size: 12.5px; height: 34px; }
+  .pastilla .ic { display: none; }
+  .actores-marca { height: 34px; }
+  .hero-int { padding-block: 28px 40px; gap: 40px; }
   .hero-titulo { font-size: clamp(36px, 9.6vw, 52px); }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
@@ -506,7 +510,4 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .reconocimientos li { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; }
   .reconocimientos p { grid-column: 2; }
   .pie-bloque { padding: 20px 16px; }
-  .letras { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
-  .letras > span { display: none; }
-  .letras button { flex: 1; padding: 0 4px; text-align: center; }
 }
