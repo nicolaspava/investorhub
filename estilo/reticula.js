@@ -1,5 +1,5 @@
 /* La Curaduría · landing de La Consola: tema, menú, variables comerciales, video del hero,
-   simulador de retorno, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
+   tira de actores, simulador de retorno, cinta del catálogo, carrusel de ENLACE, aparición al bajar y
    barra de la acción principal.
    Sin dependencias y sin escuchar el scroll: todo lo que depende de la posición usa
    IntersectionObserver. Si este archivo no carga, la página se lee completa igual. */
@@ -231,67 +231,77 @@
     calcular();
   }
 
-  // 5. Para quién: el selector de oficios. Elegir un oficio muestra su panel, cambia la frase del
-  //    hero y pone el simulador en el modo que le corresponde. Cada oficio tiene su dirección
-  //    (?para=artistas, equipos, espacios, medios o publico), para llevar a cada público directo
-  //    a lo suyo desde un correo o un anuncio.
-  var listaOficios = id('oficios-lista');
-  if (listaOficios) {
-    var botonesO = Array.prototype.slice.call(listaOficios.querySelectorAll('.oficio-boton'));
-    var panelesO = Array.prototype.slice.call(document.querySelectorAll('.oficio'));
-    var claves = botonesO.map(function (b) { return b.getAttribute('data-oficio'); });
-    var heroBajada = id('hero-bajada');
+  // 5. La tira de actores (bajo la barra). Elegir un actor cambia la primera pantalla: el titular,
+  //    la frase y los botones del hero, y el bloque «Cómo la usas». También pone el simulador en
+  //    el modo de ese actor. Cada actor tiene su dirección (?para=artistas, equipos, espacios,
+  //    medios o publico) para llevar a cada público directo a lo suyo desde un correo o un anuncio.
+  //    Todo sale del artículo de cada actor en el HTML: aquí no hay textos.
+  var tira = id('actores-lista');
+  if (tira) {
+    var pastillas = Array.prototype.slice.call(tira.querySelectorAll('.pastilla'));
+    var actores = Array.prototype.slice.call(document.querySelectorAll('.actor'));
+    var claves = pastillas.map(function (b) { return b.getAttribute('data-actor'); });
+    var heroTexto = id('hero-texto'), heroTitulo = id('hero-titulo'), heroBajada = id('hero-bajada');
+    var heroBotones = id('hero-botones'), usosActor = id('usos-actor');
 
     var elegir = function (clave, deLaPersona) {
-      var panel = null;
-      panelesO.forEach(function (p) {
-        var es = p.getAttribute('data-oficio') === clave;
-        p.hidden = !es;
-        if (es) panel = p;
+      var actor = null;
+      actores.forEach(function (a) {
+        var es = a.getAttribute('data-actor') === clave;
+        a.hidden = !es;
+        if (es) actor = a;
       });
-      botonesO.forEach(function (b) {
-        var es = b.getAttribute('data-oficio') === clave;
+      if (!actor) return;
+      pastillas.forEach(function (b) {
+        var es = b.getAttribute('data-actor') === clave;
         b.setAttribute('aria-selected', es ? 'true' : 'false');
         b.tabIndex = es ? 0 : -1;
+        // En pantallas angostas la tira se desliza: la pastilla elegida queda a la vista.
+        if (es && tira.scrollWidth > tira.clientWidth + 4) {
+          var izquierda = b.getBoundingClientRect().left - tira.getBoundingClientRect().left + tira.scrollLeft;
+          tira.scrollTo({ left: Math.max(izquierda - 16, 0), behavior: quieto ? 'auto' : 'smooth' });
+        }
       });
-      if (!panel) return;
-      if (heroBajada && panel.getAttribute('data-hero')) heroBajada.textContent = panel.getAttribute('data-hero');
-      if (panel.getAttribute('data-sim')) {
-        document.dispatchEvent(new CustomEvent('lc:oficio', { detail: { sim: panel.getAttribute('data-sim') } }));
+      heroTitulo.textContent = actor.getAttribute('data-titulo');
+      heroBajada.textContent = actor.getAttribute('data-bajada');
+      // Los botones del actor ya están escritos en su artículo: se copian al hero.
+      var botonesActor = actor.querySelector('.actor-botones');
+      if (botonesActor) heroBotones.innerHTML = botonesActor.innerHTML;
+      if (usosActor) usosActor.textContent = actor.getAttribute('data-nombre');
+      if (actor.getAttribute('data-sim')) {
+        document.dispatchEvent(new CustomEvent('lc:oficio', { detail: { sim: actor.getAttribute('data-sim') } }));
       }
       if (deLaPersona) {
+        // El texto nuevo entra con un fundido corto, y si la persona estaba más abajo, sube al hero.
+        heroTexto.classList.remove('cambia');
+        void heroTexto.offsetWidth;
+        heroTexto.classList.add('cambia');
+        if (window.scrollY > 240) window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
         try {
           var u = new URL(location.href);
           u.searchParams.set('para', clave);
           history.replaceState(null, '', u.pathname + u.search + u.hash);
         } catch (e) {}
-        if (window.lcEvento) window.lcEvento('oficio_elegido', { oficio: clave });
+        if (window.lcEvento) window.lcEvento('actor_elegido', { actor: clave });
       }
     };
 
-    botonesO.forEach(function (b, k) {
+    pastillas.forEach(function (b, k) {
       b.addEventListener('click', function () { elegir(claves[k], true); });
-      // Con el teclado, las flechas pasan de un oficio al siguiente.
+      // Con el teclado, las flechas pasan de un actor al siguiente.
       b.addEventListener('keydown', function (ev) {
-        var paso = (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ? 1 : (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') ? -1 : 0;
+        var paso = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
         if (!paso) return;
         ev.preventDefault();
         var n = (k + paso + claves.length) % claves.length;
         elegir(claves[n], true);
-        botonesO[n].focus();
+        pastillas[n].focus();
       });
     });
 
     var pedido = null;
     try { pedido = new URLSearchParams(location.search).get('para'); } catch (e) {}
-    if (claves.indexOf(pedido) > -1) {
-      elegir(pedido, false);
-    } else {
-      // Sin oficio en la dirección: se abre el primero y el hero conserva su frase general.
-      var general = heroBajada ? heroBajada.textContent : '';
-      elegir(claves[0], false);
-      if (heroBajada) heroBajada.textContent = general;
-    }
+    elegir(claves.indexOf(pedido) > -1 ? pedido : claves[0], false);
   }
 
   // 6. El párrafo grande: cada palabra va en su propia etiqueta para que el CSS la entinte

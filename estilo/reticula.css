@@ -1,18 +1,20 @@
 /* La Curaduría · landing de La Consola (y base de estilos de /estudio)
-   Sigue «El acabado 2026» de la webapp (docs/diseno/sistema-acabado.md, 26–27 nov 2026).
-   Esta hoja es una copia de esas reglas, no la fuente.
+   Sigue «El acabado 2026» de la webapp (docs/diseno/sistema-acabado.md y design/tokens.css
+   §ACABADO, 26–27 nov 2026). Esta hoja es una copia de esas reglas, no la fuente.
 
-   · La página es negra. Las secciones alternan negro, papel crema y papel gris.
-   · Coral = la acción principal y la viñeta. Cian = enlaces y etiquetas. Marfil = lo elegido.
+   · Toda la página es negra. La profundidad la dan tres capas (página #000, panel #0A0A0A,
+     tarjeta #0E0E0F) y dos líneas casi invisibles (marfil al 8 % para separar, al 14 % para
+     lo que se toca). No hay secciones de otro color.
+   · Coral = la acción principal de la pantalla, la viñeta y lo elegido en una tira de pastillas.
+     Cian = enlaces y etiquetas. Marfil = lo elegido en un control.
    · Botones planos: borde y curva de 12 px, sin degradado, sin filo de luz y sin sombra.
-   · Tarjetas con esquina de 16 px y línea suave. Etiquetas en píldora.
-   · Títulos en Space Grotesk 700, apretada. Todo lo demás en Inter 400 o 500, con números
-     tabulares; solo el botón principal sube a 600. No hay letra monoespaciada.
+   · Tarjetas de 16 px con línea suave. Pastillas y etiquetas en píldora.
+   · Títulos en Space Grotesk 700, apretada (−0.05em). Todo lo demás en Inter 400 o 500, con
+     números tabulares; solo el botón principal sube a 600. Rótulos pequeños en mayúsculas.
    · La jerarquía la dan el tamaño y el gris, no la negrita.
-   · Vidrio: solo en lo que flota sobre la página. Como esta página tiene secciones de papel,
-     la barra va firme (el vidrio oscuro sobre papel claro se ve gris y manchado).
+   · Vidrio solo en lo que flota: la barra y la tira de actores.
 
-   Capas (z-index): 40 barra de compra · 50 barra de navegación. */
+   Capas (z-index): 40 barra de compra · 45 tira de actores · 50 barra de navegación. */
 
 @font-face {
   font-family: 'Space Grotesk';
@@ -21,8 +23,8 @@
   font-display: swap;
 }
 
-/* Sobre papel: el tema claro de /estudio y las secciones de papel de la landing. */
-:root, .s-papel, .banda {
+/* Sobre papel: solo el tema claro de /estudio. */
+:root {
   --coral: #FF6A62;          /* el botón principal */
   --coral-marca: #FF736C;    /* la viñeta y la raya de lo elegido */
   --cian: #75E6F9;
@@ -55,10 +57,9 @@
   --aire: clamp(88px, 11vw, 168px);          /* entre secciones */
   --suave: cubic-bezier(.16, 1, .3, 1);       /* la curva de todo lo que entra */
 }
-.banda { --bg: #F3F1E8; --surface: #FFFFF6; --surface-2: #E8E6DD; }
 
-/* Sobre negro: la página de la landing, las secciones negras, las tarjetas y las barras. */
-:root[data-tema="oscuro"], .s-negra, .tarjeta, .barra, .preventa-fija {
+/* Sobre negro: la landing entera, las tarjetas y las barras. */
+:root[data-tema="oscuro"], .s-negra, .s-papel, .banda, .tarjeta, .barra, .actores, .preventa-fija {
   --bg: #000000; --surface: #0E0E0F; --surface-2: #1A1A1C;
   --line: rgba(237, 237, 230, .08); --line-2: rgba(237, 237, 230, .14);
   --relleno: rgba(237, 237, 230, .04);
@@ -68,7 +69,8 @@
   --elegido: #EDEDE6; --sobre-elegido: #0A0A0A;
 }
 .s-papel, .banda, .s-negra, .tarjeta, .barra, .preventa-fija { color: var(--ink); }
-.s-papel, .banda { background: var(--bg); }
+/* Una banda es la capa «panel»: un negro apenas más claro, para dar ritmo sin cambiar de color. */
+.banda { background: #0A0A0A; }
 .tarjeta { background: var(--tarjeta); border-radius: var(--r-tarjeta); box-shadow: inset 0 0 0 1px rgba(237, 237, 230, .08); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,15 +97,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .titulo {
   font-family: var(--f-titulo);
   font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1.02;
+  letter-spacing: -.05em;
+  line-height: 1;
   text-wrap: balance;
 }
 .t-l { font-size: clamp(34px, 4.6vw, 68px); }
 .t-m { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.12; letter-spacing: -.025em; }
 .t-tarjeta { font-family: var(--f-texto); font-weight: 500; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
 .bajada { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; color: var(--ink-dim); max-width: 52ch; text-wrap: pretty; }
-.mono { font-family: var(--f-texto); font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--f-texto); font-weight: 500; font-size: 11px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
 /* Línea de contexto: la que ubica. Lleva la viñeta coral de 8 px. */
 .contexto { display: flex; align-items: center; gap: 8px; }
 .contexto::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--coral-marca); flex: none; }
@@ -165,7 +167,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ── Barra: siempre negra, en los dos temas ──────────────── */
-.barra { position: sticky; top: 0; z-index: 50; background: #000; border-bottom: 1px solid var(--line); }
+.barra { position: sticky; top: 0; z-index: 50; isolation: isolate; border-bottom: 1px solid var(--line); }
+.barra::before, .actores::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(8, 8, 9, .86); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .barra::before, .actores::before { background: rgba(8, 8, 9, .6); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .barra::before, .actores::before { background: rgba(8, 8, 9, .92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .barra-int {
   max-width: var(--pagina);
   margin: 0 auto;
@@ -197,16 +206,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .intro { display: grid; gap: 24px; max-width: 980px; }
 /* Tres fondos que se alternan de sección en sección: negro (el de la página), papel crema
    (.s-papel) y papel gris (.banda). Sus colores están arriba, con los tokens. */
-.s-negra { position: relative; overflow: clip; background: #000; }
+.s-negra { position: relative; }
 .s-negra > .marco { position: relative; }
-
-/* Diagrama orbital: el gráfico técnico de la marca, grande y al fondo de las secciones negras. */
-.orbita { position: absolute; width: min(760px, 90vw); left: -260px; bottom: -300px; pointer-events: none; animation: gira 160s linear infinite; }
-.orbita circle, .orbita path { fill: none; stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.orbita .a { fill: var(--coral); stroke: none; }
-.orbita .b { fill: var(--cian); stroke: none; }
-.orbita-cierre { left: auto; right: -220px; bottom: auto; top: -260px; }
-@keyframes gira { to { transform: rotate(360deg); } }
 
 /* ── Qué puedes hacer: lista grande sobre negro ──────────── */
 .capacidades { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -692,7 +693,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .recorrido li { flex: none; width: min(280px, 70vw); scroll-snap-align: start; }
   .oferta, .planes, .planes .oferta, .preguntas, .crear-seccion, .enlace-pie, .medio-texto, .capacidades, .simulador, .precios, .precio-membresia { grid-template-columns: minmax(0, 1fr); }
   .preguntas-lado, .crear-lado, .capacidades-lado, .sim-resultado { position: static; }
-  .orbita, .orbita-cierre { width: 420px; left: auto; right: -230px; bottom: auto; top: -270px; }
   /* En una sola columna, la suscripción va antes que el demo. */
   .planes .oferta { order: -1; }
   .pie { grid-template-columns: 1fr 1fr; }
@@ -734,51 +734,6 @@ b, strong { font-weight: 500; }
 .pago b, .reconocimientos b, .preventa-fija b { font-weight: 700; }
 .precio-membresia { border-radius: var(--r-tarjeta); }
 
-/* ── Para quién: el selector de oficios ──────────────────── */
-/* Es la pieza protagonista de la página. A la izquierda, cinco oficios escritos en grande: se
-   elige uno. A la derecha, lo que La Consola le sirve a ese oficio: qué hace hoy, qué viene
-   y con qué plan empieza. Sin JavaScript se ven los cinco paneles, uno debajo del otro. */
-.oficios { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 5vw, 72px); }
-.oficios-lista { display: grid; gap: 0; position: sticky; top: calc(var(--barra) + 32px); }
-.oficio-boton {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 14px 0;
-  font-family: var(--f-titulo);
-  font-weight: 700;
-  font-size: clamp(24px, 2.9vw, 40px);
-  line-height: 1.05;
-  letter-spacing: -.04em;
-  color: var(--ink-mute);
-  transition: color .25s;
-}
-.oficio-boton::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: transparent; transform: translateY(-.12em); transition: background-color .25s; }
-.oficio-boton:hover { color: var(--ink-dim); }
-.oficio-boton[aria-selected="true"] { color: var(--ink); }
-.oficio-boton[aria-selected="true"]::before { background: var(--coral-marca); }
-.oficios-lista li + li { border-top: 1px solid var(--line); }
-
-.oficio { display: grid; gap: clamp(24px, 3vw, 36px); align-content: start; }
-.js .oficio[hidden] { display: none; }
-.oficio + .oficio { margin-top: clamp(40px, 5vw, 72px); padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line-2); }
-.js .oficio + .oficio { margin-top: 0; padding-top: 0; border-top: 0; }
-.oficio-titulo { font-size: clamp(30px, 3.6vw, 52px); }
-.oficio-para { font-size: 13px; font-weight: 500; color: var(--ink-mute); }
-.oficio-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.oficio-col { display: grid; gap: 14px; align-content: start; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-tarjeta); background: var(--surface); }
-.oficio-col .tag { justify-self: start; }
-.oficio-col ul { display: grid; gap: 12px; }
-.oficio-col li { font-size: 16px; line-height: 1.45; color: var(--ink-dim); padding-left: 18px; position: relative; }
-.oficio-col li::before { content: ''; position: absolute; left: 0; top: .62em; width: 8px; height: 1.5px; background: var(--ink-mute); }
-.oficio-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.oficio-pie p { color: var(--ink-dim); max-width: 44ch; }
-.oficio-pie p b { color: var(--ink); }
-.oficio-botones { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag-hoy { border-color: transparent; background: var(--elegido); color: var(--sobre-elegido); }
-
 /* ── Qué hace hoy y qué viene ────────────────────────────── */
 .capacidades-lista .tag { justify-self: start; }
 .capacidades-lista li.viene h3 { color: var(--ink-dim); }
@@ -788,19 +743,85 @@ b, strong { font-weight: 500; }
 .gratis-linea p { color: var(--ink-dim); max-width: 70ch; }
 .gratis-linea b { color: var(--ink); }
 
+.tag-gris { border-color: var(--line-2); background: transparent; color: var(--ink-mute); }
+
+/* ══ Rediseño en negro (28 nov 2026) ═════════════════════════ */
+
+/* ── La tira de actores: bajo la barra, pegada al bajar ──── */
+/* Las mismas pastillas de la webapp: 32 px, borde fino y texto gris; la elegida, en coral. */
+.actores { position: sticky; top: var(--barra); z-index: 45; isolation: isolate; border-bottom: 1px solid var(--line); }
+.actores-int { max-width: var(--pagina); margin: 0 auto; padding: 10px var(--canal); display: flex; align-items: center; gap: 16px; }
+.actores-rotulo { flex: none; }
+.actores-lista { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--canal) * -1); padding-right: var(--canal); }
+.actores-lista::-webkit-scrollbar { display: none; }
+.pastilla {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 14px/1 var(--f-texto);
+  color: var(--ink-dim);
+  white-space: nowrap;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.pastilla .ic { width: 15px; height: 15px; }
+.pastilla:hover { color: var(--ink); border-color: var(--line-2); }
+.pastilla[aria-selected="true"] { color: var(--coral-marca); border-color: var(--coral-marca); background: color-mix(in srgb, var(--coral-marca) 14%, transparent); font-weight: 600; }
+
+/* ── Hero: cambia con el actor ───────────────────────────── */
+.hero { min-height: 0; display: block; }
+.hero-int { padding-block: clamp(40px, 7vh, 88px) clamp(40px, 6vh, 72px); }
+@media (min-width: 1101px) { .hero-int { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.hero-titulo { font-size: clamp(40px, 4.4vw, 64px); line-height: .98; text-wrap: balance; }
+.hero-texto .bajada { color: var(--ink-dim); }
+/* Al cambiar de actor, el texto nuevo entra con un fundido corto: muestra que algo cambió. */
+.hero-texto.cambia > * { animation: entra-texto .45s var(--suave) both; }
+@keyframes entra-texto { from { opacity: 0; transform: translateY(8px); } }
+.video { animation: none; }
+
+/* ── Cómo la usas: cuatro usos por actor, sin cajas ──────── */
+/* Sin relleno abajo: el aire lo pone la sección que sigue. */
+.usos { padding-bottom: 0; }
+.usos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line-2); }
+.usos-cab h2 { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.04em; line-height: 1.1; }
+.actor-titulo { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.04em; line-height: 1.1; padding: 32px 0 0; }
+.js .actor-titulo, .js .actor-botones { display: none; }
+.usos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.usos-lista li { display: grid; gap: 10px; align-content: start; padding: 28px 28px 0 0; }
+.usos-lista li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.usos-lista .tag { justify-self: start; }
+.usos-lista b { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -.035em; line-height: 1.15; color: var(--ink); }
+.usos-lista p { font-size: 15px; line-height: 1.5; color: var(--ink-dim); }
+.actor-botones { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
+.tag-hoy { border-color: transparent; background: var(--elegido); color: var(--sobre-elegido); }
+
+/* ── Piezas sobre negro ──────────────────────────────────── */
+.seccion + .seccion:not(.banda), .usos + .seccion { border-top: 1px solid var(--line); }
+.banda + .seccion { border-top: 0; }
+.bajada { color: var(--ink-dim); }
+/* El plan principal lleva el borde coral, como en /pricing de la webapp. */
+.precio[data-plan="consola"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--coral-marca) 55%, transparent); }
+.precio-membresia, .gratis-linea { box-shadow: inset 0 0 0 1px var(--line); }
+.sim-campo input[type="range"]::-webkit-slider-thumb { border-radius: 50%; }
+.sim-campo input[type="range"]::-moz-range-thumb { border-radius: 50%; }
+#cierre { border-top: 1px solid var(--line); }
+
 @media (max-width: 1100px) {
-  .oficios { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  /* Los oficios pasan a una fila de píldoras que se desliza. */
-  .oficios-lista { position: static; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--canal) * -1); padding-inline: var(--canal); }
-  .oficios-lista::-webkit-scrollbar { display: none; }
-  .oficios-lista li { flex: none; }
-  .oficios-lista li + li { border-top: 0; }
-  .oficio-boton { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--relleno); font-family: var(--f-texto); font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink-dim); white-space: nowrap; }
-  .oficio-boton::before { display: none; }
-  .oficio-boton[aria-selected="true"] { border-color: var(--elegido); background: var(--elegido); color: var(--sobre-elegido); }
+  .usos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .usos-lista li { padding: 24px 24px 0 0; }
+  .usos-lista li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .usos-lista li:nth-child(even) { padding-left: 24px; }
 }
 @media (max-width: 700px) {
-  .oficio-cols { grid-template-columns: minmax(0, 1fr); }
-  .oficio-botones .boton { flex: 1 1 100%; }
+  /* En el teléfono la tira no se queda pegada: con la barra de arriba y la de compra abajo, taparía demasiado. */
+  .actores { position: relative; top: auto; }
+  .actores-int { padding-block: 8px; gap: 12px; }
+  .usos-lista { grid-template-columns: minmax(0, 1fr); }
+  .usos-lista li, .usos-lista li:nth-child(even) { padding: 20px 0; border-left: 0; }
+  .usos-lista li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .usos-lista li:last-child { padding-bottom: 0; }
 }
-.tag-gris { border-color: var(--line-2); background: transparent; color: var(--ink-mute); }

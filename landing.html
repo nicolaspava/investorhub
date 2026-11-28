@@ -53,7 +53,7 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261128b">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261128d">
 <!-- Inter llega después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,10 +65,12 @@
 <!-- Landing de ventas de La Consola de La Curaduría.
      Acción principal en toda la página: «Quiero ser parte de La Consola» (la suscripción).
      Acción secundaria: «Calcular mi retorno» (el simulador).
-     Orden y fondos: hero (negro) · para quién (papel) · qué hace (negro) · simulador (papel) ·
-     ENLACE (papel gris) · crecimiento (negro) · precios (papel) · lo usamos nosotros (papel gris) ·
-     sostiene el medio (negro) · preguntas (papel) · cierre (negro).
-     Cada oficio tiene su enlace: ?para=artistas | equipos | espacios | medios | publico.
+     Arriba, bajo la barra, la tira de actores: elegir uno cambia el hero (titular, frase, botones)
+     y el bloque «Cómo la usas». Cada actor tiene su enlace: ?para=artistas | equipos | espacios |
+     medios | publico.
+     Orden: hero y «Cómo la usas» · qué hace · simulador · ENLACE · crecimiento · precios ·
+     lo usamos nosotros · sostiene el medio · preguntas · cierre. Todo en negro; las secciones
+     con la clase «banda» van en la capa panel, un negro apenas más claro.
      La compra de La Consola se hace en lacuraduria.net/pricing.
      Lo comercial (precio, límites, fechas) sale de estilo/estudio-config.js: los elementos
      con data-var se llenan desde ahí y dicen «Por definir» cuando falta el dato.
@@ -78,7 +80,6 @@
   <div class="barra-int">
     <a class="barra-logo" href="#inicio" aria-label="La Curaduría, inicio"><img src="/img/logo-lc.svg" alt="La Curaduría" width="162" height="22"></a>
     <nav class="barra-nav" id="barra-nav" aria-label="Secciones">
-      <a href="#para-quien">Para quién</a>
       <a href="#producto">Qué hace</a>
       <a href="#simulador">Simulador</a>
       <a href="#enlace">ENLACE</a>
@@ -92,18 +93,38 @@
   </div>
 </header>
 
+<!-- La tira de actores: se elige qué haces en la cultura y la primera pantalla cambia. Va pegada
+     bajo la barra al bajar. Mismas pastillas que las pestañas de la webapp. -->
+<nav class="actores" id="actores" aria-label="Qué haces en la cultura">
+  <div class="actores-int">
+    <span class="actores-rotulo mono">Soy</span>
+    <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Tipo de actor">
+      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artista o banda</button>
+      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Manager, sello u oficina</button>
+      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacio, promotor o festival</button>
+      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medio o creador</button>
+      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
+    </div>
+  </div>
+</nav>
+
 <main id="inicio">
 
-  <!-- 1 · HERO -->
+  <!-- 1 · HERO: cambia con el actor elegido en la tira de arriba. El titular, la frase y los
+       botones salen del artículo de ese actor (data-titulo, data-bajada y .actor-botones).
+       Debajo, «Cómo la usas»: cuatro usos concretos, cada uno con su estado (Hoy o Pronto).
+       Cada actor tiene su enlace: landing?para=artistas | equipos | espacios | medios | publico.
+       data-sim elige el modo del simulador. Sin JavaScript se ve el hero de artistas y, debajo,
+       los cinco actores con su nombre y sus botones. -->
   <section class="hero">
     <div class="marco hero-int">
-      <div class="hero-texto">
+      <div class="hero-texto" id="hero-texto" aria-live="polite">
         <p class="hero-oferta mono contexto">La Consola de La Curaduría · Software de gestión cultural</p>
-        <h1 class="titulo hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
-        <p class="bajada" id="hero-bajada">Colabora con medios especializados y sé parte de un entorno digital hecho para la cultura. La Consola te da el panel, las campañas y los recursos para lograrlo.</p>
-        <div class="hero-botones">
-          <a class="boton boton-coral boton-grande" href="#suscripcion" data-evento="cta_click">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
-          <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
+        <h1 class="titulo hero-titulo" id="hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
+        <p class="bajada" id="hero-bajada">Lleva cada lanzamiento como una campaña, con objetivos, acciones y cifras. La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.</p>
+        <div class="hero-botones" id="hero-botones">
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
       </div>
 
@@ -153,146 +174,95 @@
         </ol>
       </figure>
     </div>
-  </section>
 
-  <!-- 2 · PARA QUIÉN: el selector de oficios. Cada oficio tiene su mensaje, lo que puede hacer hoy,
-       lo que viene y con qué plan empieza. Cada uno tiene su enlace: landing?para=artistas,
-       ?para=equipos, ?para=espacios, ?para=medios o ?para=publico abren ese oficio y cambian la
-       frase del hero (data-hero). data-sim elige el modo del simulador.
-       Sin JavaScript se ven los cinco, uno debajo del otro. -->
-  <section class="seccion s-papel" id="para-quien">
-    <div class="marco">
-      <div class="intro">
-        <h2 class="titulo t-l">¿Qué haces en la cultura?</h2>
-        <p class="bajada">La Consola le sirve distinto a cada oficio. Elige el tuyo.</p>
-      </div>
-      <div class="oficios">
-        <ul class="oficios-lista" id="oficios-lista" role="tablist" aria-label="Oficios de la cultura">
-          <li role="presentation"><button class="oficio-boton" type="button" role="tab" id="tab-artistas" aria-controls="oficio-artistas" aria-selected="true" data-oficio="artistas">Artistas y bandas</button></li>
-          <li role="presentation"><button class="oficio-boton" type="button" role="tab" id="tab-equipos" aria-controls="oficio-equipos" aria-selected="false" data-oficio="equipos">Managers, sellos y oficinas de prensa</button></li>
-          <li role="presentation"><button class="oficio-boton" type="button" role="tab" id="tab-espacios" aria-controls="oficio-espacios" aria-selected="false" data-oficio="espacios">Espacios, promotores y festivales</button></li>
-          <li role="presentation"><button class="oficio-boton" type="button" role="tab" id="tab-medios" aria-controls="oficio-medios" aria-selected="false" data-oficio="medios">Medios y creadores de contenido</button></li>
-          <li role="presentation"><button class="oficio-boton" type="button" role="tab" id="tab-publico" aria-controls="oficio-publico" aria-selected="false" data-oficio="publico">Quienes viven la cultura</button></li>
+    <div class="marco usos" id="usos">
+      <div class="usos-cab"><h2>Cómo la usas</h2><span class="mono" id="usos-actor">Artistas y bandas</span></div>
+
+      <article class="actor" id="actor-artistas" role="tabpanel" aria-labelledby="tab-artistas" data-actor="artistas" data-nombre="Artistas y bandas" data-sim="fechas"
+        data-titulo="Construye comunidad sin volverte esclavo de las redes sociales."
+        data-bajada="Lleva cada lanzamiento como una campaña, con objetivos, acciones y cifras. La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.">
+        <h3 class="actor-titulo">Artistas y bandas</h3>
+        <ul class="usos-lista">
+          <li><span class="tag tag-hoy">Hoy</span><b>Tu página y tu música en la radio</b><p>Tu música, tus videos y tus fechas en un solo lugar. Gratis.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Campañas con objetivos y cifras</b><p>Cada lanzamiento con sus acciones y sus indicadores.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Plan de publicaciones y tienda</b><p>Un calendario para todas tus redes y tus productos a la venta en tu perfil.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><p>Tu kit, tus medios y el seguimiento de cada contacto. Incluido en tu plan.</p></li>
         </ul>
-
-        <div class="oficios-paneles">
-          <article class="oficio" id="oficio-artistas" role="tabpanel" aria-labelledby="tab-artistas" data-oficio="artistas" data-sim="fechas"
-            data-hero="Para artistas y bandas: lleva cada lanzamiento como una campaña, con objetivos, acciones y cifras, y deja de depender del algoritmo.">
-            <h3 class="titulo oficio-titulo">Que tu música llegue más allá de tu feed.</h3>
-            <div class="oficio-cols">
-              <div class="oficio-col"><span class="tag tag-hoy">Hoy</span><ul>
-                <li>Tu página con tu música, tus videos y tus fechas, y tu música en la radio. Gratis.</li>
-                <li>Campañas con objetivos, acciones y cifras para medir cada lanzamiento.</li>
-                <li>Un plan de publicaciones para todas tus redes y una tienda en tu perfil.</li>
-              </ul></div>
-              <div class="oficio-col"><span class="tag tag-gris">Pronto, incluido en tu plan</span><ul>
-                <li>Campañas de prensa: tu kit, tus medios y el seguimiento de cada contacto.</li>
-                <li>ENLACE academia, con guías y plantillas junto a cada tarea.</li>
-              </ul></div>
-            </div>
-            <div class="oficio-pie">
-              <p><b>La Consola, $200.000 por un año.</b> Es el precio de fundador: la mitad del regular.</p>
-              <div class="oficio-botones">
-                <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
-                <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="oficio" id="oficio-equipos" role="tabpanel" aria-labelledby="tab-equipos" data-oficio="equipos" data-sim="fechas"
-            data-hero="Para managers, sellos y oficinas de prensa: las campañas de todos tus artistas en un solo panel, con tu equipo.">
-            <h3 class="titulo oficio-titulo">Las campañas de todos tus artistas, en un solo panel.</h3>
-            <div class="oficio-cols">
-              <div class="oficio-col"><span class="tag tag-hoy">Hoy</span><ul>
-                <li>Un espacio de trabajo para tu equipo, cada quien con su entrada.</li>
-                <li>Un plan de publicaciones para todas las redes, compartido con tu equipo.</li>
-                <li>Campañas con objetivos y cifras por proyecto.</li>
-              </ul></div>
-              <div class="oficio-col"><span class="tag tag-gris">Pronto, incluido en tu plan</span><ul>
-                <li>Campañas de prensa: contactos, mensajes y seguimiento.</li>
-                <li>ENLACE academia para tu equipo.</li>
-              </ul></div>
-            </div>
-            <div class="oficio-pie">
-              <p><b>¿Llevas varios proyectos?</b> Lo armamos a tu medida. Escríbenos a hola@lacuraduria.net.</p>
-              <div class="oficio-botones">
-                <a class="boton boton-coral boton-grande" href="mailto:hola@lacuraduria.net?subject=La%20Consola%20para%20varios%20proyectos" data-evento="contacto_equipos">Escribir a La Curaduría <span class="flecha" aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="oficio" id="oficio-espacios" role="tabpanel" aria-labelledby="tab-espacios" data-oficio="espacios" data-sim="entradas"
-            data-hero="Para espacios, promotores y festivales: tu programación en la cartelera y en el mapa donde la gente decide qué hacer.">
-            <h3 class="titulo oficio-titulo">Tu programación, donde la gente decide qué hacer.</h3>
-            <div class="oficio-cols">
-              <div class="oficio-col"><span class="tag tag-hoy">Hoy</span><ul>
-                <li>Tu página de espacio o promotor con tu cartelera. Si ya apareces en el catálogo, la reclamas. Gratis.</li>
-                <li>Tus eventos en la cartelera y en el mapa de la ciudad. Gratis.</li>
-                <li>Campañas con objetivos y cifras para cada fecha, y tienda en tu perfil.</li>
-              </ul></div>
-              <div class="oficio-col"><span class="tag tag-gris">Pronto</span><ul>
-                <li>Booking: propuestas de artistas para tus fechas, con su kit listo.</li>
-              </ul></div>
-            </div>
-            <div class="oficio-pie">
-              <p><b>Empieza gratis</b> con tu página y tus eventos. La Consola suma las campañas.</p>
-              <div class="oficio-botones">
-                <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis <span class="flecha" aria-hidden="true">→</span></a>
-                <a class="boton boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="oficio" id="oficio-medios" role="tabpanel" aria-labelledby="tab-medios" data-oficio="medios"
-            data-hero="Para medios y creadores de contenido: publica en La Curaduría y recibe las historias de la escena de primera mano.">
-            <h3 class="titulo oficio-titulo">Historias de la escena, listas para contar.</h3>
-            <div class="oficio-cols">
-              <div class="oficio-col"><span class="tag tag-hoy">Hoy</span><ul>
-                <li>Publica tus reseñas, crónicas y entrevistas en La Curaduría, con tu firma y el crédito de tus fotos.</li>
-                <li>Un catálogo de artistas, espacios y eventos de la escena, para encontrar la próxima historia.</li>
-              </ul></div>
-              <div class="oficio-col"><span class="tag tag-gris">Pronto</span><ul>
-                <li>Kits de prensa e invitaciones a eventos, directo de los proyectos.</li>
-                <li>Comisión por las ventas que consigas.</li>
-              </ul></div>
-            </div>
-            <div class="oficio-pie">
-              <p><b>Gratis.</b> Crea tu cuenta y empieza a publicar.</p>
-              <div class="oficio-botones">
-                <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis <span class="flecha" aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="oficio" id="oficio-publico" role="tabpanel" aria-labelledby="tab-publico" data-oficio="publico"
-            data-hero="Para quienes viven la cultura: la cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.">
-            <h3 class="titulo oficio-titulo">Decide qué hacer, qué escuchar y qué ver.</h3>
-            <div class="oficio-cols">
-              <div class="oficio-col"><span class="tag tag-hoy">Hoy</span><ul>
-                <li>La cartelera y el mapa de la ciudad.</li>
-                <li>La radio, la revista y Sonar, el copiloto que te recomienda planes.</li>
-                <li>Guardar eventos, seguir páginas y escribir reseñas.</li>
-              </ul></div>
-              <div class="oficio-col"><span class="tag tag-gris">Pronto</span><ul>
-                <li>La Membresía. Sus beneficios se publican antes de abrir la venta.</li>
-              </ul></div>
-            </div>
-            <div class="oficio-pie">
-              <p><b>Gratis.</b> La Membresía está en preventa a $100.000.</p>
-              <div class="oficio-botones">
-                <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría <span class="flecha" aria-hidden="true">→</span></a>
-                <a class="boton boton-grande" href="/contacto" data-evento="checkout_start">Quiero la membresía</a>
-              </div>
-            </div>
-          </article>
+        <div class="actor-botones">
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
-      </div>
+      </article>
+
+      <article class="actor" id="actor-equipos" role="tabpanel" aria-labelledby="tab-equipos" data-actor="equipos" data-nombre="Managers, sellos y oficinas de prensa" data-sim="fechas"
+        data-titulo="Las campañas de todos tus artistas, en un solo panel."
+        data-bajada="Para managers, sellos y oficinas de prensa: un espacio de trabajo con tu equipo, donde cada proyecto tiene sus campañas, su plan y sus cifras.">
+        <h3 class="actor-titulo">Managers, sellos y oficinas de prensa</h3>
+        <ul class="usos-lista">
+          <li><span class="tag tag-hoy">Hoy</span><b>Un espacio para tu equipo</b><p>Cada quien entra con su cuenta y ve lo que le toca.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Plan de publicaciones compartido</b><p>Un calendario para todas las redes de cada proyecto.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Campañas con objetivos y cifras</b><p>Por proyecto, con sus acciones y sus indicadores.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><p>Contactos, mensajes y seguimiento. Incluido en tu plan.</p></li>
+        </ul>
+        <div class="actor-botones">
+          <a class="boton boton-coral boton-grande" href="mailto:hola@lacuraduria.net?subject=La%20Consola%20para%20varios%20proyectos" data-evento="contacto_equipos">Escribir a hola@lacuraduria.net <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
+        </div>
+      </article>
+
+      <article class="actor" id="actor-espacios" role="tabpanel" aria-labelledby="tab-espacios" data-actor="espacios" data-nombre="Espacios, promotores y festivales" data-sim="entradas"
+        data-titulo="Tu programación, donde la gente decide qué hacer."
+        data-bajada="Para espacios, promotores y festivales: tu cartelera en el catálogo y en el mapa de la ciudad, y campañas para llenar cada fecha.">
+        <h3 class="actor-titulo">Espacios, promotores y festivales</h3>
+        <ul class="usos-lista">
+          <li><span class="tag tag-hoy">Hoy</span><b>Tu página con tu cartelera</b><p>Si ya apareces en el catálogo, la reclamas. Gratis.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Tus eventos en la cartelera y el mapa</b><p>Donde la gente busca qué hacer en la ciudad. Gratis.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Campañas para cada fecha</b><p>Con objetivos y cifras, y una tienda en tu perfil.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Booking</b><p>Propuestas de artistas para tus fechas, con su kit listo.</p></li>
+        </ul>
+        <div class="actor-botones">
+          <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+        </div>
+      </article>
+
+      <article class="actor" id="actor-medios" role="tabpanel" aria-labelledby="tab-medios" data-actor="medios" data-nombre="Medios y creadores de contenido"
+        data-titulo="Historias de la escena, listas para contar."
+        data-bajada="Para medios y creadores de contenido: publica en La Curaduría con tu firma y encuentra la próxima historia en el catálogo de la escena.">
+        <h3 class="actor-titulo">Medios y creadores de contenido</h3>
+        <ul class="usos-lista">
+          <li><span class="tag tag-hoy">Hoy</span><b>Publica con tu firma</b><p>Reseñas, crónicas y entrevistas, con el crédito de tus fotos.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>El catálogo de la escena</b><p>Artistas, espacios y eventos, para encontrar la próxima historia.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Kits e invitaciones</b><p>Material de prensa e invitaciones a eventos, directo de los proyectos.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Comisión por ventas</b><p>Por las ventas que consigas con tu contenido.</p></li>
+        </ul>
+        <div class="actor-botones">
+          <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="https://lacuraduria.net/contenidos" data-evento="cta_click">Ver las publicaciones</a>
+        </div>
+      </article>
+
+      <article class="actor" id="actor-publico" role="tabpanel" aria-labelledby="tab-publico" data-actor="publico" data-nombre="Quienes viven la cultura"
+        data-titulo="Decide qué hacer, qué escuchar y qué ver."
+        data-bajada="Para quienes viven la cultura: la cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.">
+        <h3 class="actor-titulo">Quienes viven la cultura</h3>
+        <ul class="usos-lista">
+          <li><span class="tag tag-hoy">Hoy</span><b>Cartelera y mapa</b><p>Lo que pasa en la ciudad, por fecha y por lugar.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Radio, revista y Sonar</b><p>Música de la escena y un copiloto que te recomienda planes.</p></li>
+          <li><span class="tag tag-hoy">Hoy</span><b>Guardar, seguir y reseñar</b><p>Tu perfil con lo que te interesa.</p></li>
+          <li><span class="tag tag-gris">Pronto</span><b>Membresía</b><p>Sus beneficios se publican antes de abrir la venta.</p></li>
+        </ul>
+        <div class="actor-botones">
+          <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="boton boton-grande" href="/contacto" data-evento="checkout_start">Quiero la membresía</a>
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- 3 · QUÉ HACE: lo que La Consola ya hace y lo que viene, cada cosa con su estado.
        Aquí irán las imágenes reales del producto: cada punto tiene marcado dónde entra la suya. -->
-  <section class="seccion s-negra" id="producto">
+  <section class="seccion" id="producto">
     <div class="marco capacidades">
       <div class="capacidades-lado">
         <h2 class="titulo t-l">Lo que La Consola ya hace, y lo que viene.</h2>
@@ -340,7 +310,7 @@
 
   <!-- 3 · SIMULADOR: cuánto podrías ganar. Todo sale de los números y del supuesto de la persona;
        no promete resultados. El costo de la suscripción viene de estudio-config.js. -->
-  <section class="seccion s-papel" id="simulador">
+  <section class="seccion banda" id="simulador">
     <div class="marco">
       <div class="intro">
         <h2 class="titulo t-l">Calcula cuánto podrías ganar usando La Curaduría.</h2>
@@ -395,7 +365,7 @@
   </section>
 
   <!-- 4 · ENLACE: el manual de supervivencia. Los recursos de esta página son ejemplos. -->
-  <section class="seccion banda" id="enlace">
+  <section class="seccion" id="enlace">
     <div class="marco enlace-cab">
       <div class="intro">
         <p class="mono contexto">ENLACE, nuestro manual de supervivencia</p>
@@ -452,7 +422,7 @@
   </section>
 
   <!-- 5 · CRECIMIENTO Y MONETIZACIÓN: a dónde llega la campaña. Tarjetas reales del catálogo. -->
-  <section class="seccion s-negra" id="crecimiento">
+  <section class="seccion banda" id="crecimiento">
     <div class="marco">
       <p class="titulo manifiesto" id="manifiesto">Las redes sociales son un canal más, no el centro. Tu comunidad se construye con medios especializados, con canales propios y en un entorno digital hecho para la cultura: el catálogo de La Curaduría.</p>
       <ul class="estados-lista">
@@ -478,7 +448,7 @@
   <!-- 6 · PRECIOS: tres planes en preventa. En cada uno se ve el precio regular (tachado), el de
        preventa, el porcentaje de descuento y el ahorro. Los números de esta sección son los de
        estilo/estudio-config.js (planes): el script los vuelve a escribir desde ahí. -->
-  <section class="seccion s-papel" id="suscripcion">
+  <section class="seccion" id="suscripcion">
     <div class="marco">
       <div class="intro">
         <p class="mono contexto">Fundadores: los primeros <span data-var="cuposTotal">150</span> cupos</p>
@@ -577,7 +547,7 @@
   </section>
 
   <!-- 8 · SOSTIENE EL MEDIO -->
-  <section class="seccion s-negra medio" id="medio">
+  <section class="seccion medio" id="medio">
     <div class="marco">
       <h2 class="titulo t-l">Herramientas para tu proyecto. Sostenibilidad para el periodismo cultural.</h2>
       <div class="medio-texto">
@@ -588,7 +558,7 @@
   </section>
 
   <!-- 9 · PREGUNTAS -->
-  <section class="seccion s-papel" id="preguntas">
+  <section class="seccion banda" id="preguntas">
     <div class="marco preguntas">
       <div class="preguntas-lado">
         <h2 class="titulo t-l">Preguntas frecuentes.</h2>
@@ -610,8 +580,7 @@
   </section>
 
   <!-- 10 · CIERRE -->
-  <section class="seccion s-negra" id="cierre">
-    <svg class="orbita orbita-cierre" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="170"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="298"/><path d="M300 0V600M0 300H600"/><circle class="a" cx="130" cy="300" r="7"/><circle class="b" cx="300" cy="550" r="6"/></svg>
+  <section class="seccion" id="cierre">
     <div class="marco cierre">
       <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
       <div class="cierre-botones">
@@ -673,8 +642,8 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261128b" defer></script>
+<script src="/estilo/estudio-config.js?v=20261128d" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261128b" defer></script>
+<script src="/estilo/reticula.js?v=20261128d" defer></script>
 </body>
 </html>
