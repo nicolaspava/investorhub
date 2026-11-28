@@ -53,7 +53,7 @@
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/reticula.css?v=20261128d">
+<link rel="stylesheet" href="/estilo/reticula.css?v=20261128e">
 <!-- Inter llega después de pintar: el titular no espera a Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@
 <!-- Landing de ventas de La Consola de La Curaduría.
      Acción principal en toda la página: «Quiero ser parte de La Consola» (la suscripción).
      Acción secundaria: «Calcular mi retorno» (el simulador).
-     Arriba, bajo la barra, la tira de actores: elegir uno cambia el hero (titular, frase, botones)
+     Arriba, bajo la barra, la cápsula de actores: elegir uno cambia el hero (titular, frase, botones)
      y el bloque «Cómo la usas». Cada actor tiene su enlace: ?para=artistas | equipos | espacios |
      medios | publico.
      Orden: hero y «Cómo la usas» · qué hace · simulador · ENLACE · crecimiento · precios ·
@@ -93,18 +93,15 @@
   </div>
 </header>
 
-<!-- La tira de actores: se elige qué haces en la cultura y la primera pantalla cambia. Va pegada
-     bajo la barra al bajar. Mismas pastillas que las pestañas de la webapp. -->
+<!-- El selector de actores: una cápsula de vidrio que flota bajo la barra, con un óvalo por
+     actor. Se elige qué haces en la cultura y la primera pantalla cambia. -->
 <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
-  <div class="actores-int">
-    <span class="actores-rotulo mono">Soy</span>
-    <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Tipo de actor">
+  <div class="actores-lista" id="actores-lista" role="tablist" aria-label="Qué haces en la cultura">
       <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artista o banda</button>
       <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Manager, sello u oficina</button>
       <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Espacio, promotor o festival</button>
       <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Medio o creador</button>
       <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
-    </div>
   </div>
 </nav>
 
@@ -642,8 +639,8 @@
   </div>
 </footer>
 
-<script src="/estilo/estudio-config.js?v=20261128d" defer></script>
+<script src="/estilo/estudio-config.js?v=20261128e" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/reticula.js?v=20261128d" defer></script>
+<script src="/estilo/reticula.js?v=20261128e" defer></script>
 </body>
 </html>

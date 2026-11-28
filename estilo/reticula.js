@@ -231,7 +231,7 @@
     calcular();
   }
 
-  // 5. La tira de actores (bajo la barra). Elegir un actor cambia la primera pantalla: el titular,
+  // 5. El selector de actores (la cápsula de vidrio bajo la barra). Elegir un actor cambia la primera pantalla: el titular,
   //    la frase y los botones del hero, y el bloque «Cómo la usas». También pone el simulador en
   //    el modo de ese actor. Cada actor tiene su dirección (?para=artistas, equipos, espacios,
   //    medios o publico) para llevar a cada público directo a lo suyo desde un correo o un anuncio.
@@ -243,6 +243,21 @@
     var claves = pastillas.map(function (b) { return b.getAttribute('data-actor'); });
     var heroTexto = id('hero-texto'), heroTitulo = id('hero-titulo'), heroBajada = id('hero-bajada');
     var heroBotones = id('hero-botones'), usosActor = id('usos-actor');
+
+    // La marca del elegido: un óvalo marfil detrás de la pastilla, que se desliza al cambiar.
+    var marca = document.createElement('span');
+    marca.className = 'actores-marca';
+    marca.setAttribute('aria-hidden', 'true');
+    tira.insertBefore(marca, tira.firstChild);
+    var moverMarca = function (sinAnimar) {
+      var b = tira.querySelector('.pastilla[aria-selected="true"]');
+      if (!b) return;
+      if (sinAnimar) marca.style.transition = 'none';
+      marca.style.width = b.offsetWidth + 'px';
+      marca.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+      tira.classList.add('con-marca');
+      if (sinAnimar) { void marca.offsetWidth; marca.style.transition = ''; }
+    };
 
     var elegir = function (clave, deLaPersona) {
       var actor = null;
@@ -262,6 +277,7 @@
           tira.scrollTo({ left: Math.max(izquierda - 16, 0), behavior: quieto ? 'auto' : 'smooth' });
         }
       });
+      moverMarca(!deLaPersona);
       heroTitulo.textContent = actor.getAttribute('data-titulo');
       heroBajada.textContent = actor.getAttribute('data-bajada');
       // Los botones del actor ya están escritos en su artículo: se copian al hero.
@@ -302,6 +318,9 @@
     var pedido = null;
     try { pedido = new URLSearchParams(location.search).get('para'); } catch (e) {}
     elegir(claves.indexOf(pedido) > -1 ? pedido : claves[0], false);
+    // La marca se vuelve a medir si cambia el ancho o cuando cargan las letras.
+    window.addEventListener('resize', function () { moverMarca(true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moverMarca(true); });
   }
 
   // 6. El párrafo grande: cada palabra va en su propia etiqueta para que el CSS la entinte
