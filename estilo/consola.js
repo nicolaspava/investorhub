@@ -406,6 +406,11 @@
     });
     moverMarca(!deLaPersona);
     destacar(actor.getAttribute('data-destaca') || 'consola');
+    // Regla de venta: a los profesionales, La Consola y después la guía; a la audiencia, solo
+    // la guía. El CSS usa esta marca para quitarle a la audiencia lo que no se le vende.
+    raiz.setAttribute('data-actor', clave);
+    var guia = id('cierre-guia');
+    if (guia) guia.classList.toggle('boton-coral', clave === 'publico');
     // Solo corren las demos del actor que se ve.
     Object.keys(demosDe).forEach(function (k) { demosDe[k].activo(k === clave); });
     sistemaHero.elegir(yaEligio ? clave : null);

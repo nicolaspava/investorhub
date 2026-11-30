@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261201c">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261201d">
 </head>
 <body>
 
@@ -135,7 +135,12 @@
        textos). Los bloques 3 y 4 son los mismos para todos y van una sola vez, al final de la
        zona: el CSS (.zona, con «order») los pone en su sitio. Sin JavaScript se ven los cinco
        actores seguidos y después ENLACE y precios.
-       Enlaces por actor: ?para=artistas | equipos | espacios | medios | publico. -->
+       Enlaces por actor: ?para=artistas | equipos | espacios | medios | publico.
+       REGLA DE VENTA (Nicolás, 1 dic): a los profesionales (Artist@, Gestor@, Promotor@,
+       Periodist@) se les vende La Consola y después la guía; a la audiencia, solo la guía.
+       Por eso el botón coral de cada profesional es La Consola y el segundo, la cuenta gratis;
+       en precios se destaca La Consola; y a la audiencia no se le muestran La Consola ni el
+       combo, y su cierre solo lleva a la guía. -->
   <div class="zona" id="quien">
     <p class="quien-pregunta">Elige quién eres y mira cómo la usas</p>
     <span class="ancla" id="demos"></span>
@@ -270,8 +275,8 @@
             <h2 class="titulo promesa-titulo">Tu programación, donde la gente decide qué hacer.</h2>
             <p class="bajada">Para espacios, promotores y festivales: tu cartelera en el catálogo y en el mapa de la ciudad, y campañas para llenar cada fecha.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
-            <a class="boton boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
           <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
@@ -318,7 +323,7 @@
     </article>
 
     <!-- ═══ MEDIOS Y CREADORES DE CONTENIDO ═══ -->
-    <article class="actor" id="actor-medios" role="tabpanel" aria-labelledby="tab-medios" data-actor="medios" data-nombre="Medios y creadores de contenido" data-destaca="gratis">
+    <article class="actor" id="actor-medios" role="tabpanel" aria-labelledby="tab-medios" data-actor="medios" data-nombre="Medios y creadores de contenido" data-destaca="consola">
 
       <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
            herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
@@ -329,8 +334,8 @@
             <h2 class="titulo promesa-titulo">Historias de la escena, listas para contar.</h2>
             <p class="bajada">Para medios y creadores de contenido: publica en La Curaduría con tu firma y encuentra la próxima historia en el catálogo de la escena.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
-            <a class="boton boton-grande" href="https://lacuraduria.net/contenidos" data-evento="cta_click">Ver las publicaciones</a>
+            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
           <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
@@ -389,7 +394,7 @@
             <p class="bajada">Para quienes viven la cultura: la cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.</p>
             <div class="hero-botones">
             <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría</a>
-            <a class="boton boton-grande" href="/contacto" data-evento="checkout_start">Quiero la membresía</a>
+            <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
           <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
@@ -677,14 +682,14 @@
   </section>
 
   <!-- CIERRE: dos salidas. Comprar (lleva al cobro en lacuraduria.net/pricing) y entrar a la
-       web app (lacuraduria.net). -->
+       web app, la guía (lacuraduria.net). A la audiencia solo se le muestra la guía. -->
   <section class="seccion" id="cierre">
     <div class="cierre-luz" aria-hidden="true"></div>
     <div class="marco cierre">
       <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
       <div class="cierre-botones">
-        <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
-        <a class="boton boton-grande" href="https://lacuraduria.net" data-evento="webapp_click">Entrar a La Curaduría</a>
+        <a class="boton boton-coral boton-grande solo-pro" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+        <a class="boton boton-grande" id="cierre-guia" href="https://lacuraduria.net" data-evento="webapp_click">Entrar a La Curaduría</a>
       </div>
     </div>
   </section>
@@ -736,6 +741,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261201b" defer></script>
+<script src="/estilo/consola.js?v=20261201d" defer></script>
 </body>
 </html>

@@ -426,6 +426,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .precio { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3.2vw, 44px); border-radius: var(--r-panel); min-width: 0; }
 /* El plan destacado: filo coral y una luz coral que cae desde arriba. Cambia con el actor. */
 .precio.destacado, .gratis-linea.destacado { background: radial-gradient(120% 55% at 50% -12%, rgba(255, 106, 98, .13), transparent 62%), var(--panel); box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .42); }
+/* A la audiencia solo se le vende la guía: no ve La Consola ni el combo, ni el botón de comprar. */
+:root[data-actor="publico"] .precio[data-plan="consola"], :root[data-actor="publico"] .precio[data-plan="combo"], :root[data-actor="publico"] .solo-pro { display: none; }
 /* Las tarjetas se inclinan hacia el cursor y una luz lo sigue (consola.js pone las variables). */
 .precio.tarjeta { position: relative; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--suave), box-shadow .3s; }
 .precio.tarjeta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(340px circle at var(--mx, -400px) var(--my, -400px), rgba(237, 237, 230, .07), transparent 70%); pointer-events: none; }
