@@ -2,11 +2,11 @@
    1. Menú del índice en pantallas angostas.
    2. Variables comerciales (estudio-config.js) y precios.
    3. Simulador de retorno, en una capa que se abre encima de la página.
-   4. Sistemas en órbita: el del hero (La Curaduría y los cinco actores) y el de cada promesa
-      (el actor y sus herramientas). Los dibuja la misma función.
-   5. Actores: la cápsula elige quién eres y cambia la zona del actor.
+   4. El sistema en órbita del hero: La Curaduría y los cinco perfiles; el elegido queda al
+      frente con sus herramientas.
+   5. Perfiles: la cápsula (arriba) elige quién eres y cambia el hero y todo lo que sigue.
    6. Demos (La Consola y la guía): el índice y la escena en 3D, paso a paso.
-   7. ENLACE: el mapa en relieve y el carrusel de portadas.
+   7. ENLACE: la red de sinapsis y el carrusel de portadas.
    8. Precios: el plan destacado y la inclinación de las tarjetas.
    9. El párrafo grande y la cinta del catálogo (secciones guardadas).
   10. Entradas: cómo aparece cada sección al llegar a la pantalla.
@@ -25,6 +25,32 @@
   var alVer = function (el, aviso, umbral) {
     if (!conOjo) { aviso(true); return; }
     new IntersectionObserver(function (e) { aviso(e[0].isIntersecting); }, { threshold: umbral || 0.05 }).observe(el);
+  };
+
+  // Los títulos se parten en palabras. La que cierra el título va en coral (o las que el HTML
+  // marque con <em>). Con movimiento, además, cada palabra sube desde detrás de su máscara.
+  var partir = function (el) {
+    if (el.querySelector('.pal')) return;
+    var palabras = [];
+    var recorrer = function (nodo, enEm) {
+      Array.prototype.forEach.call(nodo.childNodes, function (h) {
+        if (h.nodeType === 3) h.textContent.split(/\s+/).forEach(function (w) { if (w) palabras.push([w, enEm]); });
+        else if (h.nodeType === 1) recorrer(h, enEm || h.tagName === 'EM');
+      });
+    };
+    recorrer(el, false);
+    if (!palabras.length) return;
+    if (!palabras.some(function (w) { return w[1]; }) && palabras.length > 1) palabras[palabras.length - 1][1] = true;
+    el.setAttribute('aria-label', palabras.map(function (w) { return w[0]; }).join(' '));
+    el.textContent = '';
+    palabras.forEach(function (w, k) {
+      var mascara = document.createElement('span'), dentro = document.createElement('span');
+      mascara.className = 'pal'; mascara.setAttribute('aria-hidden', 'true');
+      dentro.textContent = w[0]; dentro.style.setProperty('--k', k);
+      if (w[1]) dentro.className = 'acento';
+      mascara.appendChild(dentro); el.appendChild(mascara);
+      if (k < palabras.length - 1) el.appendChild(document.createTextNode(' '));
+    });
   };
 
   // ── 1. Menú del índice ─────────────────────────────────────────────────────────────
@@ -165,7 +191,7 @@
   //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
   var crearSistema = function (op) {
     var caja = op.caja, lienzo = op.lienzo;
-    if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {} };
+    if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {}, reenfocar: function () {} };
     var ctx = lienzo.getContext('2d');
     // Tres órbitas, medidas en radios de la esfera. incl = cuánto se acuesta el anillo;
     // giro = cuánto se ladea; vel = radianes por segundo cuando nadie de ese anillo está elegido.
@@ -210,6 +236,7 @@
     var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
     var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = false;
     var ruido = [], yaSeVio = false;   // el ruido del enfoque (op.enfoque)
+    var lunas = [], segAhora = 0;       // las herramientas del elegido, que giran a su alrededor
 
     var medir = function () {
       var r = caja.getBoundingClientRect();
@@ -254,12 +281,25 @@
       } else {
         ctx.fillStyle = 'rgba(' + rgb + ',' + (alfa * (0.55 + 0.45 * n.luz)) + ')'; ctx.fill();
       }
+      // Las herramientas del elegido: puntos pequeños que giran a su alrededor. El color dice
+      // el acceso (cian = gratis, claro = con La Consola, vacío = pronto).
+      if (es && lunas.length && n.luz > 0.05) {
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.16 * n.luz * entrada) + ')';
+        ctx.beginPath(); ctx.ellipse(n.x, n.y, 26, 11, -0.35, 0, 6.2832); ctx.stroke();
+        lunas.forEach(function (tono, k) {
+          var al = segAhora * 0.85 + k * 6.2832 / lunas.length, lx0 = Math.cos(al) * 26, ly0 = Math.sin(al) * 11;
+          var lx = n.x + lx0 * 0.94 + ly0 * 0.34, ly = n.y - lx0 * 0.34 + ly0 * 0.94;
+          ctx.beginPath(); ctx.arc(lx, ly, 2.6, 0, 6.2832);
+          if (tono === 'hueco') { ctx.fillStyle = '#000'; ctx.fill(); ctx.strokeStyle = 'rgba(163,163,156,' + (n.luz * entrada) + ')'; ctx.stroke(); }
+          else { ctx.fillStyle = 'rgba(' + COLOR[tono] + ',' + (n.luz * entrada) + ')'; ctx.fill(); }
+        });
+      }
       // El nombre va hacia afuera: a la derecha si el punto está a la derecha del centro.
       var aLaDerecha = n.x >= cx;
       ctx.font = '500 ' + (W < 420 ? 10.5 : 11.5) + 'px "Geist Mono", ui-monospace, monospace';
       ctx.textAlign = aLaDerecha ? 'left' : 'right'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(237,237,230,' + (alfa * (0.46 + 0.54 * n.luz)) + ')';
-      ctx.fillText(n.nombre, n.x + (aLaDerecha ? 1 : -1) * (14 + n.luz * 3), n.y + 0.5);
+      ctx.fillText(n.nombre, n.x + (aLaDerecha ? 1 : -1) * (14 + n.luz * (es && lunas.length ? 20 : 3)), n.y + 0.5);
     };
 
     var dibujar = function (t) {
@@ -268,6 +308,7 @@
       var dt = tAntes === null ? 0 : Math.min((t - tAntes) / 1000, 0.05);
       tAntes = t;
       var seg = (t - tInicio) / 1000, entra = quieto ? 1 : suave(seg / 1.5);
+      segAhora = seg;
 
       // Cada anillo sigue su meta: si lleva al elegido, la meta es el frente; si no, deriva.
       ANILLOS.forEach(function (an, k) {
@@ -448,13 +489,17 @@
     if (document.fonts && document.fonts.load) document.fonts.load('500 12px "Geist Mono"').then(function () { if (quieto) requestAnimationFrame(dibujar); });
 
     return {
-      elegir: function (clave) {
+      // Elige un punto. «susLunas» son los tonos de sus herramientas (opcional).
+      elegir: function (clave, susLunas) {
         var nuevo = null;
         nodos.forEach(function (n) { if (n.clave === clave) nuevo = n; });
+        lunas = susLunas || [];
         if (nuevo === elegido) return;
         elegido = nuevo; tSenal = 0;
         if (quieto) arrancar();
-      }
+      },
+      // Vuelve a empezar: desenfocado y con ruido, y el anillo lo filtra otra vez.
+      reenfocar: function () { if (op.enfoque && !quieto) { tInicio = null; arrancar(); } }
     };
   };
 
@@ -469,7 +514,8 @@
   var actorActual = null, yaEligio = false;
   var reentrar = null;         // la pone la sección 10: hace que una sección entre otra vez
 
-  // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
+  // El hero es uno por perfil: mismo diseño, y cambian el texto y el dibujo (el perfil elegido
+  // queda al frente, con sus herramientas girando a su alrededor).
   var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
   var sistemaHero = crearSistema({
     caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true, enfoque: true, estelas: true, chispas: true,
@@ -477,8 +523,8 @@
       var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
       return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1] };
     }),
-    // Elegir en el dibujo lleva a la zona donde se ve lo de ese actor.
-    alTocar: function (n) { elegir(n.clave, true); if (zona) zona.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); }
+    // Tocar un perfil en el dibujo lo elige, igual que en la cápsula.
+    alTocar: function (n) { elegir(n.clave, true); }
   });
 
   // La marca del elegido: un óvalo de vidrio detrás de la pastilla, que se desliza al cambiar.
@@ -526,22 +572,32 @@
     if (guia) guia.classList.toggle('boton-coral', clave === 'publico');
     // Solo corren las demos del actor que se ve.
     Object.keys(demosDe).forEach(function (k) { demosDe[k].activo(k === clave); });
-    sistemaHero.elegir(yaEligio ? clave : null);
-    var rotActor = id('orbita-actor'), rotEstado = id('orbita-estado');
-    if (yaEligio && rotActor && rotEstado) {
-      var n = { gratis: 0, pago: 0, pronto: 0 };
-      todos('.demo', actor).forEach(function (d) { n[d.getAttribute('data-acceso')]++; });
-      rotActor.textContent = actor.getAttribute('data-nombre');
-      rotEstado.textContent = n.gratis + ' gratis · ' + n.pago + ' con La Consola · ' + n.pronto + ' pronto';
+    // El hero de este perfil: su titular, su frase y sus botones salen de su bloque «promesa».
+    var fuente = actor.querySelector('.promesa'), hTitulo = id('hero-titulo'), hBajada = id('hero-bajada'), hBotones = id('hero-botones');
+    if (fuente && hTitulo && clave !== actorActual) {
+      var texto = fuente.querySelector('.promesa-titulo').textContent.trim();
+      hTitulo.textContent = texto;
+      hTitulo.classList.toggle('largo', texto.length > 24 && texto.length <= 46);
+      hTitulo.classList.toggle('muy-largo', texto.length > 46);
+      partir(hTitulo);
+      if (hBajada) hBajada.textContent = fuente.querySelector('.bajada').textContent.trim();
+      if (hBotones) {
+        hBotones.innerHTML = fuente.querySelector('.hero-botones').innerHTML;
+        todos('[data-href]', hBotones).forEach(function (el) { var v = C[el.getAttribute('data-href')]; if (v) el.setAttribute('href', v); });
+        todos('a[href="#simulador"]', hBotones).forEach(function (a) { a.addEventListener('click', function (ev) { var capaS = id('simulador'); if (capaS && capaS.showModal) { ev.preventDefault(); if (!capaS.open) capaS.showModal(); } }); });
+      }
     }
+    // En el dibujo, el perfil queda al frente con sus herramientas (el tono de cada una es su acceso).
+    sistemaHero.elegir(clave, todos('.demo', actor).map(function (d) { var a = d.getAttribute('data-acceso'); return a === 'gratis' ? 'cian' : a === 'pronto' ? 'hueco' : 'claro'; }));
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
     if (clave === actorActual) return;
     // ENLACE tiene una versión para profesionales y otra para la audiencia: al cruzar, entra de nuevo.
     if (reentrar && actorActual && (clave === 'publico') !== (actorActual === 'publico')) reentrar(id('enlace'));
     actorActual = clave;
     if (deLaPersona) {
-      // Si la zona todavía está abajo (la cápsula flotaba sobre el hero), se baja hasta ella.
-      if (zona && zona.getBoundingClientRect().top > window.innerHeight * 0.55) zona.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+      // El hero vuelve a entrar con el perfil nuevo: el texto llega y el dibujo enfoca otra vez.
+      if (reentrar) reentrar(document.querySelector('.hero'));
+      sistemaHero.reenfocar();
       try {
         var u = new URL(location.href);
         u.searchParams.set('para', clave);
@@ -795,78 +851,108 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moverMarca(true); });
   }
 
-  // ── 7. ENLACE: el mapa en relieve ──────────────────────────────────────────────────
-  // Una malla en perspectiva que se mueve despacio, como un terreno, y una ruta coral que lo
-  // cruza (el pulso que la recorre es cian): el manual es eso, un camino ya recorrido. No representa datos.
-  var terreno = id('terreno');
-  if (terreno && terreno.getContext) {
-    var tx = terreno.getContext('2d'), cajaT = terreno.parentNode;
-    var COLS = 30, FILAS = 16, tw = 0, th = 0, tdpr = 1, tVivo = false, tAnda = false, t0 = null;
-    // La ruta: por qué punto de cada fila pasa, del fondo hacia adelante.
-    var RUTA = [22, 21, 19, 18, 18, 16, 14, 13, 13, 11, 10, 10, 8, 7, 7, 6];
-    var medirT = function () {
-      var r = cajaT.getBoundingClientRect();
-      if (!r.width) return false;
-      tdpr = Math.min(window.devicePixelRatio || 1, 2); tw = r.width; th = r.height;
-      terreno.width = Math.round(tw * tdpr); terreno.height = Math.round(th * tdpr);
+  // ── 7. ENLACE: la red de sinapsis ─────────────────────────────────────────────────
+  // Puntos repartidos en el lienzo, cada uno unido a sus vecinos más cercanos. Una señal sale
+  // de un punto, recorre una conexión y, al llegar, enciende el siguiente, que la pasa a otros:
+  // así se enlaza lo que cada quien ya aprendió. La red respira despacio. No representa datos.
+  var sinapsis = id('sinapsis');
+  if (sinapsis && sinapsis.getContext) {
+    var sx = sinapsis.getContext('2d'), cajaN = sinapsis.parentNode;
+    var nw = 0, nh = 0, ndpr = 1, nVivo = false, nAnda = false, n0 = null, nAntes = null, proximo = 0.6;
+    // Azar con semilla: la red sale igual cada vez.
+    var semilla = 7, azar = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
+    var puntos = [], enlaces = [], senales = [];
+    for (var pi = 0; pi < 44; pi++) puntos.push({ x: 0.05 + azar() * 0.9, y: 0.07 + azar() * 0.86, r: 2 + azar() * 3, f: azar() * 6.28, v: 0.3 + azar() * 0.5, luz: 0, cian: azar() < 0.1, sale: [] });
+    // Cada punto se une a sus tres vecinos más cercanos (sin repetir conexiones).
+    puntos.forEach(function (a2, ia) {
+      puntos.map(function (b2, ib) { return [ib, (a2.x - b2.x) * (a2.x - b2.x) * 2.4 + (a2.y - b2.y) * (a2.y - b2.y)]; })
+        .filter(function (d) { return d[0] !== ia; }).sort(function (u, w) { return u[1] - w[1]; }).slice(0, 3)
+        .forEach(function (d) {
+          var ib = d[0];
+          if (enlaces.some(function (e) { return (e.a === ia && e.b === ib) || (e.a === ib && e.b === ia); })) return;
+          enlaces.push({ a: ia, b: ib, curva: (azar() - 0.5) * 0.14, luz: 0 });
+        });
+    });
+    enlaces.forEach(function (e, k) { puntos[e.a].sale.push(k); puntos[e.b].sale.push(k); });
+    var medirN = function () {
+      var rn = cajaN.getBoundingClientRect();
+      if (!rn.width) return false;
+      ndpr = Math.min(window.devicePixelRatio || 1, 2); nw = rn.width; nh = rn.height;
+      sinapsis.width = Math.round(nw * ndpr); sinapsis.height = Math.round(nh * ndpr);
       return true;
     };
-    var altura = function (i, j, t) { return Math.sin(i * 0.42 + t * 0.22) * Math.cos(j * 0.55 - t * 0.16) * 0.55 + Math.sin((i + j) * 0.21 + t * 0.1) * 0.45; };
-    // De la malla a la pantalla: z = 0 es el fondo, z = 1 lo más cercano.
-    var proyectar = function (i, j, t) {
-      var z = j / (FILAS - 1), escala = 0.34 + z * 0.9, x = (i / (COLS - 1) - 0.5) * 2;
-      return { x: tw * 0.5 + x * escala * tw * 0.62, y: th * 0.2 + Math.pow(z, 1.5) * th * 0.7 - altura(i, j, t) * escala * th * 0.07, z: z };
+    var sitio = function (pt, tn) { return { x: (pt.x + 0.008 * Math.sin(tn * pt.v + pt.f)) * nw, y: (pt.y + 0.01 * Math.cos(tn * pt.v * 0.8 + pt.f)) * nh }; };
+    // El punto por donde pasa la curva de una conexión, y un punto de esa curva (u de 0 a 1).
+    var enCurva = function (pa, pb, curva, u) {
+      var mx = (pa.x + pb.x) / 2 - (pb.y - pa.y) * curva, my = (pa.y + pb.y) / 2 + (pb.x - pa.x) * curva, w = 1 - u;
+      return { x: w * w * pa.x + 2 * w * u * mx + u * u * pb.x, y: w * w * pa.y + 2 * w * u * my + u * u * pb.y, mx: mx, my: my };
     };
-    var pintarT = function (ahora) {
-      if (!tw && !medirT()) { tAnda = false; return; }
-      if (t0 === null) t0 = ahora;
-      var t = quieto ? 4 : (ahora - t0) / 1000, entra = quieto ? 1 : suave(t / 1.6);
-      tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
-      tx.clearRect(0, 0, tw, th);
-      tx.lineWidth = 1;
-      var i, j, p;
-      // Las filas, del fondo hacia adelante: más cerca, más claras.
-      for (j = 0; j < FILAS; j++) {
-        tx.beginPath();
-        for (i = 0; i < COLS; i++) { p = proyectar(i, j, t); if (i) tx.lineTo(p.x, p.y); else tx.moveTo(p.x, p.y); }
-        tx.strokeStyle = 'rgba(237,237,230,' + ((0.05 + 0.2 * (j / (FILAS - 1))) * entra) + ')';
-        tx.stroke();
-      }
-      // Las columnas, más tenues.
-      for (i = 0; i < COLS; i += 2) {
-        tx.beginPath();
-        for (j = 0; j < FILAS; j++) { p = proyectar(i, j, t); if (j) tx.lineTo(p.x, p.y); else tx.moveTo(p.x, p.y); }
-        tx.strokeStyle = 'rgba(237,237,230,' + (0.07 * entra) + ')';
-        tx.stroke();
-      }
-      // La ruta y el pulso que la recorre.
-      var puntos = RUTA.map(function (col, fila) { return proyectar(col, fila, t); });
-      var hasta = quieto ? puntos.length : Math.max(2, Math.ceil(suave((t - 0.5) / 2.2) * puntos.length));
-      tx.beginPath();
-      puntos.slice(0, hasta).forEach(function (q, k) { if (k) tx.lineTo(q.x, q.y); else tx.moveTo(q.x, q.y); });
-      tx.strokeStyle = 'rgba(255,106,98,' + (0.95 * entra) + ')'; tx.lineWidth = 1.6; tx.stroke(); tx.lineWidth = 1;
-      // El punto de partida (vacío) y el de llegada (coral).
-      var ini = puntos[0], fin = puntos[puntos.length - 1];
-      tx.beginPath(); tx.arc(ini.x, ini.y, 3.5, 0, 6.2832); tx.fillStyle = '#000'; tx.fill(); tx.strokeStyle = 'rgba(255,106,98,' + entra + ')'; tx.stroke();
-      if (hasta >= puntos.length) {
-        tx.beginPath(); tx.arc(fin.x, fin.y, 16, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + (0.16 * entra) + ')'; tx.fill();
-        tx.beginPath(); tx.arc(fin.x, fin.y, 5, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + entra + ')'; tx.fill();
-      }
-      if (!quieto && hasta >= puntos.length) {
-        var u = ((t * 0.16) % 1) * (puntos.length - 1), k0 = Math.floor(u), f = u - k0, a = puntos[k0], b = puntos[Math.min(k0 + 1, puntos.length - 1)];
-        var qx = a.x + (b.x - a.x) * f, qy = a.y + (b.y - a.y) * f;
-        tx.beginPath(); tx.arc(qx, qy, 8, 0, 6.2832); tx.fillStyle = 'rgba(117,230,249,.18)'; tx.fill();
-        tx.beginPath(); tx.arc(qx, qy, 2.8, 0, 6.2832); tx.fillStyle = 'rgba(117,230,249,1)'; tx.fill();
-      }
-      if (tAnda && !quieto) requestAnimationFrame(pintarT);
+    var disparar = function (desde, menos) {
+      var opciones = puntos[desde].sale.filter(function (k) { return k !== menos; });
+      if (!opciones.length || senales.length > 13) return;
+      var k = opciones[Math.floor(Math.random() * opciones.length)], e = enlaces[k];
+      senales.push({ k: k, u: 0, alReves: e.b === desde, vel: 0.55 + Math.random() * 0.5 });
+      puntos[desde].luz = 1;
     };
-    var arrancarT = function () {
-      if (quieto) { requestAnimationFrame(pintarT); return; }
-      if (tAnda || !tVivo) return;
-      tAnda = true; requestAnimationFrame(pintarT);
+    var pintarN = function (ahora) {
+      if (!nw && !medirN()) { nAnda = false; return; }
+      if (n0 === null) n0 = ahora;
+      var tn = quieto ? 5 : (ahora - n0) / 1000, dtn = nAntes === null ? 0 : Math.min((ahora - nAntes) / 1000, 0.05), entraN = quieto ? 1 : suave(tn / 1.8);
+      nAntes = ahora;
+      sx.setTransform(ndpr, 0, 0, ndpr, 0, 0);
+      sx.clearRect(0, 0, nw, nh);
+      var pos = puntos.map(function (pt) { return sitio(pt, tn); });
+      // Una señal nueva cada tanto.
+      if (!quieto) { proximo -= dtn; if (proximo <= 0) { disparar(Math.floor(Math.random() * puntos.length), -1); proximo = 0.3 + Math.random() * 0.6; } }
+      // Las conexiones: finas; la que acaba de llevar una señal queda encendida un momento.
+      enlaces.forEach(function (e) {
+        var pa = pos[e.a], pb = pos[e.b], c = enCurva(pa, pb, e.curva, 0.5);
+        e.luz *= Math.exp(-dtn * 1.4);
+        sx.strokeStyle = e.luz > 0.03 ? 'rgba(255,106,98,' + ((0.12 + 0.6 * e.luz) * entraN) + ')' : 'rgba(237,237,230,' + (0.2 * entraN) + ')';
+        sx.lineWidth = 1 + e.luz * 0.8;
+        sx.beginPath(); sx.moveTo(pa.x, pa.y); sx.quadraticCurveTo(c.mx, c.my, pb.x, pb.y); sx.stroke();
+      });
+      sx.lineWidth = 1;
+      // Las señales: un punto de luz coral con su cola.
+      senales = senales.filter(function (s) {
+        var e = enlaces[s.k], pa = pos[s.alReves ? e.b : e.a], pb = pos[s.alReves ? e.a : e.b], cur = s.alReves ? -e.curva : e.curva;
+        s.u += dtn * s.vel;
+        e.luz = Math.max(e.luz, 0.9);
+        for (var c2 = 0; c2 < 7; c2++) {
+          var uc = s.u - c2 * 0.035;
+          if (uc < 0 || uc > 1) continue;
+          var q3 = enCurva(pa, pb, cur, uc);
+          sx.beginPath(); sx.arc(q3.x, q3.y, Math.max(0.6, 3.2 - c2 * 0.4), 0, 6.2832);
+          sx.fillStyle = 'rgba(255,' + (c2 ? '120,110' : '225,220') + ',' + ((1 - c2 / 7) * entraN) + ')'; sx.fill();
+        }
+        if (s.u < 1) return true;
+        // Llegó: el punto se enciende y pasa la señal a uno o dos más.
+        var llega = s.alReves ? e.a : e.b;
+        puntos[llega].luz = 1;
+        disparar(llega, s.k);
+        if (Math.random() < 0.35) disparar(llega, s.k);
+        return false;
+      });
+      // Los puntos.
+      puntos.forEach(function (pt, k) {
+        var q4 = pos[k];
+        pt.luz *= Math.exp(-dtn * 1.9);
+        if (pt.luz > 0.03) {
+          sx.beginPath(); sx.arc(q4.x, q4.y, pt.r + 9 * pt.luz, 0, 6.2832); sx.fillStyle = 'rgba(255,106,98,' + (0.22 * pt.luz * entraN) + ')'; sx.fill();
+        }
+        sx.beginPath(); sx.arc(q4.x, q4.y, pt.r + pt.luz * 1.6, 0, 6.2832);
+        sx.fillStyle = pt.luz > 0.08 ? 'rgba(255,' + Math.round(106 + 110 * (1 - pt.luz)) + ',' + Math.round(98 + 120 * (1 - pt.luz)) + ',' + entraN + ')' : 'rgba(' + (pt.cian ? '117,230,249' : '237,237,230') + ',' + (0.8 * entraN) + ')';
+        sx.fill();
+      });
+      if (nAnda && !quieto) requestAnimationFrame(pintarN);
     };
-    if ('ResizeObserver' in window) new ResizeObserver(function () { tw = 0; if (medirT() && (quieto || !tAnda)) requestAnimationFrame(pintarT); }).observe(cajaT);
-    alVer(cajaT, function (ver) { tVivo = ver; if (ver) arrancarT(); else tAnda = false; });
+    var arrancarN = function () {
+      if (quieto) { requestAnimationFrame(pintarN); return; }
+      if (nAnda || !nVivo) return;
+      nAnda = true; nAntes = null; requestAnimationFrame(pintarN);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(function () { nw = 0; if (medirN() && (quieto || !nAnda)) requestAnimationFrame(pintarN); }).observe(cajaN);
+    alVer(cajaN, function (ver) { nVivo = ver; if (ver) arrancarN(); else nAnda = false; });
   }
 
   // El carrusel de portadas (artículos, cartillas y videos). Se mueve solo, despacio, y da la
@@ -956,32 +1042,7 @@
     cinta.classList.add('corre');
   }
 
-  // Los títulos se parten en palabras. La que cierra el título va en coral (o las que el HTML
-  // marque con <em>). Con movimiento, además, cada palabra sube desde detrás de su máscara.
-  var partir = function (el) {
-    if (el.querySelector('.pal')) return;
-    var palabras = [];
-    var recorrer = function (nodo, enEm) {
-      Array.prototype.forEach.call(nodo.childNodes, function (h) {
-        if (h.nodeType === 3) h.textContent.split(/\s+/).forEach(function (w) { if (w) palabras.push([w, enEm]); });
-        else if (h.nodeType === 1) recorrer(h, enEm || h.tagName === 'EM');
-      });
-    };
-    recorrer(el, false);
-    if (!palabras.length) return;
-    if (!palabras.some(function (w) { return w[1]; }) && palabras.length > 1) palabras[palabras.length - 1][1] = true;
-    el.setAttribute('aria-label', palabras.map(function (w) { return w[0]; }).join(' '));
-    el.textContent = '';
-    palabras.forEach(function (w, k) {
-      var mascara = document.createElement('span'), dentro = document.createElement('span');
-      mascara.className = 'pal'; mascara.setAttribute('aria-hidden', 'true');
-      dentro.textContent = w[0]; dentro.style.setProperty('--k', k);
-      if (w[1]) dentro.className = 'acento';
-      mascara.appendChild(dentro); el.appendChild(mascara);
-      if (k < palabras.length - 1) el.appendChild(document.createTextNode(' '));
-    });
-  };
-  todos('.hero-titulo, .promesa-titulo, .titulo.t-l, .cierre-titulo').forEach(partir);
+  todos('.hero-titulo, .titulo.t-l, .cierre-titulo').forEach(partir);
 
   // Control de revisión: la letra de los títulos (Barlow, la del generador, o Space Grotesk).
   var letras = id('letras');
@@ -1007,9 +1068,8 @@
   if (!quieto && conOjo) {
     // Qué piezas llegan en cada sección, en el orden en que llegan.
     var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
-      '.promesa-nombre, .promesa-texto > .bajada, .promesa-texto > .hero-botones, .sistema, ' +
       '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
-      '.enlace-cab2 .mono, .enlace-cab2 .bajada, .terreno, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
+      '.enlace-cab2 .mono, .enlace-cab2 .bajada, .sinapsis, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
       '.enlace-aud .mono, .enlace-aud .bajada, .financia, ' +
       '.precios-cab .mono, .precios-cab .bajada, .precios-cab > .boton, .precio, .gratis-linea, .precios-nota, .pago, ' +
       '.cta-banda, .anillo';

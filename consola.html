@@ -60,16 +60,17 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261203f">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261203i">
 </head>
 <body>
 
 <!-- Landing de La Consola de La Curaduría. Dirección: /consola (28 nov – 1 dic 2026).
      Orden de la página:
-       hero (para todos) · cápsula de actores · ZONA DEL ACTOR [hero específico · La Consola ·
-       la guía · ENLACE · precios, con el simulador en una capa encima] · CTA con dos salidas
-       (comprar y entrar a la web app). Ahí termina la página: el resto está guardado (hidden).
-     Elegir un actor cambia su promesa, sus demos, el plan destacado y el modo del simulador.
+       perfiles (cápsula, arriba) · hero del perfil · La Consola · la guía · ENLACE · precios
+       (con el simulador en una capa encima) · CTA con dos salidas (comprar y entrar a la web
+       app). Ahí termina la página: el resto está guardado (hidden).
+     Elegir un perfil cambia el hero, sus demos, la versión de ENLACE, el plan destacado y el
+     modo del simulador.
      Estilos: estilo/consola.css. Comportamiento: estilo/consola.js (ya no usa reticula.js).
      Lo comercial sale de estilo/estudio-config.js. landing.html es la versión anterior. -->
 
@@ -96,18 +97,33 @@
        pantalla, montada sobre la línea, y luego acompaña la zona bajo la barra. -->
   <div class="primera">
 
-  <!-- HERO: es para todos y no cambia. Va limpio (2 dic, «bájale al ruido»): una línea, el
-       titular, una frase y dos botones. A la derecha, el ecosistema (la esfera, las órbitas y
-       los cinco actores). Entra desenfocado y con ruido; un anillo de enfoque gira, se abre y
-       lo filtra, y el titular enfoca a la vez. Tocar un actor lo elige y baja a su zona. -->
+  <!-- Los perfiles, arriba: una cápsula de vidrio con las cinco categorías, en el orden que
+       definió Nicolás: Audienci@ · Promotor@ · Gestor@ · Periodist@ · Artist@. Elegir una
+       cambia el hero y todo lo que sigue. Al cargar queda elegida la de data-entrada, salvo que
+       el enlace traiga ?para=artistas | equipos | espacios | medios | publico. -->
+  <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
+    <div class="actores-lista" id="actores-lista" data-entrada="publico" role="tablist" aria-label="Qué haces en la cultura">
+      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="true" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Audienci@</button>
+      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Promotor@</button>
+      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Gestor@</button>
+      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Periodist@</button>
+      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="false" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artist@</button>
+    </div>
+  </nav>
+
+  <!-- HERO: uno por perfil, con el mismo diseño. El titular, la frase y los botones salen del
+       artículo del perfil elegido (su bloque «promesa», más abajo). A la derecha, el ecosistema:
+       entra desenfocado y con ruido, un anillo de enfoque gira y lo filtra, y el perfil elegido
+       queda al frente con sus herramientas girando a su alrededor. Lo que está escrito aquí es
+       el hero de entrada (Audienci@), para cuando no hay JavaScript. -->
   <section class="hero">
     <div class="marco hero-int">
-      <div class="hero-texto">
-        <p class="hero-linea">La Consola de La Curaduría <span>Software de gestión cultural</span></p>
-        <h1 class="titulo hero-titulo">Filtramos el ruido.</h1>
-        <p class="bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
-        <div class="hero-botones">
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
+      <div class="hero-texto" id="hero-texto" aria-live="polite">
+        <p class="hero-linea">La Curaduría <span>Guía cultural con software de gestión de proyectos</span></p>
+        <h1 class="titulo hero-titulo" id="hero-titulo">Filtramos el ruido.</h1>
+        <p class="bajada" id="hero-bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
+        <div class="hero-botones" id="hero-botones">
+          <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
           <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
       </div>
@@ -118,28 +134,13 @@
     </div>
   </section>
 
-  <!-- La cápsula de actores: vidrio que flota. Las cinco categorías, con el nombre y en el orden
-       que definió Nicolás (1 dic): Audienci@ · Promotor@ · Gestor@ · Periodist@ · Artist@.
-       Al cargar queda elegida la de data-entrada (Artist@), salvo que el enlace traiga ?para=. Las claves de los enlaces
-       (?para=artistas | equipos | espacios | medios | publico) no cambian. -->
-  <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
-    <div class="actores-lista" id="actores-lista" data-entrada="artistas" role="tablist" aria-label="Qué haces en la cultura">
-      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Audienci@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Promotor@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Gestor@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Periodist@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artist@</button>
-    </div>
-  </nav>
-
-  <!-- LA ZONA DEL ACTOR. El orden que definió Nicolás (1 dic), igual para cada tipo de usuario:
-         1 · hero específico — la promesa para ese usuario
-         2 · La Consola      — demos del software de pago (la audiencia no lo ve)
-         3 · la guía         — demos de lo gratis
-         4 · ENLACE          — el blog
-         5 · precios         — con el simulador, que se abre en una capa encima
-       Los bloques 1, 2 y 3 están escritos dentro del artículo de cada actor (ahí se cambian los
-       textos). ENLACE y precios son los mismos para todos y van una sola vez, al final de la
+  <!-- LA ZONA DEL PERFIL. Debajo del hero, en este orden:
+         La Consola — demos del software de pago (la audiencia no lo ve)
+         la guía    — demos de lo gratis
+         ENLACE     — el blog (para la audiencia: el modelo)
+         precios    — con el simulador, que se abre en una capa encima
+       El hero, La Consola y la guía están escritos dentro del artículo de cada perfil (ahí se
+       cambian los textos). ENLACE y precios son los mismos para todos y van una sola vez, al final de la
        zona: el CSS (.zona, con «order») los pone en su sitio. Sin JavaScript se ven los cinco
        actores seguidos y después ENLACE y precios.
        Enlaces por actor: ?para=artistas | equipos | espacios | medios | publico.
@@ -149,15 +150,14 @@
        en precios se destaca La Consola; y a la audiencia no se le muestran La Consola ni el
        combo, y su cierre solo lleva a la guía. -->
   <div class="zona" id="quien">
-    <p class="quien-pregunta">Elige quién eres y mira cómo la usas</p>
     <span class="ancla ancla-consola" id="consola"></span>
     <span class="ancla ancla-guia" id="guia"></span>
 
     <!-- ═══ ARTISTAS Y BANDAS ═══ -->
     <article class="actor" id="actor-artistas" role="tabpanel" aria-labelledby="tab-artistas" data-actor="artistas" data-nombre="Artistas y bandas" data-sim="fechas" data-destaca="consola">
 
-      <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
-           herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
+      <!-- El hero de este perfil: de aquí salen el titular, la frase y los botones que se ven
+           arriba, en el hero. Este bloque no se muestra. -->
       <section class="seccion promesa">
         <div class="marco promesa-int">
           <div class="promesa-texto">
@@ -169,7 +169,6 @@
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
-          <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
         </div>
       </section>
 
@@ -242,8 +241,8 @@
     <!-- ═══ MANAGERS, SELLOS Y OFICINAS DE PRENSA ═══ -->
     <article class="actor" id="actor-equipos" role="tabpanel" aria-labelledby="tab-equipos" data-actor="equipos" data-nombre="Managers, sellos y oficinas de prensa" data-sim="fechas" data-destaca="consola">
 
-      <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
-           herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
+      <!-- El hero de este perfil: de aquí salen el titular, la frase y los botones que se ven
+           arriba, en el hero. Este bloque no se muestra. -->
       <section class="seccion promesa">
         <div class="marco promesa-int">
           <div class="promesa-texto">
@@ -255,7 +254,6 @@
             <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
             </div>
           </div>
-          <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
         </div>
       </section>
 
@@ -334,8 +332,8 @@
     <!-- ═══ ESPACIOS, PROMOTORES Y FESTIVALES ═══ -->
     <article class="actor" id="actor-espacios" role="tabpanel" aria-labelledby="tab-espacios" data-actor="espacios" data-nombre="Espacios, promotores y festivales" data-sim="entradas" data-destaca="consola">
 
-      <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
-           herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
+      <!-- El hero de este perfil: de aquí salen el titular, la frase y los botones que se ven
+           arriba, en el hero. Este bloque no se muestra. -->
       <section class="seccion promesa">
         <div class="marco promesa-int">
           <div class="promesa-texto">
@@ -347,7 +345,6 @@
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
-          <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
         </div>
       </section>
 
@@ -420,8 +417,8 @@
     <!-- ═══ MEDIOS Y CREADORES DE CONTENIDO ═══ -->
     <article class="actor" id="actor-medios" role="tabpanel" aria-labelledby="tab-medios" data-actor="medios" data-nombre="Medios y creadores de contenido" data-destaca="consola">
 
-      <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
-           herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
+      <!-- El hero de este perfil: de aquí salen el titular, la frase y los botones que se ven
+           arriba, en el hero. Este bloque no se muestra. -->
       <section class="seccion promesa">
         <div class="marco promesa-int">
           <div class="promesa-texto">
@@ -433,7 +430,6 @@
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
-          <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
         </div>
       </section>
 
@@ -506,20 +502,19 @@
     <!-- ═══ QUIENES VIVEN LA CULTURA ═══ -->
     <article class="actor" id="actor-publico" role="tabpanel" aria-labelledby="tab-publico" data-actor="publico" data-nombre="Quienes viven la cultura" data-destaca="gratis">
 
-      <!-- 1 · La promesa para este actor. A la derecha, su sistema: el actor al centro y sus
-           herramientas en órbita (salen del índice de demos; el color dice el acceso). -->
+      <!-- El hero de este perfil: de aquí salen el titular, la frase y los botones que se ven
+           arriba, en el hero. Este bloque no se muestra. -->
       <section class="seccion promesa">
         <div class="marco promesa-int">
           <div class="promesa-texto">
             <p class="mono promesa-nombre">Quienes viven la cultura</p>
-            <h2 class="titulo promesa-titulo">Decide qué hacer, qué escuchar y qué ver.</h2>
-            <p class="bajada">Para quienes viven la cultura: la cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.</p>
+            <h2 class="titulo promesa-titulo">Filtramos el ruido.</h2>
+            <p class="bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
             <div class="hero-botones">
             <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
-          <figure class="sistema" aria-hidden="true"><canvas></canvas></figure>
         </div>
       </section>
 
@@ -565,11 +560,11 @@
       </section>
     </article>
 
-    <!-- ENLACE: el blog. Arriba, el texto y el mapa en relieve (lo dibuja consola.js). Abajo,
+    <!-- ENLACE: el blog. Arriba, el texto y la red de sinapsis (la dibuja consola.js). Abajo,
          los recursos en un carrusel horizontal. Es el mismo bloque para todos los actores; el orden en
          pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
     <section class="seccion enlace-b" id="enlace">
-      <!-- Para los profesionales: el manual (texto, mapa en relieve y carrusel de recursos). -->
+      <!-- Para los profesionales: el manual (texto, red de sinapsis y carrusel de recursos). -->
       <div class="enlace-pro">
         <div class="marco">
           <div class="enlace-cab2">
@@ -578,7 +573,7 @@
               <h3 class="titulo t-l">No tienes que descubrirlo todo desde cero.</h3>
               <p class="bajada">ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
             </div>
-            <figure class="terreno" aria-hidden="true"><canvas id="terreno"></canvas></figure>
+            <figure class="sinapsis" aria-hidden="true"><canvas id="sinapsis"></canvas></figure>
           </div>
           <div class="carrusel-flechas">
             <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
@@ -976,6 +971,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261203d" defer></script>
+<script src="/estilo/consola.js?v=20261203h" defer></script>
 </body>
 </html>

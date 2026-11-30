@@ -13,10 +13,10 @@
    · La zona del actor tiene cinco bloques en orden fijo: hero específico · La Consola ·
      la guía · ENLACE · precios (con el simulador en una capa que se abre encima).
    · Gráficos con volumen, todos dibujados por estilo/consola.js en la misma familia:
-       hero      — La Curaduría (esfera coral) y los cinco actores en órbita
-       promesa   — el actor y sus herramientas en órbita
+       hero      — La Curaduría (esfera coral) y los cinco perfiles en órbita; el elegido queda
+                   al frente con sus herramientas girando a su alrededor
        demos     — (La Consola y la guía) una escena en 3D: tres cajas que se levantan paso a paso
-       ENLACE    — un mapa en relieve con una ruta, y un carrusel de portadas en movimiento
+       ENLACE    — una red de sinapsis (puntos que se pasan la señal) y un carrusel de portadas
        precios   — los planes se inclinan con el cursor
    · Color: el coral es el principal (la acción, lo elegido, lo que avanza, lo destacado).
      El cian es de detalle: enlaces, la etiqueta «gratis», marcas pequeñas y la señal.
@@ -193,16 +193,11 @@ b, strong { font-weight: 500; }
 .barra-acciones { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .menu-boton { display: none; }
 
-/* La cápsula de actores: flota bajo la barra, centrada. Un óvalo de vidrio con un óvalo por
-   actor; el elegido es otro vidrio, más claro, que se desliza. Es lo único con relieve de
-   vidrio de la página. Su sitio es la línea que separa el hero de «Quién eres», montada
-   sobre ella. Flota dentro de la caja .primera (hero + «Quién eres»):
-   · abajo: mientras su sitio no ha llegado a la pantalla, se queda pegada al borde de abajo,
-     así el vidrio se ve desde la primera pantalla;
-   · arriba: mientras pasa la zona del actor (hasta precios), se queda bajo la barra. Al llegar
-     al CTA ya no está: su caja termina con precios.
-   No ocupa alto (margen negativo): el hero y la sección se tocan por debajo de ella. */
-.actores { --alto: 46px; position: sticky; top: calc(var(--barra) + 12px); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45; height: var(--alto); margin-block: calc(var(--alto) / -2); display: flex; justify-content: center; align-items: center; padding: 0 var(--canal); pointer-events: none; }
+/* Los perfiles: una cápsula de vidrio con un óvalo por perfil; el elegido es otro vidrio, más
+   claro, que se desliza. Es lo único con relieve de vidrio de la página. Va arriba, bajo la
+   barra, y se queda pegada ahí mientras pasan el hero y la zona del perfil (su caja es
+   .primera); al llegar el CTA se va. */
+.actores { --alto: 46px; position: sticky; top: calc(var(--barra) + 12px); z-index: 45; height: var(--alto); margin-top: 14px; display: flex; justify-content: center; align-items: center; padding: 0 var(--canal); pointer-events: none; }
 /* Al llegar el CTA, la cápsula se va (consola.js): ahí ya no se elige nada. */
 .actores.fuera .actores-lista { opacity: 0; translate: 0 -12px; pointer-events: none; }
 .actores-lista {
@@ -257,13 +252,16 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 
 /* ── 1 · Hero: el texto y el instrumento ─────────────────── */
 .hero { position: relative; }
-/* El hero mide una pantalla menos 96 px: ahí abajo se ven la línea, la cápsula y su rótulo. */
-.hero-int { --hero-alto: calc(100dvh - var(--barra) - 96px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 5vh, 72px); min-height: min(var(--hero-alto), 760px); }
+/* El hero mide una pantalla menos la barra y la cápsula de perfiles. */
+.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(20px, 3.5vh, 48px) clamp(32px, 6vh, 72px); min-height: min(calc(100dvh - var(--barra) - 74px), 760px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
 .hero-linea span { color: var(--tinta-3); }
 .hero-linea span::before { content: '· '; }
-/* El titular del hero es corto («Filtramos el ruido.»): va muy grande. */
+/* El titular del hero cambia con el perfil. Si es corto («Filtramos el ruido.») va muy grande;
+   si es largo, consola.js le pone «largo» o «muy-largo» y baja de tamaño. */
 .hero-titulo { font-size: clamp(60px, calc(8vw * var(--t-escala)), calc(124px * var(--t-escala))); line-height: calc(.95 * var(--t-alto)); letter-spacing: calc(-.05em * var(--t-k)); }
+.hero-titulo.largo { font-size: clamp(44px, calc(5.2vw * var(--t-escala)), calc(80px * var(--t-escala))); }
+.hero-titulo.muy-largo { font-size: clamp(38px, calc(4.2vw * var(--t-escala)), calc(64px * var(--t-escala))); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
 .orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
@@ -289,8 +287,6 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .zona::after { right: calc((100% - var(--ancho)) / 2 - 5px); }
 .js .zona { display: flex; flex-direction: column; }
 .js .actor:not([hidden]) { display: contents; }
-.quien-pregunta { order: 0; padding-top: 50px; text-align: center; font-size: 14px; line-height: 22px; color: var(--tinta-3); }
-.promesa { order: 1; }
 .ancla { height: 0; }
 .ancla-consola, .consola-b { order: 2; }
 .ancla-guia, .guia-b { order: 3; }
@@ -298,15 +294,11 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .precios-b { order: 5; }
 .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 
-/* ── 1 · Promesa: el hero de cada actor ──────────────────── */
-.promesa { background: none; padding-top: clamp(36px, 4.5vw, 64px); }
-.promesa::before, .promesa::after { display: none; }
-.promesa-int { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+/* El bloque «promesa» de cada perfil guarda el texto de su hero. No se muestra (con JavaScript). */
+.js .promesa { display: none; }
 .promesa-texto { display: grid; gap: 20px; justify-items: start; }
-.promesa-titulo { font-size: clamp(36px, calc(3.9vw * var(--t-escala)), calc(56px * var(--t-escala))); line-height: calc(1.02 * var(--t-alto)); letter-spacing: calc(-.05em * var(--t-k)); }
-/* El sistema del actor: él al centro y sus herramientas en órbita. */
-.sistema { position: relative; justify-self: end; width: min(100%, 460px); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
-.sistema canvas, .terreno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.promesa-titulo { font-size: clamp(32px, 4vw, 52px); }
+.sinapsis canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* ── 2 · La Consola y 3 · la guía: el índice de demos y la escena ── */
 /* Son el mismo componente. La guía va en espejo (la escena a la izquierda). */
@@ -454,8 +446,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .sim-aviso { font-size: 13px; color: var(--tinta-3); }
 
 /* ── 3 · ENLACE: el mapa en relieve y los títulos grandes ── */
-.enlace-cab2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-.terreno { position: relative; aspect-ratio: 16 / 9; margin-right: calc(var(--canal) * -1); }
+.enlace-cab2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+/* La red de sinapsis: puntos que se conectan y se pasan la señal (la dibuja consola.js). */
+.sinapsis { position: relative; aspect-ratio: 16 / 10; margin-right: calc(var(--canal) * -.5); }
 /* Dos versiones del bloque: la de los profesionales (el manual) y la de la audiencia (el modelo:
    el software financia la plataforma). consola.js pone data-actor en la raíz. */
 .enlace-aud { display: none; }
@@ -681,7 +674,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .hero.entra.vista .hero-titulo { filter: none; opacity: 1; }
   .js .hero.entra .orbita.sube { scale: none; filter: none; opacity: 1; transition: none; }
   /* Los dibujos crecen desde el centro. */
-  .js .entra :is(.orbita, .sistema, .terreno).sube { translate: none; scale: .86; filter: blur(14px); }
+  .js .entra :is(.orbita, .sinapsis).sube { translate: none; scale: .9; filter: blur(14px); }
   /* El índice de demos entra de lado; la escena sube y crece. */
   .js .entra .demos-indice li.sube { translate: -34px 0; }
   .js .guia-b.entra .demos-indice li.sube { translate: 34px 0; }
@@ -733,12 +726,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .financia { margin-right: 0; }
   .cta-banda { grid-template-columns: minmax(0, 1fr); }
   .anillo { width: min(70%, 300px); }
-  .promesa-int, .demos-int, .enlace-cab2, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
-  .sistema { justify-self: center; margin-right: 0; width: min(100%, 380px); }
+  .demos-int, .enlace-cab2, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .guia-b .demos-int { grid-template-columns: minmax(0, 1fr); }
   .guia-b .escena { order: 0; }
   .escena { position: static; }
-  .terreno { margin-right: 0; }
+  .sinapsis { margin-right: 0; }
   .cinta { transform: none; }
   .preguntas-lado, .sim-resultado { position: static; }
   .pie { grid-template-columns: 1fr 1fr; }
@@ -753,14 +745,18 @@ html:has(dialog[open]) { overflow: hidden; }
   main::before, .seccion::before, .seccion::after, .zona::before, .zona::after { display: none; }
   .barra-int { gap: 12px; }
   .barra-logo img { height: 17px; }
-  .actores { --alto: 44px; top: calc(var(--barra) + 8px); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .actores { --alto: 44px; top: calc(var(--barra) + 8px); margin-top: 10px; }
   .actores-lista { width: 100%; }
   .pastilla { flex: 1 1 auto; min-width: 0; gap: 0; padding: 0 5px; font-size: 12px; letter-spacing: -.01em; height: 34px; }
   .pastilla .ic { display: none; }
   .actores-marca { height: 34px; }
   .hero-int { padding-block: 28px 40px; gap: 40px; }
   .hero-titulo { font-size: clamp(54px, 17.5vw, 88px); }
-  .hero-linea span { display: none; }
+  .hero-titulo.largo { font-size: clamp(40px, 11.5vw, 60px); }
+  .hero-titulo.muy-largo { font-size: clamp(34px, 9.6vw, 50px); }
+  .hero-linea { flex-wrap: wrap; row-gap: 2px; }
+  .hero-linea span { flex-basis: 100%; padding-left: 46px; }
+  .hero-linea span::before { content: none; }
   .letras { left: 8px; bottom: 66px; }
   .letras > span { display: none; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
