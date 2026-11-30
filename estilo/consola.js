@@ -158,6 +158,8 @@
   // (la esfera es el actor; los puntos, sus herramientas, pintadas según su acceso).
   //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
   //   op.limpio: sin dial (ni círculo, ni marcas, ni cruz) y con la luz más baja
+  //   op.enfoque: al entrar, todo está desenfocado y lleno de ruido; un anillo de enfoque gira,
+  //     se abre y filtra: adentro queda el ecosistema nítido y el ruido se queda afuera
   //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
   var crearSistema = function (op) {
     var caja = op.caja, lienzo = op.lienzo;
@@ -176,6 +178,7 @@
     var COLOR = { claro: '237,237,230', cian: '117,230,249', hueco: '163,163,156' };
     var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
     var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = false;
+    var ruido = [], yaSeVio = false;   // el ruido del enfoque (op.enfoque)
 
     var medir = function () {
       var r = caja.getBoundingClientRect();
@@ -184,6 +187,10 @@
       W = r.width; H = r.height;
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
       U = W * 0.118; cx = W * 0.5; cy = H * 0.5;
+      if (op.enfoque && !ruido.length) {
+        // Motas repartidas por todo el lienzo. Casi todas marfil; unas pocas, coral.
+        for (var m = 0; m < 190; m++) ruido.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2.2, a: 0.25 + Math.random() * 0.75, f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.4, coral: Math.random() < 0.14 });
+      }
       return true;
     };
     // Un punto del anillo, ya puesto en la pantalla. d > 0 = delante de la esfera.
@@ -269,6 +276,31 @@
         }
       }
 
+      // El enfoque (solo el hero): en el primer segundo todo está fuera de foco; después el
+      // anillo gira y se abre, y la imagen queda nítida. «abre» va de 0 a 1.
+      var abre = 1;
+      if (op.enfoque && !quieto) {
+        abre = suave((seg - 0.9) / 2.1);
+        var desenfoque = 15 * (1 - abre);
+        lienzo.style.filter = desenfoque > 0.25 ? 'blur(' + desenfoque.toFixed(1) + 'px)' : '';
+        var radio = U * (1.25 + 2.37 * abre), vuelta = -2.6 * (1 - abre), enVivo = Math.max(0, 1 - Math.abs(abre - 0.55) * 2.2);
+        // El anillo: mientras enfoca se ve fuerte, con todas sus marcas; al terminar queda apenas.
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.08 + 0.34 * enVivo) + ')';
+        ctx.beginPath(); ctx.arc(cx, cy, radio, 0, 6.2832); ctx.stroke();
+        for (var q2 = 0; q2 < 72; q2++) {
+          var grande = q2 % 6 === 0, aq = q2 * 0.087266 + vuelta, lq = grande ? 9 : 4;
+          var alfaM = grande ? 0.14 + 0.5 * enVivo : 0.5 * enVivo;
+          if (alfaM < 0.02) continue;
+          ctx.strokeStyle = 'rgba(237,237,230,' + alfaM + ')';
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(aq) * radio, cy + Math.sin(aq) * radio);
+          ctx.lineTo(cx + Math.cos(aq) * (radio + lq), cy + Math.sin(aq) * (radio + lq));
+          ctx.stroke();
+        }
+      } else if (op.enfoque) {
+        lienzo.style.filter = '';
+      }
+
       // La luz detrás de todo: coral para La Curaduría, marfil para el actor.
       var perla = op.esfera === 'perla', tinte = perla ? '237,237,230' : '255,106,98';
       var luz = ctx.createRadialGradient(cx, cy, U * 0.6, cx, cy, U * 3.5);
@@ -331,6 +363,20 @@
       });
       nodos.forEach(function (n) { if (n.d >= 0) dibujarNodo(n, entra); });
 
+      if (op.enfoque && !quieto && ruido.length) {
+        var limite = U * (1.25 + 2.37 * abre), calma = 1 - 0.72 * abre;
+        ruido.forEach(function (g) {
+          var gx = (g.x + 0.012 * Math.sin(seg * g.v + g.f)) * W, gy = (g.y + 0.012 * Math.cos(seg * g.v * 0.8 + g.f)) * H;
+          var dc = Math.sqrt((gx - cx) * (gx - cx) + (gy - cy) * (gy - cy));
+          // Adentro del anillo la mota se apaga; cerca del borde, a medias.
+          var pasa = abre <= 0 ? 1 : Math.min(Math.max((dc - limite + 26) / 26, 0), 1);
+          var alfaG = g.a * calma * pasa * (0.75 + 0.25 * Math.sin(seg * 3 * g.v + g.f));
+          if (alfaG < 0.02) return;
+          ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, 6.2832);
+          ctx.fillStyle = 'rgba(' + (g.coral ? '255,106,98' : '237,237,230') + ',' + alfaG + ')'; ctx.fill();
+        });
+      }
+
       if (andando && !quieto) requestAnimationFrame(dibujar);
     };
     var arrancar = function () {
@@ -357,7 +403,14 @@
 
     medir();
     if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir() && (quieto || !andando)) requestAnimationFrame(dibujar); }).observe(caja);
-    alVer(caja, function (ver) { aLaVista = ver; if (ver) arrancar(); else andando = false; });
+    alVer(caja, function (ver) {
+      aLaVista = ver;
+      if (!ver) { andando = false; return; }
+      // Cada vez que el hero vuelve a la pantalla, enfoca de nuevo.
+      if (op.enfoque && yaSeVio) tInicio = null;
+      yaSeVio = true;
+      arrancar();
+    });
     if (document.fonts && document.fonts.load) document.fonts.load('500 12px "Geist Mono"').then(function () { if (quieto) requestAnimationFrame(dibujar); });
 
     return {
@@ -384,7 +437,7 @@
   // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
   var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
   var sistemaHero = crearSistema({
-    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true,
+    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true, enfoque: true,
     nodos: pastillas.map(function (b) {
       var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
       return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1] };

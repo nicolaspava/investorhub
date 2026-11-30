@@ -2,7 +2,7 @@
    No reemplaza a landing.html (la versión anterior): es otra hoja, completa.
 
    El lenguaje es el aprobado para La Consola: negro puro, una sola capa de panel (#0A0A0A),
-   líneas al 8 y al 14 %, letra Geist (títulos y texto) y Geist Mono (datos), botones planos,
+   líneas al 8 y al 14 %, letra Geist (títulos y texto) y Geist Mono (datos),
    estados teñidos con punto y etiquetas en minúscula. El pie conserva Space Grotesk.
 
    Lo propio de esta página:
@@ -89,22 +89,59 @@ b, strong { font-weight: 500; }
 .ic { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 .ic-volteado { transform: scaleX(-1); }
 
-/* ── Botones: planos, 8 px ───────────────────────────────── */
+/* ── Botones: con volumen (solo en esta landing; pedido de Nicolás, 2 dic) ── */
+/* Cada botón es una pieza con cuerpo: la cara va en degradado (luz arriba, sombra abajo), tiene
+   un filo de luz en el borde de arriba, un canto oscuro abajo y su sombra sobre la página. Al
+   pasar el cursor sube un poco y lo cruza un destello; al oprimirlo, se hunde.
+   Tres materiales: grafito (el de todos), coral (la acción principal) y marfil (la barra).
+   Los botones cuadrados (flechas, cerrar, menú) son del mismo grafito. */
+.boton, .flecha-boton, .capa-cerrar, .menu-boton {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255, 255, 246, .17); border-radius: 12px;
+  background: linear-gradient(180deg, #2C2C2F 0%, #1B1B1D 50%, #0F0F10 100%);
+  color: var(--tinta);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 1px 0 rgba(0, 0, 0, .7), 0 10px 22px rgba(0, 0, 0, .5);
+  transition: transform .18s var(--suave), box-shadow .25s, filter .25s, border-color .25s;
+}
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 36px; padding: 0 14px;
-  border: 1px solid var(--linea-2); border-radius: var(--r);
-  background: transparent; color: var(--tinta);
-  font: 500 14px/1.2 var(--f-texto); text-decoration: none; white-space: nowrap;
-  transition: background-color .2s, border-color .2s, color .2s, transform .12s var(--suave);
+  min-height: 38px; padding: 0 16px;
+  font: 500 14px/1.2 var(--f-texto); text-decoration: none; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, .45);
 }
-.boton:hover { background: var(--relleno); border-color: rgba(237, 237, 230, .28); }
-.boton:active { transform: translateY(1px); }
-.boton-grande { min-height: 48px; padding: 0 22px; font-size: 15px; }
-.boton-coral { background: var(--coral); border-color: transparent; color: #1A0403; }
-.boton-coral:hover { background: #FF8079; border-color: transparent; }
-.boton-marfil { background: var(--tinta); border-color: transparent; color: #0A0A0A; }
-.boton-marfil:hover { background: #FFFFF6; border-color: transparent; }
+.boton-grande { min-height: 52px; padding: 0 24px; font-size: 15.5px; border-radius: 14px; }
+/* La luz de arriba: media cara más clara, como una superficie curva. */
+.boton::before, .flecha-boton::before, .capa-cerrar::before, .menu-boton::before { content: ''; position: absolute; z-index: -1; inset: 0 0 48% 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); pointer-events: none; }
+/* El destello: una franja de luz inclinada que cruza el botón. */
+.boton::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -70%; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent); transform: skewX(-20deg); pointer-events: none; }
+@media (hover: hover) {
+  .boton:hover, .flecha-boton:hover, .capa-cerrar:hover, .menu-boton:hover { transform: translateY(-2px); border-color: rgba(255, 255, 246, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 1px 0 rgba(0, 0, 0, .7), 0 16px 30px rgba(0, 0, 0, .6); }
+  .boton:hover::after { left: 130%; transition: left .75s var(--suave); }
+}
+.boton:active, .flecha-boton:active, .capa-cerrar:active, .menu-boton:active { transform: translateY(1px); box-shadow: inset 0 2px 7px rgba(0, 0, 0, .65), 0 1px 0 rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .4); }
+/* Coral: la acción principal. Brilla hacia la página y, si es grande, el destello pasa solo. */
+.boton-coral {
+  border-color: rgba(255, 200, 194, .6);
+  background: linear-gradient(180deg, #FFA29B 0%, #FF6A62 46%, #E3423A 100%);
+  color: #1A0403; text-shadow: 0 1px 0 rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(110, 16, 10, .42), 0 1px 0 #A82B24, 0 14px 34px rgba(255, 84, 74, .4), 0 4px 10px rgba(0, 0, 0, .45);
+}
+.boton-coral::before { background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0)); }
+.boton-coral.boton-grande::after { animation: destello 5.6s var(--suave) 1.6s infinite; }
+@keyframes destello { 0%, 64% { left: -70%; } 100% { left: 130%; } }
+@media (hover: hover) {
+  .boton-coral:hover { border-color: rgba(255, 226, 222, .85); filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(110, 16, 10, .42), 0 1px 0 #A82B24, 0 20px 46px rgba(255, 84, 74, .55), 0 6px 14px rgba(0, 0, 0, .5); }
+}
+.boton-coral:active { box-shadow: inset 0 3px 8px rgba(110, 16, 10, .55), 0 1px 0 #A82B24, 0 4px 12px rgba(255, 84, 74, .3); }
+/* Marfil: el botón de la barra. */
+.boton-marfil {
+  border-color: rgba(255, 255, 255, .85);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDEDE6 52%, #C6C6BE 100%);
+  color: #0A0A0A; text-shadow: none;
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(0, 0, 0, .16), 0 1px 0 #86867F, 0 10px 26px rgba(237, 237, 230, .16), 0 4px 10px rgba(0, 0, 0, .45);
+}
+@media (hover: hover) {
+  .boton-marfil:hover { border-color: #FFFFFF; box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(0, 0, 0, .16), 0 1px 0 #86867F, 0 16px 36px rgba(237, 237, 230, .26), 0 6px 14px rgba(0, 0, 0, .5); }
+}
 
 .enlace, .pregunta p a { color: var(--cian); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(117, 230, 249, .4); transition: text-decoration-color .2s; }
 .enlace:hover, .pregunta p a:hover { text-decoration-color: currentColor; }
@@ -207,7 +244,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
 .hero-linea span { color: var(--tinta-3); font-weight: 400; }
-/* El titular del hero es corto («Bájale al ruido.»): va muy grande. */
+/* El titular del hero es corto («Filtramos el ruido.»): va muy grande. */
 .hero-titulo { font-size: clamp(56px, calc(7.6vw * var(--t-escala)), calc(112px * var(--t-escala))); line-height: .94; letter-spacing: calc(-.05em * var(--t-k)); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
@@ -354,8 +391,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .capa-int { display: grid; gap: clamp(24px, 3vw, 40px); padding: clamp(22px, 4vw, 56px); }
 .capa-cab { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
 .capa-cab .t-l { font-size: clamp(26px, 3vw, 40px); }
-.capa-cerrar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--linea-2); border-radius: var(--r); transition: background-color .2s, border-color .2s; }
-.capa-cerrar:hover { background: var(--relleno); border-color: rgba(237, 237, 230, .28); }
+.capa-cerrar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
 .capa .simulador { margin-top: 0; }
 .capa .sim-resultado { position: static; }
 
@@ -404,8 +440,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .enlace-b .marco:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; }
 .enlace-b .enlace-cab2 { grid-column: 1 / -1; }
 .carrusel-flechas { grid-column: 2; display: flex; gap: 8px; }
-.flecha-boton { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--linea-2); border-radius: var(--r); transition: background-color .2s, border-color .2s; }
-.flecha-boton:hover { background: var(--relleno); border-color: rgba(255, 106, 98, .6); }
+.flecha-boton { width: 44px; height: 44px; display: grid; place-items: center; }
 .flecha-boton .ic { width: 18px; height: 18px; }
 /* La pista: se sale por la derecha de la retícula y se mueve sola (consola.js). */
 .tomos { --borde: calc((100vw - var(--ancho)) / 2 + var(--canal)); display: flex; gap: 16px; margin-top: clamp(28px, 3.5vw, 48px); padding: 24px var(--borde) 8px; overflow-x: auto; scrollbar-width: none; perspective: 1600px; cursor: grab; }
@@ -589,6 +624,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .entra.vista .pal > span { transform: none; }
   .js .entra .sube { opacity: 0; translate: 0 30px; filter: blur(8px); transition: opacity .9s ease, translate 1.15s var(--suave), scale 1.15s var(--suave), rotate 1.15s var(--suave), filter .9s ease; transition-delay: calc(.2s + var(--i, 0) * 75ms); }
   .js .entra.vista .sube { opacity: 1; translate: none; scale: none; rotate: none; filter: none; }
+  /* El hero enfoca: el titular llega fuera de foco y se aclara, a la vez que el dibujo. */
+  .js .hero.entra .hero-titulo { filter: blur(20px); opacity: .35; transition: filter 2s var(--suave) .7s, opacity 1.3s ease .5s; }
+  .js .hero.entra.vista .hero-titulo { filter: none; opacity: 1; }
+  .js .hero.entra .orbita.sube { scale: none; filter: none; opacity: 1; transition: none; }
   /* Los dibujos crecen desde el centro. */
   .js .entra :is(.orbita, .sistema, .terreno).sube { translate: none; scale: .86; filter: blur(14px); }
   /* El índice de demos entra de lado; la escena sube y crece. */
@@ -619,7 +658,7 @@ html:has(dialog[open]) { overflow: hidden; }
   :root { --canal: 32px; }
   .barra-int { grid-template-columns: minmax(0, 1fr) auto; }
   .barra-nav { display: none; }
-  .menu-boton { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--linea-2); border-radius: var(--r); font-size: 16px; line-height: 1; }
+  .menu-boton { display: grid; place-items: center; width: 38px; height: 38px; font-size: 16px; line-height: 1; }
   .barra.abierta .barra-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: #000; border-bottom: 1px solid var(--linea); }
   .barra.abierta .barra-nav a { padding: 15px max(var(--canal), calc((100% - var(--ancho)) / 2 + var(--canal))); border-top: 1px solid var(--linea); font-size: 15px; color: var(--tinta); }
   .hero-int { grid-template-columns: minmax(0, 1fr); min-height: 0; }
