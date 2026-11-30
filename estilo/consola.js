@@ -1,21 +1,146 @@
-/* La Curaduría · landing de La Consola (/consola): lo que no está en reticula.js.
-   1. El instrumento del hero: La Curaduría al centro (la esfera coral) y los cinco actores
-      en órbita. El hero es para todos: al llegar, los cinco se ven igual. Cuando la persona
-      elige un actor (en la cápsula, en el dibujo o con ?para=), ese pasa al frente y su señal
-      viaja al centro. Tocar un actor en el dibujo lo elige y baja a la sección «Quién eres».
-   2. La luz que sigue al cursor en las celdas de «Lo que La Consola ya hace».
-   Sin dependencias. Con «reducir movimiento», el instrumento se dibuja quieto. */
+/* La Curaduría · landing de La Consola (/consola). Todo el comportamiento de la página.
+   1. Menú del índice en pantallas angostas.
+   2. Variables comerciales (estudio-config.js) y precios.
+   3. Simulador de retorno.
+   4. Sistemas en órbita: el del hero (La Curaduría y los cinco actores) y el de cada promesa
+      (el actor y sus herramientas). Los dibuja la misma función.
+   5. Actores: la cápsula elige quién eres y cambia la zona del actor.
+   6. Demos: el índice y la escena en 3D, paso a paso.
+   7. ENLACE: el mapa en relieve.
+   8. Precios: el plan destacado y la inclinación de las tarjetas.
+   9. El párrafo grande y la cinta del catálogo.
+   Sin dependencias. Nada escucha el scroll: lo que depende de la posición usa
+   IntersectionObserver, y cada dibujo solo corre mientras está a la vista.
+   Con «reducir movimiento» los dibujos se pintan quietos y las demos no avanzan solas. */
 (function () {
+  var raiz = document.documentElement;
+  var C = window.ESTUDIO || {};
   var id = function (n) { return document.getElementById(n); };
+  var todos = function (sel, base) { return Array.prototype.slice.call((base || document).querySelectorAll(sel)); };
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conOjo = 'IntersectionObserver' in window;
+  var suave = function (p) { return 1 - Math.pow(1 - Math.min(Math.max(p, 0), 1), 3); };
+  // Avisa cuando un elemento entra o sale de la pantalla.
+  var alVer = function (el, aviso, umbral) {
+    if (!conOjo) { aviso(true); return; }
+    new IntersectionObserver(function (e) { aviso(e[0].isIntersecting); }, { threshold: umbral || 0.05 }).observe(el);
+  };
 
-  // ── 1. El instrumento ──────────────────────────────────────────────────────────────
-  var lista = id('actores-lista'), lienzo = id('orbita'), caja = id('orbita-caja');
-  if (lista && lienzo && caja && lienzo.getContext) {
+  // ── 1. Menú del índice ─────────────────────────────────────────────────────────────
+  var barra = id('barra'), botonMenu = id('menu-boton');
+  if (barra && botonMenu) {
+    var cerrarMenu = function () { barra.classList.remove('abierta'); botonMenu.setAttribute('aria-expanded', 'false'); botonMenu.textContent = '≡'; };
+    botonMenu.addEventListener('click', function () {
+      if (barra.classList.contains('abierta')) return cerrarMenu();
+      barra.classList.add('abierta'); botonMenu.setAttribute('aria-expanded', 'true'); botonMenu.textContent = '×';
+    });
+    todos('.barra-nav a', barra).forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarMenu(); });
+  }
+
+  // ── 2. Variables comerciales y precios ─────────────────────────────────────────────
+  // Cada [data-var] toma su valor de estudio-config.js; lo que falta dice «Por definir».
+  todos('[data-var]').forEach(function (el) {
+    var v = el.getAttribute('data-var').split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, C);
+    if (v === null || v === undefined || v === '') { el.textContent = 'Por definir'; el.classList.add('por-definir'); }
+    else el.textContent = String(v);
+  });
+  todos('[data-href]').forEach(function (el) { var v = C[el.getAttribute('data-href')]; if (v) el.setAttribute('href', v); });
+  var enPesos = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var planes = C.planes || {};
+  todos('[data-plan]').forEach(function (el) {
+    var p = planes[el.getAttribute('data-plan')];
+    if (!p) return;
+    var poner = function (clave, texto) { var e = el.querySelector('[data-p="' + clave + '"]'); if (e) e.textContent = texto; };
+    // El descuento y el ahorro se calculan de los dos precios, para que nunca digan otra cosa.
+    if (p.regular > 0 && p.preventa > 0) {
+      poner('regular', enPesos(p.regular)); poner('preventa', enPesos(p.preventa));
+      poner('pct', Math.round((1 - p.preventa / p.regular) * 100) + ' % menos'); poner('ahorro', enPesos(p.regular - p.preventa));
+    }
+    if (p.cupos) poner('cupos', p.cupos);
+    var enlace = el.querySelector('[data-p="url"]');
+    if (enlace && p.url) enlace.setAttribute('href', p.url);
+  });
+  if (planes.combo && planes.consola && planes.membresia) {
+    var separados = planes.consola.preventa + planes.membresia.preventa - planes.combo.preventa;
+    var celda = document.querySelector('[data-p="menosQueSeparados"]');
+    if (celda && separados > 0) celda.textContent = enPesos(separados);
+  }
+
+  // ── 3. Simulador de retorno ────────────────────────────────────────────────────────
+  // Todo sale de los números de la persona y de su propio supuesto. No promete resultados.
+  var sim = id('sim-form');
+  if (sim) {
+    var costo = Number(C.precioNumero) || 0;
+    var veces = function (n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); };
+    var campo = function (n) { return id('sim-' + n); };
+    var MODOS = {
+      entradas: { eventos: 'Eventos al año', precio: 'Precio promedio de la entrada', pct: 'Cuánto más crees que puedes vender con una campaña', min: 10000, max: 300000, paso: 5000, inicio: 40000, unidad: ['entrada', 'entradas'] },
+      fechas: { eventos: 'Fechas pagadas al año', precio: 'Pago promedio por fecha', pct: 'Cuántas fechas más crees que puedes conseguir con una campaña', min: 100000, max: 5000000, paso: 50000, inicio: 800000, unidad: ['fecha', 'fechas'] }
+    };
+    var modo = 'entradas';
+    var calcular = function () {
+      var m = MODOS[modo];
+      var eventos = Number(campo('eventos').value), precio = Number(campo('precio').value), pct = Number(campo('pct').value);
+      var porEvento = modo === 'entradas' ? Number(campo('cantidad').value) : 1;
+      var base = eventos * porEvento * precio;
+      var unidadesMas = Math.round(eventos * porEvento * pct / 100);
+      var adicional = unidadesMas * precio;
+      var equilibrio = costo && precio ? Math.ceil(costo / precio) : 0;
+      campo('eventos-valor').textContent = eventos;
+      campo('cantidad-valor').textContent = porEvento;
+      campo('precio-valor').textContent = enPesos(precio);
+      campo('pct-valor').textContent = pct + ' %';
+      campo('adicional').textContent = (adicional > 0 ? '+' : '') + enPesos(adicional);
+      campo('base').textContent = enPesos(base);
+      campo('total').textContent = enPesos(base + adicional);
+      campo('costo').textContent = costo ? enPesos(costo) : 'Por definir';
+      campo('gana').textContent = enPesos(adicional);
+      campo('retorno').textContent = costo && adicional ? veces(adicional / costo) + ' veces la suscripción' : 'Sin calcular';
+      var frase;
+      if (!costo) frase = 'El precio de la suscripción todavía está por definir.';
+      else if (!unidadesMas) frase = 'Con ese supuesto no vendes ' + m.unidad[1] + ' de más. Súbelo y mira qué cambia.';
+      else frase = 'Venderías ' + unidadesMas + ' ' + m.unidad[unidadesMas === 1 ? 0 : 1] + ' más al año. Con ' + equilibrio + ' ' + m.unidad[equilibrio === 1 ? 0 : 1] + ' ya recuperaste los ' + enPesos(costo) + ' de la suscripción.';
+      campo('frase').textContent = frase;
+      var tope = Math.max(costo, adicional, 1);
+      campo('barra-costo').style.setProperty('--w', costo / tope);
+      campo('barra-gana').style.setProperty('--w', adicional / tope);
+    };
+    var ponerModo = function (nuevo) {
+      modo = nuevo;
+      var m = MODOS[modo], precio = campo('precio');
+      campo('eventos-rotulo').textContent = m.eventos;
+      campo('precio-rotulo').textContent = m.precio;
+      campo('pct-rotulo').textContent = m.pct;
+      campo('cantidad-campo').hidden = modo !== 'entradas';
+      precio.min = m.min; precio.max = m.max; precio.step = m.paso; precio.value = m.inicio;
+      campo('eventos').value = modo === 'entradas' ? 6 : 12;
+      calcular();
+    };
+    sim.addEventListener('input', function (ev) { if (ev.target.name === 'modo') ponerModo(ev.target.value); else calcular(); });
+    sim.addEventListener('change', function (ev) { if (ev.target.type === 'range' && window.lcEvento) window.lcEvento('simulador_uso', { campo: ev.target.id, modo: modo }); });
+    sim.addEventListener('submit', function (ev) { ev.preventDefault(); });
+    // Al elegir un actor, el simulador se pone en el modo que le corresponde.
+    document.addEventListener('lc:actor', function (ev) {
+      var nuevo = ev.detail && ev.detail.sim;
+      if (!MODOS[nuevo] || nuevo === modo) return;
+      var radio = sim.querySelector('[name="modo"][value="' + nuevo + '"]');
+      if (radio) radio.checked = true;
+      ponerModo(nuevo);
+    });
+    calcular();
+  }
+
+  // ── 4. Sistemas en órbita ──────────────────────────────────────────────────────────
+  // Una esfera al centro y puntos en órbita. El elegido pasa al frente y su señal viaja al
+  // centro. Lo usan el hero (esfera coral = La Curaduría; puntos = actores) y cada promesa
+  // (esfera perla = el actor; puntos = sus herramientas, pintadas según su acceso).
+  //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
+  //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
+  var crearSistema = function (op) {
+    var caja = op.caja, lienzo = op.lienzo;
+    if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {} };
     var ctx = lienzo.getContext('2d');
-    var pastillas = Array.prototype.slice.call(lista.querySelectorAll('.pastilla'));
-    var rotuloActor = id('orbita-actor'), rotuloEstado = id('orbita-estado');
-
     // Tres órbitas, medidas en radios de la esfera. incl = cuánto se acuesta el anillo;
     // giro = cuánto se ladea; vel = radianes por segundo cuando nadie de ese anillo está elegido.
     var ANILLOS = [
@@ -23,26 +148,22 @@
       { r: 2.44, incl: 0.80, giro: 0.36, vel: -0.034, fase: 2.4 },
       { r: 3.06, incl: 0.46, giro: -0.12, vel: 0.024, fase: 4.1 }
     ];
-    // En qué anillo va cada actor y en qué punto de la vuelta.
-    var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
     var FRENTE = 0.62;   // el ángulo donde queda el elegido: adelante y a la derecha de la esfera
-    var nodos = pastillas.map(function (b) {
-      var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
-      return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1], boton: b, luz: 0, x: 0, y: 0, d: 0 };
-    });
+    var nodos = op.nodos.map(function (n) { return { clave: n.clave, nombre: n.nombre, anillo: n.anillo, a0: n.a0, tono: n.tono || 'claro', luz: 0, x: 0, y: 0, d: 0 }; });
     ANILLOS.forEach(function (an) { an.meta = an.fase; });
-
+    var COLOR = { claro: '237,237,230', cian: '117,230,249', hueco: '163,163,156' };
     var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
-    var elegido = null, yaEligio = false, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = true;
+    var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = false;
 
     var medir = function () {
       var r = caja.getBoundingClientRect();
+      if (!r.width) return false;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
       U = W * 0.118; cx = W * 0.5; cy = H * 0.5;
+      return true;
     };
-
     // Un punto del anillo, ya puesto en la pantalla. d > 0 = delante de la esfera.
     var punto = function (an, a, escala) {
       var x = an.r * Math.cos(a), z = an.r * Math.sin(a);
@@ -58,20 +179,22 @@
       }
       ctx.stroke();
     };
-    var suave = function (p) { return 1 - Math.pow(1 - Math.min(Math.max(p, 0), 1), 3); };
-
     var dibujarNodo = function (n, entrada) {
-      var delante = n.d >= 0, es = n === elegido;
-      var aro = es ? n.luz : 0;
-      var alfa = (delante ? 1 : 0.42) * entrada;
-      var radio = (delante ? 3.4 : 2.6) + n.luz * 1.8;
+      var delante = n.d >= 0, es = n === elegido, aro = es ? n.luz : 0, rgb = COLOR[n.tono];
+      var alfa = (delante ? 1 : 0.42) * entrada, radio = (delante ? 3.4 : 2.6) + n.luz * 1.8;
       if (aro > 0.01) {
         ctx.beginPath(); ctx.arc(n.x, n.y, 9 + aro * 3, 0, 6.2832);
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.34 * aro * entrada) + ')'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.4 * aro * entrada) + ')'; ctx.lineWidth = 1; ctx.stroke();
       }
       ctx.beginPath(); ctx.arc(n.x, n.y, radio, 0, 6.2832);
-      ctx.fillStyle = 'rgba(237,237,230,' + (alfa * (0.5 + 0.5 * n.luz)) + ')'; ctx.fill();
-      // El nombre va hacia afuera: a la derecha si el actor está a la derecha del centro.
+      if (n.tono === 'hueco') {
+        // Lo que todavía no está: un punto vacío.
+        ctx.fillStyle = '#000'; ctx.fill();
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alfa * (0.6 + 0.4 * n.luz)) + ')'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.lineWidth = 1;
+      } else {
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (alfa * (0.55 + 0.45 * n.luz)) + ')'; ctx.fill();
+      }
+      // El nombre va hacia afuera: a la derecha si el punto está a la derecha del centro.
       var aLaDerecha = n.x >= cx;
       ctx.font = '500 ' + (W < 420 ? 10.5 : 11.5) + 'px "Geist Mono", ui-monospace, monospace';
       ctx.textAlign = aLaDerecha ? 'left' : 'right'; ctx.textBaseline = 'middle';
@@ -80,18 +203,17 @@
     };
 
     var dibujar = function (t) {
+      if (!W && !medir()) { andando = false; return; }
       if (tInicio === null) tInicio = t;
       var dt = tAntes === null ? 0 : Math.min((t - tAntes) / 1000, 0.05);
       tAntes = t;
-      var seg = (t - tInicio) / 1000;
-      var entra = quieto ? 1 : suave(seg / 1.5);
+      var seg = (t - tInicio) / 1000, entra = quieto ? 1 : suave(seg / 1.5);
 
       // Cada anillo sigue su meta: si lleva al elegido, la meta es el frente; si no, deriva.
       ANILLOS.forEach(function (an, k) {
         if (elegido && elegido.anillo === k) {
           var quiere = FRENTE - elegido.a0 + (quieto ? 0 : 0.1 * Math.sin(seg * 0.45));
-          // Se va por el camino corto.
-          an.meta = quiere + Math.round((an.fase - quiere) / 6.2832) * 6.2832;
+          an.meta = quiere + Math.round((an.fase - quiere) / 6.2832) * 6.2832;   // por el camino corto
         } else {
           an.meta += an.vel * dt;
         }
@@ -100,7 +222,7 @@
       nodos.forEach(function (n) {
         var p = punto(ANILLOS[n.anillo], n.a0 + ANILLOS[n.anillo].fase);
         n.x = p.x; n.y = p.y; n.d = p.d;
-        // Sin nadie elegido, los cinco se ven igual, a media luz.
+        // Sin nadie elegido, todos se ven igual, a media luz.
         var quiereLuz = elegido ? (n === elegido ? 1 : 0) : 0.55;
         n.luz += (quiereLuz - n.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5));
       });
@@ -123,14 +245,15 @@
         ctx.stroke();
       }
 
-      // La luz coral, detrás de todo.
+      // La luz detrás de todo: coral para La Curaduría, marfil para el actor.
+      var perla = op.esfera === 'perla', tinte = perla ? '237,237,230' : '255,106,98';
       var luz = ctx.createRadialGradient(cx, cy, U * 0.6, cx, cy, U * 3.5);
-      luz.addColorStop(0, 'rgba(255,106,98,' + (0.26 * entra) + ')');
-      luz.addColorStop(0.45, 'rgba(255,106,98,' + (0.07 * entra) + ')');
-      luz.addColorStop(1, 'rgba(255,106,98,0)');
+      luz.addColorStop(0, 'rgba(' + tinte + ',' + ((perla ? 0.13 : 0.26) * entra) + ')');
+      luz.addColorStop(0.45, 'rgba(' + tinte + ',' + ((perla ? 0.035 : 0.07) * entra) + ')');
+      luz.addColorStop(1, 'rgba(' + tinte + ',0)');
       ctx.fillStyle = luz; ctx.fillRect(0, 0, W, H);
 
-      // Las mitades de atrás de los anillos y los actores que están detrás.
+      // Las mitades de atrás de los anillos y los puntos que están detrás.
       ANILLOS.forEach(function (an, k) {
         var e = quieto ? 1 : suave((seg - 0.15 * k) / 1.4), suyo = elegido && elegido.anillo === k;
         ctx.strokeStyle = 'rgba(237,237,230,' + ((suyo ? 0.16 : 0.1) * e) + ')';
@@ -140,8 +263,13 @@
 
       // La esfera.
       var cuerpo = ctx.createRadialGradient(cx - U * 0.36, cy - U * 0.42, U * 0.04, cx, cy, U * 1.02);
-      cuerpo.addColorStop(0, '#FFD0CB'); cuerpo.addColorStop(0.16, '#FF8F88'); cuerpo.addColorStop(0.48, '#FF6A62');
-      cuerpo.addColorStop(0.8, '#B92F28'); cuerpo.addColorStop(1, '#4A0F0C');
+      if (perla) {
+        cuerpo.addColorStop(0, '#FFFFFF'); cuerpo.addColorStop(0.2, '#EDEDE6'); cuerpo.addColorStop(0.52, '#B9B9B1');
+        cuerpo.addColorStop(0.82, '#5C5C57'); cuerpo.addColorStop(1, '#1C1C1A');
+      } else {
+        cuerpo.addColorStop(0, '#FFD0CB'); cuerpo.addColorStop(0.16, '#FF8F88'); cuerpo.addColorStop(0.48, '#FF6A62');
+        cuerpo.addColorStop(0.8, '#B92F28'); cuerpo.addColorStop(1, '#4A0F0C');
+      }
       ctx.globalAlpha = entra;
       ctx.beginPath(); ctx.arc(cx, cy, U * (0.9 + 0.1 * entra), 0, 6.2832); ctx.fillStyle = cuerpo; ctx.fill();
       ctx.globalAlpha = 1;
@@ -163,14 +291,14 @@
             } else {
               // El pulso llegó: una onda sale de la esfera y se apaga.
               var o = (ciclo - 0.5) / 0.5;
-              ctx.strokeStyle = 'rgba(255,138,131,' + (0.5 * (1 - o) * elegido.luz) + ')';
+              ctx.strokeStyle = 'rgba(' + (perla ? '237,237,230' : '255,138,131') + ',' + (0.5 * (1 - o) * elegido.luz) + ')';
               ctx.beginPath(); ctx.arc(cx, cy, U * (1.04 + 0.7 * suave(o)), 0, 6.2832); ctx.stroke();
             }
           }
         }
       }
 
-      // Las mitades de adelante y los actores que están delante.
+      // Las mitades de adelante y los puntos que están delante.
       ANILLOS.forEach(function (an, k) {
         var e = quieto ? 1 : suave((seg - 0.15 * k) / 1.4), suyo = elegido && elegido.anillo === k;
         ctx.strokeStyle = 'rgba(237,237,230,' + ((suyo ? 0.42 : 0.2) * e) + ')';
@@ -186,81 +314,477 @@
       andando = true; tAntes = null; requestAnimationFrame(dibujar);
     };
 
-    // El actor elegido se lee de la cápsula: es la misma fuente que usa el resto de la página.
-    var leerElegido = function () {
-      var b = lista.querySelector('.pastilla[aria-selected="true"]');
-      // Hasta que la persona elija, el hero no destaca a nadie.
-      var clave = yaEligio && b && b.getAttribute('data-actor');
-      var nuevo = null;
-      nodos.forEach(function (n) { if (n.clave === clave) nuevo = n; });
-      if (nuevo === elegido) return;
-      elegido = nuevo; tSenal = 0;
-      var articulo = clave && document.querySelector('.actor[data-actor="' + clave + '"]');
-      if (articulo) {
-        if (rotuloActor) rotuloActor.textContent = articulo.getAttribute('data-nombre');
-        if (rotuloEstado) {
-          var hoy = articulo.querySelectorAll('.tag-hoy').length, pronto = articulo.querySelectorAll('.tag-gris').length;
-          rotuloEstado.textContent = hoy + ' hoy · ' + pronto + ' pronto';
-        }
-      }
-      if (quieto) arrancar();
-    };
-    try { yaEligio = !!new URLSearchParams(location.search).get('para'); } catch (e) {}
-    lista.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.pastilla')) { yaEligio = true; setTimeout(leerElegido, 0); } });
-    lista.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { yaEligio = true; setTimeout(leerElegido, 0); } });
-    if ('MutationObserver' in window) {
-      new MutationObserver(leerElegido).observe(lista, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
-    } else {
-      lista.addEventListener('click', function () { setTimeout(leerElegido, 0); });
-    }
-
-    // Tocar un actor en el dibujo es lo mismo que tocar su pastilla.
+    // Tocar un punto (o su nombre) en el dibujo.
     var cerca = function (ev) {
       var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 26;
       nodos.forEach(function (n) {
         var ancho = n.nombre.length * 7 + 18, dx = x - n.x, dy = y - n.y;
-        // El nombre también cuenta como zona de toque.
         var enNombre = Math.abs(dy) < 12 && (n.x >= cx ? dx > 0 && dx < ancho : dx < 0 && -dx < ancho);
         var d = enNombre ? 0 : Math.sqrt(dx * dx + dy * dy);
         if (d < menor) { menor = d; mejor = n; }
       });
       return mejor;
     };
-    lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
-    lienzo.addEventListener('click', function (ev) {
-      var n = cerca(ev);
-      if (!n) return;
-      n.boton.click();
-      // Elegir en el dibujo lleva a la sección donde se ve lo de ese actor.
-      var quien = id('quien');
-      if (quien) quien.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
-    });
+    if (op.alTocar) {
+      lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
+      lienzo.addEventListener('click', function (ev) { var n = cerca(ev); if (n) op.alTocar(n); });
+    }
 
     medir();
-    leerElegido();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { medir(); if (quieto || !andando) requestAnimationFrame(dibujar); }).observe(caja);
-    else window.addEventListener('resize', medir);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        aLaVista = e[0].isIntersecting;
-        if (aLaVista) arrancar(); else andando = false;
-      }, { threshold: 0.05 }).observe(caja);
-    }
-    arrancar();
-    // Los nombres se vuelven a pintar cuando carga la letra.
+    if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir() && (quieto || !andando)) requestAnimationFrame(dibujar); }).observe(caja);
+    alVer(caja, function (ver) { aLaVista = ver; if (ver) arrancar(); else andando = false; });
     if (document.fonts && document.fonts.load) document.fonts.load('500 12px "Geist Mono"').then(function () { if (quieto) requestAnimationFrame(dibujar); });
+
+    return {
+      elegir: function (clave) {
+        var nuevo = null;
+        nodos.forEach(function (n) { if (n.clave === clave) nuevo = n; });
+        if (nuevo === elegido) return;
+        elegido = nuevo; tSenal = 0;
+        if (quieto) arrancar();
+      }
+    };
+  };
+
+  // ── 5. Actores ─────────────────────────────────────────────────────────────────────
+  // La cápsula elige quién eres. Cambia la zona del actor (su promesa y sus demos), el plan
+  // destacado en precios y el modo del simulador. Cada actor tiene su dirección: ?para=…
+  var tira = id('actores-lista'), zona = id('quien');
+  var pastillas = tira ? todos('.pastilla', tira) : [];
+  var articulos = todos('.actor');
+  var claves = pastillas.map(function (b) { return b.getAttribute('data-actor'); });
+  var demosDe = {};            // por actor: el control de sus demos (sección 6)
+  var actorActual = null, yaEligio = false;
+
+  // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
+  var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
+  var sistemaHero = crearSistema({
+    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral',
+    nodos: pastillas.map(function (b) {
+      var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
+      return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1] };
+    }),
+    // Elegir en el dibujo lleva a la zona donde se ve lo de ese actor.
+    alTocar: function (n) { elegir(n.clave, true); if (zona) zona.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); }
+  });
+
+  // La marca del elegido: un óvalo de vidrio detrás de la pastilla, que se desliza al cambiar.
+  var marca = null;
+  var moverMarca = function (sinAnimar) {
+    if (!marca) return;
+    var b = tira.querySelector('.pastilla[aria-selected="true"]');
+    if (!b) return;
+    if (sinAnimar) marca.style.transition = 'none';
+    marca.style.width = b.offsetWidth + 'px';
+    marca.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    tira.classList.add('con-marca');
+    if (sinAnimar) { void marca.offsetWidth; marca.style.transition = ''; }
+  };
+  // En precios, el plan del actor lleva el borde y el botón coral.
+  var destacar = function (plan) {
+    todos('#suscripcion [data-plan]').forEach(function (el) {
+      var es = el.getAttribute('data-plan') === plan;
+      el.classList.toggle('destacado', es);
+      var boton = el.querySelector('a.boton');
+      if (boton) boton.classList.toggle('boton-coral', es);
+    });
+  };
+
+  function elegir(clave, deLaPersona) {
+    var actor = null;
+    articulos.forEach(function (a) {
+      var es = a.getAttribute('data-actor') === clave;
+      a.hidden = !es;
+      if (es) actor = a;
+    });
+    if (!actor) return;
+    if (deLaPersona) yaEligio = true;
+    pastillas.forEach(function (b) {
+      var es = b.getAttribute('data-actor') === clave;
+      b.setAttribute('aria-selected', es ? 'true' : 'false');
+      b.tabIndex = es ? 0 : -1;
+    });
+    moverMarca(!deLaPersona);
+    destacar(actor.getAttribute('data-destaca') || 'consola');
+    // Solo corren las demos del actor que se ve.
+    Object.keys(demosDe).forEach(function (k) { demosDe[k].activo(k === clave); });
+    sistemaHero.elegir(yaEligio ? clave : null);
+    var rotActor = id('orbita-actor'), rotEstado = id('orbita-estado');
+    if (yaEligio && rotActor && rotEstado) {
+      var n = { gratis: 0, pago: 0, pronto: 0 };
+      todos('.demo', actor).forEach(function (d) { n[d.getAttribute('data-acceso')]++; });
+      rotActor.textContent = actor.getAttribute('data-nombre');
+      rotEstado.textContent = n.gratis + ' gratis · ' + n.pago + ' con La Consola · ' + n.pronto + ' pronto';
+    }
+    document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim') } }));
+    if (typeof guardarCapsula === 'function') guardarCapsula();
+    if (clave === actorActual) return;
+    actorActual = clave;
+    if (deLaPersona) {
+      // El texto nuevo entra con un fundido corto: muestra que algo cambió.
+      if (zona) { zona.classList.remove('cambia'); void zona.offsetWidth; zona.classList.add('cambia'); }
+      // Si la zona todavía está abajo (la cápsula flotaba sobre el hero), se baja hasta ella.
+      if (zona && zona.getBoundingClientRect().top > window.innerHeight * 0.55) zona.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('para', clave);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+      if (window.lcEvento) window.lcEvento('actor_elegido', { actor: clave });
+    }
   }
 
-  // ── 2. La luz de las celdas ────────────────────────────────────────────────────────
-  var celdas = id('celdas');
-  if (celdas && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    var lasCeldas = Array.prototype.slice.call(celdas.querySelectorAll('.celda'));
-    celdas.addEventListener('pointermove', function (ev) {
-      lasCeldas.forEach(function (c) {
-        var r = c.getBoundingClientRect();
+  // ── 6. Demos ───────────────────────────────────────────────────────────────────────
+  // Cada actor tiene su índice de demos y una escena. La escena es una mesa en 3D con tres
+  // cajas: en cada paso se levanta una y el cursor va hasta ella. El dibujo sale de la
+  // plantilla que pide el botón (data-tipo) y los rótulos, de sus pasos (data-pasos).
+  // Si el botón trae data-video, se muestra esa grabación en vez del dibujo.
+  var L = function (w) { return '<i class="sk-l" style="width:' + w + '%"></i>'; };
+  var T = function (w) { return '<i class="sk-t" style="width:' + w + '%"></i>'; };
+  var onda = function (clase) {
+    var h = [30, 62, 44, 90, 56, 38, 74, 50, 96, 60, 34, 70, 48, 82, 40, 66];
+    return '<span class="m-onda ' + (clase || '') + '">' + h.map(function (x) { return '<i style="--h:' + x + '%"></i>'; }).join('') + '</span>';
+  };
+  var filaLista = function (k, marca) { return '<span class="fila"><i class="sk-c"></i><span class="col">' + T(50 + (k * 13) % 30) + L(70 - (k * 11) % 30) + '</span>' + (marca ? '<i class="m-chip" data-marca="' + marca + '" style="--k:' + k + '"></i>' : '') + '</span>'; };
+  var caja = function (n, adentro, extra) { return '<div class="caja" data-foco="' + n + '"' + (n > 1 ? ' data-desde="' + n + '"' : '') + (extra || '') + '><span class="rot" data-rot="' + n + '"></span>' + adentro + '</div>'; };
+  var tarjetas = function () { return '<span class="m-tarjetas">' + [0, 1, 2].map(function () { return '<span><i class="sk"></i>' + L(80) + L(50) + '</span>'; }).join('') + '</span>'; };
+  var PLANTILLAS = {
+    // Una página: portada y nombre · música y fechas · la señal que sale.
+    pagina: function () {
+      return '<div class="m m-a">' +
+        caja(1, '<i class="sk sk-alta"></i><span class="fila"><i class="sk-c"></i><span class="col">' + T(64) + L(42) + '</span></span>') +
+        caja(2, '<span class="fila"><i class="sk-c"></i>' + onda() + '</span>' + L(84) + L(58)) +
+        caja(3, '<span class="fila">' + onda('cian') + '</span><span class="m-barra" data-llena="3" style="--w:100%"><i></i></span>') + '</div>';
+    },
+    // Una campaña: el objetivo · las acciones que se van cumpliendo · las cifras.
+    campana: function () {
+      return '<div class="m m-b">' +
+        caja(1, T(46) + '<span class="m-barra" data-llena="1" style="--w:34%"><i></i></span>') +
+        caja(2, [0, 1, 2].map(function (k) { return '<span class="fila"><i class="m-check" data-marca="2" style="--k:' + k + '"></i><span class="col">' + L(82 - k * 14) + '</span></span>'; }).join('')) +
+        caja(3, '<span class="m-columnas">' + [34, 52, 46, 70, 96].map(function (x, k) { return '<i style="--h:' + x + '%;--k:' + k + '"></i>'; }).join('') + '</span>') + '</div>';
+    },
+    // Un plan de publicaciones: la pieza · el calendario que se llena · lo que sale de ahí.
+    calendario: function () {
+      var dias = '';
+      for (var k = 0; k < 21; k++) dias += '<i' + ([2, 5, 8, 11, 15, 18].indexOf(k) > -1 ? ' data-marca="2" style="--k:' + k + '"' + (k % 2 ? ' class="cian"' : '') : '') + '></i>';
+      return '<div class="m m-b">' +
+        caja(1, '<span class="fila"><i class="sk" style="width:34px;height:34px"></i><span class="col">' + T(52) + L(78) + '</span></span>') +
+        caja(2, '<span class="m-rejilla">' + dias + '</span>') +
+        caja(3, tarjetas()) + '</div>';
+    },
+    // Un equipo: quién entra · con qué cuenta · qué le toca a cada quien.
+    equipo: function () {
+      return '<div class="m m-c">' +
+        caja(1, [0, 1, 2].map(function (k) { return filaLista(k); }).join('')) +
+        caja(2, [0, 1, 2].map(function (k) { return '<span class="fila"><i class="sk-c"></i><i class="m-chip" data-marca="2" style="--k:' + k + '"></i></span>'; }).join('')) +
+        caja(3, [0, 1, 2].map(function (k) { return '<span class="fila"><i class="m-check" data-marca="3" style="--k:' + k + '"></i><span class="col">' + L(78 - k * 12) + '</span></span>'; }).join('')) + '</div>';
+    },
+    // Contactos: la lista · el mensaje · las respuestas que van llegando.
+    contactos: function () {
+      return '<div class="m m-a">' +
+        caja(1, [0, 1, 2, 3].map(function (k) { return filaLista(k); }).join('')) +
+        caja(2, '<span class="m-globo">' + T(40) + L(88) + L(64) + '</span>') +
+        caja(3, [0, 1, 2].map(function (k) { return filaLista(k, 3); }).join('')) + '</div>';
+    },
+    // Cartelera y mapa: los carteles · los puntos en el mapa · el que se elige.
+    cartelera: function () {
+      return '<div class="m m-a">' +
+        caja(1, tarjetas()) +
+        caja(2, '<span class="m-mapa"><i style="--x:22%;--y:38%"></i><i style="--x:48%;--y:66%"></i><i class="cian" style="--x:68%;--y:30%"></i><i style="--x:84%;--y:72%"></i></span>') +
+        caja(3, '<span class="fila"><i class="sk" style="width:38px;height:48px"></i><span class="col">' + T(70) + L(50) + '<span class="m-barra" data-llena="3" style="--w:100%"><i></i></span></span></span>') + '</div>';
+    },
+    // Un artículo: el texto · la foto con su crédito · publicado.
+    articulo: function () {
+      return '<div class="m m-b">' +
+        caja(1, T(78) + T(54) + L(92) + L(86)) +
+        caja(2, '<i class="sk sk-alta"></i>' + L(46)) +
+        caja(3, '<span class="fila"><i class="sk-c"></i><span class="col">' + T(58) + L(40) + '</span></span><span class="fila"><i class="m-check" data-marca="3"></i><span class="col">' + L(60) + '</span></span>') + '</div>';
+    },
+    // Escuchar y guardar: lo que suena · la lista · la recomendación.
+    escuchar: function () {
+      return '<div class="m m-b">' +
+        caja(1, '<span class="fila"><i class="sk-c"></i>' + onda() + '</span>') +
+        caja(2, [0, 1, 2].map(function (k) { return filaLista(k, 2); }).join('')) +
+        caja(3, '<span class="m-globo">' + T(46) + L(86) + L(60) + '</span>') + '</div>';
+    },
+    // Vender: el enlace · lo que se vende · lo que llega.
+    tienda: function () {
+      return '<div class="m m-b">' +
+        caja(1, '<span class="fila"><span class="col">' + L(90) + '</span><i class="m-chip" data-marca="2"></i></span>') +
+        caja(2, tarjetas()) +
+        caja(3, '<span class="m-columnas">' + [28, 44, 60, 78, 96].map(function (x, k) { return '<i style="--h:' + x + '%;--k:' + k + '"></i>'; }).join('') + '</span>') + '</div>';
+    }
+  };
+  var ACCESOS = { gratis: ['tag', 'Gratis'], pago: ['tag tag-pago', 'Con La Consola'], pronto: ['tag tag-gris', 'Pronto'] };
+  var DURA = 2800;   // lo que dura cada paso
+
+  var crearDemos = function (articulo) {
+    var botones = todos('.demo', articulo), escena = articulo.querySelector('.escena');
+    if (!botones.length || !escena) return { activo: function () {} };
+    var lienzo = escena.querySelector('.escena-lienzo'), nombre = escena.querySelector('.escena-nombre');
+    var acceso = escena.querySelector('.escena-acceso'), listaPasos = escena.querySelector('.escena-pasos');
+    var actual = -1, paso = 0, total = 3, reloj = null, fijada = false, aLaVista = false, encendido = false, mesa = null;
+    escena.style.setProperty('--dura', DURA + 'ms');
+    if (quieto) escena.classList.add('quieta');
+
+    // El sistema de la promesa de este actor: sus herramientas en órbita.
+    var caja2 = articulo.querySelector('.sistema');
+    var reparto = [[0, 0], [1, 0], [1, Math.PI], [2, Math.PI * 0.5]];
+    var sistema = crearSistema({
+      caja: caja2, lienzo: caja2 && caja2.querySelector('canvas'), esfera: 'perla',
+      nodos: botones.map(function (b, k) {
+        var a = b.getAttribute('data-acceso');
+        return { clave: String(k), nombre: (b.getAttribute('data-corto') || '').toLowerCase(), anillo: reparto[k % 4][0], a0: reparto[k % 4][1], tono: a === 'gratis' ? 'cian' : a === 'pronto' ? 'hueco' : 'claro' };
+      }),
+      // Tocar una herramienta en el dibujo abre su demo.
+      alTocar: function (n) {
+        mostrar(Number(n.clave), true);
+        var bloque = articulo.querySelector('.demos');
+        if (bloque) bloque.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+
+    var programar = function () {
+      clearTimeout(reloj);
+      if (quieto || !aLaVista || !encendido) return;
+      reloj = setTimeout(function () {
+        if (paso < total) ponerPaso(paso + 1);
+        else if (fijada || botones.length < 2) ponerPaso(1);
+        else mostrar((actual + 1) % botones.length, false);
+      }, DURA);
+    };
+    var ponerPaso = function (n) {
+      paso = n;
+      lienzo.className = 'escena-lienzo ' + ['p1', 'p1 p2', 'p1 p2 p3'][n - 1];
+      lienzo.setAttribute('data-paso', n);
+      todos('button', listaPasos).forEach(function (b, k) {
+        b.classList.remove('activo');
+        b.classList.toggle('visto', k < n - 1);
+        if (k === n - 1) { void b.offsetWidth; b.classList.add('activo'); }   // la línea vuelve a llenarse
+        b.setAttribute('aria-current', k === n - 1 ? 'step' : 'false');
+      });
+      // El cursor va a la caja del paso. Las cajas son hijas directas de la mesa.
+      var foco = mesa && mesa.querySelector('[data-foco="' + n + '"]');
+      var cursor = mesa && mesa.querySelector('.escena-cursor');
+      if (foco && cursor) {
+        cursor.style.setProperty('--cx', (foco.offsetLeft + foco.offsetWidth * 0.72) + 'px');
+        cursor.style.setProperty('--cy', (foco.offsetTop + foco.offsetHeight * 0.62) + 'px');
+      }
+      programar();
+    };
+    function mostrar(i, deLaPersona) {
+      var b = botones[i];
+      if (!b) return;
+      if (deLaPersona) fijada = true;
+      actual = i;
+      botones.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      var tipo = b.getAttribute('data-tipo'), pasos = (b.getAttribute('data-pasos') || '').split('|');
+      var dato = ACCESOS[b.getAttribute('data-acceso')] || ACCESOS.pronto, video = b.getAttribute('data-video');
+      nombre.textContent = 'Demo: ' + b.querySelector('b').textContent;
+      acceso.className = 'escena-acceso ' + dato[0];
+      acceso.textContent = dato[1];
+      if (video) {
+        lienzo.innerHTML = '<video src="' + video + '" muted playsinline loop autoplay></video>';
+        mesa = null;
+      } else if (PLANTILLAS[tipo]) {
+        lienzo.innerHTML = PLANTILLAS[tipo]();
+        mesa = lienzo.querySelector('.m');
+        mesa.insertAdjacentHTML('beforeend', '<i class="escena-cursor"></i>');
+        todos('[data-rot]', mesa).forEach(function (r) { r.textContent = pasos[Number(r.getAttribute('data-rot')) - 1] || ''; });
+      } else {
+        // Sin dibujo: lo que hay es un aviso (por ejemplo, algo que todavía no está definido).
+        lienzo.innerHTML = '<p class="m-aviso">' + pasos[0] + '</p>';
+        mesa = null;
+      }
+      total = PLANTILLAS[tipo] || video ? Math.min(pasos.length, 3) : 1;
+      listaPasos.className = 'escena-pasos' + (total === 1 ? ' uno' : '');
+      listaPasos.innerHTML = pasos.slice(0, total).map(function (p) { return '<li><button type="button"><span class="paso-linea"><i></i></span>' + p + '</button></li>'; }).join('');
+      todos('button', listaPasos).forEach(function (x, k) { x.addEventListener('click', function () { fijada = true; ponerPaso(k + 1); }); });
+      sistema.elegir(String(i));
+      ponerPaso(quieto ? total : 1);
+      if (deLaPersona && window.lcEvento) window.lcEvento('demo_vista', { demo: b.querySelector('b').textContent });
+    }
+    botones.forEach(function (b, k) { b.addEventListener('click', function () { mostrar(k, true); }); });
+
+    // La mesa se inclina un poco hacia el cursor.
+    if (!quieto && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      lienzo.addEventListener('pointermove', function (ev) {
+        var r = lienzo.getBoundingClientRect();
+        lienzo.style.setProperty('--ix', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+        lienzo.style.setProperty('--iy', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      });
+      lienzo.addEventListener('pointerleave', function () { lienzo.style.setProperty('--ix', 0); lienzo.style.setProperty('--iy', 0); });
+    }
+    alVer(escena, function (ver) { aLaVista = ver; if (ver) programar(); else clearTimeout(reloj); }, 0.25);
+
+    return {
+      // Enciende o apaga las demos de este actor (solo corre el que se ve).
+      activo: function (si) {
+        encendido = si;
+        if (!si) { clearTimeout(reloj); return; }
+        if (actual < 0) mostrar(0, false); else ponerPaso(quieto ? total : 1);
+      }
+    };
+  };
+  articulos.forEach(function (a) { demosDe[a.getAttribute('data-actor')] = crearDemos(a); });
+
+  // La cápsula acompaña la promesa y las demos. Cuando las demos ya pasaron, se guarda: más
+  // abajo (ENLACE, precios) taparía títulos. Vuelve al subir.
+  var navActores = id('actores');
+  var guardarCapsula = function () {
+    if (!navActores) return;
+    var visibles = todos('.actor:not([hidden]) .demos');
+    if (!visibles.length) return;
+    navActores.classList.toggle('guardada', visibles[0].getBoundingClientRect().bottom < 150);
+  };
+  if (conOjo && navActores) {
+    var ojoDemos = new IntersectionObserver(guardarCapsula, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 0.01] });
+    todos('.actor .demos').forEach(function (d) { ojoDemos.observe(d); });
+  }
+
+  // Con todo listo, se elige el actor de entrada (el de ?para=, o el primero).
+  if (tira && pastillas.length) {
+    marca = document.createElement('span');
+    marca.className = 'actores-marca';
+    marca.setAttribute('aria-hidden', 'true');
+    tira.insertBefore(marca, tira.firstChild);
+    pastillas.forEach(function (b, k) {
+      b.addEventListener('click', function () { elegir(claves[k], true); });
+      // Con el teclado, las flechas pasan de un actor al siguiente.
+      b.addEventListener('keydown', function (ev) {
+        var mueve = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!mueve) return;
+        ev.preventDefault();
+        var n = (k + mueve + claves.length) % claves.length;
+        elegir(claves[n], true);
+        pastillas[n].focus();
+      });
+    });
+    var pedido = null;
+    try { pedido = new URLSearchParams(location.search).get('para'); } catch (e) {}
+    if (claves.indexOf(pedido) > -1) yaEligio = true;
+    elegir(claves.indexOf(pedido) > -1 ? pedido : claves[0], false);
+    window.addEventListener('resize', function () { moverMarca(true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moverMarca(true); });
+  }
+
+  // ── 7. ENLACE: el mapa en relieve ──────────────────────────────────────────────────
+  // Una malla en perspectiva que se mueve despacio, como un terreno, y una ruta cian que lo
+  // cruza: el manual es eso, un camino ya recorrido. No representa datos.
+  var terreno = id('terreno');
+  if (terreno && terreno.getContext) {
+    var tx = terreno.getContext('2d'), cajaT = terreno.parentNode;
+    var COLS = 30, FILAS = 16, tw = 0, th = 0, tdpr = 1, tVivo = false, tAnda = false, t0 = null;
+    // La ruta: por qué punto de cada fila pasa, del fondo hacia adelante.
+    var RUTA = [22, 21, 19, 18, 18, 16, 14, 13, 13, 11, 10, 10, 8, 7, 7, 6];
+    var medirT = function () {
+      var r = cajaT.getBoundingClientRect();
+      if (!r.width) return false;
+      tdpr = Math.min(window.devicePixelRatio || 1, 2); tw = r.width; th = r.height;
+      terreno.width = Math.round(tw * tdpr); terreno.height = Math.round(th * tdpr);
+      return true;
+    };
+    var altura = function (i, j, t) { return Math.sin(i * 0.42 + t * 0.22) * Math.cos(j * 0.55 - t * 0.16) * 0.55 + Math.sin((i + j) * 0.21 + t * 0.1) * 0.45; };
+    // De la malla a la pantalla: z = 0 es el fondo, z = 1 lo más cercano.
+    var proyectar = function (i, j, t) {
+      var z = j / (FILAS - 1), escala = 0.34 + z * 0.9, x = (i / (COLS - 1) - 0.5) * 2;
+      return { x: tw * 0.5 + x * escala * tw * 0.62, y: th * 0.2 + Math.pow(z, 1.5) * th * 0.7 - altura(i, j, t) * escala * th * 0.07, z: z };
+    };
+    var pintarT = function (ahora) {
+      if (!tw && !medirT()) { tAnda = false; return; }
+      if (t0 === null) t0 = ahora;
+      var t = quieto ? 4 : (ahora - t0) / 1000, entra = quieto ? 1 : suave(t / 1.6);
+      tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
+      tx.clearRect(0, 0, tw, th);
+      tx.lineWidth = 1;
+      var i, j, p;
+      // Las filas, del fondo hacia adelante: más cerca, más claras.
+      for (j = 0; j < FILAS; j++) {
+        tx.beginPath();
+        for (i = 0; i < COLS; i++) { p = proyectar(i, j, t); if (i) tx.lineTo(p.x, p.y); else tx.moveTo(p.x, p.y); }
+        tx.strokeStyle = 'rgba(237,237,230,' + ((0.05 + 0.2 * (j / (FILAS - 1))) * entra) + ')';
+        tx.stroke();
+      }
+      // Las columnas, más tenues.
+      for (i = 0; i < COLS; i += 2) {
+        tx.beginPath();
+        for (j = 0; j < FILAS; j++) { p = proyectar(i, j, t); if (j) tx.lineTo(p.x, p.y); else tx.moveTo(p.x, p.y); }
+        tx.strokeStyle = 'rgba(237,237,230,' + (0.07 * entra) + ')';
+        tx.stroke();
+      }
+      // La ruta y el pulso que la recorre.
+      var puntos = RUTA.map(function (col, fila) { return proyectar(col, fila, t); });
+      var hasta = quieto ? puntos.length : Math.max(2, Math.ceil(suave((t - 0.5) / 2.2) * puntos.length));
+      tx.beginPath();
+      puntos.slice(0, hasta).forEach(function (q, k) { if (k) tx.lineTo(q.x, q.y); else tx.moveTo(q.x, q.y); });
+      tx.strokeStyle = 'rgba(117,230,249,' + (0.85 * entra) + ')'; tx.lineWidth = 1.4; tx.stroke(); tx.lineWidth = 1;
+      // El punto de partida (vacío) y el de llegada (coral).
+      var ini = puntos[0], fin = puntos[puntos.length - 1];
+      tx.beginPath(); tx.arc(ini.x, ini.y, 3.5, 0, 6.2832); tx.fillStyle = '#000'; tx.fill(); tx.strokeStyle = 'rgba(117,230,249,' + entra + ')'; tx.stroke();
+      if (hasta >= puntos.length) {
+        tx.beginPath(); tx.arc(fin.x, fin.y, 16, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + (0.16 * entra) + ')'; tx.fill();
+        tx.beginPath(); tx.arc(fin.x, fin.y, 5, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + entra + ')'; tx.fill();
+      }
+      if (!quieto && hasta >= puntos.length) {
+        var u = ((t * 0.16) % 1) * (puntos.length - 1), k0 = Math.floor(u), f = u - k0, a = puntos[k0], b = puntos[Math.min(k0 + 1, puntos.length - 1)];
+        var qx = a.x + (b.x - a.x) * f, qy = a.y + (b.y - a.y) * f;
+        tx.beginPath(); tx.arc(qx, qy, 8, 0, 6.2832); tx.fillStyle = 'rgba(117,230,249,.18)'; tx.fill();
+        tx.beginPath(); tx.arc(qx, qy, 2.8, 0, 6.2832); tx.fillStyle = 'rgba(117,230,249,1)'; tx.fill();
+      }
+      if (tAnda && !quieto) requestAnimationFrame(pintarT);
+    };
+    var arrancarT = function () {
+      if (quieto) { requestAnimationFrame(pintarT); return; }
+      if (tAnda || !tVivo) return;
+      tAnda = true; requestAnimationFrame(pintarT);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(function () { tw = 0; if (medirT() && (quieto || !tAnda)) requestAnimationFrame(pintarT); }).observe(cajaT);
+    alVer(cajaT, function (ver) { tVivo = ver; if (ver) arrancarT(); else tAnda = false; });
+  }
+
+  // ── 8. Precios: las tarjetas se inclinan hacia el cursor ───────────────────────────
+  if (!quieto && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    todos('.precio.tarjeta').forEach(function (c) {
+      c.addEventListener('pointermove', function (ev) {
+        var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
         c.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
         c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
       });
+      c.addEventListener('pointerleave', function () {
+        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+        c.style.setProperty('--mx', '-400px'); c.style.setProperty('--my', '-400px');
+      });
     });
   }
+
+  // ── 9. El párrafo grande y la cinta del catálogo ───────────────────────────────────
+  // Cada palabra del párrafo va en su etiqueta para que el CSS la entinte al cruzar la pantalla.
+  var manifiesto = id('manifiesto');
+  if (manifiesto && !quieto && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) {
+    var palabras = manifiesto.textContent.trim().split(/\s+/);
+    manifiesto.textContent = '';
+    palabras.forEach(function (p, k) {
+      var s = document.createElement('span');
+      s.className = 'palabra';
+      s.style.setProperty('--n', k);
+      s.textContent = p;
+      manifiesto.appendChild(s);
+      if (k < palabras.length - 1) manifiesto.appendChild(document.createTextNode(' '));
+    });
+  }
+  // La cinta: las tarjetas se repiten una vez para que la vuelta no tenga corte.
+  var cinta = id('cinta');
+  if (cinta && !quieto) {
+    var pista = cinta.querySelector('.cinta-pista');
+    todos(':scope > *', pista).forEach(function (tj) {
+      var copia = tj.cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      pista.appendChild(copia);
+    });
+    cinta.classList.add('corre');
+  }
+
+  if (window.lcVista) window.lcVista('landing-consola');
 })();
