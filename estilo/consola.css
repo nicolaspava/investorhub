@@ -10,11 +10,12 @@
    · La barra lleva el índice. El hero es para todos.
    · La cápsula de actores (vidrio, una palabra por actor) flota: se ve abajo en la primera
      pantalla y luego acompaña la zona del actor bajo la barra.
-   · La zona del actor tiene cuatro bloques en orden fijo: promesa · demos · ENLACE · precios.
+   · La zona del actor tiene cinco bloques en orden fijo: hero específico · La Consola ·
+     la guía · ENLACE · precios (con el simulador en una capa que se abre encima).
    · Gráficos con volumen, todos dibujados por estilo/consola.js en la misma familia:
        hero      — La Curaduría (esfera coral) y los cinco actores en órbita
        promesa   — el actor (esfera perla) y sus herramientas en órbita
-       demos     — una escena en 3D: tres cajas que se levantan paso a paso
+       demos     — (La Consola y la guía) una escena en 3D: tres cajas que se levantan paso a paso
        ENLACE    — un mapa en relieve con una ruta
        precios   — los planes se inclinan con el cursor
    · Un coral por pantalla: la compra o el plan destacado.
@@ -223,9 +224,9 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 /* Sin lienzo (sin JavaScript): la esfera sola. */
 html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0, #FF6A62 7%, #C2342D 12%, transparent 12.4%), radial-gradient(circle, rgba(255, 106, 98, .2), transparent 46%); }
 
-/* ── La zona del actor: cuatro bloques, siempre en este orden ── */
-/* 1 promesa · 2 demos · 3 ENLACE · 4 precios. La promesa y las demos viven dentro del artículo
-   de cada actor; ENLACE y precios van una sola vez. Con «display: contents» en el artículo
+/* ── La zona del actor: cinco bloques, siempre en este orden ── */
+/* 1 hero específico · 2 La Consola · 3 la guía · 4 ENLACE · 5 precios. Los tres primeros viven
+   dentro del artículo de cada actor; ENLACE y precios van una sola vez. Con «display: contents» en el artículo
    visible, todos son hijos directos de .zona y «order» los acomoda. */
 .zona { position: relative; border-top: 1px solid var(--linea); }
 .zona::before, .zona::after {
@@ -237,11 +238,12 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .js .zona { display: flex; flex-direction: column; }
 .js .actor:not([hidden]) { display: contents; }
 .quien-pregunta { order: 0; padding-top: 50px; text-align: center; font-size: 14px; line-height: 22px; color: var(--tinta-3); }
-.ancla { order: 2; height: 0; }
 .promesa { order: 1; }
-.demos { order: 2; }
-.enlace-b { order: 3; }
-.precios-b { order: 4; }
+.ancla { height: 0; }
+.ancla-consola, .consola-b { order: 2; }
+.ancla-guia, .guia-b { order: 3; }
+.enlace-b { order: 4; }
+.precios-b { order: 5; }
 .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 
 /* ── 1 · Promesa: el hero de cada actor ──────────────────── */
@@ -255,7 +257,13 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .sistema { position: relative; justify-self: end; width: min(100%, 460px); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .sistema canvas, .terreno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* ── 2 · Demos: el índice y la escena ────────────────────── */
+/* ── 2 · La Consola y 3 · la guía: el índice de demos y la escena ── */
+/* Son el mismo componente. La guía va en espejo (la escena a la izquierda) y con luz cian,
+   que es el color de lo gratis. */
+.guia-b .demos-int { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.guia-b .escena { order: -1; }
+.guia-b .escena-lienzo { background: radial-gradient(90% 70% at 28% -10%, rgba(117, 230, 249, .09), transparent 60%), var(--panel); }
+.guia-b .m { transform: rotateX(calc(13deg + var(--iy, 0) * -5deg)) rotateY(calc(15deg + var(--ix, 0) * 7deg)); }
 .leyenda { display: grid; gap: 8px; font-size: 13.5px; color: var(--tinta-3); }
 .leyenda li { display: flex; align-items: center; gap: 12px; }
 .leyenda .tag { min-width: 122px; }
@@ -338,7 +346,24 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .escena.quieta .activo .paso-linea i { animation: none; transform: none; }
 @keyframes llena { to { transform: scaleX(1); } }
 
-/* ── 4 · Simulador ───────────────────────────────────────── */
+/* ── La capa del simulador: se abre encima de la página ───── */
+.capa { width: min(1120px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--linea-2); border-radius: 20px; background: #050505; color: var(--tinta); overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 120px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.capa::backdrop { background: rgba(0, 0, 0, .7); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .capa::backdrop { background: rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+}
+.capa[open] { animation: capa-entra .45s var(--suave) both; }
+@keyframes capa-entra { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+html:has(dialog[open]) { overflow: hidden; }
+.capa-int { display: grid; gap: clamp(24px, 3vw, 40px); padding: clamp(22px, 4vw, 56px); }
+.capa-cab { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
+.capa-cab .t-l { font-size: clamp(26px, 3vw, 40px); }
+.capa-cerrar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--linea-2); border-radius: var(--r); transition: background-color .2s, border-color .2s; }
+.capa-cerrar:hover { background: var(--relleno); border-color: rgba(237, 237, 230, .28); }
+.capa .simulador { margin-top: 0; }
+.capa .sim-resultado { position: static; }
+
+/* ── Simulador ───────────────────────────────────────────── */
 .simulador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(40px, 5vw, 64px); }
 .sim-datos { display: grid; gap: clamp(22px, 2.6vw, 32px); }
 .campo-f { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -534,6 +559,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
   .promesa-int, .demos-int, .enlace-cab2, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .sistema { justify-self: center; margin-right: 0; width: min(100%, 380px); }
+  .guia-b .demos-int { grid-template-columns: minmax(0, 1fr); }
+  .guia-b .escena { order: 0; }
   .escena { position: static; }
   .terreno { margin-right: 0; }
   .blog-lista li { grid-template-columns: 96px minmax(0, 1fr); }
