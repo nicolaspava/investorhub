@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261201f">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261202a">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
      Orden de la página:
        hero (para todos) · cápsula de actores · ZONA DEL ACTOR [hero específico · La Consola ·
        la guía · ENLACE · precios, con el simulador en una capa encima] · CTA con dos salidas
-       (comprar y entrar a la web app) · apoyo (catálogo, reconocimientos, medio, preguntas).
+       (comprar y entrar a la web app). Ahí termina la página: el resto está guardado (hidden).
      Elegir un actor cambia su promesa, sus demos, el plan destacado y el modo del simulador.
      Estilos: estilo/consola.css. Comportamiento: estilo/consola.js (ya no usa reticula.js).
      Lo comercial sale de estilo/estudio-config.js. landing.html es la versión anterior. -->
@@ -75,7 +75,6 @@
       <a href="#guia">La guía</a>
       <a href="#enlace">ENLACE</a>
       <a href="#suscripcion">Precios</a>
-      <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="barra-acciones">
       <a class="boton boton-marfil" href="#suscripcion" data-evento="cta_click">Quiero ser parte</a>
@@ -682,10 +681,12 @@
     </div>
   </section>
 
-  <!-- APOYO: lo que ayuda a decidir, igual para todos. Quedó después del CTA porque el orden que
-       pidió Nicolás termina en precios y CTA; él decide si estas secciones siguen. -->
+  <!-- GUARDADO (2 dic, pedido de Nicolás: «esconde las cosas de más… termina en pricing y CTA.
+       Quita footer»). Las secciones de abajo (catálogo, reconocimientos, sostiene el medio y
+       preguntas) y el pie siguen escritos pero no se muestran: llevan el atributo «hidden».
+       Para volver a mostrar una, se le quita ese atributo. -->
 
-  <section class="seccion banda" id="crecimiento">
+  <section class="seccion banda" id="crecimiento" hidden>
     <div class="marco">
       <p class="titulo manifiesto" id="manifiesto">Las redes sociales son un canal más, no el centro. Tu comunidad se construye con medios especializados, con canales propios y en un entorno digital hecho para la cultura: el catálogo de La Curaduría.</p>
       <ul class="estados-lista">
@@ -708,7 +709,7 @@
     </div>
   </section>
 
-  <section class="seccion banda" id="nosotros">
+  <section class="seccion banda" id="nosotros" hidden>
     <div class="marco">
       <div class="intro">
         <h2 class="titulo t-l">Un producto que también usamos nosotros.</h2>
@@ -724,7 +725,7 @@
     </div>
   </section>
 
-  <section class="seccion medio" id="medio">
+  <section class="seccion medio" id="medio" hidden>
     <div class="marco">
       <h2 class="titulo t-l">Herramientas para tu proyecto. Sostenibilidad para el periodismo cultural.</h2>
       <div class="medio-texto">
@@ -734,7 +735,7 @@
     </div>
   </section>
 
-  <section class="seccion banda" id="preguntas">
+  <section class="seccion banda" id="preguntas" hidden>
     <div class="marco preguntas">
       <div class="preguntas-lado">
         <h2 class="titulo t-l">Preguntas frecuentes.</h2>
@@ -818,7 +819,7 @@
   </div>
 </dialog>
 
-<footer class="pie" id="pie">
+<footer class="pie" id="pie" hidden>
   <div class="pie-bloque pie-coral">
     <div class="pie-logo" role="img" aria-label="La Curaduría"></div>
     <div>
@@ -864,6 +865,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261201f" defer></script>
+<script src="/estilo/consola.js?v=20261202a" defer></script>
 </body>
 </html>
