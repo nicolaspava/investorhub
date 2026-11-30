@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261202d">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261202e">
 </head>
 <body>
 
@@ -90,14 +90,15 @@
        pantalla, montada sobre la línea, y luego acompaña la zona bajo la barra. -->
   <div class="primera">
 
-  <!-- HERO: es para todos y no cambia. A la derecha, el instrumento: La Curaduría al centro y
-       los cinco actores en órbita. Tocar un actor en el dibujo lo elige y baja a su zona. -->
+  <!-- HERO: es para todos y no cambia. Va limpio (2 dic, «bájale al ruido»): una línea, el
+       titular, una frase y dos botones. A la derecha, solo la esfera, las órbitas y los cinco
+       actores, sin dial ni rótulos. Tocar un actor en el dibujo lo elige y baja a su zona. -->
   <section class="hero">
     <div class="marco hero-int">
       <div class="hero-texto">
         <p class="hero-linea">La Consola de La Curaduría <span>Software de gestión cultural</span></p>
         <h1 class="titulo hero-titulo">Construye comunidad sin volverte esclavo de las redes sociales.</h1>
-        <p class="bajada">Para artistas, managers, espacios, medios y público. Gestiona las campañas de tu proyecto, colabora con medios especializados y deja de depender del algoritmo.</p>
+        <p class="bajada">Gestiona las campañas de tu proyecto, colabora con medios especializados y deja de depender del algoritmo.</p>
         <div class="hero-botones">
           <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
           <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
@@ -106,8 +107,6 @@
 
       <figure class="orbita" id="orbita-caja" aria-label="La Curaduría al centro y, a su alrededor, quienes hacen la cultura: artistas, gestores, promotores, periodistas y audiencia.">
         <canvas id="orbita" aria-hidden="true"></canvas>
-        <p class="orbita-leyenda" aria-hidden="true">La Curaduría</p>
-        <figcaption class="orbita-pie"><b id="orbita-actor">Para quienes hacen la cultura</b><span id="orbita-estado">Elige quién eres</span></figcaption>
       </figure>
     </div>
   </section>
@@ -906,6 +905,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261202c" defer></script>
+<script src="/estilo/consola.js?v=20261202e" defer></script>
 </body>
 </html>

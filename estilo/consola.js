@@ -157,6 +157,7 @@
   // centro. Lo usan el hero (la esfera es La Curaduría; los puntos, los actores) y cada promesa
   // (la esfera es el actor; los puntos, sus herramientas, pintadas según su acceso).
   //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
+  //   op.limpio: sin dial (ni círculo, ni marcas, ni cruz) y con la luz más baja
   //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
   var crearSistema = function (op) {
     var caja = op.caja, lienzo = op.lienzo;
@@ -252,25 +253,28 @@
       ctx.clearRect(0, 0, W, H);
       ctx.lineWidth = 1;
 
-      // El dial: un círculo con marcas cada 5° y una cruz fina en el centro.
-      var R = U * 3.62;
-      ctx.strokeStyle = 'rgba(237,237,230,' + (0.07 * entra) + ')';
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
-      for (var g = 0; g < 72; g++) {
-        var ang = g * 0.087266, largo = g % 6 === 0 ? 9 : 4;
-        ctx.strokeStyle = 'rgba(237,237,230,' + ((g % 6 === 0 ? 0.3 : 0.14) * entra) + ')';
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-        ctx.lineTo(cx + Math.cos(ang) * (R + largo), cy + Math.sin(ang) * (R + largo));
-        ctx.stroke();
+      if (!op.limpio) {
+        // El dial: un círculo con marcas cada 5° y una cruz fina en el centro.
+        var R = U * 3.62;
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.07 * entra) + ')';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+        for (var g = 0; g < 72; g++) {
+          var ang = g * 0.087266, largo = g % 6 === 0 ? 9 : 4;
+          ctx.strokeStyle = 'rgba(237,237,230,' + ((g % 6 === 0 ? 0.3 : 0.14) * entra) + ')';
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
+          ctx.lineTo(cx + Math.cos(ang) * (R + largo), cy + Math.sin(ang) * (R + largo));
+          ctx.stroke();
+        }
       }
 
       // La luz detrás de todo: coral para La Curaduría, marfil para el actor.
       var perla = op.esfera === 'perla', tinte = perla ? '237,237,230' : '255,106,98';
       var luz = ctx.createRadialGradient(cx, cy, U * 0.6, cx, cy, U * 3.5);
-      luz.addColorStop(0, 'rgba(' + tinte + ',' + ((perla ? 0.13 : 0.26) * entra) + ')');
-      luz.addColorStop(0.45, 'rgba(' + tinte + ',' + ((perla ? 0.035 : 0.07) * entra) + ')');
+      var fuerza = op.limpio ? 0.62 : 1;
+      luz.addColorStop(0, 'rgba(' + tinte + ',' + ((perla ? 0.13 : 0.26) * fuerza * entra) + ')');
+      luz.addColorStop(0.45, 'rgba(' + tinte + ',' + ((perla ? 0.035 : 0.07) * fuerza * entra) + ')');
       luz.addColorStop(1, 'rgba(' + tinte + ',0)');
       ctx.fillStyle = luz; ctx.fillRect(0, 0, W, H);
 
@@ -380,7 +384,7 @@
   // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
   var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
   var sistemaHero = crearSistema({
-    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral',
+    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true,
     nodos: pastillas.map(function (b) {
       var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
       return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1] };
