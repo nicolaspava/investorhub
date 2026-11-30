@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261202a">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261202d">
 </head>
 <body>
 
@@ -550,8 +550,8 @@
       </section>
     </article>
 
-    <!-- 3 · ENLACE: el blog. Arriba, el texto y el mapa en relieve (lo dibuja consola.js). Abajo,
-         los recursos en títulos grandes. Es el mismo bloque para todos los actores; el orden en
+    <!-- ENLACE: el blog. Arriba, el texto y el mapa en relieve (lo dibuja consola.js). Abajo,
+         los recursos en un carrusel horizontal. Es el mismo bloque para todos los actores; el orden en
          pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
     <section class="seccion enlace-b" id="enlace">
       <div class="marco">
@@ -563,14 +563,55 @@
           </div>
           <figure class="terreno" aria-hidden="true"><canvas id="terreno"></canvas></figure>
         </div>
-        <ol class="blog-lista">
-          <li><span class="mono">Guía</span><b>Ponle precio a tu show sin regalarte.</b><p>Cuánto cuesta tocar, cuánto pedir y cómo decirlo.</p></li>
-          <li><span class="mono">Lectura</span><b>Lanzamos sin plan y esto fue lo que pasó.</b><p>Los errores que ya cometimos, para que no los repitas.</p></li>
-          <li><span class="mono">Plantilla</span><b>El presupuesto de tu lanzamiento, en una sola hoja.</b><p>Qué entra, qué sale y cuánto necesitas vender.</p></li>
-          <li><span class="mono">Guía</span><b>El correo que un periodista sí contesta.</b><p>Un tema que le sirva a su audiencia y dos horarios concretos.</p></li>
-          <li><span class="mono">Plantilla</span><b>Tu press kit, en un solo enlace.</b><p>Lo que un periodista o un programador espera encontrar.</p></li>
-          <li><span class="mono">Guía</span><b>Diez contactos bien elegidos valen más que cien al azar.</b><p>Cómo encontrar medios afines a tu proyecto.</p></li>
-        </ol>
+        <div class="carrusel-flechas">
+          <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
+          <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
+        </div>
+      </div>
+
+      <!-- El carrusel: artículos, cartillas y videos. Se mueve solo, despacio; se detiene al
+           pasar el cursor o al tocarlo, y también se arrastra o se mueve con las flechas.
+           Las portadas son dibujos animados (CSS), no imágenes. Los títulos son EJEMPLOS. -->
+      <ul class="tomos" id="tomos">
+          <li class="tomo tomo-video">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
+            <span class="mono">Video</span>
+            <b>Ponle precio a tu show sin regalarte.</b>
+            <p>Cuánto cuesta tocar, cuánto pedir y cómo decirlo.</p>
+          </li>
+          <li class="tomo tomo-articulo">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Lanzamos Lanzamos</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
+            <span class="mono">Artículo</span>
+            <b>Lanzamos sin plan y esto fue lo que pasó.</b>
+            <p>Los errores que ya cometimos, para que no los repitas.</p>
+          </li>
+          <li class="tomo tomo-cartilla">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
+            <span class="mono">Cartilla</span>
+            <b>El presupuesto de tu lanzamiento, en una sola hoja.</b>
+            <p>Qué entra, qué sale y cuánto necesitas vender.</p>
+          </li>
+          <li class="tomo tomo-video">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
+            <span class="mono">Video</span>
+            <b>El correo que un periodista sí contesta.</b>
+            <p>Un tema que le sirva a su audiencia y dos horarios concretos.</p>
+          </li>
+          <li class="tomo tomo-cartilla">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
+            <span class="mono">Cartilla</span>
+            <b>Tu press kit, en un solo enlace.</b>
+            <p>Lo que un periodista o un programador espera encontrar.</p>
+          </li>
+          <li class="tomo tomo-articulo">
+            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Diez Diez</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
+            <span class="mono">Artículo</span>
+            <b>Diez contactos bien elegidos valen más que cien al azar.</b>
+            <p>Cómo encontrar medios afines a tu proyecto.</p>
+          </li>
+      </ul>
+
+      <div class="marco">
         <div class="enlace-pie">
           <p><b>Los recursos también aparecen dentro del panel,</b> junto a la tarea que estás haciendo. Autogestión es poder tomar decisiones, construir equipo y sostener tu independencia artística y ejecutiva.</p>
       <p class="enlace-nota">Los recursos de esta página son ejemplos: la biblioteca de ENLACE está en preparación. También preparamos programas de fortalecimiento para artistas independientes, de crecimiento y de profesionalización.</p>
@@ -865,6 +906,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261202a" defer></script>
+<script src="/estilo/consola.js?v=20261202c" defer></script>
 </body>
 </html>

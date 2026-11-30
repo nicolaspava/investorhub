@@ -6,9 +6,10 @@
       (el actor y sus herramientas). Los dibuja la misma función.
    5. Actores: la cápsula elige quién eres y cambia la zona del actor.
    6. Demos (La Consola y la guía): el índice y la escena en 3D, paso a paso.
-   7. ENLACE: el mapa en relieve.
+   7. ENLACE: el mapa en relieve y el carrusel de portadas.
    8. Precios: el plan destacado y la inclinación de las tarjetas.
-   9. El párrafo grande y la cinta del catálogo.
+   9. El párrafo grande y la cinta del catálogo (secciones guardadas).
+  10. Entradas: cómo aparece cada sección al llegar a la pantalla.
    Sin dependencias. Nada escucha el scroll: lo que depende de la posición usa
    IntersectionObserver, y cada dibujo solo corre mientras está a la vista.
    Con «reducir movimiento» los dibujos se pintan quietos y las demos no avanzan solas. */
@@ -153,8 +154,8 @@
 
   // ── 4. Sistemas en órbita ──────────────────────────────────────────────────────────
   // Una esfera al centro y puntos en órbita. El elegido pasa al frente y su señal viaja al
-  // centro. Lo usan el hero (esfera coral = La Curaduría; puntos = actores) y cada promesa
-  // (esfera perla = el actor; puntos = sus herramientas, pintadas según su acceso).
+  // centro. Lo usan el hero (la esfera es La Curaduría; los puntos, los actores) y cada promesa
+  // (la esfera es el actor; los puntos, sus herramientas, pintadas según su acceso).
   //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
   //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
   var crearSistema = function (op) {
@@ -442,12 +443,9 @@
       rotEstado.textContent = n.gratis + ' gratis · ' + n.pago + ' con La Consola · ' + n.pronto + ' pronto';
     }
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
-    if (typeof guardarCapsula === 'function') guardarCapsula();
     if (clave === actorActual) return;
     actorActual = clave;
     if (deLaPersona) {
-      // El texto nuevo entra con un fundido corto: muestra que algo cambió.
-      if (zona) { zona.classList.remove('cambia'); void zona.offsetWidth; zona.classList.add('cambia'); }
       // Si la zona todavía está abajo (la cápsula flotaba sobre el hero), se baja hasta ella.
       if (zona && zona.getBoundingClientRect().top > window.innerHeight * 0.55) zona.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
       try {
@@ -639,7 +637,8 @@
   };
 
   // Las demos de un actor: sus bloques (La Consola y la guía) y el sistema de su promesa, que
-  // reúne las herramientas de los dos. El color de cada punto dice su acceso.
+  // reúne las herramientas de los dos. Cada punto dice su acceso: cian = gratis, claro = con
+  // La Consola, vacío = pronto.
   var crearDemos = function (articulo) {
     var bloques = todos('.demos', articulo), controles = [], nodos = [];
     var reparto = [[0, 0], [1, 0], [1, Math.PI], [2, Math.PI * 0.5], [2, Math.PI * 1.5], [0, Math.PI]];
@@ -651,7 +650,7 @@
     });
     var cajaS = articulo.querySelector('.sistema');
     var sistema = crearSistema({
-      caja: cajaS, lienzo: cajaS && cajaS.querySelector('canvas'), esfera: 'perla', nodos: nodos,
+      caja: cajaS, lienzo: cajaS && cajaS.querySelector('canvas'), esfera: 'coral', nodos: nodos,
       // Tocar una herramienta en el dibujo abre su demo, en su bloque.
       alTocar: function (n) {
         var p = n.clave.split(':');
@@ -667,18 +666,11 @@
   };
   articulos.forEach(function (a) { demosDe[a.getAttribute('data-actor')] = crearDemos(a); });
 
-  // La cápsula acompaña la promesa, La Consola y la guía. Cuando la guía ya pasó, se guarda: más
-  // abajo (ENLACE, precios) taparía títulos. Vuelve al subir.
-  var navActores = id('actores');
-  var guardarCapsula = function () {
-    if (!navActores) return;
-    var visibles = todos('.actor:not([hidden]) .demos');
-    if (!visibles.length) return;
-    navActores.classList.toggle('guardada', visibles[visibles.length - 1].getBoundingClientRect().bottom < 150);
-  };
-  if (conOjo && navActores) {
-    var ojoDemos = new IntersectionObserver(guardarCapsula, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 0.01] });
-    todos('.actor .demos').forEach(function (d) { ojoDemos.observe(d); });
+  // La cápsula se ve en toda la zona del actor. Cuando el CTA llega a la parte alta de la
+  // pantalla, se va: ahí ya no se elige nada.
+  var navActores = id('actores'), elCierre = id('cierre');
+  if (conOjo && navActores && elCierre) {
+    new IntersectionObserver(function (e) { navActores.classList.toggle('fuera', e[0].isIntersecting); }, { rootMargin: '0px 0px -72% 0px' }).observe(elCierre);
   }
 
   // Con todo listo, se elige el actor de entrada (el de ?para=, o el primero).
@@ -710,8 +702,8 @@
   }
 
   // ── 7. ENLACE: el mapa en relieve ──────────────────────────────────────────────────
-  // Una malla en perspectiva que se mueve despacio, como un terreno, y una ruta cian que lo
-  // cruza: el manual es eso, un camino ya recorrido. No representa datos.
+  // Una malla en perspectiva que se mueve despacio, como un terreno, y una ruta coral que lo
+  // cruza (el pulso que la recorre es cian): el manual es eso, un camino ya recorrido. No representa datos.
   var terreno = id('terreno');
   if (terreno && terreno.getContext) {
     var tx = terreno.getContext('2d'), cajaT = terreno.parentNode;
@@ -758,10 +750,10 @@
       var hasta = quieto ? puntos.length : Math.max(2, Math.ceil(suave((t - 0.5) / 2.2) * puntos.length));
       tx.beginPath();
       puntos.slice(0, hasta).forEach(function (q, k) { if (k) tx.lineTo(q.x, q.y); else tx.moveTo(q.x, q.y); });
-      tx.strokeStyle = 'rgba(117,230,249,' + (0.85 * entra) + ')'; tx.lineWidth = 1.4; tx.stroke(); tx.lineWidth = 1;
+      tx.strokeStyle = 'rgba(255,106,98,' + (0.95 * entra) + ')'; tx.lineWidth = 1.6; tx.stroke(); tx.lineWidth = 1;
       // El punto de partida (vacío) y el de llegada (coral).
       var ini = puntos[0], fin = puntos[puntos.length - 1];
-      tx.beginPath(); tx.arc(ini.x, ini.y, 3.5, 0, 6.2832); tx.fillStyle = '#000'; tx.fill(); tx.strokeStyle = 'rgba(117,230,249,' + entra + ')'; tx.stroke();
+      tx.beginPath(); tx.arc(ini.x, ini.y, 3.5, 0, 6.2832); tx.fillStyle = '#000'; tx.fill(); tx.strokeStyle = 'rgba(255,106,98,' + entra + ')'; tx.stroke();
       if (hasta >= puntos.length) {
         tx.beginPath(); tx.arc(fin.x, fin.y, 16, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + (0.16 * entra) + ')'; tx.fill();
         tx.beginPath(); tx.arc(fin.x, fin.y, 5, 0, 6.2832); tx.fillStyle = 'rgba(255,106,98,' + entra + ')'; tx.fill();
@@ -781,6 +773,49 @@
     };
     if ('ResizeObserver' in window) new ResizeObserver(function () { tw = 0; if (medirT() && (quieto || !tAnda)) requestAnimationFrame(pintarT); }).observe(cajaT);
     alVer(cajaT, function (ver) { tVivo = ver; if (ver) arrancarT(); else tAnda = false; });
+  }
+
+  // El carrusel de portadas (artículos, cartillas y videos). Se mueve solo, despacio, y da la
+  // vuelta sin corte (las portadas se repiten una vez). Se detiene mientras el cursor está
+  // encima o mientras se toca, y vuelve a andar poco después. Se arrastra y tiene flechas.
+  var tomos = id('tomos');
+  if (tomos) {
+    var originales = todos('.tomo', tomos);
+    if (!quieto) {
+      originales.forEach(function (tm) { var copia = tm.cloneNode(true); copia.setAttribute('aria-hidden', 'true'); copia.classList.add('copia'); tomos.appendChild(copia); });
+    }
+    var vuelta = function () { return originales.length ? todos('.copia', tomos)[0].offsetLeft - originales[0].offsetLeft : 0; };
+    var enPausa = false, tocando = false, aLaVistaT = false, andaT = false, despues = null, resto = 0;
+    var darVuelta = function () { var v = vuelta(); if (v > 0 && tomos.scrollLeft >= v) tomos.scrollLeft -= v; };
+    var pasoT = function () {
+      if (!andaT) return;
+      if (!enPausa && !tocando) { resto += 0.45; var entero = Math.floor(resto); if (entero) { tomos.scrollLeft += entero; resto -= entero; darVuelta(); } }
+      requestAnimationFrame(pasoT);
+    };
+    var reanudar = function (ms) { clearTimeout(despues); despues = setTimeout(function () { enPausa = false; }, ms); };
+    if (!quieto) {
+      alVer(tomos, function (ver) { aLaVistaT = ver; if (ver && !andaT) { andaT = true; requestAnimationFrame(pasoT); } if (!ver) andaT = false; });
+      tomos.addEventListener('pointerenter', function () { enPausa = true; clearTimeout(despues); });
+      tomos.addEventListener('pointerleave', function () { reanudar(900); });
+      tomos.addEventListener('touchstart', function () { enPausa = true; clearTimeout(despues); }, { passive: true });
+      tomos.addEventListener('touchend', function () { reanudar(2600); }, { passive: true });
+      tomos.addEventListener('scroll', darVuelta, { passive: true });
+    }
+    // Arrastrar con el ratón.
+    var x0 = 0, s0 = 0;
+    tomos.addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse') return; tocando = true; x0 = ev.clientX; s0 = tomos.scrollLeft; tomos.classList.add('arrastra'); tomos.setPointerCapture(ev.pointerId); });
+    tomos.addEventListener('pointermove', function (ev) { if (tocando) tomos.scrollLeft = s0 - (ev.clientX - x0); });
+    var soltar = function () { tocando = false; tomos.classList.remove('arrastra'); };
+    tomos.addEventListener('pointerup', soltar);
+    tomos.addEventListener('pointercancel', soltar);
+    // Las flechas avanzan una portada.
+    var mover = function (sentido) {
+      enPausa = true; reanudar(3200);
+      var ancho = originales[0] ? originales[0].getBoundingClientRect().width + 16 : 320;
+      tomos.scrollBy({ left: sentido * ancho, behavior: quieto ? 'auto' : 'smooth' });
+    };
+    if (id('tomos-antes')) id('tomos-antes').addEventListener('click', function () { if (tomos.scrollLeft < 8 && vuelta() > 0) tomos.scrollLeft += vuelta(); mover(-1); });
+    if (id('tomos-despues')) id('tomos-despues').addEventListener('click', function () { mover(1); });
   }
 
   // ── 8. Precios: las tarjetas se inclinan hacia el cursor ───────────────────────────
@@ -825,6 +860,77 @@
       pista.appendChild(copia);
     });
     cinta.classList.add('corre');
+  }
+
+  // ── 10. Entradas ───────────────────────────────────────────────────────────────────
+  // Cada sección entra cuando llega a la pantalla: su línea se traza, su título sube palabra
+  // por palabra y sus piezas llegan una tras otra (el CSS dice cómo; aquí se marca qué y
+  // cuándo). Si cambia el actor, las secciones del actor nuevo entran otra vez.
+  if (!quieto && conOjo) {
+    // Los títulos se parten en palabras; cada una sube desde detrás de su máscara.
+    var partir = function (el) {
+      if (el.querySelector('.pal')) return;
+      var texto = el.textContent.trim().split(/\s+/);
+      el.setAttribute('aria-label', texto.join(' '));
+      el.textContent = '';
+      texto.forEach(function (palabra, k) {
+        var mascara = document.createElement('span'), dentro = document.createElement('span');
+        mascara.className = 'pal'; mascara.setAttribute('aria-hidden', 'true');
+        dentro.textContent = palabra; dentro.style.setProperty('--k', k);
+        mascara.appendChild(dentro); el.appendChild(mascara);
+        if (k < texto.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+    };
+    // Qué piezas llegan en cada sección, en el orden en que llegan.
+    var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
+      '.promesa-nombre, .promesa-texto > .bajada, .promesa-texto > .hero-botones, .sistema, ' +
+      '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
+      '.enlace-cab2 .mono, .enlace-cab2 .bajada, .terreno, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
+      '.precios-cab .mono, .precios-cab .bajada, .precios-cab > .boton, .precio, .gratis-linea, .precios-nota, .pago, ' +
+      '.cierre-botones';
+    var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });
+    var preparar = function (s) {
+      // Las piezas de una sección son las suyas, no las de una sección que lleve dentro.
+      var mias = function (el) { return el.closest('.hero, .seccion, .zona') === s; };
+      todos('.hero-titulo, .promesa-titulo, .titulo.t-l, .cierre-titulo', s).filter(mias).forEach(partir);
+      var piezas = s.classList.contains('zona') ? todos('.quien-pregunta', s) : todos(PIEZAS, s).filter(mias);
+      piezas.forEach(function (el, k) { el.classList.add('sube'); el.style.setProperty('--i', Math.min(k, 9)); });
+      s.classList.add('entra');
+      s._piezas = piezas;
+    };
+    // En precios, la cifra baja del precio regular al de fundador: se ve el descuento.
+    var bajarPrecios = function (s) {
+      todos('[data-plan]', s).forEach(function (el) {
+        var plan = planes[el.getAttribute('data-plan')], cifra = el.querySelector('[data-p="preventa"]');
+        if (!plan || !cifra || !(plan.regular > plan.preventa)) return;
+        var t0 = null;
+        var cuadro = function (t) {
+          if (t0 === null) t0 = t;
+          var avance = suave((t - t0 - 450) / 1500);
+          cifra.textContent = enPesos(plan.regular - (plan.regular - plan.preventa) * avance);
+          if (avance < 1) requestAnimationFrame(cuadro); else cifra.textContent = enPesos(plan.preventa);
+        };
+        requestAnimationFrame(cuadro);
+      });
+    };
+    var ojoEntra = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var s = e.target;
+        if (e.isIntersecting && !s.classList.contains('vista')) {
+          s.classList.add('vista');
+          if (s.id === 'suscripcion' && !s._contado) { s._contado = true; bajarPrecios(s); }
+          // Al terminar, las piezas sueltan «sube» para recuperar sus propias transiciones.
+          clearTimeout(s._fin);
+          s._fin = setTimeout(function () { (s._piezas || []).forEach(function (el) { el.classList.remove('sube'); }); }, 2600);
+        } else if (!e.isIntersecting && s.closest('.actor[hidden]')) {
+          // Su actor dejó de verse: la próxima vez que se elija, vuelve a entrar.
+          clearTimeout(s._fin);
+          s.classList.remove('vista');
+          (s._piezas || []).forEach(function (el) { el.classList.add('sube'); });
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    secciones.forEach(function (s) { preparar(s); ojoEntra.observe(s); });
   }
 
   if (window.lcVista) window.lcVista('landing-consola');

@@ -14,11 +14,15 @@
      la guía · ENLACE · precios (con el simulador en una capa que se abre encima).
    · Gráficos con volumen, todos dibujados por estilo/consola.js en la misma familia:
        hero      — La Curaduría (esfera coral) y los cinco actores en órbita
-       promesa   — el actor (esfera perla) y sus herramientas en órbita
+       promesa   — el actor y sus herramientas en órbita
        demos     — (La Consola y la guía) una escena en 3D: tres cajas que se levantan paso a paso
-       ENLACE    — un mapa en relieve con una ruta
+       ENLACE    — un mapa en relieve con una ruta, y un carrusel de portadas en movimiento
        precios   — los planes se inclinan con el cursor
-   · Un coral por pantalla: la compra o el plan destacado.
+   · Color: el coral es el principal (la acción, lo elegido, lo que avanza, lo destacado).
+     El cian es de detalle: enlaces, la etiqueta «gratis», marcas pequeñas y la señal.
+   · Movimiento: cada sección entra a su manera cuando llega a la pantalla (ver «Entradas»,
+     al final): la línea se traza, el título sube palabra por palabra y las piezas llegan en
+     orden. Con «reducir movimiento» todo se ve quieto y completo.
 
    Capas (z-index): 2 rieles · 45 cápsula de actores · 50 barra. */
 
@@ -139,13 +143,14 @@ b, strong { font-weight: 500; }
    sobre ella. Flota dentro de la caja .primera (hero + «Quién eres»):
    · abajo: mientras su sitio no ha llegado a la pantalla, se queda pegada al borde de abajo,
      así el vidrio se ve desde la primera pantalla;
-   · arriba: cuando «Quién eres» pasa, se queda bajo la barra, y se va con esa sección.
+   · arriba: mientras pasa la zona del actor (hasta precios), se queda bajo la barra. Al llegar
+     al CTA ya no está: su caja termina con precios.
    No ocupa alto (margen negativo): el hero y la sección se tocan por debajo de ella. */
 .actores { --alto: 46px; position: sticky; top: calc(var(--barra) + 12px); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45; height: var(--alto); margin-block: calc(var(--alto) / -2); display: flex; justify-content: center; align-items: center; padding: 0 var(--canal); pointer-events: none; }
-/* Pasadas la promesa y las demos, la cápsula se guarda para no tapar títulos (consola.js). */
-.actores.guardada .actores-lista { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+/* Al llegar el CTA, la cápsula se va (consola.js): ahí ya no se elige nada. */
+.actores.fuera .actores-lista { opacity: 0; translate: 0 -12px; pointer-events: none; }
 .actores-lista {
-  transition: opacity .35s, transform .45s var(--suave);
+  transition: opacity .3s, translate .45s var(--suave);
   position: relative; pointer-events: auto; display: flex; gap: 2px; max-width: 100%; padding: 4px;
   border: 1px solid rgba(255, 255, 246, .2); border-radius: 999px;
   /* Sin desenfoque disponible: un gris firme con el mismo reflejo. */
@@ -180,10 +185,11 @@ b, strong { font-weight: 500; }
 .actores-marca { position: absolute; z-index: 0; top: 4px; left: 0; height: 36px; border-radius: 999px; transition: transform .5s var(--suave), width .5s var(--suave); }
 
 /* ── La retícula: rieles y cruces ────────────────────────── */
-main { position: relative; }
+/* «clip» y no «hidden»: corta lo que entra desde un lado sin romper lo que va pegado (sticky). */
+main { position: relative; overflow-x: clip; }
 main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left: 50%; width: var(--ancho); transform: translateX(-50%); border-inline: 1px solid var(--linea); pointer-events: none; }
 .marco { width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
-.seccion { position: relative; padding-block: var(--aire); border-top: 1px solid var(--linea); }
+.seccion { position: relative; padding-block: var(--aire); background: linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat; }
 /* La cruz donde la línea de la sección corta cada riel. */
 .seccion::before, .seccion::after {
   content: ''; position: absolute; z-index: 3; top: -6px; width: 11px; height: 11px; pointer-events: none;
@@ -203,16 +209,6 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-linea span { color: var(--tinta-3); font-weight: 400; }
 .hero-titulo { font-size: clamp(40px, calc(4.5vw * var(--t-escala)), calc(62px * var(--t-escala))); line-height: 1; letter-spacing: calc(-.05em * var(--t-k)); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Una sola entrada, al cargar: el texto llega y el instrumento se dibuja. */
-.hero-linea, .hero-titulo, .hero-texto .bajada, .hero-botones { animation: llega 1s var(--suave) both; }
-.hero-titulo { animation-delay: .07s; }
-.hero-texto .bajada { animation-delay: .14s; }
-.hero-botones { animation-delay: .21s; }
-@keyframes llega { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
-/* Al cambiar de actor, el texto nuevo entra con un fundido corto. */
-.js .zona.cambia .promesa-texto > * { animation: entra-texto .45s var(--suave) both; }
-@keyframes entra-texto { from { opacity: 0; transform: translateY(8px); } }
-
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
 .orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .orbita canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -228,7 +224,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 /* 1 hero específico · 2 La Consola · 3 la guía · 4 ENLACE · 5 precios. Los tres primeros viven
    dentro del artículo de cada actor; ENLACE y precios van una sola vez. Con «display: contents» en el artículo
    visible, todos son hijos directos de .zona y «order» los acomoda. */
-.zona { position: relative; border-top: 1px solid var(--linea); }
+.zona { position: relative; background: linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat; }
 .zona::before, .zona::after {
   content: ''; position: absolute; z-index: 3; top: -6px; width: 11px; height: 11px; pointer-events: none;
   background: linear-gradient(rgba(237, 237, 230, .42), rgba(237, 237, 230, .42)) center / 1px 100% no-repeat, linear-gradient(rgba(237, 237, 230, .42), rgba(237, 237, 230, .42)) center / 100% 1px no-repeat;
@@ -247,22 +243,21 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 
 /* ── 1 · Promesa: el hero de cada actor ──────────────────── */
-.promesa { border-top: 0; padding-top: clamp(36px, 4.5vw, 64px); }
+.promesa { background: none; padding-top: clamp(36px, 4.5vw, 64px); }
 .promesa::before, .promesa::after { display: none; }
 .promesa-int { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .promesa-texto { display: grid; gap: 20px; justify-items: start; }
 .promesa-nombre { color: var(--tinta-2); }
 .promesa-titulo { font-size: clamp(36px, calc(4vw * var(--t-escala)), calc(54px * var(--t-escala))); line-height: 1.02; letter-spacing: calc(-.05em * var(--t-k)); }
-/* El sistema del actor: él al centro (esfera perla) y sus herramientas en órbita. */
+/* El sistema del actor: él al centro y sus herramientas en órbita. */
 .sistema { position: relative; justify-self: end; width: min(100%, 460px); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .sistema canvas, .terreno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* ── 2 · La Consola y 3 · la guía: el índice de demos y la escena ── */
-/* Son el mismo componente. La guía va en espejo (la escena a la izquierda) y con luz cian,
-   que es el color de lo gratis. */
+/* Son el mismo componente. La guía va en espejo (la escena a la izquierda). */
 .guia-b .demos-int { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
 .guia-b .escena { order: -1; }
-.guia-b .escena-lienzo { background: radial-gradient(90% 70% at 28% -10%, rgba(117, 230, 249, .09), transparent 60%), var(--panel); }
+.guia-b .escena-lienzo { background: radial-gradient(90% 70% at 28% -10%, rgba(255, 106, 98, .09), transparent 60%), var(--panel); }
 .guia-b .m { transform: rotateX(calc(13deg + var(--iy, 0) * -5deg)) rotateY(calc(15deg + var(--ix, 0) * 7deg)); }
 .leyenda { display: grid; gap: 8px; font-size: 13.5px; color: var(--tinta-3); }
 .leyenda li { display: flex; align-items: center; gap: 12px; }
@@ -270,7 +265,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .demos-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .demo { position: relative; display: grid; gap: 8px; justify-items: start; width: 100%; padding: 18px 18px 18px 20px; border-top: 1px solid var(--linea); color: var(--tinta-2); transition: background-color .25s, color .25s; }
 .demos-indice li:last-child .demo { border-bottom: 1px solid var(--linea); }
-.demo::before { content: ''; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: var(--tinta); transform: scaleY(0); transition: transform .4s var(--suave); }
+.demo::before { content: ''; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: var(--coral); transform: scaleY(0); transition: transform .4s var(--suave); }
 .demo:hover { color: var(--tinta); }
 .demo[aria-pressed="true"] { background: var(--relleno); color: var(--tinta); }
 .demo[aria-pressed="true"]::before { transform: scaleY(1); }
@@ -296,7 +291,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .caja { display: grid; gap: 9px; align-content: start; min-width: 0; padding: 12px; border: 1px solid var(--linea-2); border-radius: 10px; background: rgba(10, 10, 10, .86); overflow: hidden; transition: transform .8s var(--suave), border-color .4s, box-shadow .6s, opacity .5s; }
 .escena-lienzo [data-desde="2"], .escena-lienzo [data-desde="3"] { opacity: 0; transform: translateZ(-40px); }
 .escena-lienzo.p2 [data-desde="2"], .escena-lienzo.p3 [data-desde="3"] { opacity: 1; transform: translateZ(0); }
-.escena-lienzo[data-paso="1"] [data-foco="1"], .escena-lienzo[data-paso="2"] [data-foco="2"], .escena-lienzo[data-paso="3"] [data-foco="3"] { transform: translateZ(48px); border-color: rgba(237, 237, 230, .6); box-shadow: 0 26px 54px rgba(0, 0, 0, .65), 0 0 0 1px rgba(237, 237, 230, .08); }
+.escena-lienzo[data-paso="1"] [data-foco="1"], .escena-lienzo[data-paso="2"] [data-foco="2"], .escena-lienzo[data-paso="3"] [data-foco="3"] { transform: translateZ(48px); border-color: rgba(255, 106, 98, .85); box-shadow: 0 26px 54px rgba(0, 0, 0, .65), 0 0 34px rgba(255, 106, 98, .16); }
 .rot { font: 500 10.5px/1.3 var(--f-mono); text-transform: lowercase; color: var(--tinta-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .4s; }
 .escena-lienzo[data-paso="1"] [data-foco="1"] .rot, .escena-lienzo[data-paso="2"] [data-foco="2"] .rot, .escena-lienzo[data-paso="3"] [data-foco="3"] .rot { color: var(--tinta); }
 /* Piezas de los dibujos: bloques, líneas y marcas. No son datos: son el esqueleto de la pantalla. */
@@ -309,9 +304,9 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .sk-alta { min-height: 44px; height: 100%; }
 .m-onda { display: flex; align-items: center; gap: 3px; flex: 1; height: 24px; }
 .m-onda i { flex: 1; max-width: 3px; border-radius: 2px; background: rgba(237, 237, 230, .45); height: var(--h, 50%); }
-.m-onda.cian i { background: var(--cian); }
+.m-onda.cian i { background: var(--coral); }
 .m-barra { display: block; height: 6px; border-radius: 3px; background: rgba(237, 237, 230, .12); overflow: hidden; }
-.m-barra i { display: block; height: 100%; width: var(--w, 60%); border-radius: 3px; background: var(--cian); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--suave) .35s; }
+.m-barra i { display: block; height: 100%; width: var(--w, 60%); border-radius: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--suave) .35s; }
 .escena-lienzo.p1 [data-llena="1"] i, .escena-lienzo.p2 [data-llena="2"] i, .escena-lienzo.p3 [data-llena="3"] i { transform: scaleX(1); }
 .m-check { display: block; flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--linea-2); transition: background-color .35s, border-color .35s; transition-delay: calc(var(--k, 0) * .28s + .3s); }
 .escena-lienzo.p2 [data-marca="2"], .escena-lienzo.p3 [data-marca="3"] { background: var(--cian); border-color: var(--cian); }
@@ -319,18 +314,18 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .escena-lienzo.p2 .m-chip[data-marca="2"], .escena-lienzo.p3 .m-chip[data-marca="3"] { background: rgba(117, 230, 249, .8); border-color: transparent; }
 .m-columnas { display: flex; align-items: flex-end; gap: 6px; flex: 1; min-height: 48px; }
 .m-columnas i { flex: 1; border-radius: 3px 3px 0 0; background: rgba(237, 237, 230, .3); height: var(--h, 40%); transform: scaleY(0); transform-origin: bottom; transition: transform .9s var(--suave); transition-delay: calc(var(--k, 0) * .12s + .3s); }
-.m-columnas i:last-child { background: var(--cian); }
+.m-columnas i:last-child { background: var(--coral); }
 .escena-lienzo.p3 .m-columnas i { transform: scaleY(1); }
 .m-rejilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 1; }
 .m-rejilla i { aspect-ratio: 1; border-radius: 3px; background: rgba(237, 237, 230, .07); transition: background-color .4s; transition-delay: calc(var(--k, 0) * .09s + .3s); }
 .escena-lienzo.p2 .m-rejilla i[data-marca="2"] { background: rgba(237, 237, 230, .6); }
-.escena-lienzo.p2 .m-rejilla i.cian[data-marca="2"] { background: var(--cian); }
+.escena-lienzo.p2 .m-rejilla i.cian[data-marca="2"] { background: var(--coral); }
 .m-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; }
 .m-tarjetas > span { display: grid; gap: 5px; align-content: start; }
 .m-tarjetas .sk { aspect-ratio: 4 / 5; }
 .m-mapa { position: relative; flex: 1; min-height: 60px; border-radius: 6px; background: linear-gradient(rgba(237, 237, 230, .07) 1px, transparent 1px) 0 0 / 100% 18px, linear-gradient(90deg, rgba(237, 237, 230, .07) 1px, transparent 1px) 0 0 / 18px 100%; }
 .m-mapa i { position: absolute; left: var(--x); top: var(--y); width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--tinta-3); }
-.m-mapa i.cian { background: var(--cian); box-shadow: 0 0 0 5px rgba(117, 230, 249, .18); }
+.m-mapa i.cian { background: var(--coral); box-shadow: 0 0 0 5px rgba(255, 106, 98, .2); }
 .m-globo { display: grid; gap: 6px; padding: 10px; border-radius: 10px 10px 10px 2px; background: rgba(237, 237, 230, .09); }
 .m-aviso { position: absolute; inset: 0; display: grid; place-items: center; padding: 12%; text-align: center; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.4; color: var(--tinta-2); }
 .escena-cursor { position: absolute; z-index: 5; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 5px rgba(237, 237, 230, .16), 0 8px 16px rgba(0, 0, 0, .6); transform: translate3d(var(--cx, 50px), var(--cy, 50px), 70px); transition: transform 1s var(--suave); pointer-events: none; }
@@ -339,8 +334,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .escena-pasos.uno { grid-template-columns: minmax(0, 1fr); }
 .escena-pasos button { display: grid; gap: 10px; align-content: start; width: 100%; font: 500 13px/1.35 var(--f-texto); color: var(--tinta-3); transition: color .3s; }
 .escena-pasos button:hover, .escena-pasos .activo { color: var(--tinta); }
-.paso-linea { display: block; height: 1px; background: var(--linea-2); overflow: hidden; }
-.paso-linea i { display: block; height: 100%; background: var(--tinta); transform: scaleX(0); transform-origin: left; }
+.paso-linea { display: block; height: 2px; background: var(--linea-2); overflow: hidden; }
+.paso-linea i { display: block; height: 100%; background: var(--coral); transform: scaleX(0); transform-origin: left; }
 .escena-pasos .activo .paso-linea i { animation: llena var(--dura, 2.8s) linear forwards; }
 .escena-pasos .visto .paso-linea i { transform: none; background: var(--tinta-3); }
 .escena.quieta .activo .paso-linea i { animation: none; transform: none; }
@@ -396,7 +391,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .sim-barra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; font-size: 13px; color: var(--tinta-3); }
 .sim-barra b { font: 500 13px/1 var(--f-mono); color: var(--tinta); font-variant-numeric: tabular-nums; }
 .sim-barra i { grid-column: 1 / -1; order: 3; display: block; height: 4px; background: var(--tinta-3); transform-origin: left; transform: scaleX(var(--w, 0)); transition: transform .6s var(--suave); }
-.sim-barra-gana i { background: var(--cian); }
+.sim-barra-gana i { background: var(--coral); }
 .sim-detalle { width: 100%; display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 16px; border-top: 1px solid var(--linea); }
 .sim-detalle dt { font-size: 12.5px; color: var(--tinta-3); }
 .sim-detalle dd { font: 500 14px/1.5 var(--f-mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -405,16 +400,55 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ── 3 · ENLACE: el mapa en relieve y los títulos grandes ── */
 .enlace-cab2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .terreno { position: relative; aspect-ratio: 16 / 9; margin-right: calc(var(--canal) * -1); }
-.blog-lista { margin-top: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--linea); }
-.blog-lista li { display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, .5fr); gap: 8px 32px; align-items: baseline; padding: clamp(20px, 2.4vw, 32px) 0; border-top: 1px solid var(--linea); }
-.blog-lista .mono { text-transform: lowercase; }
-.blog-lista b { font: var(--t-peso) clamp(24px, 3vw, 44px)/1.04 var(--f-titulo); letter-spacing: calc(-.045em * var(--t-k)); text-wrap: balance; transition: color .3s; }
-.blog-lista p { font-size: 15px; line-height: 1.5; color: var(--tinta-3); }
-/* Al pasar por la lista, el título bajo el cursor queda encendido y los demás se apagan. */
-@media (hover: hover) {
-  .blog-lista:hover b { color: var(--tinta-3); }
-  .blog-lista li:hover b { color: var(--tinta); }
-}
+.enlace-b .marco:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; }
+.enlace-b .enlace-cab2 { grid-column: 1 / -1; }
+.carrusel-flechas { grid-column: 2; display: flex; gap: 8px; }
+.flecha-boton { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--linea-2); border-radius: var(--r); transition: background-color .2s, border-color .2s; }
+.flecha-boton:hover { background: var(--relleno); border-color: rgba(255, 106, 98, .6); }
+.flecha-boton .ic { width: 18px; height: 18px; }
+/* La pista: se sale por la derecha de la retícula y se mueve sola (consola.js). */
+.tomos { --borde: calc((100vw - var(--ancho)) / 2 + var(--canal)); display: flex; gap: 16px; margin-top: clamp(28px, 3.5vw, 48px); padding: 24px var(--borde) 8px; overflow-x: auto; scrollbar-width: none; perspective: 1600px; cursor: grab; }
+.tomos::-webkit-scrollbar { display: none; }
+.tomos.arrastra { cursor: grabbing; }
+.tomo { flex: none; width: min(340px, 78vw); display: grid; gap: 10px; align-content: start; }
+.tomo .mono { margin-top: 10px; text-transform: lowercase; color: var(--coral); }
+.tomo b { font: var(--t-peso) clamp(22px, 2vw, 28px)/1.08 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); text-wrap: balance; }
+.tomo p { font-size: 14.5px; line-height: 1.5; color: var(--tinta-3); max-width: 34ch; }
+/* La portada: una luz coral que se mueve despacio y, encima, el dibujo de cada formato. */
+.tomo-tapa { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-panel); overflow: hidden; background: radial-gradient(60% 70% at 30% 20%, rgba(255, 106, 98, .62), rgba(255, 106, 98, .12) 55%, transparent 75%) 0 0 / 220% 220% no-repeat, #120807; box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .28); animation: deriva 13s ease-in-out infinite alternate; transition: translate .5s var(--suave), box-shadow .4s; }
+.tomo:nth-child(2n) .tomo-tapa { animation-duration: 17s; animation-direction: alternate-reverse; }
+.tomo:nth-child(3n) .tomo-tapa { animation-duration: 21s; }
+@keyframes deriva { to { background-position: 100% 70%; } }
+@media (hover: hover) { .tomo:hover .tomo-tapa { translate: 0 -8px; box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .7), 0 26px 50px rgba(0, 0, 0, .6); } }
+/* Video: ondas que laten, el botón de reproducir (vidrio) y la barra que avanza. */
+.tapa-ondas { position: absolute; inset: 22% 10% 30%; display: flex; align-items: center; gap: 4px; }
+.tapa-ondas i { flex: 1; height: 100%; border-radius: 3px; background: rgba(255, 244, 240, .82); transform-origin: center; animation: late 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -137ms); }
+@keyframes late { from { transform: scaleY(.14); } to { transform: scaleY(1); } }
+.tapa-play { position: absolute; left: 50%; top: 46%; width: 62px; height: 62px; margin: -31px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 246, .32); background: rgba(20, 8, 7, .46); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 10px 26px rgba(0, 0, 0, .45); }
+.tapa-play i { width: 0; height: 0; margin-left: 4px; border-left: 15px solid #FFFFF6; border-block: 9px solid transparent; }
+.tapa-avance { position: absolute; left: 10%; right: 10%; bottom: 12%; height: 3px; border-radius: 2px; background: rgba(255, 244, 240, .25); overflow: hidden; }
+.tapa-avance i { display: block; height: 100%; background: #FFFFF6; transform-origin: left; animation: avanza 9s linear infinite; }
+@keyframes avanza { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Artículo: la primera palabra, enorme, que pasa despacio, y los renglones debajo. */
+.tapa-letra { position: absolute; left: 0; top: 8%; white-space: nowrap; font: 600 clamp(84px, 9vw, 124px)/1 var(--f-titulo); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 244, 240, .9); animation: pasa 16s linear infinite; }
+@keyframes pasa { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .14em)); } }
+.tapa-renglones { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; gap: 8px; }
+.tapa-renglones i { height: 5px; border-radius: 3px; background: rgba(255, 244, 240, .6); transform-origin: left; animation: escribe 5s var(--suave) infinite; }
+.tapa-renglones i:nth-child(2) { width: 86%; animation-delay: .35s; }
+.tapa-renglones i:nth-child(3) { width: 94%; animation-delay: .7s; }
+.tapa-renglones i:nth-child(4) { width: 52%; animation-delay: 1.05s; }
+@keyframes escribe { 0% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
+/* Cartilla: tres hojas apiladas que se abren en abanico y vuelven. */
+.tapa-hojas { position: absolute; inset: 14% 22% 10%; }
+.tapa-hojas > i { position: absolute; inset: 0; border-radius: 8px; background: #FFF4F0; box-shadow: 0 12px 26px rgba(0, 0, 0, .4); transform-origin: 50% 110%; animation: abanico 6s var(--suave) infinite alternate; }
+.tapa-hojas > i:nth-child(1) { --giro: -13deg; background: #E8B4AE; }
+.tapa-hojas > i:nth-child(2) { --giro: -6deg; background: #F6D5D0; }
+.tapa-hojas > i:nth-child(3) { --giro: 3deg; display: grid; align-content: start; gap: 9px; padding: 14% 12%; }
+@keyframes abanico { from { transform: rotate(0deg); } to { transform: rotate(var(--giro)); } }
+.tapa-hojas b { height: 16px; width: 62%; border-radius: 3px; background: var(--coral); }
+.tapa-hojas u { height: 5px; border-radius: 3px; background: rgba(26, 4, 3, .22); }
+.tapa-hojas u:last-child { width: 58%; }
+.enlace-b .marco:last-child { display: block; }
 .enlace-pie { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
 .enlace-pie p { color: var(--tinta-2); font-size: clamp(15px, 1.2vw, 17px); }
 .enlace-pie b { color: var(--tinta); }
@@ -536,6 +570,39 @@ html:has(dialog[open]) { overflow: hidden; }
 .pie-lema { font: 700 clamp(20px, 2vw, 26px)/1.1 'Space Grotesk', var(--f-titulo); letter-spacing: -.02em; }
 .pie-coral small { font: 500 11px/1.5 var(--f-texto); display: block; margin-top: 12px; }
 
+/* ── Entradas: cómo aparece cada sección ─────────────────── */
+/* consola.js marca cada sección con «entra» y, cuando llega a la pantalla, con «vista».
+   1. La línea de arriba se traza de izquierda a derecha y las cruces aparecen girando.
+   2. El título sube palabra por palabra desde detrás de una máscara (.pal).
+   3. Las piezas (.sube) llegan una tras otra; algunas tienen su propia manera de entrar.
+   Se usan «translate», «scale» y «rotate» (no «transform») para no pisar las inclinaciones
+   que ya tienen las tarjetas y la escena. Al terminar, consola.js quita «sube». */
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .05em .17em; margin: -.1em -.05em -.17em; }
+.pal > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .entra { background-size: 0% 1px; transition: background-size 1.5s var(--suave); }
+  .js .entra.vista { background-size: 100% 1px; }
+  .js .entra::before, .js .entra::after { opacity: 0; scale: .2; rotate: 90deg; transition: opacity .5s .6s, scale .8s var(--suave) .6s, rotate .8s var(--suave) .6s; }
+  .js .entra.vista::before, .js .entra.vista::after { opacity: 1; scale: 1; rotate: 0deg; }
+  .js .entra .pal > span { transform: translateY(118%) rotate(5deg); transform-origin: 0 100%; transition: transform 1.15s var(--suave); transition-delay: calc(.1s + var(--k, 0) * 46ms); }
+  .js .entra.vista .pal > span { transform: none; }
+  .js .entra .sube { opacity: 0; translate: 0 30px; filter: blur(8px); transition: opacity .9s ease, translate 1.15s var(--suave), scale 1.15s var(--suave), rotate 1.15s var(--suave), filter .9s ease; transition-delay: calc(.2s + var(--i, 0) * 75ms); }
+  .js .entra.vista .sube { opacity: 1; translate: none; scale: none; rotate: none; filter: none; }
+  /* Los dibujos crecen desde el centro. */
+  .js .entra :is(.orbita, .sistema, .terreno).sube { translate: none; scale: .86; filter: blur(14px); }
+  /* El índice de demos entra de lado; la escena sube y crece. */
+  .js .entra .demos-indice li.sube { translate: -34px 0; }
+  .js .guia-b.entra .demos-indice li.sube { translate: 34px 0; }
+  .js .entra .escena.sube { translate: 0 70px; scale: .93; }
+  /* Las portadas llegan desde la derecha, girando hacia el frente. */
+  .js .entra .tomo.sube { translate: 140px 0; rotate: y -28deg; transform-origin: 0 50%; transition-delay: calc(.25s + var(--i, 0) * 95ms); }
+  /* Los planes suben desde abajo, inclinados. */
+  .js .entra .precio.sube { translate: 0 80px; rotate: x 16deg; transition-delay: calc(.25s + var(--i, 0) * 110ms); }
+  /* El horizonte del cierre sube. */
+  .js #cierre.entra > .cierre-luz { translate: 0 140px; opacity: 0; transition: translate 2s var(--suave) .2s, opacity 1.4s ease .2s; }
+  .js #cierre.entra.vista > .cierre-luz { translate: none; opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -563,8 +630,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .guia-b .escena { order: 0; }
   .escena { position: static; }
   .terreno { margin-right: 0; }
-  .blog-lista li { grid-template-columns: 96px minmax(0, 1fr); }
-  .blog-lista p { grid-column: 2; }
   .cinta { transform: none; }
   .preguntas-lado, .sim-resultado { position: static; }
   .pie { grid-template-columns: 1fr 1fr; }
@@ -579,11 +644,9 @@ html:has(dialog[open]) { overflow: hidden; }
   main::before, .seccion::before, .seccion::after, .zona::before, .zona::after { display: none; }
   .barra-int { gap: 12px; }
   .barra-logo img { height: 17px; }
-  /* En el teléfono la cápsula flota abajo mientras pasa el hero y se queda en su sitio al
-     llegar; no se pega bajo la barra, que taparía demasiado. */
-  .actores { --alto: 44px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .actores { --alto: 44px; top: calc(var(--barra) + 8px); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .actores-lista { width: 100%; }
-  .pastilla { flex: 1 1 0; min-width: 0; gap: 0; padding: 0 4px; font-size: 12.5px; height: 34px; }
+  .pastilla { flex: 1 1 auto; min-width: 0; gap: 0; padding: 0 5px; font-size: 12px; letter-spacing: -.01em; height: 34px; }
   .pastilla .ic { display: none; }
   .actores-marca { height: 34px; }
   .hero-int { padding-block: 28px 40px; gap: 40px; }
@@ -595,8 +658,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .m { inset: 9% 7% 12%; gap: 8px; }
   .caja { padding: 9px; gap: 7px; }
   .escena-pasos button { font-size: 12px; }
-  .blog-lista li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .blog-lista p { grid-column: auto; }
   .cinta .tc { width: 192px; }
   .pagos, .estados-lista { grid-template-columns: minmax(0, 1fr); }
   .reconocimientos li { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; }
