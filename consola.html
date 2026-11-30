@@ -55,7 +55,7 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205a">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261205b">
 </head>
 <body>
 
@@ -696,23 +696,20 @@
       </div>
     </section>
 
-    <!-- ENLACE: el blog. Arriba, el texto y la red de sinapsis (la dibuja consola.js). Abajo,
-         los recursos en un carrusel horizontal. Es el mismo bloque para todos los perfiles; el orden
-         en pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
+    <!-- ENLACE: una sola sección. Arriba, el título a lo ancho y la frase, con las flechas; abajo,
+         el carrusel de recursos. Es el mismo bloque para todos los perfiles; el orden en pantalla
+         lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
     <section class="seccion enlace-b" id="enlace">
       <div class="enlace-pro">
-        <div class="marco">
-          <div class="enlace-cab2">
-            <div class="intro">
-              <p class="mono">ENLACE, nuestro manual de supervivencia</p>
-              <h3 class="titulo t-l">No tienes que descubrirlo todo desde cero.</h3>
-              <p class="bajada">ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
+        <div class="marco enlace-cab">
+          <p class="ceja">ENLACE, nuestro manual de supervivencia</p>
+          <h3 class="titulo enlace-titulo">No tienes que descubrirlo todo desde cero.</h3>
+          <div class="enlace-fila">
+            <p class="bajada">ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
+            <div class="carrusel-flechas">
+              <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
+              <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
             </div>
-            <figure class="sinapsis" aria-hidden="true"><canvas id="sinapsis"></canvas></figure>
-          </div>
-          <div class="carrusel-flechas">
-            <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
-            <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
           </div>
         </div>
 
@@ -759,10 +756,7 @@
         </ul>
 
         <div class="marco">
-          <div class="enlace-pie">
-            <p><b>Los recursos también aparecen dentro del panel,</b> junto a la tarea que estás haciendo. Autogestión es poder tomar decisiones, construir equipo y sostener tu independencia artística y ejecutiva.</p>
-        <p class="enlace-nota">Los recursos de esta página son ejemplos: la biblioteca de ENLACE está en preparación. También preparamos programas de fortalecimiento para artistas independientes, de crecimiento y de profesionalización.</p>
-          </div>
+          <p class="enlace-nota">Recursos de ejemplo: la biblioteca de ENLACE está en preparación.</p>
         </div>
       </div>
     </section>
@@ -1059,6 +1053,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205a" defer></script>
+<script src="/estilo/consola.js?v=20261205b" defer></script>
 </body>
 </html>

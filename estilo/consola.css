@@ -16,7 +16,7 @@
        hero      — La Curaduría (esfera coral) y los cinco perfiles en órbita; el elegido queda
                    al frente con sus herramientas girando a su alrededor
        demos     — (La Consola y la guía) una escena en 3D: tres cajas que se levantan paso a paso
-       ENLACE    — una red de sinapsis (puntos que se pasan la señal) y un carrusel de portadas
+       ENLACE    — un carrusel de portadas en movimiento
        precios   — los planes se inclinan con el cursor
    · Color: el coral es el principal (la acción, lo elegido, lo que avanza, lo destacado).
      El cian es de detalle: enlaces, la etiqueta «gratis», marcas pequeñas y la señal.
@@ -92,8 +92,8 @@ b, strong { font-weight: 500; }
 /* Geist Mono es para datos: fechas, cupos, precios, estados. Sin mayúsculas forzadas. */
 .mono { font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 /* La ceja: ubica cada bloque. Raya coral y rótulo pequeño en mayúsculas. */
-.ceja, .hero-linea, .promesa-nombre, .enlace-cab2 .mono, .precios-cab .mono { display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
-.ceja::before, .hero-linea::before, .promesa-nombre::before, .enlace-cab2 .mono::before, .precios-cab .mono::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 1px; background: var(--coral); }
+.ceja, .hero-linea, .promesa-nombre, .precios-cab .mono { display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.ceja::before, .hero-linea::before, .promesa-nombre::before, .precios-cab .mono::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 1px; background: var(--coral); }
 .contexto { display: block; }
 
 .ic { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
@@ -307,7 +307,6 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .js .promesa { display: none; }
 .promesa-texto { display: grid; gap: 20px; justify-items: start; }
 .promesa-titulo { font-size: clamp(32px, 4vw, 52px); }
-.sinapsis canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* ── Demo: La Consola y la guía ──────────────────────────── */
 /* Dos bloques cortos e iguales. A la izquierda, el título, la frase y las funciones; a la
@@ -451,9 +450,12 @@ html:has(dialog[open]) { overflow: hidden; }
 .sim-aviso { font-size: 13px; color: var(--tinta-3); }
 
 /* ── 3 · ENLACE: el mapa en relieve y los títulos grandes ── */
-.enlace-cab2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-/* La red de sinapsis: puntos que se conectan y se pasan la señal (la dibuja consola.js). */
-.sinapsis { position: relative; aspect-ratio: 16 / 10; margin-right: calc(var(--canal) * -.5); }
+/* ENLACE: una sola sección. El título va a lo ancho; debajo, la frase con las flechas a la
+   derecha; y abajo, el carrusel. */
+.enlace-cab { display: grid; gap: clamp(16px, 2vw, 24px); }
+.enlace-titulo { font-size: clamp(38px, 6.4vw, 104px); line-height: .96; letter-spacing: calc(-.05em * var(--t-k)); max-width: none; text-wrap: balance; }
+.enlace-fila { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.enlace-fila .bajada { max-width: 60ch; }
 /* ── El modelo de negocio: el texto y el ciclo ───────────── */
 .modelo-int { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 /* El dibujo del modelo: un ciclo de cuatro pasos alrededor de la guía (coral, en el centro).
@@ -479,9 +481,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .f-num { font: 700 13px var(--f-titulo); fill: var(--coral); letter-spacing: .02em; }
 .f-dato { font: 500 12.5px var(--f-mono); fill: var(--tinta-3); }
 .f-apagado { fill: var(--tinta-3); }
-.enlace-pro .marco:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; }
-.enlace-b .enlace-cab2 { grid-column: 1 / -1; }
-.carrusel-flechas { grid-column: 2; display: flex; gap: 8px; }
+.carrusel-flechas { display: flex; gap: 8px; flex: none; }
 .flecha-boton { width: 44px; height: 44px; display: grid; place-items: center; }
 .flecha-boton .ic { width: 18px; height: 18px; }
 /* La pista: se sale por la derecha de la retícula y se mueve sola (consola.js). */
@@ -526,11 +526,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .tapa-hojas b { height: 16px; width: 62%; border-radius: 3px; background: var(--coral); }
 .tapa-hojas u { height: 5px; border-radius: 3px; background: rgba(26, 4, 3, .22); }
 .tapa-hojas u:last-child { width: 58%; }
-.enlace-pro .marco:last-child { display: block; }
-.enlace-pie { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
-.enlace-pie p { color: var(--tinta-2); font-size: clamp(15px, 1.2vw, 17px); }
-.enlace-pie b { color: var(--tinta); }
-.enlace-pie .enlace-nota { font-size: 14px; color: var(--tinta-3); }
+.enlace-nota { margin-top: clamp(20px, 2.4vw, 32px); font-size: 13px; color: var(--tinta-3); }
 
 #crecimiento { overflow-x: clip; }
 
@@ -686,7 +682,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .hero.entra.vista .hero-titulo { filter: none; opacity: 1; }
   .js .hero.entra .orbita.sube { scale: none; filter: none; opacity: 1; transition: none; }
   /* Los dibujos crecen desde el centro. */
-  .js .entra :is(.orbita, .sinapsis).sube { translate: none; scale: .9; filter: blur(14px); }
+  .js .entra .orbita.sube { translate: none; scale: .9; filter: blur(14px); }
   /* El índice de demos entra de lado; la escena sube y crece. */
   .js .entra .demos-indice li.sube { translate: -34px 0; }
   .js .entra .escena.sube { translate: 0 70px; scale: .93; }
@@ -732,8 +728,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-banda { grid-template-columns: minmax(0, 1fr); }
   .anillo { width: min(70%, 300px); }
-  .demos-int, .enlace-cab2, .simulador, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
-  .sinapsis { margin-right: 0; }
+  .demos-int, .simulador, .preguntas, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .cinta { transform: none; }
   .preguntas-lado, .sim-resultado { position: static; }
   .pie { grid-template-columns: 1fr 1fr; }

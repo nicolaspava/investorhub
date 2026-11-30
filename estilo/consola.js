@@ -6,7 +6,7 @@
       frente con sus herramientas.
    5. Perfiles: la cápsula (arriba) elige quién eres y cambia el hero y todo lo que sigue.
    6. Demos (La Consola y la guía): el índice y la escena en 3D, paso a paso.
-   7. ENLACE: la red de sinapsis y el carrusel de portadas.
+   7. ENLACE: el carrusel de portadas.
    8. Precios: el plan destacado y la inclinación de las tarjetas.
    9. El párrafo grande y la cinta del catálogo (secciones guardadas).
   10. Entradas: cómo aparece cada sección al llegar a la pantalla.
@@ -967,110 +967,7 @@
   };
   todos('canvas.campo').forEach(crearCampo);
 
-  // ── 7. ENLACE: la red de sinapsis ─────────────────────────────────────────────────
-  // Puntos repartidos en el lienzo, cada uno unido a sus vecinos más cercanos. Una señal sale
-  // de un punto, recorre una conexión y, al llegar, enciende el siguiente, que la pasa a otros:
-  // así se enlaza lo que cada quien ya aprendió. La red respira despacio. No representa datos.
-  var sinapsis = id('sinapsis');
-  if (sinapsis && sinapsis.getContext) {
-    var sx = sinapsis.getContext('2d'), cajaN = sinapsis.parentNode;
-    var nw = 0, nh = 0, ndpr = 1, nVivo = false, nAnda = false, n0 = null, nAntes = null, proximo = 0.6;
-    // Azar con semilla: la red sale igual cada vez.
-    var semilla = 7, azar = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
-    var puntos = [], enlaces = [], senales = [];
-    for (var pi = 0; pi < 44; pi++) puntos.push({ x: 0.05 + azar() * 0.9, y: 0.07 + azar() * 0.86, r: 2 + azar() * 3, f: azar() * 6.28, v: 0.3 + azar() * 0.5, luz: 0, cian: azar() < 0.1, sale: [] });
-    // Cada punto se une a sus tres vecinos más cercanos (sin repetir conexiones).
-    puntos.forEach(function (a2, ia) {
-      puntos.map(function (b2, ib) { return [ib, (a2.x - b2.x) * (a2.x - b2.x) * 2.4 + (a2.y - b2.y) * (a2.y - b2.y)]; })
-        .filter(function (d) { return d[0] !== ia; }).sort(function (u, w) { return u[1] - w[1]; }).slice(0, 3)
-        .forEach(function (d) {
-          var ib = d[0];
-          if (enlaces.some(function (e) { return (e.a === ia && e.b === ib) || (e.a === ib && e.b === ia); })) return;
-          enlaces.push({ a: ia, b: ib, curva: (azar() - 0.5) * 0.14, luz: 0 });
-        });
-    });
-    enlaces.forEach(function (e, k) { puntos[e.a].sale.push(k); puntos[e.b].sale.push(k); });
-    var medirN = function () {
-      var rn = cajaN.getBoundingClientRect();
-      if (!rn.width) return false;
-      ndpr = Math.min(window.devicePixelRatio || 1, 2); nw = rn.width; nh = rn.height;
-      sinapsis.width = Math.round(nw * ndpr); sinapsis.height = Math.round(nh * ndpr);
-      return true;
-    };
-    var sitio = function (pt, tn) { return { x: (pt.x + 0.008 * Math.sin(tn * pt.v + pt.f)) * nw, y: (pt.y + 0.01 * Math.cos(tn * pt.v * 0.8 + pt.f)) * nh }; };
-    // El punto por donde pasa la curva de una conexión, y un punto de esa curva (u de 0 a 1).
-    var enCurva = function (pa, pb, curva, u) {
-      var mx = (pa.x + pb.x) / 2 - (pb.y - pa.y) * curva, my = (pa.y + pb.y) / 2 + (pb.x - pa.x) * curva, w = 1 - u;
-      return { x: w * w * pa.x + 2 * w * u * mx + u * u * pb.x, y: w * w * pa.y + 2 * w * u * my + u * u * pb.y, mx: mx, my: my };
-    };
-    var disparar = function (desde, menos) {
-      var opciones = puntos[desde].sale.filter(function (k) { return k !== menos; });
-      if (!opciones.length || senales.length > 13) return;
-      var k = opciones[Math.floor(Math.random() * opciones.length)], e = enlaces[k];
-      senales.push({ k: k, u: 0, alReves: e.b === desde, vel: 0.55 + Math.random() * 0.5 });
-      puntos[desde].luz = 1;
-    };
-    var pintarN = function (ahora) {
-      if (!nw && !medirN()) { nAnda = false; return; }
-      if (n0 === null) n0 = ahora;
-      var tn = quieto ? 5 : (ahora - n0) / 1000, dtn = nAntes === null ? 0 : Math.min((ahora - nAntes) / 1000, 0.05), entraN = quieto ? 1 : suave(tn / 1.8);
-      nAntes = ahora;
-      sx.setTransform(ndpr, 0, 0, ndpr, 0, 0);
-      sx.clearRect(0, 0, nw, nh);
-      var pos = puntos.map(function (pt) { return sitio(pt, tn); });
-      // Una señal nueva cada tanto.
-      if (!quieto) { proximo -= dtn; if (proximo <= 0) { disparar(Math.floor(Math.random() * puntos.length), -1); proximo = 0.3 + Math.random() * 0.6; } }
-      // Las conexiones: finas; la que acaba de llevar una señal queda encendida un momento.
-      enlaces.forEach(function (e) {
-        var pa = pos[e.a], pb = pos[e.b], c = enCurva(pa, pb, e.curva, 0.5);
-        e.luz *= Math.exp(-dtn * 1.4);
-        sx.strokeStyle = e.luz > 0.03 ? 'rgba(255,106,98,' + ((0.12 + 0.6 * e.luz) * entraN) + ')' : 'rgba(237,237,230,' + (0.2 * entraN) + ')';
-        sx.lineWidth = 1 + e.luz * 0.8;
-        sx.beginPath(); sx.moveTo(pa.x, pa.y); sx.quadraticCurveTo(c.mx, c.my, pb.x, pb.y); sx.stroke();
-      });
-      sx.lineWidth = 1;
-      // Las señales: un punto de luz coral con su cola.
-      senales = senales.filter(function (s) {
-        var e = enlaces[s.k], pa = pos[s.alReves ? e.b : e.a], pb = pos[s.alReves ? e.a : e.b], cur = s.alReves ? -e.curva : e.curva;
-        s.u += dtn * s.vel;
-        e.luz = Math.max(e.luz, 0.9);
-        for (var c2 = 0; c2 < 7; c2++) {
-          var uc = s.u - c2 * 0.035;
-          if (uc < 0 || uc > 1) continue;
-          var q3 = enCurva(pa, pb, cur, uc);
-          sx.beginPath(); sx.arc(q3.x, q3.y, Math.max(0.6, 3.2 - c2 * 0.4), 0, 6.2832);
-          sx.fillStyle = 'rgba(255,' + (c2 ? '120,110' : '225,220') + ',' + ((1 - c2 / 7) * entraN) + ')'; sx.fill();
-        }
-        if (s.u < 1) return true;
-        // Llegó: el punto se enciende y pasa la señal a uno o dos más.
-        var llega = s.alReves ? e.a : e.b;
-        puntos[llega].luz = 1;
-        disparar(llega, s.k);
-        if (Math.random() < 0.35) disparar(llega, s.k);
-        return false;
-      });
-      // Los puntos.
-      puntos.forEach(function (pt, k) {
-        var q4 = pos[k];
-        pt.luz *= Math.exp(-dtn * 1.9);
-        if (pt.luz > 0.03) {
-          sx.beginPath(); sx.arc(q4.x, q4.y, pt.r + 9 * pt.luz, 0, 6.2832); sx.fillStyle = 'rgba(255,106,98,' + (0.22 * pt.luz * entraN) + ')'; sx.fill();
-        }
-        sx.beginPath(); sx.arc(q4.x, q4.y, pt.r + pt.luz * 1.6, 0, 6.2832);
-        sx.fillStyle = pt.luz > 0.08 ? 'rgba(255,' + Math.round(106 + 110 * (1 - pt.luz)) + ',' + Math.round(98 + 120 * (1 - pt.luz)) + ',' + entraN + ')' : 'rgba(' + (pt.cian ? '117,230,249' : '237,237,230') + ',' + (0.8 * entraN) + ')';
-        sx.fill();
-      });
-      if (nAnda && !quieto) requestAnimationFrame(pintarN);
-    };
-    var arrancarN = function () {
-      if (quieto) { requestAnimationFrame(pintarN); return; }
-      if (nAnda || !nVivo) return;
-      nAnda = true; nAntes = null; requestAnimationFrame(pintarN);
-    };
-    if ('ResizeObserver' in window) new ResizeObserver(function () { nw = 0; if (medirN() && (quieto || !nAnda)) requestAnimationFrame(pintarN); }).observe(cajaN);
-    alVer(cajaN, function (ver) { nVivo = ver; if (ver) arrancarN(); else nAnda = false; });
-  }
-
+  // ── 7. ENLACE: el carrusel ─────────────────────────────────────────────────────────
   // El carrusel de portadas (artículos, cartillas y videos). Se mueve solo, despacio, y da la
   // vuelta sin corte (las portadas se repiten una vez). Se detiene mientras el cursor está
   // encima o mientras se toca, y vuelve a andar poco después. Se arrastra y tiene flechas.
@@ -1158,7 +1055,7 @@
     cinta.classList.add('corre');
   }
 
-  todos('.hero-titulo, .titulo.t-l, .cierre-titulo').forEach(partir);
+  todos('.hero-titulo, .titulo.t-l, .enlace-titulo, .cierre-titulo').forEach(partir);
 
   // ── 10. Entradas ───────────────────────────────────────────────────────────────────
   // Cada sección entra cuando llega a la pantalla: su línea se traza, su título sube palabra
@@ -1168,7 +1065,7 @@
     // Qué piezas llegan en cada sección, en el orden en que llegan.
     var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
       '.demos-texto .ceja, .demos-texto .bajada, .demos-indice > li, .escena, ' +
-      '.enlace-cab2 .mono, .enlace-cab2 .bajada, .sinapsis, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
+      '.enlace-cab .ceja, .enlace-fila .bajada, .carrusel-flechas, .tomo:not(.copia), .enlace-nota, ' +
       '.villano .ceja, .villano .bajada, .solucion .ceja, .solucion .bajada, ' +
       '.modelo-int .ceja, .modelo-int .bajada, .financia-modelo, .financia, ' +
       '.precios-cab .ceja, .precios-cab > .boton, .plan, .planes-sostiene, .precios-nota, ' +
