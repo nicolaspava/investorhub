@@ -433,6 +433,7 @@
   var claves = pastillas.map(function (b) { return b.getAttribute('data-actor'); });
   var demosDe = {};            // por actor: el control de sus demos (sección 6)
   var actorActual = null, yaEligio = false;
+  var reentrar = null;         // la pone la sección 10: hace que una sección entre otra vez
 
   // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
   var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
@@ -501,6 +502,8 @@
     }
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
     if (clave === actorActual) return;
+    // ENLACE tiene una versión para profesionales y otra para la audiencia: al cruzar, entra de nuevo.
+    if (reentrar && actorActual && (clave === 'publico') !== (actorActual === 'publico')) reentrar(id('enlace'));
     actorActual = clave;
     if (deLaPersona) {
       // Si la zona todavía está abajo (la cápsula flotaba sobre el hero), se baja hasta ella.
@@ -943,6 +946,7 @@
       '.promesa-nombre, .promesa-texto > .bajada, .promesa-texto > .hero-botones, .sistema, ' +
       '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
       '.enlace-cab2 .mono, .enlace-cab2 .bajada, .terreno, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
+      '.enlace-aud .mono, .enlace-aud .bajada, .financia, ' +
       '.precios-cab .mono, .precios-cab .bajada, .precios-cab > .boton, .precio, .gratis-linea, .precios-nota, .pago, ' +
       '.cierre-botones';
     var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });
@@ -988,6 +992,20 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     secciones.forEach(function (s) { preparar(s); ojoEntra.observe(s); });
+    // Hace que una sección ya vista entre otra vez (por ejemplo, ENLACE al cambiar de versión).
+    reentrar = function (s) {
+      if (!s || !s._piezas) return;
+      clearTimeout(s._fin);
+      s.classList.remove('vista');
+      s._piezas.forEach(function (el) { el.classList.add('sube'); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var rc = s.getBoundingClientRect();
+        if (rc.top < window.innerHeight * 0.88 && rc.bottom > 0) {
+          s.classList.add('vista');
+          s._fin = setTimeout(function () { s._piezas.forEach(function (el) { el.classList.remove('sube'); }); }, 2600);
+        }
+      }); });
+    };
   }
 
   if (window.lcVista) window.lcVista('landing-consola');

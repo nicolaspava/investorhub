@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261202h">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261203b">
 </head>
 <body>
 
@@ -554,67 +554,109 @@
          los recursos en un carrusel horizontal. Es el mismo bloque para todos los actores; el orden en
          pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
     <section class="seccion enlace-b" id="enlace">
-      <div class="marco">
-        <div class="enlace-cab2">
-          <div class="intro">
-            <p class="mono">ENLACE, nuestro manual de supervivencia</p>
-            <h3 class="titulo t-l">No tienes que descubrirlo todo desde cero.</h3>
-            <p class="bajada">ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
+      <!-- Para los profesionales: el manual (texto, mapa en relieve y carrusel de recursos). -->
+      <div class="enlace-pro">
+        <div class="marco">
+          <div class="enlace-cab2">
+            <div class="intro">
+              <p class="mono">ENLACE, nuestro manual de supervivencia</p>
+              <h3 class="titulo t-l">No tienes que descubrirlo todo desde cero.</h3>
+              <p class="bajada">ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
+            </div>
+            <figure class="terreno" aria-hidden="true"><canvas id="terreno"></canvas></figure>
           </div>
-          <figure class="terreno" aria-hidden="true"><canvas id="terreno"></canvas></figure>
+          <div class="carrusel-flechas">
+            <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
+            <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
+          </div>
         </div>
-        <div class="carrusel-flechas">
-          <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
-          <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
+
+        <!-- El carrusel: artículos, cartillas y videos. Se mueve solo, despacio; se detiene al
+             pasar el cursor o al tocarlo, y también se arrastra o se mueve con las flechas.
+             Las portadas son dibujos animados (CSS), no imágenes. Los títulos son EJEMPLOS. -->
+        <ul class="tomos" id="tomos">
+            <li class="tomo tomo-video">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
+              <span class="mono">Video</span>
+              <b>Ponle precio a tu show sin regalarte.</b>
+              <p>Cuánto cuesta tocar, cuánto pedir y cómo decirlo.</p>
+            </li>
+            <li class="tomo tomo-articulo">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Lanzamos Lanzamos</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
+              <span class="mono">Artículo</span>
+              <b>Lanzamos sin plan y esto fue lo que pasó.</b>
+              <p>Los errores que ya cometimos, para que no los repitas.</p>
+            </li>
+            <li class="tomo tomo-cartilla">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
+              <span class="mono">Cartilla</span>
+              <b>El presupuesto de tu lanzamiento, en una sola hoja.</b>
+              <p>Qué entra, qué sale y cuánto necesitas vender.</p>
+            </li>
+            <li class="tomo tomo-video">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
+              <span class="mono">Video</span>
+              <b>El correo que un periodista sí contesta.</b>
+              <p>Un tema que le sirva a su audiencia y dos horarios concretos.</p>
+            </li>
+            <li class="tomo tomo-cartilla">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
+              <span class="mono">Cartilla</span>
+              <b>Tu press kit, en un solo enlace.</b>
+              <p>Lo que un periodista o un programador espera encontrar.</p>
+            </li>
+            <li class="tomo tomo-articulo">
+              <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Diez Diez</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
+              <span class="mono">Artículo</span>
+              <b>Diez contactos bien elegidos valen más que cien al azar.</b>
+              <p>Cómo encontrar medios afines a tu proyecto.</p>
+            </li>
+        </ul>
+
+        <div class="marco">
+          <div class="enlace-pie">
+            <p><b>Los recursos también aparecen dentro del panel,</b> junto a la tarea que estás haciendo. Autogestión es poder tomar decisiones, construir equipo y sostener tu independencia artística y ejecutiva.</p>
+        <p class="enlace-nota">Los recursos de esta página son ejemplos: la biblioteca de ENLACE está en preparación. También preparamos programas de fortalecimiento para artistas independientes, de crecimiento y de profesionalización.</p>
+          </div>
         </div>
       </div>
 
-      <!-- El carrusel: artículos, cartillas y videos. Se mueve solo, despacio; se detiene al
-           pasar el cursor o al tocarlo, y también se arrastra o se mueve con las flechas.
-           Las portadas son dibujos animados (CSS), no imágenes. Los títulos son EJEMPLOS. -->
-      <ul class="tomos" id="tomos">
-          <li class="tomo tomo-video">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
-            <span class="mono">Video</span>
-            <b>Ponle precio a tu show sin regalarte.</b>
-            <p>Cuánto cuesta tocar, cuánto pedir y cómo decirlo.</p>
-          </li>
-          <li class="tomo tomo-articulo">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Lanzamos Lanzamos</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
-            <span class="mono">Artículo</span>
-            <b>Lanzamos sin plan y esto fue lo que pasó.</b>
-            <p>Los errores que ya cometimos, para que no los repitas.</p>
-          </li>
-          <li class="tomo tomo-cartilla">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
-            <span class="mono">Cartilla</span>
-            <b>El presupuesto de tu lanzamiento, en una sola hoja.</b>
-            <p>Qué entra, qué sale y cuánto necesitas vender.</p>
-          </li>
-          <li class="tomo tomo-video">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
-            <span class="mono">Video</span>
-            <b>El correo que un periodista sí contesta.</b>
-            <p>Un tema que le sirva a su audiencia y dos horarios concretos.</p>
-          </li>
-          <li class="tomo tomo-cartilla">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
-            <span class="mono">Cartilla</span>
-            <b>Tu press kit, en un solo enlace.</b>
-            <p>Lo que un periodista o un programador espera encontrar.</p>
-          </li>
-          <li class="tomo tomo-articulo">
-            <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Diez Diez</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
-            <span class="mono">Artículo</span>
-            <b>Diez contactos bien elegidos valen más que cien al azar.</b>
-            <p>Cómo encontrar medios afines a tu proyecto.</p>
-          </li>
-      </ul>
-
-      <div class="marco">
-        <div class="enlace-pie">
-          <p><b>Los recursos también aparecen dentro del panel,</b> junto a la tarea que estás haciendo. Autogestión es poder tomar decisiones, construir equipo y sostener tu independencia artística y ejecutiva.</p>
-      <p class="enlace-nota">Los recursos de esta página son ejemplos: la biblioteca de ENLACE está en preparación. También preparamos programas de fortalecimiento para artistas independientes, de crecimiento y de profesionalización.</p>
+      <!-- Para la audiencia, ENLACE se cuenta distinto (Nicolás, 2 dic): el enlace es el modelo.
+           El software financia la plataforma, y por eso no hay publicidad invasiva. A la derecha,
+           el dibujo de ese enlace: de La Consola sale lo que sostiene la guía; la publicidad
+           no entra. Solo se muestra cuando el usuario elegido es Audienci@. -->
+      <div class="enlace-aud">
+        <div class="marco">
+          <div class="intro">
+            <p class="mono">ENLACE</p>
+            <h3 class="titulo t-l">Financiamos la plataforma con software.</h3>
+            <p class="bajada">Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención.</p>
+          </div>
+          <figure class="financia" aria-label="La Consola, el software, financia la guía, que es gratis. La publicidad invasiva no entra.">
+            <svg viewBox="0 0 640 380" aria-hidden="true">
+              <defs>
+                <radialGradient id="f-coral" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFD0CB"/><stop offset=".2" stop-color="#FF8F88"/><stop offset=".5" stop-color="#FF6A62"/><stop offset=".82" stop-color="#B92F28"/><stop offset="1" stop-color="#4A0F0C"/></radialGradient>
+                <radialGradient id="f-perla" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#EDEDE6"/><stop offset=".55" stop-color="#B9B9B1"/><stop offset=".85" stop-color="#5C5C57"/><stop offset="1" stop-color="#1C1C1A"/></radialGradient>
+                <radialGradient id="f-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF6A62" stop-opacity=".32"/><stop offset="1" stop-color="#FF6A62" stop-opacity="0"/></radialGradient>
+              </defs>
+              <!-- El enlace: de La Consola a la guía. -->
+              <path class="f-via" d="M150 120 C 270 120, 360 120, 478 120"/>
+              <path class="f-flujo" d="M150 120 C 270 120, 360 120, 478 120"/>
+              <!-- La publicidad: un camino que se corta antes de llegar. -->
+              <path class="f-via f-no" d="M150 292 C 250 292, 300 250, 348 214"/>
+              <g class="f-corte"><path d="M336 196 L372 232 M372 196 L336 232"/></g>
+              <circle class="f-halo" cx="500" cy="120" r="120" fill="url(#f-luz)"/>
+              <circle cx="118" cy="120" r="34" fill="url(#f-perla)"/>
+              <circle cx="500" cy="120" r="52" fill="url(#f-coral)"/>
+              <circle class="f-hueco" cx="118" cy="292" r="26"/>
+              <text class="f-nombre" x="118" y="186" text-anchor="middle">La Consola</text>
+              <text class="f-dato" x="118" y="206" text-anchor="middle">software</text>
+              <text class="f-nombre" x="500" y="204" text-anchor="middle">La guía</text>
+              <text class="f-dato" x="500" y="224" text-anchor="middle">gratis</text>
+              <text class="f-nombre f-apagado" x="118" y="348" text-anchor="middle">Publicidad invasiva</text>
+              <text class="f-dato" x="118" y="368" text-anchor="middle">no entra</text>
+            </svg>
+          </figure>
         </div>
       </div>
     </section>
@@ -906,6 +948,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261202g" defer></script>
+<script src="/estilo/consola.js?v=20261203a" defer></script>
 </body>
 </html>
