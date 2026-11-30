@@ -2,7 +2,7 @@
    No reemplaza a landing.html (la versión anterior): es otra hoja, completa.
 
    El lenguaje es el aprobado para La Consola: negro puro, una sola capa de panel (#0A0A0A),
-   líneas al 8 y al 14 %, letra Geist (títulos y texto) y Geist Mono (datos),
+   líneas al 8 y al 14 %, títulos en Space Grotesk, texto en Geist y datos en Geist Mono,
    estados teñidos con punto y etiquetas en minúscula. El pie conserva Space Grotesk.
 
    Lo propio de esta página:
@@ -28,8 +28,6 @@
 
 @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Barlow'; src: url('/fuentes/barlow-black.ttf') format('truetype'); font-weight: 900; font-display: swap; }
-@font-face { font-family: 'Barlow'; src: url('/fuentes/barlow-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -48,18 +46,17 @@
   --r: 8px;
   --r-panel: 22px;
 
-  /* La letra de los títulos es Barlow Black en mayúsculas: la del estilo «Curaduría» del
-     generador de contenido. El texto va en Geist y los datos en Geist Mono.
+  /* La letra de los títulos es Space Grotesk 700 (decisión de Nicolás, 3 dic), la misma de la
+     webapp. El texto va en Geist y los datos en Geist Mono.
      --t-peso: peso · --t-k: multiplica el espaciado · --t-escala: agranda los titulares ·
-     --t-caja: mayúsculas o no · --t-alto: multiplica el interlineado.
-     Para comparar: ?letra=space pone los títulos en Space Grotesk (control «Letra», abajo). */
-  --f-titulo: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+     --t-caja: mayúsculas o no · --t-alto: multiplica el interlineado. */
+  --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
-  --t-peso: 900;
-  --t-k: .22;
-  --t-escala: 1.12;
-  --t-caja: uppercase;
-  --t-alto: .93;
+  --t-peso: 700;
+  --t-k: 1.05;
+  --t-escala: 1;
+  --t-caja: none;
+  --t-alto: 1;
   --f-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --ancho: min(1280px, 100% - 48px);   /* de riel a riel */
@@ -70,7 +67,6 @@
 }
 
 
-:root[data-letra="space"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: 1.05; --t-escala: 1; --t-caja: none; --t-alto: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 24px); -webkit-text-size-adjust: 100%; background: var(--negro); }
@@ -381,7 +377,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .escena-pasos.uno { grid-template-columns: minmax(0, 1fr); }
 .escena-pasos button { display: grid; gap: 10px; align-content: start; width: 100%; font: 500 13px/1.35 var(--f-texto); color: var(--tinta-3); transition: color .3s; }
 .escena-pasos button:hover, .escena-pasos .activo { color: var(--tinta); }
-.paso-num { display: block; margin-bottom: 2px; font: 900 22px/1 'Barlow', var(--f-titulo); letter-spacing: -.01em; color: var(--tinta-3); transition: color .3s; }
+.paso-num { display: block; margin-bottom: 2px; font: 700 20px/1 var(--f-titulo); letter-spacing: -.03em; color: var(--tinta-3); transition: color .3s; }
 .escena-pasos .activo .paso-num { color: var(--coral); }
 .paso-linea { display: block; height: 2px; background: var(--linea-2); overflow: hidden; }
 .paso-linea i { display: block; height: 100%; background: var(--coral); transform: scaleX(0); transform-origin: left; }
@@ -455,20 +451,29 @@ html:has(dialog[open]) { overflow: hidden; }
 :root[data-actor="publico"] .enlace-pro { display: none; }
 :root[data-actor="publico"] .enlace-aud { display: block; }
 .enlace-b .enlace-aud .marco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-/* El dibujo del enlace: La Consola (perla) → la guía (coral). La publicidad se corta antes. */
+/* El dibujo del modelo: un ciclo de cuatro pasos alrededor de la guía (coral, en el centro).
+   El coral recorre el ciclo; las conexiones con el centro van en blanco; la publicidad se
+   corta antes de llegar. Los cuatro pasos se encienden uno tras otro. */
 .financia { margin-right: calc(var(--canal) * -.5); }
 .financia svg { display: block; width: 100%; height: auto; overflow: visible; }
+.financia-modelo { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.55; color: var(--tinta-3); max-width: 50ch; }
 .f-via { fill: none; stroke: var(--linea-2); stroke-width: 1.5; }
-.f-flujo { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 26 34; animation: fluye 2.4s linear infinite; }
-@keyframes fluye { to { stroke-dashoffset: -60; } }
+.f-flujo { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 34 195.3; animation: fluye 9s linear infinite; }
+@keyframes fluye { to { stroke-dashoffset: -917.3; } }
+.f-rayo { fill: none; stroke: #FFFFF6; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 5 9; opacity: .75; animation: entra-al-centro 1.6s linear infinite; }
+@keyframes entra-al-centro { to { stroke-dashoffset: -14; } }
 .f-no { stroke-dasharray: 3 8; stroke: rgba(237, 237, 230, .3); }
 .f-corte path { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
 .f-hueco { fill: none; stroke: rgba(237, 237, 230, .34); stroke-width: 1.5; stroke-dasharray: 4 6; }
-.f-halo { animation: respira 4.5s ease-in-out infinite alternate; transform-origin: 500px 120px; }
+.f-halo { animation: respira 4.5s ease-in-out infinite alternate; transform-origin: 320px 212px; }
 @keyframes respira { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.06); } }
-.f-nombre { font: 500 17px var(--f-texto); fill: var(--tinta); letter-spacing: -.01em; }
-.f-nombre.f-apagado { fill: var(--tinta-3); }
+/* Cada paso crece a su turno, siguiendo al coral por el ciclo. */
+.f-paso { transform-box: fill-box; transform-origin: center; animation: turno 9s ease-in-out infinite; animation-delay: calc(var(--n) * 2.25s); }
+@keyframes turno { 0%, 16%, 100% { transform: scale(1); } 6% { transform: scale(1.32); } }
+.f-nombre { font: 600 17px var(--f-texto); fill: var(--tinta); letter-spacing: -.01em; }
+.f-num { font: 700 13px var(--f-titulo); fill: var(--coral); letter-spacing: .02em; }
 .f-dato { font: 500 12.5px var(--f-mono); fill: var(--tinta-3); }
+.f-apagado { fill: var(--tinta-3); }
 .enlace-pro .marco:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; }
 .enlace-b .enlace-cab2 { grid-column: 1 / -1; }
 .carrusel-flechas { grid-column: 2; display: flex; gap: 8px; }
@@ -684,7 +689,9 @@ html:has(dialog[open]) { overflow: hidden; }
   /* El enlace de la audiencia: el camino se traza y el corte aparece al final. */
   .js .entra .f-via:not(.f-no), .js .entra .f-flujo { opacity: 0; transition: opacity 1.1s ease .9s; }
   .js .entra.vista .f-via:not(.f-no), .js .entra.vista .f-flujo { opacity: 1; }
-  .js .entra .f-corte { opacity: 0; scale: .2; transform-origin: 354px 214px; transition: opacity .4s 1.7s, scale .7s var(--suave) 1.7s; }
+  .js .entra .f-rayo { opacity: 0; transition: opacity 1s ease 1.3s; }
+  .js .entra.vista .f-rayo { opacity: .75; }
+  .js .entra .f-corte { opacity: 0; scale: .2; transform-origin: 232px 290px; transition: opacity .4s 1.7s, scale .7s var(--suave) 1.7s; }
   .js .entra.vista .f-corte { opacity: 1; scale: 1; }
   /* Los planes suben desde abajo, inclinados. */
   .js .entra .precio.sube { translate: 0 80px; rotate: x 16deg; transition-delay: calc(.25s + var(--i, 0) * 110ms); }
@@ -692,14 +699,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .entra .cta-banda.sube { translate: 0 60px; scale: .96; }
   .js .entra .anillo.sube { translate: 60px 0; scale: .8; filter: blur(12px); transition-delay: .55s; }
 }
-
-/* ── Control de revisión: letra de los títulos. SOLO para comparar; se quita al decidir. ── */
-.letras { position: fixed; z-index: 60; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--linea-2); border-radius: 12px; background: rgba(10, 10, 10, .92); font: 500 12px/1 var(--f-mono); color: var(--tinta-3); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
-.letras > span { padding: 0 8px 0 6px; }
-.letras button { height: 28px; padding: 0 10px; border-radius: 8px; color: var(--tinta-2); transition: background-color .2s, color .2s; }
-.letras button:hover { color: var(--tinta); }
-.letras button[aria-pressed="true"] { background: var(--tinta); color: #0A0A0A; }
-@media print { .letras { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -757,8 +756,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-linea { flex-wrap: wrap; row-gap: 2px; }
   .hero-linea span { flex-basis: 100%; padding-left: 46px; }
   .hero-linea span::before { content: none; }
-  .letras { left: 8px; bottom: 66px; }
-  .letras > span { display: none; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
   .leyenda .tag { min-width: 0; }

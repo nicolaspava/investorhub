@@ -50,17 +50,12 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
-    // Letra de los títulos en revisión: ?letra=space pone Space Grotesk; por defecto, Barlow.
-    try {
-      var l = new URLSearchParams(location.search).get('letra') || localStorage.getItem('lc-letra-consola');
-      if (l === 'space') d.setAttribute('data-letra', 'space');
-    } catch (e) {}
   })();
 </script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261203i">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261204d">
 </head>
 <body>
 
@@ -631,40 +626,59 @@
         </div>
       </div>
 
-      <!-- Para la audiencia, ENLACE se cuenta distinto (Nicolás, 2 dic): el enlace es el modelo.
-           El software financia la plataforma, y por eso no hay publicidad invasiva. A la derecha,
-           el dibujo de ese enlace: de La Consola sale lo que sostiene la guía; la publicidad
-           no entra. Solo se muestra cuando el usuario elegido es Audienci@. -->
+      <!-- Para la audiencia, ENLACE se cuenta distinto (Nicolás, 2–4 dic): el enlace es el modelo de
+           negocio. El software financia la plataforma, y por eso no hay publicidad invasiva. A la
+           derecha, el dibujo del modelo como un ciclo: herramientas para el ecosistema → más
+           mercado y más oportunidades → más ingresos → economías locales que crecen; en el
+           centro, la guía, que ese ciclo sostiene. La publicidad no entra. Solo se muestra
+           cuando el perfil elegido es Audienci@. -->
       <div class="enlace-aud">
         <div class="marco">
           <div class="intro">
             <p class="mono">ENLACE</p>
             <h3 class="titulo t-l">Financiamos la plataforma con software.</h3>
             <p class="bajada">Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención.</p>
+            <p class="financia-modelo">Le damos herramientas al ecosistema para agrandar el mercado, aumentar las oportunidades y ganar más dinero: para hacer crecer las economías locales de arte y cultura.</p>
           </div>
-          <figure class="financia" aria-label="La Consola, el software, financia la guía, que es gratis. La publicidad invasiva no entra.">
-            <svg viewBox="0 0 640 380" aria-hidden="true">
+          <figure class="financia" aria-label="El modelo: le damos herramientas al ecosistema; con ellas crece el mercado, hay más oportunidades y más ingresos, y crecen las economías locales de arte y cultura. Eso sostiene la guía, que es gratis. La publicidad invasiva no entra.">
+            <svg viewBox="0 0 640 440" aria-hidden="true">
               <defs>
                 <radialGradient id="f-coral" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFD0CB"/><stop offset=".2" stop-color="#FF8F88"/><stop offset=".5" stop-color="#FF6A62"/><stop offset=".82" stop-color="#B92F28"/><stop offset="1" stop-color="#4A0F0C"/></radialGradient>
                 <radialGradient id="f-perla" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#EDEDE6"/><stop offset=".55" stop-color="#B9B9B1"/><stop offset=".85" stop-color="#5C5C57"/><stop offset="1" stop-color="#1C1C1A"/></radialGradient>
+                <radialGradient id="f-verde" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#B8F0DC"/><stop offset=".45" stop-color="#00AA74"/><stop offset="1" stop-color="#01261A"/></radialGradient>
+                <radialGradient id="f-amarillo" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1CC"/><stop offset=".45" stop-color="#FFC335"/><stop offset="1" stop-color="#3A2A07"/></radialGradient>
+                <radialGradient id="f-rosado" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFDDE5"/><stop offset=".45" stop-color="#FF7C98"/><stop offset="1" stop-color="#3A1420"/></radialGradient>
                 <radialGradient id="f-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF6A62" stop-opacity=".32"/><stop offset="1" stop-color="#FF6A62" stop-opacity="0"/></radialGradient>
               </defs>
-              <!-- El enlace: de La Consola a la guía. -->
-              <path class="f-via" d="M150 120 C 270 120, 360 120, 478 120"/>
-              <path class="f-flujo" d="M150 120 C 270 120, 360 120, 478 120"/>
+              <!-- El ciclo: herramientas → más mercado → más ingresos → economías locales, y vuelve. -->
+              <circle class="f-via" cx="320" cy="212" r="146"/>
+              <circle class="f-flujo" cx="320" cy="212" r="146" transform="rotate(-90 320 212)"/>
+              <!-- Lo que el ciclo deja en el centro: la guía. Las conexiones con el núcleo, en blanco. -->
+              <path class="f-rayo" d="M320 66 V150 M466 212 H382 M320 358 V274 M174 212 H258"/>
               <!-- La publicidad: un camino que se corta antes de llegar. -->
-              <path class="f-via f-no" d="M150 292 C 250 292, 300 250, 348 214"/>
-              <g class="f-corte"><path d="M336 196 L372 232 M372 196 L336 232"/></g>
-              <circle class="f-halo" cx="500" cy="120" r="120" fill="url(#f-luz)"/>
-              <circle cx="118" cy="120" r="34" fill="url(#f-perla)"/>
-              <circle cx="500" cy="120" r="52" fill="url(#f-coral)"/>
-              <circle class="f-hueco" cx="118" cy="292" r="26"/>
-              <text class="f-nombre" x="118" y="186" text-anchor="middle">La Consola</text>
-              <text class="f-dato" x="118" y="206" text-anchor="middle">software</text>
-              <text class="f-nombre" x="500" y="204" text-anchor="middle">La guía</text>
-              <text class="f-dato" x="500" y="224" text-anchor="middle">gratis</text>
-              <text class="f-nombre f-apagado" x="118" y="348" text-anchor="middle">Publicidad invasiva</text>
-              <text class="f-dato" x="118" y="368" text-anchor="middle">no entra</text>
+              <path class="f-via f-no" d="M70 392 C 130 380, 190 336, 226 296"/>
+              <g class="f-corte"><path d="M218 276 L246 304 M246 276 L218 304"/></g>
+              <circle class="f-halo" cx="320" cy="212" r="112" fill="url(#f-luz)"/>
+              <circle cx="320" cy="212" r="50" fill="url(#f-coral)"/>
+              <circle class="f-paso" style="--n:0" cx="320" cy="66" r="19" fill="url(#f-perla)"/>
+              <circle class="f-paso" style="--n:1" cx="466" cy="212" r="19" fill="url(#f-verde)"/>
+              <circle class="f-paso" style="--n:2" cx="320" cy="358" r="19" fill="url(#f-amarillo)"/>
+              <circle class="f-paso" style="--n:3" cx="174" cy="212" r="19" fill="url(#f-rosado)"/>
+              <circle class="f-hueco" cx="52" cy="396" r="16"/>
+              <text class="f-nombre" x="320" y="218" text-anchor="middle">La guía</text>
+              <text class="f-num" x="352" y="60">01</text>
+              <text class="f-nombre" x="352" y="80">Herramientas</text>
+              <text class="f-dato" x="352" y="98">para el ecosistema</text>
+              <text class="f-num" x="496" y="200">02</text>
+              <text class="f-nombre" x="496" y="220">Más mercado</text>
+              <text class="f-dato" x="496" y="238">más oportunidades</text>
+              <text class="f-num" x="352" y="364">03</text>
+              <text class="f-nombre" x="352" y="384">Más ingresos</text>
+              <text class="f-dato" x="352" y="402">para quien hace cultura</text>
+              <text class="f-num" x="144" y="200" text-anchor="end">04</text>
+              <text class="f-nombre" x="144" y="220" text-anchor="end">Economías locales</text>
+              <text class="f-dato" x="144" y="238" text-anchor="end">de arte y cultura</text>
+              <text class="f-dato f-apagado" x="78" y="424">publicidad invasiva: no entra</text>
             </svg>
           </figure>
         </div>
@@ -677,7 +691,7 @@
       <div class="marco">
         <div class="bloque-cab precios-cab">
         <div class="intro">
-          <p class="mono contexto">Fundadores: los primeros <span data-var="cuposTotal">150</span> cupos</p>
+          <p class="mono contexto"><span>Fundadores: los primeros <span data-var="cuposTotal">150</span> cupos</span></p>
           <h2 class="titulo t-l">La mitad de precio para quienes entran primero.</h2>
           <p class="bajada">Este es el precio regular de cada plan y esto es lo que pagas si entras como fundador.</p>
         </div>
@@ -918,13 +932,6 @@
   </div>
 </dialog>
 
-<!-- CONTROL DE REVISIÓN (se quita cuando Nicolás elija la letra de los títulos). -->
-<div class="letras" id="letras" role="group" aria-label="Letra de los títulos, para comparar">
-  <span>Títulos</span>
-  <button type="button" data-letra="barlow">Barlow</button>
-  <button type="button" data-letra="space">Space Grotesk</button>
-</div>
-
 <footer class="pie" id="pie" hidden>
   <div class="pie-bloque pie-coral">
     <div class="pie-logo" role="img" aria-label="La Curaduría"></div>
@@ -971,6 +978,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261203h" defer></script>
+<script src="/estilo/consola.js?v=20261204e" defer></script>
 </body>
 </html>
