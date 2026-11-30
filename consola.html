@@ -55,7 +55,7 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261204d">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261204f">
 </head>
 <body>
 
@@ -685,91 +685,90 @@
       </div>
     </section>
 
-    <!-- 4 · Precios. El plan destacado (borde y botón coral) cambia con el actor: data-destaca
-         en su artículo. Los números salen de estilo/estudio-config.js. -->
+    <!-- PRECIOS: «Un plan para cada quien» (texto de Nicolás, 4 dic). Cuatro niveles en una sola
+         pantalla: Básico · Lista · Pro · Lista Pro. Todo en Space Grotesk. Pro es la tarjeta
+         destacada (fondo relleno) y lleva el único botón coral. Lista y Lista Pro se ven, sin
+         cobro, con «Abre pronto». Lo que siga en beta o pendiente lleva su etiqueta junto al
+         beneficio. Los números salen de estilo/estudio-config.js (planes: membresia = Lista,
+         consola = Pro, combo = Lista Pro); el descuento se calcula solo. -->
   <section class="seccion precios-b" id="suscripcion">
-      <div class="marco">
-        <div class="bloque-cab precios-cab">
+    <div class="marco">
+      <div class="bloque-cab precios-cab">
         <div class="intro">
-          <p class="mono contexto"><span>Fundadores: los primeros <span data-var="cuposTotal">150</span> cupos</span></p>
-          <h2 class="titulo t-l">La mitad de precio para quienes entran primero.</h2>
-          <p class="bajada">Este es el precio regular de cada plan y esto es lo que pagas si entras como fundador.</p>
+          <p class="ceja">Planes</p>
+          <h2 class="titulo t-l">Un plan para cada quien.</h2>
         </div>
         <a class="boton boton-grande solo-pro" href="#simulador" data-evento="simulador_abre"><i class="ic" style="--i:url(/iconos/chart-bar.svg)" aria-hidden="true"></i>Calcular mi retorno</a>
       </div>
 
-        <div class="precios">
-          <article class="precio tarjeta destacado" data-plan="consola">
-            <div class="precio-cab"><span class="mono contexto">La Consola</span><span class="mono"><span data-p="cupos">50</span> cupos</span></div>
-            <p class="precio-para">El software, para quienes gestionan un proyecto cultural.</p>
-            <div class="precio-cifras">
-              <p class="precio-antes">Precio regular <s data-p="regular">$400.000</s></p>
-              <p class="titulo precio-ahora"><span data-p="preventa">$200.000</span> <small>COP por un año</small></p>
-              <p class="precio-ahorro"><b class="descuento" data-p="pct">50 % menos</b><span>Ahorras <span data-p="ahorro">$200.000</span></span></p>
-            </div>
-            <ul class="oferta-lista">
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Campañas con objetivos, cifras y acciones.</span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Plan de publicaciones para todas tus redes, con tu equipo.</span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Tienda en tu perfil y Link Corp.</span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Campañas de prensa y ENLACE academia, apenas salgan.</span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Renuevas con 30 % de descuento.</span></li>
-            </ul>
-            <div class="precio-pie">
-              <a class="boton boton-coral boton-grande" data-p="url" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
-              <p class="oferta-nota"><span data-var="pagos">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas.</span></p>
-            </div>
-          </article>
+      <div class="planes">
+        <article class="plan tarjeta" data-plan="basico">
+          <h3 class="plan-nombre">Básico</h3>
+          <p class="plan-para">Para descubrir cultura y tener tu página.</p>
+          <p class="plan-precio"><b>$0</b> <span>siempre</span></p>
+          <p class="plan-regular">&nbsp;</p>
+          <a class="boton plan-boton" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta</a>
+          <ul class="plan-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Tu página de artista, espacio o colectivo.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Publicación de eventos y contenidos.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Envío de música a la radio.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Acceso a la radio, el catálogo y la revista.</span></li>
+          </ul>
+        </article>
 
-          <article class="precio tarjeta precio-combo" data-plan="combo">
-            <div class="precio-cab"><span class="mono contexto">La Consola + Membresía</span><span class="mono">El mejor precio</span></div>
-            <p class="precio-para">El software y la membresía, juntos.</p>
-            <div class="precio-cifras">
-              <p class="precio-antes">Precio regular <s data-p="regular">$500.000</s></p>
-              <p class="titulo precio-ahora"><span data-p="preventa">$230.000</span> <small>COP por un año</small></p>
-              <p class="precio-ahorro"><b class="descuento" data-p="pct">54 % menos</b><span>Ahorras <span data-p="ahorro">$270.000</span></span></p>
-            </div>
-            <ul class="oferta-lista">
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Todo lo de La Consola.</b></span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span><b>Todo lo de la Membresía.</b></span></li>
-              <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Sale <span data-p="menosQueSeparados">$70.000</span> más barato que comprar los dos por separado en preventa.</span></li>
-            </ul>
-            <div class="precio-pie">
-              <a class="boton boton-grande" data-p="url" href="/contacto" data-evento="checkout_start">Quiero el combo</a>
-              <p class="oferta-nota">Te escribimos para completar la compra.</p>
-            </div>
-          </article>
+        <article class="plan tarjeta" data-plan="membresia">
+          <h3 class="plan-nombre">Lista</h3>
+          <p class="plan-para">Para vivir la cultura con acceso especial.</p>
+          <p class="plan-precio"><b data-p="preventa">$100.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$200.000</s> <b class="descuento" data-p="pct">50 % menos</b></p>
+          <span class="boton plan-boton plan-pronto" aria-disabled="true">Abre pronto</span>
+          <ul class="plan-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Entradas con descuento.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Acceso a listas de invitados.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Preventas y anuncios exclusivos.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Invitaciones especiales.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Contenido exclusivo.</span></li>
+          </ul>
+          <p class="plan-nota">Entradas e invitaciones sujetas a cupos, disponibilidad y condiciones de cada evento.</p>
+        </article>
 
-          <article class="precio precio-membresia" data-plan="membresia">
-            <div class="precio-membresia-texto">
-              <div class="precio-cab"><span class="mono contexto">Membresía</span><span class="mono"><span data-p="cupos">100</span> cupos</span></div>
-              <p class="precio-para">Para quienes viven la cultura.</p>
-              <p class="oferta-nota"><span class="por-definir">Por definir</span> Los beneficios de la Membresía se publican aquí antes de abrir su venta.</p>
-            </div>
-            <div class="precio-cifras">
-              <p class="precio-antes">Precio regular <s data-p="regular">$200.000</s></p>
-              <p class="titulo precio-ahora"><span data-p="preventa">$100.000</span> <small>COP por un año</small></p>
-              <p class="precio-ahorro"><b class="descuento" data-p="pct">50 % menos</b><span>Ahorras <span data-p="ahorro">$100.000</span></span></p>
-            </div>
-            <div class="precio-pie">
-              <a class="boton boton-grande" data-p="url" href="/contacto" data-evento="checkout_start">Quiero la membresía</a>
-              <p class="oferta-nota">Te escribimos para completar la compra.</p>
-            </div>
-          </article>
-        </div>
+        <article class="plan tarjeta destacado" data-plan="consola">
+          <h3 class="plan-nombre">Pro <span class="plan-cupos"><span data-p="cupos">50</span> cupos de fundadores</span></h3>
+          <p class="plan-para">Para gestionar y hacer crecer tu proyecto.</p>
+          <p class="plan-precio"><b data-p="preventa">$200.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$400.000</s> <b class="descuento" data-p="pct">50 % menos</b></p>
+          <a class="boton boton-coral plan-boton" data-p="url" href="https://lacuraduria.net/pricing" data-evento="checkout_start"><span data-p="pagar">Pagar $200.000</span><i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
+          <ul class="plan-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>La Consola para gestionar tu proyecto con tu equipo.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Campañas con objetivos, indicadores y acciones.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Herramientas para campañas de prensa y búsqueda de fechas.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Bases de datos de medios, festivales, promotores y artistas.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Plan de publicaciones para tus redes.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Correos a tu comunidad y métricas.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Tienda en tu perfil y Link Corp.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Acceso a todo el programa <b>ENLACE</b>: guías, cartillas, bibliografía, podcasts, plantillas y prompts. <em class="tag tag-gris">Pronto</em></span></li>
+          </ul>
+          <p class="plan-nota"><span data-var="pagos">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas.</span></p>
+        </article>
 
-        <div class="gratis-linea" data-plan="gratis">
-          <p><b>Empezar gratis.</b> Tu página, tus eventos y publicaciones, y tu música en la radio no cuestan nada. ¿Una oficina de prensa, un sello o un festival con varios proyectos? Escríbenos a hola@lacuraduria.net.</p>
-          <a class="boton" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
-        </div>
-        <p class="precios-nota">El precio regular es el que tiene cada plan fuera de la preventa. Quienes entran como fundadores renuevan con <span data-var="descuentoMinimo">30</span> % de descuento.</p>
-
-        <ol class="pagos">
-          <li class="pago"><span class="mono">Pagas</span><b>En Mercado Pago</b><p>Con tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas. Necesitas una cuenta de La Curaduría.</p></li>
-          <li class="pago"><span class="mono">Entras</span><b>De inmediato</b><p>Apenas se aprueba el pago se abre tu espacio en La Consola y te llega un correo con la entrada.</p></li>
-          <li class="pago"><span class="mono">Tu año</span><b>Desde el pago</b><p>El plan dura un año. Te avisamos antes de que venza y tienes 5 días hábiles para retractarte.</p></li>
-        </ol>
+        <article class="plan tarjeta" data-plan="combo">
+          <h3 class="plan-nombre">Lista Pro</h3>
+          <p class="plan-para">La Consola y los beneficios de Lista, juntos.</p>
+          <p class="plan-precio"><b data-p="preventa">$230.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$500.000</s> <b class="descuento" data-p="pct">54 % menos</b></p>
+          <span class="boton plan-boton plan-pronto" aria-disabled="true">Abre pronto</span>
+          <ul class="plan-lista">
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Todo el software y las herramientas de <b>Pro</b>.</span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Acceso completo a <b>ENLACE</b> y las bases de datos. <em class="tag tag-gris">Pronto</em></span></li>
+            <li><i class="ic" style="--i:url(/iconos/check.svg)" aria-hidden="true"></i><span>Todos los beneficios de <b>Lista</b>.</span></li>
+          </ul>
+        </article>
       </div>
-    </section>
+
+      <p class="planes-sostiene"><b>Tu suscripción también sostiene La Curaduría.</b> Contribuyes al desarrollo de nuestras herramientas y al periodismo cultural independiente.</p>
+      <p class="precios-nota">El plan dura un año desde el pago y tienes 5 días hábiles para retractarte. Quienes entran como fundadores renuevan con <span data-var="descuentoMinimo">30</span> % de descuento.</p>
+    </div>
+  </section>
 
   </div>
 
@@ -978,6 +977,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261204e" defer></script>
+<script src="/estilo/consola.js?v=20261204f" defer></script>
 </body>
 </html>

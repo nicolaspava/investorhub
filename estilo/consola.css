@@ -553,45 +553,47 @@ html:has(dialog[open]) { overflow: hidden; }
 .tc-perfil .tc-imagen { aspect-ratio: 1; object-fit: cover; }
 .tc > small { font-size: 13px; color: var(--tinta-3); }
 
-/* ── 7 · Precios ─────────────────────────────────────────── */
-.precios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
-.precio { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3.2vw, 44px); border-radius: var(--r-panel); min-width: 0; }
-/* El plan destacado: filo coral y una luz coral que cae desde arriba. Cambia con el actor. */
-.precio.destacado, .gratis-linea.destacado { background: radial-gradient(120% 55% at 50% -12%, rgba(255, 106, 98, .13), transparent 62%), var(--panel); box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .42); }
-/* A la audiencia solo se le vende la guía: no ve La Consola ni el combo, ni el botón de comprar. */
-:root[data-actor="publico"] .precio[data-plan="consola"], :root[data-actor="publico"] .precio[data-plan="combo"], :root[data-actor="publico"] .solo-pro { display: none; }
+/* ── Precios: «Un plan para cada quien» ──────────────────── */
+/* Cuatro tarjetas en una fila. Todo en Space Grotesk. Las tres comunes son de borde; Pro es la
+   destacada: fondo relleno en marfil, texto oscuro y el único botón coral de la sección. */
+/* A la audiencia no se le muestra el botón de comprar del cierre ni el simulador. */
+:root[data-actor="publico"] .solo-pro { display: none; }
+.planes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; font-family: var(--f-titulo); }
+.plan { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-panel); background: transparent; box-shadow: inset 0 0 0 1px var(--linea-2); }
 /* Las tarjetas se inclinan hacia el cursor y una luz lo sigue (consola.js pone las variables). */
-.precio.tarjeta { position: relative; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--suave), box-shadow .3s; }
-.precio.tarjeta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(340px circle at var(--mx, -400px) var(--my, -400px), rgba(237, 237, 230, .07), transparent 70%); pointer-events: none; }
-.precio-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.precio-cab .mono:first-child { font: 500 15px/1.3 var(--f-texto); color: var(--tinta); }
-.precio-para { font-size: 16px; color: var(--tinta-2); }
-.precio-cifras { display: grid; gap: 10px; }
-.precio-antes { font-size: 14px; color: var(--tinta-3); }
-.precio-antes s { margin-left: 6px; font: 500 16px/1 var(--f-mono); letter-spacing: -.03em; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
-.precio-ahora { font-size: clamp(46px, 5.4vw, 80px); line-height: .94; letter-spacing: calc(-.055em * var(--t-k)); font-variant-numeric: tabular-nums; }
-.precio-ahora small { display: block; margin-top: 10px; font: 500 12.5px/1.3 var(--f-mono); letter-spacing: 0; color: var(--tinta-3); }
-.precio-ahorro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--tinta-2); }
-.oferta-lista { display: grid; gap: 11px; align-content: start; padding-top: 20px; border-top: 1px solid var(--linea); }
-.oferta-lista li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; font-size: 14.5px; line-height: 1.45; color: var(--tinta-2); }
-.oferta-lista .ic { margin-top: 3px; color: var(--cian); }
-.oferta-lista b { color: var(--tinta); }
-.oferta-nota { font-size: 13px; color: var(--tinta-3); max-width: 46ch; }
-.precio-pie { margin-top: auto; padding-top: 8px; display: grid; gap: 12px; }
-.precio-pie .boton { width: 100%; }
-.precio-membresia { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 4vw, 56px); box-shadow: inset 0 0 0 1px var(--linea); }
-.precio-membresia-texto { display: grid; gap: 12px; }
-.precio-membresia .precio-ahora { font-size: clamp(38px, 4vw, 58px); }
-.precio-membresia .precio-pie { margin-top: 0; padding-top: 0; }
-.gratis-linea { margin-top: 12px; padding: 18px clamp(20px, 3vw, 32px); border-radius: var(--r-panel); box-shadow: inset 0 0 0 1px var(--linea); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
-.gratis-linea p { font-size: 15px; color: var(--tinta-2); max-width: 70ch; }
-.gratis-linea b { color: var(--tinta); }
-.precios-nota { margin-top: 20px; font-size: 13.5px; color: var(--tinta-3); max-width: 72ch; }
-.pagos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 5vw, 64px); }
-.pago { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 1px solid var(--linea-2); }
-.pago .mono { text-transform: lowercase; }
-.pago b { font: var(--t-peso) clamp(22px, 2.1vw, 28px)/1.1 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); }
-.pago p { font-size: 14.5px; color: var(--tinta-3); max-width: 38ch; }
+.plan.tarjeta { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--suave), box-shadow .3s; }
+.plan.tarjeta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), rgba(237, 237, 230, .07), transparent 70%); pointer-events: none; }
+.plan-nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font: 700 clamp(22px, 1.9vw, 27px)/1.1 var(--f-titulo); letter-spacing: -.04em; }
+.plan-cupos { font: 500 12px/1.3 var(--f-titulo); letter-spacing: 0; color: var(--coral); }
+.plan-para { min-height: 2.9em; font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
+.plan-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 6px; }
+.plan-precio b { font: 700 clamp(30px, 2.9vw, 42px)/1 var(--f-titulo); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.plan-precio span { font-size: 14px; font-weight: 500; color: var(--tinta-3); }
+.plan-regular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 24px; font-size: 13.5px; color: var(--tinta-3); }
+.plan-regular s { font-variant-numeric: tabular-nums; text-decoration-thickness: 1px; }
+.plan-regular .descuento { font-family: var(--f-titulo); font-weight: 700; }
+.plan-boton { width: 100%; min-height: 48px; margin-top: 6px; font-family: var(--f-titulo); font-size: 15px; font-weight: 700; }
+/* «Abre pronto»: se ve como botón, apagado, y no se puede tocar. */
+.plan-pronto { opacity: .5; cursor: default; pointer-events: none; }
+.plan-pronto::after { content: none; }
+.plan-lista { display: grid; gap: 10px; align-content: start; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--linea); }
+.plan-lista li { display: grid; grid-template-columns: 15px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.4; color: var(--tinta-2); }
+.plan-lista .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--coral); }
+.plan-lista b { font-weight: 700; color: var(--tinta); }
+.plan-lista .tag { font-style: normal; height: 18px; padding: 0 6px; font-size: 10.5px; vertical-align: 1px; }
+.plan-nota { margin-top: auto; padding-top: 6px; font-size: 12px; line-height: 1.45; color: var(--tinta-3); }
+/* Pro, la destacada: fondo relleno en marfil y texto oscuro. */
+.plan.destacado { background: linear-gradient(180deg, #FFFFF6 0%, #EDEDE6 60%, #E2E2DA 100%); color: #0A0A0A; box-shadow: 0 30px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .5), 0 0 60px rgba(255, 106, 98, .16); }
+.plan.destacado .plan-para, .plan.destacado .plan-lista li { color: #34312A; }
+.plan.destacado .plan-precio span, .plan.destacado .plan-regular, .plan.destacado .plan-nota { color: #615D52; }
+.plan.destacado .plan-lista { border-top-color: rgba(10, 10, 10, .12); }
+.plan.destacado .plan-lista b { color: #0A0A0A; }
+.plan.destacado .plan-lista .ic, .plan.destacado .plan-cupos { color: #C73A30; }
+.plan.destacado .descuento { background: #0A0A0A; color: #FFFFF6; }
+.plan.destacado .tag-gris { background: rgba(10, 10, 10, .08); color: #615D52; }
+.planes-sostiene { margin-top: clamp(24px, 3vw, 40px); font: 500 clamp(16px, 1.4vw, 19px)/1.5 var(--f-titulo); letter-spacing: -.01em; color: var(--tinta-2); max-width: 70ch; }
+.planes-sostiene b { font-weight: 700; color: var(--tinta); }
+.precios-nota { margin-top: 12px; font-size: 13px; color: var(--tinta-3); max-width: 72ch; }
 
 /* ── 8 · Lo usamos nosotros ──────────────────────────────── */
 .reconocimientos { margin-top: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--linea); }
@@ -694,7 +696,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .entra .f-corte { opacity: 0; scale: .2; transform-origin: 232px 290px; transition: opacity .4s 1.7s, scale .7s var(--suave) 1.7s; }
   .js .entra.vista .f-corte { opacity: 1; scale: 1; }
   /* Los planes suben desde abajo, inclinados. */
-  .js .entra .precio.sube { translate: 0 80px; rotate: x 16deg; transition-delay: calc(.25s + var(--i, 0) * 110ms); }
+  .js .entra .plan.sube { translate: 0 80px; rotate: x 16deg; transition-delay: calc(.25s + var(--i, 0) * 110ms); }
   /* La banda del cierre crece desde abajo; el anillo llega un poco después. */
   .js .entra .cta-banda.sube { translate: 0 60px; scale: .96; }
   .js .entra .anillo.sube { translate: 60px 0; scale: .8; filter: blur(12px); transition-delay: .55s; }
@@ -723,9 +725,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
   .enlace-b .enlace-aud .marco { grid-template-columns: minmax(0, 1fr); }
   .financia { margin-right: 0; }
+  .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-banda { grid-template-columns: minmax(0, 1fr); }
   .anillo { width: min(70%, 300px); }
-  .demos-int, .enlace-cab2, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
+  .demos-int, .enlace-cab2, .simulador, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .guia-b .demos-int { grid-template-columns: minmax(0, 1fr); }
   .guia-b .escena { order: 0; }
   .escena { position: static; }
@@ -764,7 +767,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .caja { padding: 9px; gap: 7px; }
   .escena-pasos button { font-size: 12px; }
   .cinta .tc { width: 192px; }
-  .pagos, .estados-lista { grid-template-columns: minmax(0, 1fr); }
+  .estados-lista { grid-template-columns: minmax(0, 1fr); }
+  .planes { grid-template-columns: minmax(0, 1fr); }
+  .plan-para { min-height: 0; }
+  /* En teléfono, Pro va de primero: es el que se vende. */
+  .plan.destacado { order: -1; }
   .reconocimientos li { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; }
   .reconocimientos p { grid-column: 2; }
   .pie-bloque { padding: 20px 16px; }

@@ -85,6 +85,7 @@
       poner('pct', Math.round((1 - p.preventa / p.regular) * 100) + ' % menos'); poner('ahorro', enPesos(p.regular - p.preventa));
     }
     if (p.cupos) poner('cupos', p.cupos);
+    if (p.preventa > 0) poner('pagar', 'Pagar ' + enPesos(p.preventa));
     var enlace = el.querySelector('[data-p="url"]');
     if (enlace && p.url) enlace.setAttribute('href', p.url);
   });
@@ -583,16 +584,6 @@
     tira.classList.add('con-marca');
     if (sinAnimar) { void marca.offsetWidth; marca.style.transition = ''; }
   };
-  // En precios, el plan del actor lleva el borde y el botón coral.
-  var destacar = function (plan) {
-    todos('#suscripcion [data-plan]').forEach(function (el) {
-      var es = el.getAttribute('data-plan') === plan;
-      el.classList.toggle('destacado', es);
-      var boton = el.querySelector('a.boton');
-      if (boton) boton.classList.toggle('boton-coral', es);
-    });
-  };
-
   function elegir(clave, deLaPersona) {
     var actor = null;
     articulos.forEach(function (a) {
@@ -608,7 +599,6 @@
       b.tabIndex = es ? 0 : -1;
     });
     moverMarca(!deLaPersona);
-    destacar(actor.getAttribute('data-destaca') || 'consola');
     // Regla de venta: a los profesionales, La Consola y después la guía; a la audiencia, solo
     // la guía. El CSS usa esta marca para quitarle a la audiencia lo que no se le vende.
     raiz.setAttribute('data-actor', clave);
@@ -1044,7 +1034,7 @@
 
   // ── 8. Precios: las tarjetas se inclinan hacia el cursor ───────────────────────────
   if (!quieto && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    todos('.precio.tarjeta').forEach(function (c) {
+    todos('.plan.tarjeta').forEach(function (c) {
       c.addEventListener('pointermove', function (ev) {
         var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
         c.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
@@ -1098,7 +1088,7 @@
       '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
       '.enlace-cab2 .mono, .enlace-cab2 .bajada, .sinapsis, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
       '.enlace-aud .mono, .enlace-aud .bajada, .financia-modelo, .financia, ' +
-      '.precios-cab .mono, .precios-cab .bajada, .precios-cab > .boton, .precio, .gratis-linea, .precios-nota, .pago, ' +
+      '.precios-cab .ceja, .precios-cab > .boton, .plan, .planes-sostiene, .precios-nota, ' +
       '.cta-banda, .anillo';
     var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });
     var preparar = function (s) {
