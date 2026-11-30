@@ -54,7 +54,7 @@
 </script>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/propuesta.css?v=20261128p6">
+<link rel="stylesheet" href="/estilo/propuesta.css?v=20261130a">
 </head>
 <body>
 
@@ -90,6 +90,11 @@
 
 <main id="inicio">
 
+  <!-- La primera parte: el hero, la cápsula de actores y la sección «Quién eres». Van en una
+       caja para que la cápsula pueda flotar: se ve abajo en la primera pantalla, sobre la línea
+       que separa el hero de «Quién eres», y luego acompaña esa sección bajo la barra. -->
+  <div class="primera">
+
   <!-- 1 · HERO: es para todos y no cambia. A la derecha, el instrumento: La Curaduría al centro
        y los cinco actores en órbita. Tocar un actor en el dibujo lo elige y baja a su sección.
        Sin JavaScript se ve la esfera sola. -->
@@ -113,13 +118,7 @@
     </div>
   </section>
 
-  <!-- 2 · QUIÉN ERES: aquí se elige el actor, y de aquí hacia abajo la página cambia: el
-       titular, la frase y los botones de ese actor, sus cuatro usos (Hoy o Pronto) y el modo
-       del simulador. La cápsula flota bajo la barra mientras pasa esta sección.
-       Cada actor tiene su enlace: ?para=artistas | equipos | espacios | medios | publico.
-       Sin JavaScript se ven los cinco actores, uno tras otro, con su nombre y sus botones. -->
-  <section class="seccion quien" id="quien">
-    <p class="quien-pregunta" id="quien-pregunta">Elige quién eres y mira cómo la usas</p>
+  <!-- La cápsula de actores: vidrio que flota. Una palabra por actor. -->
   <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
     <div class="actores-lista" id="actores-lista" data-sin-subir role="tablist" aria-label="Qué haces en la cultura">
       <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="true" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artistas</button>
@@ -129,6 +128,14 @@
       <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="false" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Público</button>
     </div>
   </nav>
+
+  <!-- 2 · QUIÉN ERES: aquí se elige el actor, y de aquí hacia abajo la página cambia: el
+       titular, la frase y los botones de ese actor, sus cuatro usos (Hoy o Pronto) y el modo
+       del simulador. La cápsula (arriba) flota bajo la barra mientras pasa esta sección.
+       Cada actor tiene su enlace: ?para=artistas | equipos | espacios | medios | publico.
+       Sin JavaScript se ven los cinco actores, uno tras otro, con su nombre y sus botones. -->
+  <section class="seccion quien" id="quien">
+    <p class="quien-pregunta" id="quien-pregunta">Elige quién eres y mira cómo la usas</p>
     <div class="marco quien-int">
       <div class="quien-texto" id="hero-texto" aria-live="polite">
         <p class="mono" id="usos-actor">Artistas y bandas</p>
@@ -225,6 +232,8 @@
       </div>
     </div>
   </section>
+
+  </div>
 
   <!-- 3 · QUÉ HACE: lo que La Consola ya hace y lo que viene, cada cosa con su estado.
        Aquí irán las imágenes reales del producto: cada punto tiene marcado dónde entra la suya. -->

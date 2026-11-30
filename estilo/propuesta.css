@@ -132,9 +132,13 @@ b, strong { font-weight: 500; }
 
 /* La cápsula de actores: flota bajo la barra, centrada. Un óvalo de vidrio con un óvalo por
    actor; el elegido es otro vidrio, más claro, que se desliza. Es lo único con relieve de
-   vidrio de la página. Vive en la sección «Quién eres»: se queda pegada mientras esa sección
-   pasa y se va con ella, así que más abajo no tapa nada. */
-.actores { position: sticky; top: calc(var(--barra) + 12px); z-index: 45; display: flex; justify-content: center; padding: 0 var(--canal); pointer-events: none; }
+   vidrio de la página. Su sitio es la línea que separa el hero de «Quién eres», montada
+   sobre ella. Flota dentro de la caja .primera (hero + «Quién eres»):
+   · abajo: mientras su sitio no ha llegado a la pantalla, se queda pegada al borde de abajo,
+     así el vidrio se ve desde la primera pantalla;
+   · arriba: cuando «Quién eres» pasa, se queda bajo la barra, y se va con esa sección.
+   No ocupa alto (margen negativo): el hero y la sección se tocan por debajo de ella. */
+.actores { --alto: 46px; position: sticky; top: calc(var(--barra) + 12px); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45; height: var(--alto); margin-block: calc(var(--alto) / -2); display: flex; justify-content: center; align-items: center; padding: 0 var(--canal); pointer-events: none; }
 .actores-lista {
   position: relative; pointer-events: auto; display: flex; gap: 2px; max-width: 100%; padding: 4px;
   border: 1px solid rgba(255, 255, 246, .2); border-radius: 999px;
@@ -185,7 +189,8 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 
 /* ── 1 · Hero: el texto y el instrumento ─────────────────── */
 .hero { position: relative; }
-.hero-int { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 7vh, 80px); min-height: min(calc(100dvh - var(--barra)), 760px); }
+/* El hero mide una pantalla menos 96 px: ahí abajo se ven la línea, la cápsula y su rótulo. */
+.hero-int { --hero-alto: calc(100dvh - var(--barra) - 96px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 5vh, 72px); min-height: min(var(--hero-alto), 760px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
@@ -203,7 +208,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 @keyframes entra-texto { from { opacity: 0; transform: translateY(8px); } }
 
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja propuesta.js. */
-.orbita { position: relative; justify-self: end; width: min(100%, 560px); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
+.orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .orbita canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .orbita-leyenda, .orbita-pie { position: absolute; left: 0; display: grid; gap: 2px; font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); pointer-events: none; }
 .orbita-leyenda { top: 0; display: flex; align-items: center; gap: 8px; }
@@ -214,9 +219,9 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0, #FF6A62 7%, #C2342D 12%, transparent 12.4%), radial-gradient(circle, rgba(255, 106, 98, .2), transparent 46%); }
 
 /* ── 2 · Quién eres: la cápsula y lo que cambia con el actor ── */
-.seccion.quien { padding-top: clamp(32px, 4vw, 56px); }
-.quien-pregunta { margin-bottom: 16px; text-align: center; font-size: 14px; color: var(--tinta-3); }
-.quien-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(44px, 5.5vw, 80px); }
+.seccion.quien { padding-top: 50px; }
+.quien-pregunta { text-align: center; font-size: 14px; line-height: 22px; color: var(--tinta-3); }
+.quien-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 88px); }
 .quien-texto { display: grid; gap: 20px; justify-items: start; }
 
 /* Video tipográfico: cuatro escenas. Cada frase entra palabra por palabra y luego su detalle. */
@@ -472,6 +477,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   .barra.abierta .barra-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: #000; border-bottom: 1px solid var(--linea); }
   .barra.abierta .barra-nav a { padding: 15px max(var(--canal), calc((100% - var(--ancho)) / 2 + var(--canal))); border-top: 1px solid var(--linea); font-size: 15px; color: var(--tinta); }
   .hero-int { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-int { min-height: 0; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
   .quien-int, .celdas-cab, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .celdas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -488,8 +494,9 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
   main::before, .seccion::before, .seccion::after { display: none; }
   .barra-int { gap: 12px; }
   .barra-logo img { height: 17px; }
-  /* En el teléfono la cápsula no se queda pegada: con la barra arriba, taparía demasiado. */
-  .actores { position: static; padding: 12px var(--canal) 0; }
+  /* En el teléfono la cápsula flota abajo mientras pasa el hero y se queda en su sitio al
+     llegar; no se pega bajo la barra, que taparía demasiado. */
+  .actores { --alto: 44px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .actores-lista { width: 100%; }
   .pastilla { flex: 1 1 0; min-width: 0; gap: 0; padding: 0 4px; font-size: 12.5px; height: 34px; }
   .pastilla .ic { display: none; }
