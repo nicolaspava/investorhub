@@ -207,7 +207,8 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
 .hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
 .hero-linea span { color: var(--tinta-3); font-weight: 400; }
-.hero-titulo { font-size: clamp(40px, calc(4.5vw * var(--t-escala)), calc(62px * var(--t-escala))); line-height: 1; letter-spacing: calc(-.05em * var(--t-k)); }
+/* El titular del hero es corto («Bájale al ruido.»): va muy grande. */
+.hero-titulo { font-size: clamp(56px, calc(7.6vw * var(--t-escala)), calc(112px * var(--t-escala))); line-height: .94; letter-spacing: calc(-.05em * var(--t-k)); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
 .orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
@@ -650,7 +651,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .pastilla .ic { display: none; }
   .actores-marca { height: 34px; }
   .hero-int { padding-block: 28px 40px; gap: 40px; }
-  .hero-titulo { font-size: clamp(36px, 9.6vw, 52px); }
+  .hero-titulo { font-size: clamp(52px, 17vw, 84px); }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
   .leyenda .tag { min-width: 0; }
