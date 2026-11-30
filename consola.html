@@ -55,7 +55,7 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205c">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261205d">
 </head>
 <body>
 <!-- EL FONDO: detrás de toda la página y quieto mientras se baja. Tres luces grandes y
@@ -197,57 +197,60 @@
         </div>
       </section>
 
-      <!-- DEMO: dos bloques cortos, La Consola y la guía. A la izquierda, el título, la frase y
-           las funciones (cada una dice su acceso: data-acceso pago | pronto | gratis). A la
-           derecha, la animación de la función elegida: tres pasos (data-tipo elige el dibujo;
-           data-pasos, los rótulos). Avanza sola de función en función; al tocar una, se queda.
-           Para poner una grabación real: data-video="/video/archivo.mp4". -->
-      <section class="seccion demos consola-b">
+      <!-- DEMO: un solo bloque con un selector de producto arriba: La Consola o la guía. Cada
+           producto muestra, a la izquierda, su título, su frase y sus funciones (cada una dice su
+           acceso: data-acceso pago | pronto | gratis) y, a la derecha, la animación de la función
+           elegida: tres pasos (data-tipo elige el dibujo; data-pasos, los rótulos). Avanza sola
+           de función en función; al tocar una, se queda. La audiencia solo ve la guía, sin
+           selector. Para una grabación real: data-video="/video/archivo.mp4" en la función. -->
+      <section class="seccion demos demo-b">
         <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">El software</p>
-              <h3 class="titulo t-l">La Consola.</h3>
-              <p class="bajada">El software para gestionar tu proyecto cultural.</p>
-            </div>
-              <ol class="demos-indice" aria-label="Demos de La Consola para artistas y bandas">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo del lanzamiento|Agrega las acciones|Mide con tus indicadores">
-                  <span class="tag tag-pago">Con La Consola</span><b>Campañas con objetivos y cifras</b><span class="demo-texto">Cada lanzamiento con sus acciones y sus indicadores.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="calendario" data-acceso="pago" data-corto="Publicaciones" data-pasos="Planea una publicación|Arma el calendario de tus redes|Pon tus productos a la venta">
-                  <span class="tag tag-pago">Con La Consola</span><b>Plan de publicaciones y tienda</b><span class="demo-texto">Un calendario para todas tus redes y tus productos a la venta en tu perfil.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Prensa" data-pasos="Reúne tus medios y contactos|Envía tu kit|Sigue cada respuesta">
-                  <span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><span class="demo-texto">Tu kit, tus medios y el seguimiento de cada contacto. Incluido en tu plan.</span>
-                </button></li>
-              </ol>
-            </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
+          <!-- El selector de producto: qué demo se ve. -->
+          <div class="producto-sel" role="tablist" aria-label="Qué producto ver">
+            <button class="producto-op" type="button" role="tab" aria-selected="true" data-producto="consola"><b>La Consola</b><span>software</span></button>
+            <button class="producto-op" type="button" role="tab" aria-selected="false" data-producto="guia"><b>La guía</b><span>gratis</span></button>
           </div>
-        </div>
-      </section>
-
-      <section class="seccion demos guia-b">
-        <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">Gratis</p>
-              <h3 class="titulo t-l">La guía.</h3>
-              <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+          <div class="demo-panel" data-producto="consola" role="tabpanel">
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La Consola.</h3>
+                <p class="bajada">El software para gestionar tu proyecto cultural.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de La Consola para artistas y bandas">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo del lanzamiento|Agrega las acciones|Mide con tus indicadores">
+                    <span class="tag tag-pago">Con La Consola</span><b>Campañas con objetivos y cifras</b><span class="demo-texto">Cada lanzamiento con sus acciones y sus indicadores.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="calendario" data-acceso="pago" data-corto="Publicaciones" data-pasos="Planea una publicación|Arma el calendario de tus redes|Pon tus productos a la venta">
+                    <span class="tag tag-pago">Con La Consola</span><b>Plan de publicaciones y tienda</b><span class="demo-texto">Un calendario para todas tus redes y tus productos a la venta en tu perfil.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Prensa" data-pasos="Reúne tus medios y contactos|Envía tu kit|Sigue cada respuesta">
+                    <span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><span class="demo-texto">Tu kit, tus medios y el seguimiento de cada contacto. Incluido en tu plan.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-              <ol class="demos-indice" aria-label="Demos de la guía para artistas y bandas">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Crea tu página|Sube tu música, tus videos y tus fechas|Envía tu música a la radio">
-                  <span class="tag">Gratis</span><b>Tu página y tu música en la radio</b><span class="demo-texto">Tu música, tus videos y tus fechas en un solo lugar. Gratis.</span>
-                </button></li>
-              </ol>
+          </div>
+          <div class="demo-panel" data-producto="guia" role="tabpanel" hidden>
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La guía.</h3>
+                <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de la guía para artistas y bandas">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Crea tu página|Sube tu música, tus videos y tus fechas|Envía tu música a la radio">
+                    <span class="tag">Gratis</span><b>Tu página y tu música en la radio</b><span class="demo-texto">Tu música, tus videos y tus fechas en un solo lugar. Gratis.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
           </div>
         </div>
       </section>
@@ -298,63 +301,66 @@
         </div>
       </section>
 
-      <!-- DEMO: dos bloques cortos, La Consola y la guía. A la izquierda, el título, la frase y
-           las funciones (cada una dice su acceso: data-acceso pago | pronto | gratis). A la
-           derecha, la animación de la función elegida: tres pasos (data-tipo elige el dibujo;
-           data-pasos, los rótulos). Avanza sola de función en función; al tocar una, se queda.
-           Para poner una grabación real: data-video="/video/archivo.mp4". -->
-      <section class="seccion demos consola-b">
+      <!-- DEMO: un solo bloque con un selector de producto arriba: La Consola o la guía. Cada
+           producto muestra, a la izquierda, su título, su frase y sus funciones (cada una dice su
+           acceso: data-acceso pago | pronto | gratis) y, a la derecha, la animación de la función
+           elegida: tres pasos (data-tipo elige el dibujo; data-pasos, los rótulos). Avanza sola
+           de función en función; al tocar una, se queda. La audiencia solo ve la guía, sin
+           selector. Para una grabación real: data-video="/video/archivo.mp4" en la función. -->
+      <section class="seccion demos demo-b">
         <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">El software</p>
-              <h3 class="titulo t-l">La Consola.</h3>
-              <p class="bajada">El software para gestionar tu proyecto cultural.</p>
-            </div>
-              <ol class="demos-indice" aria-label="Demos de La Consola para managers, sellos y oficinas de prensa">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="equipo" data-acceso="pago" data-corto="Equipo" data-pasos="Invita a tu equipo|Cada quien entra con su cuenta|Cada quien ve lo que le toca">
-                  <span class="tag tag-pago">Con La Consola</span><b>Un espacio para tu equipo</b><span class="demo-texto">Cada quien entra con su cuenta y ve lo que le toca.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="calendario" data-acceso="pago" data-corto="Publicaciones" data-pasos="Planea una publicación|Un calendario para todas las redes|Un plan por cada proyecto">
-                  <span class="tag tag-pago">Con La Consola</span><b>Plan de publicaciones compartido</b><span class="demo-texto">Un calendario para todas las redes de cada proyecto.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo del proyecto|Agrega las acciones|Mide con sus indicadores">
-                  <span class="tag tag-pago">Con La Consola</span><b>Campañas con objetivos y cifras</b><span class="demo-texto">Por proyecto, con sus acciones y sus indicadores.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Prensa" data-pasos="Reúne tus contactos|Escribe los mensajes|Haz seguimiento">
-                  <span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><span class="demo-texto">Contactos, mensajes y seguimiento. Incluido en tu plan.</span>
-                </button></li>
-              </ol>
-            </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
+          <!-- El selector de producto: qué demo se ve. -->
+          <div class="producto-sel" role="tablist" aria-label="Qué producto ver">
+            <button class="producto-op" type="button" role="tab" aria-selected="true" data-producto="consola"><b>La Consola</b><span>software</span></button>
+            <button class="producto-op" type="button" role="tab" aria-selected="false" data-producto="guia"><b>La guía</b><span>gratis</span></button>
           </div>
-        </div>
-      </section>
-
-      <section class="seccion demos guia-b">
-        <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">Gratis</p>
-              <h3 class="titulo t-l">La guía.</h3>
-              <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+          <div class="demo-panel" data-producto="consola" role="tabpanel">
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La Consola.</h3>
+                <p class="bajada">El software para gestionar tu proyecto cultural.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de La Consola para managers, sellos y oficinas de prensa">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="equipo" data-acceso="pago" data-corto="Equipo" data-pasos="Invita a tu equipo|Cada quien entra con su cuenta|Cada quien ve lo que le toca">
+                    <span class="tag tag-pago">Con La Consola</span><b>Un espacio para tu equipo</b><span class="demo-texto">Cada quien entra con su cuenta y ve lo que le toca.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="calendario" data-acceso="pago" data-corto="Publicaciones" data-pasos="Planea una publicación|Un calendario para todas las redes|Un plan por cada proyecto">
+                    <span class="tag tag-pago">Con La Consola</span><b>Plan de publicaciones compartido</b><span class="demo-texto">Un calendario para todas las redes de cada proyecto.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo del proyecto|Agrega las acciones|Mide con sus indicadores">
+                    <span class="tag tag-pago">Con La Consola</span><b>Campañas con objetivos y cifras</b><span class="demo-texto">Por proyecto, con sus acciones y sus indicadores.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Prensa" data-pasos="Reúne tus contactos|Escribe los mensajes|Haz seguimiento">
+                    <span class="tag tag-gris">Pronto</span><b>Campañas de prensa</b><span class="demo-texto">Contactos, mensajes y seguimiento. Incluido en tu plan.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-              <ol class="demos-indice" aria-label="Demos de la guía para managers, sellos y oficinas de prensa">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Crea la página de cada proyecto|Suma su press kit|Que los encuentren y los contacten">
-                  <span class="tag">Gratis</span><b>Su perfil y su press kit en el catálogo</b><span class="demo-texto">Una página pública para que los encuentren y los contacten.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Sube sus eventos y publicaciones|Aparecen en el mapa|Aparecen en la cartelera">
-                  <span class="tag">Gratis</span><b>Sus eventos y publicaciones</b><span class="demo-texto">Lo que publican aparece en la cartelera y en el mapa.</span>
-                </button></li>
-              </ol>
+          </div>
+          <div class="demo-panel" data-producto="guia" role="tabpanel" hidden>
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La guía.</h3>
+                <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de la guía para managers, sellos y oficinas de prensa">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Crea la página de cada proyecto|Suma su press kit|Que los encuentren y los contacten">
+                    <span class="tag">Gratis</span><b>Su perfil y su press kit en el catálogo</b><span class="demo-texto">Una página pública para que los encuentren y los contacten.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Sube sus eventos y publicaciones|Aparecen en el mapa|Aparecen en la cartelera">
+                    <span class="tag">Gratis</span><b>Sus eventos y publicaciones</b><span class="demo-texto">Lo que publican aparece en la cartelera y en el mapa.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
           </div>
         </div>
       </section>
@@ -405,57 +411,60 @@
         </div>
       </section>
 
-      <!-- DEMO: dos bloques cortos, La Consola y la guía. A la izquierda, el título, la frase y
-           las funciones (cada una dice su acceso: data-acceso pago | pronto | gratis). A la
-           derecha, la animación de la función elegida: tres pasos (data-tipo elige el dibujo;
-           data-pasos, los rótulos). Avanza sola de función en función; al tocar una, se queda.
-           Para poner una grabación real: data-video="/video/archivo.mp4". -->
-      <section class="seccion demos consola-b">
+      <!-- DEMO: un solo bloque con un selector de producto arriba: La Consola o la guía. Cada
+           producto muestra, a la izquierda, su título, su frase y sus funciones (cada una dice su
+           acceso: data-acceso pago | pronto | gratis) y, a la derecha, la animación de la función
+           elegida: tres pasos (data-tipo elige el dibujo; data-pasos, los rótulos). Avanza sola
+           de función en función; al tocar una, se queda. La audiencia solo ve la guía, sin
+           selector. Para una grabación real: data-video="/video/archivo.mp4" en la función. -->
+      <section class="seccion demos demo-b">
         <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">El software</p>
-              <h3 class="titulo t-l">La Consola.</h3>
-              <p class="bajada">El software para gestionar tu proyecto cultural.</p>
-            </div>
-              <ol class="demos-indice" aria-label="Demos de La Consola para espacios, promotores y festivales">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo de la fecha|Agrega las acciones|Mide con tus cifras">
-                  <span class="tag tag-pago">Con La Consola</span><b>Campañas para cada fecha</b><span class="demo-texto">Con objetivos y cifras, y una tienda en tu perfil.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Booking" data-pasos="Recibe propuestas de artistas|Revisa su kit|Responde la propuesta">
-                  <span class="tag tag-gris">Pronto</span><b>Booking</b><span class="demo-texto">Propuestas de artistas para tus fechas, con su kit listo.</span>
-                </button></li>
-              </ol>
-            </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
+          <!-- El selector de producto: qué demo se ve. -->
+          <div class="producto-sel" role="tablist" aria-label="Qué producto ver">
+            <button class="producto-op" type="button" role="tab" aria-selected="true" data-producto="consola"><b>La Consola</b><span>software</span></button>
+            <button class="producto-op" type="button" role="tab" aria-selected="false" data-producto="guia"><b>La guía</b><span>gratis</span></button>
           </div>
-        </div>
-      </section>
-
-      <section class="seccion demos guia-b">
-        <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">Gratis</p>
-              <h3 class="titulo t-l">La guía.</h3>
-              <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+          <div class="demo-panel" data-producto="consola" role="tabpanel">
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La Consola.</h3>
+                <p class="bajada">El software para gestionar tu proyecto cultural.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de La Consola para espacios, promotores y festivales">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="campana" data-acceso="pago" data-corto="Campañas" data-pasos="Define el objetivo de la fecha|Agrega las acciones|Mide con tus cifras">
+                    <span class="tag tag-pago">Con La Consola</span><b>Campañas para cada fecha</b><span class="demo-texto">Con objetivos y cifras, y una tienda en tu perfil.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="contactos" data-acceso="pronto" data-corto="Booking" data-pasos="Recibe propuestas de artistas|Revisa su kit|Responde la propuesta">
+                    <span class="tag tag-gris">Pronto</span><b>Booking</b><span class="demo-texto">Propuestas de artistas para tus fechas, con su kit listo.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-              <ol class="demos-indice" aria-label="Demos de la guía para espacios, promotores y festivales">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Busca tu espacio en el catálogo|Reclama tu página|Muestra tu cartelera">
-                  <span class="tag">Gratis</span><b>Tu página con tu cartelera</b><span class="demo-texto">Si ya apareces en el catálogo, la reclamas. Gratis.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Sube tu evento|Aparece en el mapa de la ciudad|La gente lo encuentra en la cartelera">
-                  <span class="tag">Gratis</span><b>Tus eventos en la cartelera y el mapa</b><span class="demo-texto">Donde la gente busca qué hacer en la ciudad. Gratis.</span>
-                </button></li>
-              </ol>
+          </div>
+          <div class="demo-panel" data-producto="guia" role="tabpanel" hidden>
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La guía.</h3>
+                <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de la guía para espacios, promotores y festivales">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="pagina" data-acceso="gratis" data-corto="Página" data-pasos="Busca tu espacio en el catálogo|Reclama tu página|Muestra tu cartelera">
+                    <span class="tag">Gratis</span><b>Tu página con tu cartelera</b><span class="demo-texto">Si ya apareces en el catálogo, la reclamas. Gratis.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Sube tu evento|Aparece en el mapa de la ciudad|La gente lo encuentra en la cartelera">
+                    <span class="tag">Gratis</span><b>Tus eventos en la cartelera y el mapa</b><span class="demo-texto">Donde la gente busca qué hacer en la ciudad. Gratis.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
           </div>
         </div>
       </section>
@@ -506,57 +515,60 @@
         </div>
       </section>
 
-      <!-- DEMO: dos bloques cortos, La Consola y la guía. A la izquierda, el título, la frase y
-           las funciones (cada una dice su acceso: data-acceso pago | pronto | gratis). A la
-           derecha, la animación de la función elegida: tres pasos (data-tipo elige el dibujo;
-           data-pasos, los rótulos). Avanza sola de función en función; al tocar una, se queda.
-           Para poner una grabación real: data-video="/video/archivo.mp4". -->
-      <section class="seccion demos consola-b">
+      <!-- DEMO: un solo bloque con un selector de producto arriba: La Consola o la guía. Cada
+           producto muestra, a la izquierda, su título, su frase y sus funciones (cada una dice su
+           acceso: data-acceso pago | pronto | gratis) y, a la derecha, la animación de la función
+           elegida: tres pasos (data-tipo elige el dibujo; data-pasos, los rótulos). Avanza sola
+           de función en función; al tocar una, se queda. La audiencia solo ve la guía, sin
+           selector. Para una grabación real: data-video="/video/archivo.mp4" en la función. -->
+      <section class="seccion demos demo-b">
         <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">El software</p>
-              <h3 class="titulo t-l">La Consola.</h3>
-              <p class="bajada">El software para gestionar tu proyecto cultural.</p>
-            </div>
-              <ol class="demos-indice" aria-label="Demos de La Consola para medios y creadores de contenido">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="contactos" data-acceso="pronto" data-corto="Kits" data-pasos="Recibe material de prensa|Recibe invitaciones a eventos|Responde a cada proyecto">
-                  <span class="tag tag-gris">Pronto</span><b>Kits e invitaciones</b><span class="demo-texto">Material de prensa e invitaciones a eventos, directo de los proyectos.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="tienda" data-acceso="pronto" data-corto="Comisión" data-pasos="Comparte tu enlace|Tu contenido lleva a la venta|Recibes tu comisión">
-                  <span class="tag tag-gris">Pronto</span><b>Comisión por ventas</b><span class="demo-texto">Por las ventas que consigas con tu contenido.</span>
-                </button></li>
-              </ol>
-            </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
+          <!-- El selector de producto: qué demo se ve. -->
+          <div class="producto-sel" role="tablist" aria-label="Qué producto ver">
+            <button class="producto-op" type="button" role="tab" aria-selected="true" data-producto="consola"><b>La Consola</b><span>software</span></button>
+            <button class="producto-op" type="button" role="tab" aria-selected="false" data-producto="guia"><b>La guía</b><span>gratis</span></button>
           </div>
-        </div>
-      </section>
-
-      <section class="seccion demos guia-b">
-        <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">Gratis</p>
-              <h3 class="titulo t-l">La guía.</h3>
-              <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+          <div class="demo-panel" data-producto="consola" role="tabpanel">
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La Consola.</h3>
+                <p class="bajada">El software para gestionar tu proyecto cultural.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de La Consola para medios y creadores de contenido">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="contactos" data-acceso="pronto" data-corto="Kits" data-pasos="Recibe material de prensa|Recibe invitaciones a eventos|Responde a cada proyecto">
+                    <span class="tag tag-gris">Pronto</span><b>Kits e invitaciones</b><span class="demo-texto">Material de prensa e invitaciones a eventos, directo de los proyectos.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="tienda" data-acceso="pronto" data-corto="Comisión" data-pasos="Comparte tu enlace|Tu contenido lleva a la venta|Recibes tu comisión">
+                    <span class="tag tag-gris">Pronto</span><b>Comisión por ventas</b><span class="demo-texto">Por las ventas que consigas con tu contenido.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-              <ol class="demos-indice" aria-label="Demos de la guía para medios y creadores de contenido">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="articulo" data-acceso="gratis" data-corto="Firma" data-pasos="Escribe tu reseña, crónica o entrevista|Pon el crédito de tus fotos|Publica con tu firma">
-                  <span class="tag">Gratis</span><b>Publica con tu firma</b><span class="demo-texto">Reseñas, crónicas y entrevistas, con el crédito de tus fotos.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Catálogo" data-pasos="Recorre artistas, espacios y eventos|Ubícalos en el mapa|Encuentra la próxima historia">
-                  <span class="tag">Gratis</span><b>El catálogo de la escena</b><span class="demo-texto">Artistas, espacios y eventos, para encontrar la próxima historia.</span>
-                </button></li>
-              </ol>
+          </div>
+          <div class="demo-panel" data-producto="guia" role="tabpanel" hidden>
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La guía.</h3>
+                <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de la guía para medios y creadores de contenido">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="articulo" data-acceso="gratis" data-corto="Firma" data-pasos="Escribe tu reseña, crónica o entrevista|Pon el crédito de tus fotos|Publica con tu firma">
+                    <span class="tag">Gratis</span><b>Publica con tu firma</b><span class="demo-texto">Reseñas, crónicas y entrevistas, con el crédito de tus fotos.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="cartelera" data-acceso="gratis" data-corto="Catálogo" data-pasos="Recorre artistas, espacios y eventos|Ubícalos en el mapa|Encuentra la próxima historia">
+                    <span class="tag">Gratis</span><b>El catálogo de la escena</b><span class="demo-texto">Artistas, espacios y eventos, para encontrar la próxima historia.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
           </div>
         </div>
       </section>
@@ -607,39 +619,41 @@
         </div>
       </section>
 
-      <!-- DEMO: dos bloques cortos, La Consola y la guía. A la izquierda, el título, la frase y
-           las funciones (cada una dice su acceso: data-acceso pago | pronto | gratis). A la
-           derecha, la animación de la función elegida: tres pasos (data-tipo elige el dibujo;
-           data-pasos, los rótulos). Avanza sola de función en función; al tocar una, se queda.
-           Para poner una grabación real: data-video="/video/archivo.mp4". -->
+      <!-- DEMO: un solo bloque con un selector de producto arriba: La Consola o la guía. Cada
+           producto muestra, a la izquierda, su título, su frase y sus funciones (cada una dice su
+           acceso: data-acceso pago | pronto | gratis) y, a la derecha, la animación de la función
+           elegida: tres pasos (data-tipo elige el dibujo; data-pasos, los rótulos). Avanza sola
+           de función en función; al tocar una, se queda. La audiencia solo ve la guía, sin
+           selector. Para una grabación real: data-video="/video/archivo.mp4" en la función. -->
       <!-- A la audiencia no se le vende La Consola: solo ve la guía. -->
-      <section class="seccion demos guia-b">
+      <section class="seccion demos demo-b">
         <div class="marco">
-          <div class="demos-int">
-            <div class="demos-texto">
-              <div class="intro">
-              <p class="ceja">Gratis</p>
-              <h3 class="titulo t-l">La guía.</h3>
-              <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+          <div class="demo-panel" data-producto="guia" role="tabpanel">
+            <div class="demos-int">
+              <div class="demos-texto">
+                <div class="intro">
+                <h3 class="titulo t-l">La guía.</h3>
+                <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
+              </div>
+                <ol class="demos-indice" aria-label="Demos de la guía para quienes viven la cultura">
+                  <li><button class="demo" type="button" aria-pressed="true" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Mira lo que pasa en la ciudad|Búscalo por lugar en el mapa|Elige tu plan">
+                    <span class="tag">Gratis</span><b>Cartelera y mapa</b><span class="demo-texto">Lo que pasa en la ciudad, por fecha y por lugar.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="escuchar" data-acceso="gratis" data-corto="Radio" data-pasos="Escucha la radio de la escena|Lee la revista|Pídele un plan a Sonar">
+                    <span class="tag">Gratis</span><b>Radio, revista y Sonar</b><span class="demo-texto">Música de la escena y un copiloto que te recomienda planes.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="escuchar" data-acceso="gratis" data-corto="Guardar" data-pasos="Guarda lo que te interesa|Sigue a quien te gusta|Escribe tu reseña">
+                    <span class="tag">Gratis</span><b>Guardar, seguir y reseñar</b><span class="demo-texto">Tu perfil con lo que te interesa.</span>
+                  </button></li>
+                  <li><button class="demo" type="button" aria-pressed="false" data-tipo="aviso" data-acceso="pronto" data-corto="Membresía" data-pasos="Sus beneficios se publican antes de abrir la venta.">
+                    <span class="tag tag-gris">Pronto</span><b>Membresía</b><span class="demo-texto">Sus beneficios se publican antes de abrir la venta.</span>
+                  </button></li>
+                </ol>
+              </div>
+              <figure class="escena" aria-label="Demostración animada">
+                <div class="escena-lienzo"></div>
+              </figure>
             </div>
-              <ol class="demos-indice" aria-label="Demos de la guía para quienes viven la cultura">
-                <li><button class="demo" type="button" aria-pressed="true" data-tipo="cartelera" data-acceso="gratis" data-corto="Cartelera" data-pasos="Mira lo que pasa en la ciudad|Búscalo por lugar en el mapa|Elige tu plan">
-                  <span class="tag">Gratis</span><b>Cartelera y mapa</b><span class="demo-texto">Lo que pasa en la ciudad, por fecha y por lugar.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="escuchar" data-acceso="gratis" data-corto="Radio" data-pasos="Escucha la radio de la escena|Lee la revista|Pídele un plan a Sonar">
-                  <span class="tag">Gratis</span><b>Radio, revista y Sonar</b><span class="demo-texto">Música de la escena y un copiloto que te recomienda planes.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="escuchar" data-acceso="gratis" data-corto="Guardar" data-pasos="Guarda lo que te interesa|Sigue a quien te gusta|Escribe tu reseña">
-                  <span class="tag">Gratis</span><b>Guardar, seguir y reseñar</b><span class="demo-texto">Tu perfil con lo que te interesa.</span>
-                </button></li>
-                <li><button class="demo" type="button" aria-pressed="false" data-tipo="aviso" data-acceso="pronto" data-corto="Membresía" data-pasos="Sus beneficios se publican antes de abrir la venta.">
-                  <span class="tag tag-gris">Pronto</span><b>Membresía</b><span class="demo-texto">Sus beneficios se publican antes de abrir la venta.</span>
-                </button></li>
-              </ol>
-            </div>
-            <figure class="escena" aria-label="Demostración animada">
-              <div class="escena-lienzo"></div>
-            </figure>
           </div>
         </div>
       </section>
@@ -1064,6 +1078,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205c" defer></script>
+<script src="/estilo/consola.js?v=20261205d" defer></script>
 </body>
 </html>

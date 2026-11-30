@@ -819,33 +819,42 @@
     };
   };
 
-  // Las demos de un actor: sus bloques (La Consola y la guía) y el sistema de su promesa, que
-  // reúne las herramientas de los dos. Cada punto dice su acceso: cian = gratis, claro = con
-  // La Consola, vacío = pronto.
+  // Las demos de un perfil: un solo bloque con un selector de producto. Cada producto (La
+  // Consola o la guía) es un panel con su índice y su escena; solo corre el que se ve.
   var crearDemos = function (articulo) {
-    var bloques = todos('.demos', articulo), controles = [], nodos = [];
-    var reparto = [[0, 0], [1, 0], [1, Math.PI], [2, Math.PI * 0.5], [2, Math.PI * 1.5], [0, Math.PI]];
-    bloques.forEach(function (bl, bi) {
-      todos('.demo', bl).forEach(function (b, k) {
-        var a = b.getAttribute('data-acceso'), sitio = reparto[nodos.length % reparto.length];
-        nodos.push({ clave: bi + ':' + k, nombre: (b.getAttribute('data-corto') || '').toLowerCase(), anillo: sitio[0], a0: sitio[1], tono: a === 'gratis' ? 'cian' : a === 'pronto' ? 'hueco' : 'claro' });
+    var paneles = todos('.demo-panel', articulo), opciones = todos('.producto-op', articulo);
+    var controles = paneles.map(function (pn) { return crearBloque(pn); });
+    var actual = 0, encendido = false;
+    var ver = function (k, deLaPersona) {
+      actual = k;
+      paneles.forEach(function (pn, i) {
+        pn.hidden = i !== k;
+        if (i === k && deLaPersona && !quieto) { pn.classList.remove('cambia'); void pn.offsetWidth; pn.classList.add('cambia'); }
+      });
+      opciones.forEach(function (op) {
+        var es = op.getAttribute('data-producto') === paneles[k].getAttribute('data-producto');
+        op.setAttribute('aria-selected', es ? 'true' : 'false');
+        op.tabIndex = es ? 0 : -1;
+      });
+      controles.forEach(function (c, i) { c.activo(encendido && i === k); });
+      if (deLaPersona && window.lcEvento) window.lcEvento('producto_visto', { producto: paneles[k].getAttribute('data-producto') });
+    };
+    opciones.forEach(function (op, k) {
+      op.addEventListener('click', function () {
+        var i = paneles.findIndex(function (pn) { return pn.getAttribute('data-producto') === op.getAttribute('data-producto'); });
+        if (i > -1) ver(i, true);
+      });
+      // Con el teclado, las flechas pasan de un producto al otro.
+      op.addEventListener('keydown', function (ev) {
+        var mueve = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!mueve) return;
+        ev.preventDefault();
+        var n = (k + mueve + opciones.length) % opciones.length;
+        opciones[n].click(); opciones[n].focus();
       });
     });
-    var cajaS = articulo.querySelector('.sistema');
-    var sistema = crearSistema({
-      caja: cajaS, lienzo: cajaS && cajaS.querySelector('canvas'), esfera: 'coral', estelas: true, nodos: nodos,
-      // Tocar una herramienta en el dibujo abre su demo, en su bloque.
-      alTocar: function (n) {
-        var p = n.clave.split(':');
-        controles[p[0]].mostrar(Number(p[1]), true);
-        bloques[p[0]].scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
-    bloques.forEach(function (bl, bi) {
-      // El dibujo sigue al primer bloque mientras avanza solo, y a cualquiera cuando la persona elige.
-      controles.push(crearBloque(bl, function (i, deLaPersona) { if (bi === 0 || deLaPersona) sistema.elegir(bi + ':' + i); }));
-    });
-    return { activo: function (si) { controles.forEach(function (c) { c.activo(si); }); } };
+    ver(0, false);
+    return { activo: function (si) { encendido = si; controles.forEach(function (c, i) { c.activo(si && i === actual); }); } };
   };
   articulos.forEach(function (a) { demosDe[a.getAttribute('data-actor')] = crearDemos(a); });
 
