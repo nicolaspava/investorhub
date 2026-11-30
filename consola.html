@@ -55,9 +55,14 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205b">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261205c">
 </head>
 <body>
+<!-- EL FONDO: detrás de toda la página y quieto mientras se baja. Tres luces grandes y
+     desenfocadas (coral, coral oscuro y un azul frío muy tenue) que se mueven despacio, una
+     retícula de puntos que se apaga hacia los bordes y un grano fino. Da profundidad sin
+     tapar nada. Con «reducir movimiento», las luces se quedan quietas. -->
+<div class="fondo" aria-hidden="true"><i class="fondo-luz luz-a"></i><i class="fondo-luz luz-b"></i><i class="fondo-luz luz-c"></i></div>
 
 <!-- Landing de La Consola de La Curaduría. Dirección: /consola (28 nov – 1 dic 2026).
      ORDEN DE TODA LANDING (regla de Nicolás, 4 dic), igual para cada perfil:
@@ -643,7 +648,8 @@
     <!-- MODELO DE NEGOCIO: igual para todos los perfiles. El software financia la plataforma, y
          por eso no hay publicidad invasiva. A la derecha, el ciclo: herramientas para el
          ecosistema → más mercado y más oportunidades → más ingresos → economías locales que
-         crecen; en el centro, la guía, que ese ciclo sostiene. La publicidad no entra. -->
+         crecen; en el centro, la guía, que ese ciclo sostiene. La publicidad no entra. Además, lo
+         que viene: estudios y equipos en alquiler, con descuento para suscriptores. -->
     <section class="seccion modelo-b" id="modelo">
       <div class="marco modelo-int">
         <div class="intro">
@@ -651,6 +657,11 @@
             <h3 class="titulo t-l">Financiamos la plataforma con software.</h3>
             <p class="bajada">Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención.</p>
             <p class="financia-modelo">Le damos herramientas al ecosistema para agrandar el mercado, aumentar las oportunidades y ganar más dinero: para hacer crecer las economías locales de arte y cultura.</p>
+            <!-- Lo que viene con el modelo (Nicolás, 5 dic): estudios y equipos en alquiler. -->
+            <div class="modelo-extra">
+              <i class="ic" style="--i:url(/iconos/sparkle.svg)" aria-hidden="true"></i>
+              <p><b>Y vamos a financiar estudios y equipos</b> para alquilar a buen precio, con descuento para suscriptores. <em class="tag tag-gris">Pronto</em></p>
+            </div>
           </div>
         <figure class="financia" aria-label="El modelo: le damos herramientas al ecosistema; con ellas crece el mercado, hay más oportunidades y más ingresos, y crecen las economías locales de arte y cultura. Eso sostiene la guía, que es gratis. La publicidad invasiva no entra.">
             <svg viewBox="0 0 640 440" aria-hidden="true">
@@ -1053,6 +1064,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205b" defer></script>
+<script src="/estilo/consola.js?v=20261205c" defer></script>
 </body>
 </html>

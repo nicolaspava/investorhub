@@ -70,7 +70,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 24px); -webkit-text-size-adjust: 100%; background: var(--negro); }
-body { margin: 0; background: var(--negro); color: var(--tinta); font: 400 16px/1.6 var(--f-texto); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: transparent; color: var(--tinta); font: 400 16px/1.6 var(--f-texto); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -234,6 +234,22 @@ b, strong { font-weight: 500; }
 /* ── La retícula: rieles y cruces ────────────────────────── */
 /* «clip» y no «hidden»: corta lo que entra desde un lado sin romper lo que va pegado (sticky). */
 main { position: relative; overflow-x: clip; }
+
+/* ── El fondo: profundidad detrás de toda la página ──────── */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(120% 80% at 50% -10%, #120707 0%, #050505 45%, #000 80%); }
+/* La retícula de puntos: fina, y se apaga hacia los bordes. */
+.fondo::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(237, 237, 230, .11) 1px, transparent 1.4px) 0 0 / 28px 28px; -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 20%, transparent 85%); mask-image: radial-gradient(70% 60% at 50% 40%, #000 20%, transparent 85%); }
+/* El grano: ruido fino encima de todo el fondo, para que el negro no se vea plano. */
+.fondo::after { content: ''; position: absolute; inset: -50%; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); animation: grano 1.2s steps(4) infinite; }
+@keyframes grano { 0% { transform: translate(0, 0); } 25% { transform: translate(-4%, 3%); } 50% { transform: translate(3%, -5%); } 75% { transform: translate(-2%, -2%); } 100% { transform: translate(0, 0); } }
+/* Las luces: grandes, desenfocadas, y se mueven despacio. */
+.fondo-luz { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.luz-a { width: 62vw; height: 62vw; right: -14vw; top: -18vw; background: radial-gradient(circle, rgba(255, 106, 98, .55), rgba(255, 106, 98, 0) 66%); opacity: .5; animation: deriva-a 34s ease-in-out infinite alternate; }
+.luz-b { width: 48vw; height: 48vw; left: -16vw; top: 34vh; background: radial-gradient(circle, rgba(117, 150, 249, .5), rgba(117, 150, 249, 0) 66%); opacity: .16; animation: deriva-b 41s ease-in-out infinite alternate; }
+.luz-c { width: 56vw; height: 56vw; left: 22vw; bottom: -34vw; background: radial-gradient(circle, rgba(190, 50, 42, .6), rgba(190, 50, 42, 0) 66%); opacity: .38; animation: deriva-c 47s ease-in-out infinite alternate; }
+@keyframes deriva-a { to { transform: translate(-12vw, 14vh) scale(1.12); } }
+@keyframes deriva-b { to { transform: translate(16vw, -10vh) scale(.9); } }
+@keyframes deriva-c { to { transform: translate(-18vw, -16vh) scale(1.1); } }
 main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left: 50%; width: var(--ancho); transform: translateX(-50%); border-inline: 1px solid var(--linea); pointer-events: none; }
 .marco { width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
 .seccion { position: relative; padding-block: var(--aire); background: linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat; }
@@ -328,7 +344,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 /* La escena: una mesa inclinada en 3D con tres cajas. En cada paso, una caja se levanta
    hacia quien mira y el cursor va hasta ella. El dibujo lo pone consola.js según data-tipo. */
 .escena { display: grid; }
-.escena-lienzo { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-panel); background: radial-gradient(90% 70% at 72% -10%, rgba(255, 106, 98, .09), transparent 60%), var(--panel); box-shadow: inset 0 0 0 1px var(--linea); overflow: hidden; perspective: 1100px; }
+.escena-lienzo { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-panel); background: radial-gradient(90% 70% at 72% -10%, rgba(255, 106, 98, .09), transparent 60%), linear-gradient(180deg, rgba(22, 22, 24, .92), rgba(8, 8, 9, .92)); box-shadow: inset 0 0 0 1px var(--linea), inset 0 1px 0 rgba(255, 255, 255, .09), 0 40px 80px rgba(0, 0, 0, .55); overflow: hidden; perspective: 1100px; }
 /* El piso: una retícula acostada que se pierde hacia el fondo. */
 .escena-lienzo::before { content: ''; position: absolute; left: -30%; right: -30%; bottom: -8%; height: 70%; background: linear-gradient(rgba(237, 237, 230, .1) 1px, transparent 1px) 0 0 / 100% 30px, linear-gradient(90deg, rgba(237, 237, 230, .1) 1px, transparent 1px) 0 0 / 30px 100%; transform: rotateX(74deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); }
 .escena-lienzo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -435,7 +451,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .sim-campo input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 0; background: var(--tinta); }
 .sim-campo input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .sim-campo input[type="range"]:focus-visible { outline: 2px solid var(--cian); outline-offset: 4px; }
-.tarjeta { background: var(--panel); border-radius: var(--r-panel); box-shadow: inset 0 0 0 1px var(--linea); }
+.tarjeta { background: linear-gradient(180deg, rgba(22, 22, 24, .9), rgba(8, 8, 9, .9)); border-radius: var(--r-panel); box-shadow: inset 0 0 0 1px var(--linea), inset 0 1px 0 rgba(255, 255, 255, .08); }
 .sim-resultado { position: sticky; top: calc(var(--barra) + 32px); padding: clamp(24px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 1.8vw, 22px); justify-items: start; min-width: 0; overflow: hidden; }
 .sim-cifra { font-size: clamp(40px, 5vw, 76px); line-height: .95; letter-spacing: calc(-.055em * var(--t-k)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sim-frase { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--tinta-2); max-width: 36ch; min-height: 2.9em; }
@@ -463,6 +479,12 @@ html:has(dialog[open]) { overflow: hidden; }
    corta antes de llegar. Los cuatro pasos se encienden uno tras otro. */
 .financia { margin-right: calc(var(--canal) * -.5); }
 .financia svg { display: block; width: 100%; height: auto; overflow: visible; }
+.modelo-extra { display: flex; align-items: flex-start; gap: 14px; margin-top: 6px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(180deg, rgba(255, 106, 98, .12), rgba(255, 106, 98, .03)); box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .3), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.modelo-extra .ic { width: 20px; height: 20px; margin-top: 2px; color: var(--coral); }
+.modelo-extra p { font-size: 15.5px; line-height: 1.5; color: var(--tinta-2); }
+.modelo-extra b { color: var(--tinta); font-weight: 600; }
+.modelo-extra .tag { font-style: normal; margin-left: 4px; vertical-align: 1px; }
+.modelo-int .intro { gap: 16px; }
 .financia-modelo { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.55; color: var(--tinta-3); max-width: 50ch; }
 .f-via { fill: none; stroke: var(--linea-2); stroke-width: 1.5; }
 .f-flujo { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 34 195.3; animation: fluye 9s linear infinite; }
@@ -560,7 +582,7 @@ html:has(dialog[open]) { overflow: hidden; }
 /* A la audiencia no se le muestra el botón de comprar del cierre ni el simulador. */
 :root[data-actor="publico"] .solo-pro { display: none; }
 .planes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; font-family: var(--f-titulo); }
-.plan { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-panel); background: transparent; box-shadow: inset 0 0 0 1px var(--linea-2); }
+.plan { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-panel); background: linear-gradient(180deg, rgba(255, 255, 246, .05), rgba(255, 255, 246, .012) 60%); box-shadow: inset 0 0 0 1px var(--linea-2), inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 60px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 /* Las tarjetas se inclinan hacia el cursor y una luz lo sigue (consola.js pone las variables). */
 .plan.tarjeta { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--suave), box-shadow .3s; }
 .plan.tarjeta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), rgba(237, 237, 230, .07), transparent 70%); pointer-events: none; }
@@ -708,6 +730,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .cinta { overflow-x: auto; }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .plan { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .barra { background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .actores-lista { background: linear-gradient(180deg, #2E2E31, #1C1C1E); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -762,6 +785,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .escena-pasos button { font-size: 12px; }
   .cinta .tc { width: 192px; }
   .estados-lista { grid-template-columns: minmax(0, 1fr); }
+  .luz-a { width: 110vw; height: 110vw; right: -40vw; top: -30vw; }
+  .luz-b { width: 90vw; height: 90vw; }
+  .luz-c { width: 100vw; height: 100vw; left: -10vw; }
   .campo { opacity: .5; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
   .villano > .marco, .solucion > .marco { min-height: 420px; align-content: start; }
   .planes { grid-template-columns: minmax(0, 1fr); }

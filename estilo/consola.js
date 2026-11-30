@@ -1067,7 +1067,7 @@
       '.demos-texto .ceja, .demos-texto .bajada, .demos-indice > li, .escena, ' +
       '.enlace-cab .ceja, .enlace-fila .bajada, .carrusel-flechas, .tomo:not(.copia), .enlace-nota, ' +
       '.villano .ceja, .villano .bajada, .solucion .ceja, .solucion .bajada, ' +
-      '.modelo-int .ceja, .modelo-int .bajada, .financia-modelo, .financia, ' +
+      '.modelo-int .ceja, .modelo-int .bajada, .financia-modelo, .modelo-extra, .financia, ' +
       '.precios-cab .ceja, .precios-cab > .boton, .plan, .planes-sostiene, .precios-nota, ' +
       '.cta-banda, .anillo';
     var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });
