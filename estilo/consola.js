@@ -1,4 +1,4 @@
-/* La Curaduría · propuesta de landing: lo que no está en reticula.js.
+/* La Curaduría · landing de La Consola (/consola): lo que no está en reticula.js.
    1. El instrumento del hero: La Curaduría al centro (la esfera coral) y los cinco actores
       en órbita. El hero es para todos: al llegar, los cinco se ven igual. Cuando la persona
       elige un actor (en la cápsula, en el dibujo o con ?para=), ese pasa al frente y su señal

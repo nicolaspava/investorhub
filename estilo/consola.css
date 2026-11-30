@@ -1,5 +1,5 @@
-/* La Curaduría · PROPUESTA de landing para La Consola (28 nov 2026). Página: /propuesta.html
-   No reemplaza a landing.html: es otra hoja, completa, para comparar las dos.
+/* La Curaduría · landing de La Consola (28–30 nov 2026). Página: /consola (consola.html)
+   No reemplaza a landing.html: es otra hoja, completa.
 
    El lenguaje es el que Nicolás aprobó para La Consola (docs/diseno/consola-lenguaje.md en la
    webapp): negro puro, una sola capa de panel (#0A0A0A), líneas al 8 y al 14 %, títulos en
@@ -15,7 +15,7 @@
    · La letra es Geist en títulos y texto, y Geist Mono en datos (decisión de Nicolás, 28 nov).
      El pie conserva Space Grotesk, como en la webapp.
    · El hero lleva el instrumento: La Curaduría al centro y los cinco actores en órbita
-     (estilo/propuesta.js). Es la única pieza con volumen y con luz coral.
+     (estilo/consola.js). Es la única pieza con volumen y con luz coral.
    · Un coral por pantalla: la compra. El botón de la barra va en marfil.
 
    Capas (z-index): 2 rieles · 45 cápsula de actores · 50 barra. */
@@ -207,7 +207,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .quien-texto.cambia > * { animation: entra-texto .45s var(--suave) both; }
 @keyframes entra-texto { from { opacity: 0; transform: translateY(8px); } }
 
-/* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja propuesta.js. */
+/* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
 .orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .orbita canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .orbita-leyenda, .orbita-pie { position: absolute; left: 0; display: grid; gap: 2px; font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); pointer-events: none; }
@@ -273,7 +273,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .celdas-texto { display: grid; gap: 20px; }
 .celdas { width: var(--ancho); margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linea); border-top: 1px solid var(--linea); }
 .celda { position: relative; display: grid; gap: 10px; align-content: start; min-height: 232px; padding: 28px clamp(24px, 3vw, 48px) 32px; background: var(--negro); overflow: hidden; }
-/* La luz sigue al cursor dentro de la celda (propuesta.js pone --mx y --my). */
+/* La luz sigue al cursor dentro de la celda (consola.js pone --mx y --my). */
 .celda::before { content: ''; position: absolute; inset: 0; background: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgba(237, 237, 230, .075), transparent 70%); opacity: 0; transition: opacity .4s; pointer-events: none; }
 .celdas:hover .celda::before { opacity: 1; }
 .celda > * { position: relative; }

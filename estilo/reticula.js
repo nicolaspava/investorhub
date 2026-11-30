@@ -292,7 +292,7 @@
         heroTexto.classList.remove('cambia');
         void heroTexto.offsetWidth;
         heroTexto.classList.add('cambia');
-        // (La propuesta marca la cápsula con data-sin-subir: allá el actor no cambia el hero.)
+        // (consola.html marca la cápsula con data-sin-subir: allá el actor no cambia el hero.)
         if (window.scrollY > 240 && !tira.hasAttribute('data-sin-subir')) window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
         try {
           var u = new URL(location.href);
