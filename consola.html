@@ -55,17 +55,16 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261204f">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261204g">
 </head>
 <body>
 
 <!-- Landing de La Consola de La Curaduría. Dirección: /consola (28 nov – 1 dic 2026).
-     Orden de la página:
-       perfiles (cápsula, arriba) · hero del perfil · La Consola · la guía · ENLACE · precios
-       (con el simulador en una capa encima) · CTA con dos salidas (comprar y entrar a la web
-       app). Ahí termina la página: el resto está guardado (hidden).
-     Elegir un perfil cambia el hero, sus demos, la versión de ENLACE, el plan destacado y el
-     modo del simulador.
+     ORDEN DE TODA LANDING (regla de Nicolás, 4 dic), igual para cada perfil:
+       hero · villano o problema · solución · demo · modelo de negocio · ENLACE · precios · CTA
+     Arriba, la cápsula de perfiles. Elegir un perfil cambia su hero, su problema, su solución,
+     sus demos (La Consola y la guía) y el modo del simulador. El modelo, ENLACE, los precios y
+     el CTA son los mismos para todos. El resto de secciones está guardado (hidden).
      Estilos: estilo/consola.css. Comportamiento: estilo/consola.js (ya no usa reticula.js).
      Lo comercial sale de estilo/estudio-config.js. landing.html es la versión anterior. -->
 
@@ -73,8 +72,9 @@
   <div class="barra-int">
     <a class="barra-logo" href="#inicio" aria-label="La Curaduría, inicio"><img src="/img/logo-lc.svg" alt="La Curaduría" width="162" height="22"></a>
     <nav class="barra-nav" id="barra-nav" aria-label="Secciones de la página">
-      <a href="#consola">La Consola</a>
-      <a href="#guia">La guía</a>
+      <a href="#solucion">Solución</a>
+      <a href="#demo">Demo</a>
+      <a href="#modelo">Modelo</a>
       <a href="#enlace">ENLACE</a>
       <a href="#suscripcion">Precios</a>
     </nav>
@@ -130,23 +130,22 @@
   </section>
 
   <!-- LA ZONA DEL PERFIL. Debajo del hero, en este orden:
-         La Consola — demos del software de pago (la audiencia no lo ve)
-         la guía    — demos de lo gratis
-         ENLACE     — el blog (para la audiencia: el modelo)
-         precios    — con el simulador, que se abre en una capa encima
-       El hero, La Consola y la guía están escritos dentro del artículo de cada perfil (ahí se
-       cambian los textos). ENLACE y precios son los mismos para todos y van una sola vez, al final de la
-       zona: el CSS (.zona, con «order») los pone en su sitio. Sin JavaScript se ven los cinco
-       actores seguidos y después ENLACE y precios.
-       Enlaces por actor: ?para=artistas | equipos | espacios | medios | publico.
+         villano o problema — contra qué pelea ese perfil
+         solución           — qué le resuelve
+         demo               — La Consola (la audiencia no la ve) y la guía
+         modelo de negocio  — cómo se sostiene la plataforma
+         ENLACE             — el manual y sus recursos
+         precios            — con el simulador, que se abre en una capa encima
+       El hero, el problema, la solución y las demos están escritos dentro del artículo de cada
+       perfil (ahí se cambian los textos). El modelo, ENLACE y precios van una sola vez, al final
+       de la zona: el CSS (.zona, con «order») los pone en su sitio.
+       Sin JavaScript se ven los cinco perfiles seguidos y después el modelo, ENLACE y precios.
        REGLA DE VENTA (Nicolás, 1 dic): a los profesionales (Artist@, Gestor@, Promotor@,
        Periodist@) se les vende La Consola y después la guía; a la audiencia, solo la guía.
-       Por eso el botón coral de cada profesional es La Consola y el segundo, la cuenta gratis;
-       en precios se destaca La Consola; y a la audiencia no se le muestran La Consola ni el
-       combo, y su cierre solo lleva a la guía. -->
+       Enlaces por perfil: ?para=artistas | equipos | espacios | medios | publico. -->
   <div class="zona" id="quien">
-    <span class="ancla ancla-consola" id="consola"></span>
-    <span class="ancla ancla-guia" id="guia"></span>
+    <span class="ancla ancla-solucion" id="solucion"></span>
+    <span class="ancla ancla-demo" id="demo"></span>
 
     <!-- ═══ ARTISTAS Y BANDAS ═══ -->
     <article class="actor" id="actor-artistas" role="tabpanel" aria-labelledby="tab-artistas" data-actor="artistas" data-nombre="Artistas y bandas" data-sim="fechas" data-destaca="consola">
@@ -163,6 +162,32 @@
             <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- El VILLANO o problema de este perfil. Detrás, el ruido: un campo de puntos sin orden
+           (lo dibuja consola.js). TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion villano">
+        <canvas class="campo" data-modo="caos" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">El problema</p>
+            <h3 class="titulo t-l">Publicas todos los días y sigues dependiendo del algoritmo.</h3>
+            <p class="bajada">Las redes sociales son un canal más, no el centro.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La SOLUCIÓN para este perfil. Detrás, el mismo campo de puntos, que una línea coral
+           atraviesa y deja en orden, en retícula. TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion solucion">
+        <canvas class="campo" data-modo="orden" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">La solución</p>
+            <h3 class="titulo t-l">Cada lanzamiento, una campaña con objetivos y cifras.</h3>
+            <p class="bajada">La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.</p>
           </div>
         </div>
       </section>
@@ -248,6 +273,32 @@
             <a class="boton boton-coral boton-grande" href="mailto:hola@lacuraduria.net?subject=La%20Consola%20para%20varios%20proyectos" data-evento="contacto_equipos">Escribir a hola@lacuraduria.net<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- El VILLANO o problema de este perfil. Detrás, el ruido: un campo de puntos sin orden
+           (lo dibuja consola.js). TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion villano">
+        <canvas class="campo" data-modo="caos" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">El problema</p>
+            <h3 class="titulo t-l">Cada proyecto, en un lugar distinto.</h3>
+            <p class="bajada">Campañas, calendarios y cifras repartidos entre chats, hojas de cálculo y redes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La SOLUCIÓN para este perfil. Detrás, el mismo campo de puntos, que una línea coral
+           atraviesa y deja en orden, en retícula. TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion solucion">
+        <canvas class="campo" data-modo="orden" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">La solución</p>
+            <h3 class="titulo t-l">Un solo panel para todos tus proyectos.</h3>
+            <p class="bajada">Un espacio de trabajo con tu equipo, donde cada proyecto tiene sus campañas, su plan y sus cifras.</p>
           </div>
         </div>
       </section>
@@ -343,6 +394,32 @@
         </div>
       </section>
 
+      <!-- El VILLANO o problema de este perfil. Detrás, el ruido: un campo de puntos sin orden
+           (lo dibuja consola.js). TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion villano">
+        <canvas class="campo" data-modo="caos" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">El problema</p>
+            <h3 class="titulo t-l">Tu programación se pierde en el ruido.</h3>
+            <p class="bajada">Publicas la fecha y el algoritmo decide quién la ve.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La SOLUCIÓN para este perfil. Detrás, el mismo campo de puntos, que una línea coral
+           atraviesa y deja en orden, en retícula. TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion solucion">
+        <canvas class="campo" data-modo="orden" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">La solución</p>
+            <h3 class="titulo t-l">Un solo lugar para tu programación.</h3>
+            <p class="bajada">Tu cartelera en el catálogo y en el mapa de la ciudad, y campañas para llenar cada fecha.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 2 · La Consola y 3 · la guía: dos bloques de demos. En cada uno, el índice y la escena.
            Cada demo dice su acceso (data-acceso: pago | pronto en La Consola; gratis en la guía).
            La escena es un dibujo animado de tres pasos (data-tipo elige el dibujo; data-pasos,
@@ -424,6 +501,32 @@
             <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- El VILLANO o problema de este perfil. Detrás, el ruido: un campo de puntos sin orden
+           (lo dibuja consola.js). TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion villano">
+        <canvas class="campo" data-modo="caos" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">El problema</p>
+            <h3 class="titulo t-l">La escena está regada en mil cuentas.</h3>
+            <p class="bajada">Encontrar la próxima historia depende de lo que el algoritmo te muestre.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La SOLUCIÓN para este perfil. Detrás, el mismo campo de puntos, que una línea coral
+           atraviesa y deja en orden, en retícula. TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion solucion">
+        <canvas class="campo" data-modo="orden" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">La solución</p>
+            <h3 class="titulo t-l">Un catálogo para encontrar la historia.</h3>
+            <p class="bajada">Publica en La Curaduría con tu firma y encuentra la próxima historia en el catálogo de la escena.</p>
           </div>
         </div>
       </section>
@@ -513,6 +616,32 @@
         </div>
       </section>
 
+      <!-- El VILLANO o problema de este perfil. Detrás, el ruido: un campo de puntos sin orden
+           (lo dibuja consola.js). TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion villano">
+        <canvas class="campo" data-modo="caos" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">El problema</p>
+            <h3 class="titulo t-l">El algoritmo decide qué ves.</h3>
+            <p class="bajada">La información sobre arte y cultura está regada en internet, entre publicidad y ruido.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La SOLUCIÓN para este perfil. Detrás, el mismo campo de puntos, que una línea coral
+           atraviesa y deja en orden, en retícula. TEXTO DE RELLENO: lo escribe Nicolás. -->
+      <section class="seccion solucion">
+        <canvas class="campo" data-modo="orden" aria-hidden="true"></canvas>
+        <div class="marco">
+          <div class="intro">
+            <p class="ceja">La solución</p>
+            <h3 class="titulo t-l">Una guía que filtra por ti.</h3>
+            <p class="bajada">La cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 2 · La Consola y 3 · la guía: dos bloques de demos. En cada uno, el índice y la escena.
            Cada demo dice su acceso (data-acceso: pago | pronto en La Consola; gratis en la guía).
            La escena es un dibujo animado de tres pasos (data-tipo elige el dibujo; data-pasos,
@@ -555,11 +684,66 @@
       </section>
     </article>
 
+    <!-- MODELO DE NEGOCIO: igual para todos los perfiles. El software financia la plataforma, y
+         por eso no hay publicidad invasiva. A la derecha, el ciclo: herramientas para el
+         ecosistema → más mercado y más oportunidades → más ingresos → economías locales que
+         crecen; en el centro, la guía, que ese ciclo sostiene. La publicidad no entra. -->
+    <section class="seccion modelo-b" id="modelo">
+      <div class="marco modelo-int">
+        <div class="intro">
+            <p class="ceja">El modelo de negocio</p>
+            <h3 class="titulo t-l">Financiamos la plataforma con software.</h3>
+            <p class="bajada">Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención.</p>
+            <p class="financia-modelo">Le damos herramientas al ecosistema para agrandar el mercado, aumentar las oportunidades y ganar más dinero: para hacer crecer las economías locales de arte y cultura.</p>
+          </div>
+        <figure class="financia" aria-label="El modelo: le damos herramientas al ecosistema; con ellas crece el mercado, hay más oportunidades y más ingresos, y crecen las economías locales de arte y cultura. Eso sostiene la guía, que es gratis. La publicidad invasiva no entra.">
+            <svg viewBox="0 0 640 440" aria-hidden="true">
+              <defs>
+                <radialGradient id="f-coral" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFD0CB"/><stop offset=".2" stop-color="#FF8F88"/><stop offset=".5" stop-color="#FF6A62"/><stop offset=".82" stop-color="#B92F28"/><stop offset="1" stop-color="#4A0F0C"/></radialGradient>
+                <radialGradient id="f-perla" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#EDEDE6"/><stop offset=".55" stop-color="#B9B9B1"/><stop offset=".85" stop-color="#5C5C57"/><stop offset="1" stop-color="#1C1C1A"/></radialGradient>
+                <radialGradient id="f-verde" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#B8F0DC"/><stop offset=".45" stop-color="#00AA74"/><stop offset="1" stop-color="#01261A"/></radialGradient>
+                <radialGradient id="f-amarillo" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1CC"/><stop offset=".45" stop-color="#FFC335"/><stop offset="1" stop-color="#3A2A07"/></radialGradient>
+                <radialGradient id="f-rosado" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFDDE5"/><stop offset=".45" stop-color="#FF7C98"/><stop offset="1" stop-color="#3A1420"/></radialGradient>
+                <radialGradient id="f-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF6A62" stop-opacity=".32"/><stop offset="1" stop-color="#FF6A62" stop-opacity="0"/></radialGradient>
+              </defs>
+              <!-- El ciclo: herramientas → más mercado → más ingresos → economías locales, y vuelve. -->
+              <circle class="f-via" cx="320" cy="212" r="146"/>
+              <circle class="f-flujo" cx="320" cy="212" r="146" transform="rotate(-90 320 212)"/>
+              <!-- Lo que el ciclo deja en el centro: la guía. Las conexiones con el núcleo, en blanco. -->
+              <path class="f-rayo" d="M320 66 V150 M466 212 H382 M320 358 V274 M174 212 H258"/>
+              <!-- La publicidad: un camino que se corta antes de llegar. -->
+              <path class="f-via f-no" d="M70 392 C 130 380, 190 336, 226 296"/>
+              <g class="f-corte"><path d="M218 276 L246 304 M246 276 L218 304"/></g>
+              <circle class="f-halo" cx="320" cy="212" r="112" fill="url(#f-luz)"/>
+              <circle cx="320" cy="212" r="50" fill="url(#f-coral)"/>
+              <circle class="f-paso" style="--n:0" cx="320" cy="66" r="19" fill="url(#f-perla)"/>
+              <circle class="f-paso" style="--n:1" cx="466" cy="212" r="19" fill="url(#f-verde)"/>
+              <circle class="f-paso" style="--n:2" cx="320" cy="358" r="19" fill="url(#f-amarillo)"/>
+              <circle class="f-paso" style="--n:3" cx="174" cy="212" r="19" fill="url(#f-rosado)"/>
+              <circle class="f-hueco" cx="52" cy="396" r="16"/>
+              <text class="f-nombre" x="320" y="218" text-anchor="middle">La guía</text>
+              <text class="f-num" x="352" y="60">01</text>
+              <text class="f-nombre" x="352" y="80">Herramientas</text>
+              <text class="f-dato" x="352" y="98">para el ecosistema</text>
+              <text class="f-num" x="496" y="200">02</text>
+              <text class="f-nombre" x="496" y="220">Más mercado</text>
+              <text class="f-dato" x="496" y="238">más oportunidades</text>
+              <text class="f-num" x="352" y="364">03</text>
+              <text class="f-nombre" x="352" y="384">Más ingresos</text>
+              <text class="f-dato" x="352" y="402">para quien hace cultura</text>
+              <text class="f-num" x="144" y="200" text-anchor="end">04</text>
+              <text class="f-nombre" x="144" y="220" text-anchor="end">Economías locales</text>
+              <text class="f-dato" x="144" y="238" text-anchor="end">de arte y cultura</text>
+              <text class="f-dato f-apagado" x="78" y="424">publicidad invasiva: no entra</text>
+            </svg>
+          </figure>
+      </div>
+    </section>
+
     <!-- ENLACE: el blog. Arriba, el texto y la red de sinapsis (la dibuja consola.js). Abajo,
-         los recursos en un carrusel horizontal. Es el mismo bloque para todos los actores; el orden en
-         pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
+         los recursos en un carrusel horizontal. Es el mismo bloque para todos los perfiles; el orden
+         en pantalla lo pone el CSS (.zona). Los títulos son EJEMPLOS: la biblioteca está en preparación. -->
     <section class="seccion enlace-b" id="enlace">
-      <!-- Para los profesionales: el manual (texto, red de sinapsis y carrusel de recursos). -->
       <div class="enlace-pro">
         <div class="marco">
           <div class="enlace-cab2">
@@ -623,64 +807,6 @@
             <p><b>Los recursos también aparecen dentro del panel,</b> junto a la tarea que estás haciendo. Autogestión es poder tomar decisiones, construir equipo y sostener tu independencia artística y ejecutiva.</p>
         <p class="enlace-nota">Los recursos de esta página son ejemplos: la biblioteca de ENLACE está en preparación. También preparamos programas de fortalecimiento para artistas independientes, de crecimiento y de profesionalización.</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Para la audiencia, ENLACE se cuenta distinto (Nicolás, 2–4 dic): el enlace es el modelo de
-           negocio. El software financia la plataforma, y por eso no hay publicidad invasiva. A la
-           derecha, el dibujo del modelo como un ciclo: herramientas para el ecosistema → más
-           mercado y más oportunidades → más ingresos → economías locales que crecen; en el
-           centro, la guía, que ese ciclo sostiene. La publicidad no entra. Solo se muestra
-           cuando el perfil elegido es Audienci@. -->
-      <div class="enlace-aud">
-        <div class="marco">
-          <div class="intro">
-            <p class="mono">ENLACE</p>
-            <h3 class="titulo t-l">Financiamos la plataforma con software.</h3>
-            <p class="bajada">Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención.</p>
-            <p class="financia-modelo">Le damos herramientas al ecosistema para agrandar el mercado, aumentar las oportunidades y ganar más dinero: para hacer crecer las economías locales de arte y cultura.</p>
-          </div>
-          <figure class="financia" aria-label="El modelo: le damos herramientas al ecosistema; con ellas crece el mercado, hay más oportunidades y más ingresos, y crecen las economías locales de arte y cultura. Eso sostiene la guía, que es gratis. La publicidad invasiva no entra.">
-            <svg viewBox="0 0 640 440" aria-hidden="true">
-              <defs>
-                <radialGradient id="f-coral" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFD0CB"/><stop offset=".2" stop-color="#FF8F88"/><stop offset=".5" stop-color="#FF6A62"/><stop offset=".82" stop-color="#B92F28"/><stop offset="1" stop-color="#4A0F0C"/></radialGradient>
-                <radialGradient id="f-perla" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#EDEDE6"/><stop offset=".55" stop-color="#B9B9B1"/><stop offset=".85" stop-color="#5C5C57"/><stop offset="1" stop-color="#1C1C1A"/></radialGradient>
-                <radialGradient id="f-verde" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#B8F0DC"/><stop offset=".45" stop-color="#00AA74"/><stop offset="1" stop-color="#01261A"/></radialGradient>
-                <radialGradient id="f-amarillo" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1CC"/><stop offset=".45" stop-color="#FFC335"/><stop offset="1" stop-color="#3A2A07"/></radialGradient>
-                <radialGradient id="f-rosado" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFDDE5"/><stop offset=".45" stop-color="#FF7C98"/><stop offset="1" stop-color="#3A1420"/></radialGradient>
-                <radialGradient id="f-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF6A62" stop-opacity=".32"/><stop offset="1" stop-color="#FF6A62" stop-opacity="0"/></radialGradient>
-              </defs>
-              <!-- El ciclo: herramientas → más mercado → más ingresos → economías locales, y vuelve. -->
-              <circle class="f-via" cx="320" cy="212" r="146"/>
-              <circle class="f-flujo" cx="320" cy="212" r="146" transform="rotate(-90 320 212)"/>
-              <!-- Lo que el ciclo deja en el centro: la guía. Las conexiones con el núcleo, en blanco. -->
-              <path class="f-rayo" d="M320 66 V150 M466 212 H382 M320 358 V274 M174 212 H258"/>
-              <!-- La publicidad: un camino que se corta antes de llegar. -->
-              <path class="f-via f-no" d="M70 392 C 130 380, 190 336, 226 296"/>
-              <g class="f-corte"><path d="M218 276 L246 304 M246 276 L218 304"/></g>
-              <circle class="f-halo" cx="320" cy="212" r="112" fill="url(#f-luz)"/>
-              <circle cx="320" cy="212" r="50" fill="url(#f-coral)"/>
-              <circle class="f-paso" style="--n:0" cx="320" cy="66" r="19" fill="url(#f-perla)"/>
-              <circle class="f-paso" style="--n:1" cx="466" cy="212" r="19" fill="url(#f-verde)"/>
-              <circle class="f-paso" style="--n:2" cx="320" cy="358" r="19" fill="url(#f-amarillo)"/>
-              <circle class="f-paso" style="--n:3" cx="174" cy="212" r="19" fill="url(#f-rosado)"/>
-              <circle class="f-hueco" cx="52" cy="396" r="16"/>
-              <text class="f-nombre" x="320" y="218" text-anchor="middle">La guía</text>
-              <text class="f-num" x="352" y="60">01</text>
-              <text class="f-nombre" x="352" y="80">Herramientas</text>
-              <text class="f-dato" x="352" y="98">para el ecosistema</text>
-              <text class="f-num" x="496" y="200">02</text>
-              <text class="f-nombre" x="496" y="220">Más mercado</text>
-              <text class="f-dato" x="496" y="238">más oportunidades</text>
-              <text class="f-num" x="352" y="364">03</text>
-              <text class="f-nombre" x="352" y="384">Más ingresos</text>
-              <text class="f-dato" x="352" y="402">para quien hace cultura</text>
-              <text class="f-num" x="144" y="200" text-anchor="end">04</text>
-              <text class="f-nombre" x="144" y="220" text-anchor="end">Economías locales</text>
-              <text class="f-dato" x="144" y="238" text-anchor="end">de arte y cultura</text>
-              <text class="f-dato f-apagado" x="78" y="424">publicidad invasiva: no entra</text>
-            </svg>
-          </figure>
         </div>
       </div>
     </section>
@@ -977,6 +1103,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261204f" defer></script>
+<script src="/estilo/consola.js?v=20261204i" defer></script>
 </body>
 </html>

@@ -625,8 +625,6 @@
     sistemaHero.elegir(clave, todos('.demo', actor).map(function (d) { var a = d.getAttribute('data-acceso'); return a === 'gratis' ? 'cian' : a === 'pronto' ? 'hueco' : 'claro'; }));
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
     if (clave === actorActual) return;
-    // ENLACE tiene una versión para profesionales y otra para la audiencia: al cruzar, entra de nuevo.
-    if (reentrar && actorActual && (clave === 'publico') !== (actorActual === 'publico')) reentrar(id('enlace'));
     actorActual = clave;
     if (deLaPersona) {
       // El hero vuelve a entrar con el perfil nuevo: el texto llega y el dibujo enfoca otra vez.
@@ -885,6 +883,89 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moverMarca(true); });
   }
 
+  // ── El problema y la solución: campos de puntos ────────────────────────────────────
+  // Los dos bloques llevan de fondo el mismo campo de puntos. En el problema (data-modo
+  // «caos») los puntos se mueven sin orden y cruzan interferencias. En la solución («orden»)
+  // una línea coral barre el campo de izquierda a derecha y cada punto que alcanza se va a su
+  // sitio en la retícula: el ruido, filtrado. No representan datos.
+  var crearCampo = function (lienzo) {
+    if (!lienzo.getContext) return;
+    var orden = lienzo.getAttribute('data-modo') === 'orden', cc = lienzo.getContext('2d'), sec = lienzo.parentNode;
+    var cw = 0, ch = 0, cdpr = 1, cVivo = false, cAnda = false, c0 = null, visto = false, pts = [], COLS = 24, FILAS = 10;
+    var armar = function () {
+      pts = [];
+      // En pantallas anchas el campo va a la derecha del texto; en el teléfono, debajo.
+      var movil = cw < 760, x0 = cw * (movil ? 0.06 : 0.38), x1 = cw * (movil ? 0.94 : 0.97), y0 = ch * (movil ? 0.58 : 0.16), y1 = ch * (movil ? 0.93 : 0.84);
+      for (var i = 0; i < COLS; i++) for (var k = 0; k < FILAS; k++) {
+        pts.push({ gx: x0 + (x1 - x0) * i / (COLS - 1), gy: y0 + (y1 - y0) * k / (FILAS - 1), rx: x0 - 50 + Math.random() * (x1 - x0 + 90), ry: movil ? y0 - 30 + Math.random() * (y1 - y0 + 60) : Math.random() * ch,
+          f: Math.random() * 6.28, v: 0.5 + Math.random() * 1.5, r: 1 + Math.random() * 1.7, coral: Math.random() < 0.13 });
+      }
+    };
+    var medirC = function () {
+      var rc = sec.getBoundingClientRect();
+      if (!rc.width) return false;
+      cdpr = Math.min(window.devicePixelRatio || 1, 2); cw = rc.width; ch = rc.height;
+      lienzo.width = Math.round(cw * cdpr); lienzo.height = Math.round(ch * cdpr);
+      armar();
+      return true;
+    };
+    var pintarC = function (ahora) {
+      if (!cw && !medirC()) { cAnda = false; return; }
+      if (c0 === null) c0 = ahora;
+      var tc = quieto ? 9 : (ahora - c0) / 1000, entraC = quieto ? 1 : suave(tc / 1.2);
+      cc.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      cc.clearRect(0, 0, cw, ch);
+      // La línea que barre (solo en «orden»): sale por la izquierda del campo y cruza hasta la derecha.
+      var angosto = cw < 760, x0 = cw * (angosto ? 0.06 : 0.38), x1 = cw * (angosto ? 0.94 : 0.97), linea = orden ? x0 - 70 + (x1 - x0 + 200) * suave((tc - 0.5) / 3) : -9999;
+      pts.forEach(function (pt) {
+        var cxp = pt.rx + Math.sin(tc * pt.v + pt.f) * 18 + Math.sin(tc * pt.v * 2.3 + pt.f * 2) * 7;
+        var cyp = pt.ry + Math.cos(tc * pt.v * 0.9 + pt.f) * 16 + Math.cos(tc * pt.v * 2.1 + pt.f) * 6;
+        var alfaC = 0.22 + 0.6 * Math.abs(Math.sin(tc * pt.v * 1.7 + pt.f)), radio = pt.r;
+        if (orden) {
+          // Cuánto lleva ordenado este punto: empieza cuando la línea pasa por su sitio.
+          var ya = suave((linea - pt.gx) / 110);
+          cxp += (pt.gx - cxp) * ya; cyp += (pt.gy - cyp) * ya;
+          alfaC += (0.72 + 0.26 * Math.sin(tc * 1.4 + pt.gx * 0.02 + pt.gy * 0.03) - alfaC) * ya;
+          radio += (2.3 - radio) * ya;
+        }
+        cc.beginPath(); cc.arc(cxp, cyp, radio, 0, 6.2832);
+        cc.fillStyle = 'rgba(' + (pt.coral ? '255,106,98' : '237,237,230') + ',' + (alfaC * entraC) + ')'; cc.fill();
+      });
+      if (!orden && !quieto) {
+        // Interferencias: franjas que saltan de sitio varias veces por segundo.
+        var salto = Math.floor(tc * 7);
+        for (var b2 = 0; b2 < 4; b2++) {
+          var az = Math.abs(Math.sin(salto * 12.9898 + b2 * 78.233) * 43758.5453) % 1, az2 = Math.abs(Math.sin(salto * 4.1 + b2 * 9.7) * 9631.77) % 1;
+          cc.fillStyle = 'rgba(' + (b2 === 0 ? '255,106,98' : '237,237,230') + ',' + (0.05 + 0.1 * az2) + ')';
+          cc.fillRect(cw * (0.36 + 0.3 * az2), ch * az, cw * (0.14 + 0.34 * az), 1 + Math.round(az2 * 5));
+        }
+      }
+      if (orden && !quieto && linea < x1 + 60) {
+        // La línea coral, con su resplandor.
+        var brillo = cc.createLinearGradient(linea - 46, 0, linea, 0);
+        brillo.addColorStop(0, 'rgba(255,106,98,0)'); brillo.addColorStop(1, 'rgba(255,106,98,.22)');
+        cc.fillStyle = brillo; cc.fillRect(linea - 46, 0, 46, ch);
+        cc.fillStyle = 'rgba(255,150,142,.95)'; cc.fillRect(linea, 0, 1.5, ch);
+      }
+      if (cAnda && !quieto) requestAnimationFrame(pintarC);
+    };
+    var arrancarC = function () {
+      if (quieto) { requestAnimationFrame(pintarC); return; }
+      if (cAnda || !cVivo) return;
+      cAnda = true; requestAnimationFrame(pintarC);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(function () { cw = 0; if (medirC() && (quieto || !cAnda)) requestAnimationFrame(pintarC); }).observe(sec);
+    alVer(sec, function (ver) {
+      cVivo = ver;
+      if (!ver) { cAnda = false; return; }
+      // En la solución, el barrido empieza de nuevo cada vez que el bloque vuelve a la pantalla.
+      if (orden && visto) c0 = null;
+      visto = true;
+      arrancarC();
+    }, 0.2);
+  };
+  todos('canvas.campo').forEach(crearCampo);
+
   // ── 7. ENLACE: la red de sinapsis ─────────────────────────────────────────────────
   // Puntos repartidos en el lienzo, cada uno unido a sus vecinos más cercanos. Una señal sale
   // de un punto, recorre una conexión y, al llegar, enciende el siguiente, que la pasa a otros:
@@ -1087,7 +1168,8 @@
     var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
       '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
       '.enlace-cab2 .mono, .enlace-cab2 .bajada, .sinapsis, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
-      '.enlace-aud .mono, .enlace-aud .bajada, .financia-modelo, .financia, ' +
+      '.villano .ceja, .villano .bajada, .solucion .ceja, .solucion .bajada, ' +
+      '.modelo-int .ceja, .modelo-int .bajada, .financia-modelo, .financia, ' +
       '.precios-cab .ceja, .precios-cab > .boton, .plan, .planes-sostiene, .precios-nota, ' +
       '.cta-banda, .anillo';
     var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });

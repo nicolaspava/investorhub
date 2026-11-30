@@ -10,8 +10,8 @@
    · La barra lleva el índice. El hero es para todos.
    · La cápsula de actores (vidrio, una palabra por actor) flota: se ve abajo en la primera
      pantalla y luego acompaña la zona del actor bajo la barra.
-   · La zona del actor tiene cinco bloques en orden fijo: hero específico · La Consola ·
-     la guía · ENLACE · precios (con el simulador en una capa que se abre encima).
+   · Orden de toda landing: hero · villano o problema · solución · demo · modelo de negocio ·
+     ENLACE · precios (con el simulador en una capa) · CTA.
    · Gráficos con volumen, todos dibujados por estilo/consola.js en la misma familia:
        hero      — La Curaduría (esfera coral) y los cinco perfiles en órbita; el elegido queda
                    al frente con sus herramientas girando a su alrededor
@@ -92,8 +92,8 @@ b, strong { font-weight: 500; }
 /* Geist Mono es para datos: fechas, cupos, precios, estados. Sin mayúsculas forzadas. */
 .mono { font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 /* La ceja: ubica cada bloque. Raya coral y rótulo pequeño en mayúsculas. */
-.ceja, .hero-linea, .promesa-nombre, .enlace-cab2 .mono, .enlace-aud .intro .mono, .precios-cab .mono { display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
-.ceja::before, .hero-linea::before, .promesa-nombre::before, .enlace-cab2 .mono::before, .enlace-aud .intro .mono::before, .precios-cab .mono::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 1px; background: var(--coral); }
+.ceja, .hero-linea, .promesa-nombre, .enlace-cab2 .mono, .precios-cab .mono { display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.ceja::before, .hero-linea::before, .promesa-nombre::before, .enlace-cab2 .mono::before, .precios-cab .mono::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 1px; background: var(--coral); }
 .contexto { display: block; }
 
 .ic { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
@@ -270,9 +270,9 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 /* Sin lienzo (sin JavaScript): la esfera sola. */
 html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0, #FF6A62 7%, #C2342D 12%, transparent 12.4%), radial-gradient(circle, rgba(255, 106, 98, .2), transparent 46%); }
 
-/* ── La zona del actor: cinco bloques, siempre en este orden ── */
-/* 1 hero específico · 2 La Consola · 3 la guía · 4 ENLACE · 5 precios. Los tres primeros viven
-   dentro del artículo de cada actor; ENLACE y precios van una sola vez. Con «display: contents» en el artículo
+/* ── La zona del perfil: los bloques, siempre en este orden ── */
+/* problema · solución · demo (La Consola y la guía) · modelo · ENLACE · precios. Los del perfil
+   viven dentro de su artículo; ENLACE y precios van una sola vez. Con «display: contents» en el artículo
    visible, todos son hijos directos de .zona y «order» los acomoda. */
 .zona { position: relative; background: linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat; }
 .zona::before, .zona::after {
@@ -284,10 +284,23 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .js .zona { display: flex; flex-direction: column; }
 .js .actor:not([hidden]) { display: contents; }
 .ancla { height: 0; }
-.ancla-consola, .consola-b { order: 2; }
-.ancla-guia, .guia-b { order: 3; }
-.enlace-b { order: 4; }
-.precios-b { order: 5; }
+.villano { order: 1; }
+.ancla-solucion, .solucion { order: 2; }
+.ancla-demo, .consola-b { order: 3; }
+.guia-b { order: 4; }
+.modelo-b { order: 5; }
+.enlace-b { order: 6; }
+.precios-b { order: 7; }
+
+/* ── El villano y la solución ────────────────────────────── */
+/* Los dos bloques comparten un fondo: un campo de puntos (canvas .campo, lo dibuja consola.js).
+   En el problema los puntos van sin orden y con interferencias; en la solución, una línea coral
+   los atraviesa y los deja en retícula. El texto va encima, a la izquierda. */
+.villano, .solucion { overflow: hidden; }
+.villano > .marco, .solucion > .marco { position: relative; display: grid; align-content: center; min-height: clamp(360px, 46vw, 520px); }
+.villano .intro, .solucion .intro { max-width: 620px; }
+.campo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); }
+.villano .titulo { text-shadow: 0 0 40px #000; }
 .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 
 /* El bloque «promesa» de cada perfil guarda el texto de su hero. No se muestra (con JavaScript). */
@@ -445,12 +458,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .enlace-cab2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 /* La red de sinapsis: puntos que se conectan y se pasan la señal (la dibuja consola.js). */
 .sinapsis { position: relative; aspect-ratio: 16 / 10; margin-right: calc(var(--canal) * -.5); }
-/* Dos versiones del bloque: la de los profesionales (el manual) y la de la audiencia (el modelo:
-   el software financia la plataforma). consola.js pone data-actor en la raíz. */
-.enlace-aud { display: none; }
-:root[data-actor="publico"] .enlace-pro { display: none; }
-:root[data-actor="publico"] .enlace-aud { display: block; }
-.enlace-b .enlace-aud .marco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+/* ── El modelo de negocio: el texto y el ciclo ───────────── */
+.modelo-int { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 /* El dibujo del modelo: un ciclo de cuatro pasos alrededor de la guía (coral, en el centro).
    El coral recorre el ciclo; las conexiones con el centro van en blanco; la publicidad se
    corta antes de llegar. Los cuatro pasos se encienden uno tras otro. */
@@ -723,7 +732,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-int { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-int { min-height: 0; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
-  .enlace-b .enlace-aud .marco { grid-template-columns: minmax(0, 1fr); }
+  .modelo-int { grid-template-columns: minmax(0, 1fr); }
   .financia { margin-right: 0; }
   .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-banda { grid-template-columns: minmax(0, 1fr); }
@@ -768,6 +777,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .escena-pasos button { font-size: 12px; }
   .cinta .tc { width: 192px; }
   .estados-lista { grid-template-columns: minmax(0, 1fr); }
+  .campo { opacity: .5; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
+  .villano > .marco, .solucion > .marco { min-height: 420px; align-content: start; }
   .planes { grid-template-columns: minmax(0, 1fr); }
   .plan-para { min-height: 0; }
   /* En teléfono, Pro va de primero: es el que se vende. */
