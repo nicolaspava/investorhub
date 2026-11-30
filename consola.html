@@ -50,11 +50,17 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
+    // Letra de los títulos en revisión: ?letra=space pone Space Grotesk; por defecto, Barlow.
+    try {
+      var l = new URLSearchParams(location.search).get('letra') || localStorage.getItem('lc-letra-consola');
+      if (l === 'space') d.setAttribute('data-letra', 'space');
+    } catch (e) {}
   })();
 </script>
+<link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261203b">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261203f">
 </head>
 <body>
 
@@ -101,7 +107,7 @@
         <h1 class="titulo hero-titulo">Filtramos el ruido.</h1>
         <p class="bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
         <div class="hero-botones">
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
           <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
         </div>
       </div>
@@ -159,7 +165,7 @@
             <h2 class="titulo promesa-titulo">Gestiona proyectos con las herramientas necesarias.</h2>
             <p class="bajada">Crea campañas con objetivos y lógralos usando herramientas de mercadeo, ventas y datos para crear comunidades sostenibles.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
@@ -175,6 +181,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">El software</p>
               <h3 class="titulo t-l">La Consola.</h3>
               <p class="bajada">El software para gestionar tu proyecto cultural.</p>
             </div>
@@ -208,6 +215,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">Gratis</p>
               <h3 class="titulo t-l">La guía.</h3>
               <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
             </div>
@@ -243,7 +251,7 @@
             <h2 class="titulo promesa-titulo">Las campañas de todos tus artistas, en un solo panel.</h2>
             <p class="bajada">Para managers, sellos y oficinas de prensa: un espacio de trabajo con tu equipo, donde cada proyecto tiene sus campañas, su plan y sus cifras.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" href="mailto:hola@lacuraduria.net?subject=La%20Consola%20para%20varios%20proyectos" data-evento="contacto_equipos">Escribir a hola@lacuraduria.net</a>
+            <a class="boton boton-coral boton-grande" href="mailto:hola@lacuraduria.net?subject=La%20Consola%20para%20varios%20proyectos" data-evento="contacto_equipos">Escribir a hola@lacuraduria.net<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="#simulador" data-evento="cta_click">Calcular mi retorno</a>
             </div>
           </div>
@@ -259,6 +267,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">El software</p>
               <h3 class="titulo t-l">La Consola.</h3>
               <p class="bajada">El software para gestionar tu proyecto cultural.</p>
             </div>
@@ -295,6 +304,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">Gratis</p>
               <h3 class="titulo t-l">La guía.</h3>
               <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
             </div>
@@ -333,7 +343,7 @@
             <h2 class="titulo promesa-titulo">Tu programación, donde la gente decide qué hacer.</h2>
             <p class="bajada">Para espacios, promotores y festivales: tu cartelera en el catálogo y en el mapa de la ciudad, y campañas para llenar cada fecha.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
@@ -349,6 +359,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">El software</p>
               <h3 class="titulo t-l">La Consola.</h3>
               <p class="bajada">El software para gestionar tu proyecto cultural.</p>
             </div>
@@ -379,6 +390,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">Gratis</p>
               <h3 class="titulo t-l">La guía.</h3>
               <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
             </div>
@@ -417,7 +429,7 @@
             <h2 class="titulo promesa-titulo">Historias de la escena, listas para contar.</h2>
             <p class="bajada">Para medios y creadores de contenido: publica en La Curaduría con tu firma y encuentra la próxima historia en el catálogo de la escena.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+            <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
@@ -433,6 +445,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">El software</p>
               <h3 class="titulo t-l">La Consola.</h3>
               <p class="bajada">El software para gestionar tu proyecto cultural.</p>
             </div>
@@ -463,6 +476,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">Gratis</p>
               <h3 class="titulo t-l">La guía.</h3>
               <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
             </div>
@@ -501,7 +515,7 @@
             <h2 class="titulo promesa-titulo">Decide qué hacer, qué escuchar y qué ver.</h2>
             <p class="bajada">Para quienes viven la cultura: la cartelera, el mapa, la radio y la revista de la escena, en un solo lugar.</p>
             <div class="hero-botones">
-            <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría</a>
+            <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
             <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
             </div>
           </div>
@@ -518,6 +532,7 @@
         <div class="marco">
           <div class="bloque-cab">
             <div class="intro">
+              <p class="ceja">Gratis</p>
               <h3 class="titulo t-l">La guía.</h3>
               <p class="bajada">Gratis: para descubrir, para escuchar y para tener tu página en el catálogo.</p>
             </div>
@@ -691,7 +706,7 @@
               <li><i class="ic" style="--i:url(/iconos/check.svg)"></i><span>Renuevas con 30 % de descuento.</span></li>
             </ul>
             <div class="precio-pie">
-              <a class="boton boton-coral boton-grande" data-p="url" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+              <a class="boton boton-coral boton-grande" data-p="url" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
               <p class="oferta-nota"><span data-var="pagos">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas.</span></p>
             </div>
           </article>
@@ -754,12 +769,18 @@
   <!-- CIERRE: dos salidas. Comprar (lleva al cobro en lacuraduria.net/pricing) y entrar a la
        web app, la guía (lacuraduria.net). A la audiencia solo se le muestra la guía. -->
   <section class="seccion" id="cierre">
-    <div class="cierre-luz" aria-hidden="true"></div>
-    <div class="marco cierre">
-      <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
-      <div class="cierre-botones">
-        <a class="boton boton-coral boton-grande solo-pro" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
-        <a class="boton boton-grande" id="cierre-guia" href="https://lacuraduria.net" data-evento="webapp_click">Entrar a La Curaduría</a>
+    <div class="marco">
+      <div class="cta-banda">
+        <div class="cierre">
+          <p class="ceja">Empieza hoy</p>
+          <h2 class="titulo cierre-titulo">Dale un objetivo a tu próxima campaña.</h2>
+          <div class="cierre-botones">
+            <a class="boton boton-coral boton-grande solo-pro" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
+            <a class="boton boton-grande" id="cierre-guia" href="https://lacuraduria.net" data-evento="webapp_click">Entrar a La Curaduría</a>
+          </div>
+        </div>
+        <!-- El anillo: un objeto brillante que gira, con una estela coral. Es decoración. -->
+        <div class="anillo" aria-hidden="true"><b></b><i></i><span class="chispa"></span></div>
       </div>
     </div>
   </section>
@@ -895,12 +916,19 @@
             <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
             <div><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
           </dl>
-          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola</a>
+          <a class="boton boton-coral boton-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing" data-evento="checkout_start">Quiero ser parte de La Consola<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
           <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
         </div>
     </div>
   </div>
 </dialog>
+
+<!-- CONTROL DE REVISIÓN (se quita cuando Nicolás elija la letra de los títulos). -->
+<div class="letras" id="letras" role="group" aria-label="Letra de los títulos, para comparar">
+  <span>Títulos</span>
+  <button type="button" data-letra="barlow">Barlow</button>
+  <button type="button" data-letra="space">Space Grotesk</button>
+</div>
 
 <footer class="pie" id="pie" hidden>
   <div class="pie-bloque pie-coral">
@@ -948,6 +976,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261203a" defer></script>
+<script src="/estilo/consola.js?v=20261203d" defer></script>
 </body>
 </html>

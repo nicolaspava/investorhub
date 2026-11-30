@@ -158,6 +158,8 @@
   // (la esfera es el actor; los puntos, sus herramientas, pintadas según su acceso).
   //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
   //   op.limpio: sin dial (ni círculo, ni marcas, ni cruz) y con la luz más baja
+  //   op.estelas: dos cintas de luz coral que dan vueltas alrededor de la esfera
+  //   op.chispas: tres estrellas pequeñas que titilan
   //   op.enfoque: al entrar, todo está desenfocado y lleno de ruido; un anillo de enfoque gira,
   //     se abre y filtra: adentro queda el ecosistema nítido y el ruido se queda afuera
   //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
@@ -176,6 +178,35 @@
     var nodos = op.nodos.map(function (n) { return { clave: n.clave, nombre: n.nombre, anillo: n.anillo, a0: n.a0, tono: n.tono || 'claro', luz: 0, x: 0, y: 0, d: 0 }; });
     ANILLOS.forEach(function (an) { an.meta = an.fase; });
     var COLOR = { claro: '237,237,230', cian: '117,230,249', hueco: '163,163,156' };
+    // Las estelas: cintas de luz que recorren una órbita. La cola se apaga; la cabeza brilla.
+    var ESTELAS = [{ an: 0, vel: 0.62, largo: 2.3, ancho: 8, fase: 0.4 }, { an: 2, vel: -0.4, largo: 1.9, ancho: 6, fase: 2.9 }];
+    var estela = function (seg, delante, entrada) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      ESTELAS.forEach(function (e) {
+        var an = ANILLOS[e.an], sentido = e.vel > 0 ? 1 : -1, cabeza = e.fase + seg * e.vel, N = 36;
+        for (var i = 0; i < N; i++) {
+          var p0 = punto(an, cabeza - sentido * e.largo * (1 - i / N), 1.07), p1 = punto(an, cabeza - sentido * e.largo * (1 - (i + 1) / N), 1.07);
+          if ((p1.d >= 0) !== delante) continue;
+          var fuerza = Math.pow((i + 1) / N, 2.2);
+          // El resplandor, ancho y tenue; encima, el hilo de luz.
+          ctx.strokeStyle = 'rgba(255,90,80,' + (0.2 * fuerza * entrada) + ')'; ctx.lineWidth = e.ancho * (0.5 + 2.6 * fuerza);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,' + Math.round(140 + 100 * fuerza) + ',' + Math.round(120 + 110 * fuerza) + ',' + (0.9 * fuerza * entrada) + ')'; ctx.lineWidth = Math.max(0.6, e.ancho * 0.3 * fuerza);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        }
+      });
+      ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt'; ctx.lineWidth = 1;
+    };
+    // Las chispas: estrellas de cuatro puntas en tres sitios fijos del lienzo.
+    var CHISPAS = [[0.8, 0.17, 9], [0.13, 0.72, 6], [0.92, 0.66, 5]];
+    var chispas = function (seg, entrada) {
+      CHISPAS.forEach(function (c, k) {
+        var x = c[0] * W, y = c[1] * H, tam = c[2] * (0.75 + 0.25 * Math.sin(seg * 1.3 + k * 2)), alfa = (0.45 + 0.45 * Math.sin(seg * 1.7 + k * 1.9)) * entrada;
+        ctx.beginPath();
+        for (var v = 0; v < 8; v++) { var ang = v * 0.7854, rad = v % 2 ? tam * 0.24 : tam; if (v) ctx.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad); else ctx.moveTo(x + rad, y); }
+        ctx.closePath(); ctx.fillStyle = 'rgba(255,' + (k ? '235,230' : '106,98') + ',' + alfa + ')'; ctx.fill();
+      });
+    };
     var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
     var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = false;
     var ruido = [], yaSeVio = false;   // el ruido del enfoque (op.enfoque)
@@ -317,6 +348,7 @@
         medioAnillo(an, Math.PI, 6.2832, 0.9 + 0.1 * e);
       });
       nodos.forEach(function (n) { if (n.d < 0) dibujarNodo(n, entra); });
+      if (op.estelas) estela(quieto ? 3 : seg, false, entra);
 
       // La esfera.
       var cuerpo = ctx.createRadialGradient(cx - U * 0.36, cy - U * 0.42, U * 0.04, cx, cy, U * 1.02);
@@ -361,7 +393,9 @@
         ctx.strokeStyle = 'rgba(237,237,230,' + ((suyo ? 0.42 : 0.2) * e) + ')';
         medioAnillo(an, 0, Math.PI, 0.9 + 0.1 * e);
       });
+      if (op.estelas) estela(quieto ? 3 : seg, true, entra);
       nodos.forEach(function (n) { if (n.d >= 0) dibujarNodo(n, entra); });
+      if (op.chispas) chispas(seg, entra);
 
       if (op.enfoque && !quieto && ruido.length) {
         var limite = U * (1.25 + 2.37 * abre), calma = 1 - 0.72 * abre;
@@ -438,7 +472,7 @@
   // El hero es para todos: su sistema no destaca a nadie hasta que la persona elige.
   var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
   var sistemaHero = crearSistema({
-    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true, enfoque: true,
+    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true, enfoque: true, estelas: true, chispas: true,
     nodos: pastillas.map(function (b) {
       var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
       return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1] };
@@ -666,7 +700,7 @@
       }
       total = PLANTILLAS[tipo] || video ? Math.min(pasos.length, 3) : 1;
       listaPasos.className = 'escena-pasos' + (total === 1 ? ' uno' : '');
-      listaPasos.innerHTML = pasos.slice(0, total).map(function (p) { return '<li><button type="button"><span class="paso-linea"><i></i></span>' + p + '</button></li>'; }).join('');
+      listaPasos.innerHTML = pasos.slice(0, total).map(function (p, k2) { return '<li><button type="button"><span class="paso-linea"><i></i></span><b class="paso-num">0' + (k2 + 1) + '</b>' + p + '</button></li>'; }).join('');
       todos('button', listaPasos).forEach(function (x, k) { x.addEventListener('click', function () { fijada = true; ponerPaso(k + 1); }); });
       if (alMostrar) alMostrar(i, !!deLaPersona);
       ponerPaso(quieto ? total : 1);
@@ -710,7 +744,7 @@
     });
     var cajaS = articulo.querySelector('.sistema');
     var sistema = crearSistema({
-      caja: cajaS, lienzo: cajaS && cajaS.querySelector('canvas'), esfera: 'coral', nodos: nodos,
+      caja: cajaS, lienzo: cajaS && cajaS.querySelector('canvas'), esfera: 'coral', estelas: true, nodos: nodos,
       // Tocar una herramienta en el dibujo abre su demo, en su bloque.
       alTocar: function (n) {
         var p = n.clave.split(':');
@@ -922,25 +956,55 @@
     cinta.classList.add('corre');
   }
 
+  // Los títulos se parten en palabras. La que cierra el título va en coral (o las que el HTML
+  // marque con <em>). Con movimiento, además, cada palabra sube desde detrás de su máscara.
+  var partir = function (el) {
+    if (el.querySelector('.pal')) return;
+    var palabras = [];
+    var recorrer = function (nodo, enEm) {
+      Array.prototype.forEach.call(nodo.childNodes, function (h) {
+        if (h.nodeType === 3) h.textContent.split(/\s+/).forEach(function (w) { if (w) palabras.push([w, enEm]); });
+        else if (h.nodeType === 1) recorrer(h, enEm || h.tagName === 'EM');
+      });
+    };
+    recorrer(el, false);
+    if (!palabras.length) return;
+    if (!palabras.some(function (w) { return w[1]; }) && palabras.length > 1) palabras[palabras.length - 1][1] = true;
+    el.setAttribute('aria-label', palabras.map(function (w) { return w[0]; }).join(' '));
+    el.textContent = '';
+    palabras.forEach(function (w, k) {
+      var mascara = document.createElement('span'), dentro = document.createElement('span');
+      mascara.className = 'pal'; mascara.setAttribute('aria-hidden', 'true');
+      dentro.textContent = w[0]; dentro.style.setProperty('--k', k);
+      if (w[1]) dentro.className = 'acento';
+      mascara.appendChild(dentro); el.appendChild(mascara);
+      if (k < palabras.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  };
+  todos('.hero-titulo, .promesa-titulo, .titulo.t-l, .cierre-titulo').forEach(partir);
+
+  // Control de revisión: la letra de los títulos (Barlow, la del generador, o Space Grotesk).
+  var letras = id('letras');
+  if (letras) {
+    var botonesLetra = todos('button', letras);
+    var marcarLetra = function () { var actual = raiz.getAttribute('data-letra') || 'barlow'; botonesLetra.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-letra') === actual ? 'true' : 'false'); }); };
+    botonesLetra.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-letra');
+        if (l === 'barlow') raiz.removeAttribute('data-letra'); else raiz.setAttribute('data-letra', l);
+        try { localStorage.setItem('lc-letra-consola', l); } catch (e) {}
+        marcarLetra();
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+    marcarLetra();
+  }
+
   // ── 10. Entradas ───────────────────────────────────────────────────────────────────
   // Cada sección entra cuando llega a la pantalla: su línea se traza, su título sube palabra
   // por palabra y sus piezas llegan una tras otra (el CSS dice cómo; aquí se marca qué y
   // cuándo). Si cambia el actor, las secciones del actor nuevo entran otra vez.
   if (!quieto && conOjo) {
-    // Los títulos se parten en palabras; cada una sube desde detrás de su máscara.
-    var partir = function (el) {
-      if (el.querySelector('.pal')) return;
-      var texto = el.textContent.trim().split(/\s+/);
-      el.setAttribute('aria-label', texto.join(' '));
-      el.textContent = '';
-      texto.forEach(function (palabra, k) {
-        var mascara = document.createElement('span'), dentro = document.createElement('span');
-        mascara.className = 'pal'; mascara.setAttribute('aria-hidden', 'true');
-        dentro.textContent = palabra; dentro.style.setProperty('--k', k);
-        mascara.appendChild(dentro); el.appendChild(mascara);
-        if (k < texto.length - 1) el.appendChild(document.createTextNode(' '));
-      });
-    };
     // Qué piezas llegan en cada sección, en el orden en que llegan.
     var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
       '.promesa-nombre, .promesa-texto > .bajada, .promesa-texto > .hero-botones, .sistema, ' +
@@ -948,12 +1012,11 @@
       '.enlace-cab2 .mono, .enlace-cab2 .bajada, .terreno, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
       '.enlace-aud .mono, .enlace-aud .bajada, .financia, ' +
       '.precios-cab .mono, .precios-cab .bajada, .precios-cab > .boton, .precio, .gratis-linea, .precios-nota, .pago, ' +
-      '.cierre-botones';
+      '.cta-banda, .anillo';
     var secciones = todos('.hero, .zona, .seccion').filter(function (s) { return !s.closest('[hidden]:not(.actor)'); });
     var preparar = function (s) {
       // Las piezas de una sección son las suyas, no las de una sección que lleve dentro.
       var mias = function (el) { return el.closest('.hero, .seccion, .zona') === s; };
-      todos('.hero-titulo, .promesa-titulo, .titulo.t-l, .cierre-titulo', s).filter(mias).forEach(partir);
       var piezas = s.classList.contains('zona') ? todos('.quien-pregunta', s) : todos(PIEZAS, s).filter(mias);
       piezas.forEach(function (el, k) { el.classList.add('sube'); el.style.setProperty('--i', Math.min(k, 9)); });
       s.classList.add('entra');

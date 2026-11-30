@@ -28,6 +28,8 @@
 
 @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('/fuentes/barlow-black.ttf') format('truetype'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('/fuentes/barlow-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -44,15 +46,20 @@
   --p-green: #00AA74; --p-yellow: #FFC335; --p-pink: #FF7C98;
 
   --r: 8px;
-  --r-panel: 12px;
+  --r-panel: 22px;
 
-  /* La letra: Geist. --t-peso es el peso de los títulos, --t-k multiplica el espaciado de
-     cada título y --t-escala agranda los titulares grandes. */
-  --f-titulo: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  /* La letra de los títulos es Barlow Black en mayúsculas: la del estilo «Curaduría» del
+     generador de contenido. El texto va en Geist y los datos en Geist Mono.
+     --t-peso: peso · --t-k: multiplica el espaciado · --t-escala: agranda los titulares ·
+     --t-caja: mayúsculas o no · --t-alto: multiplica el interlineado.
+     Para comparar: ?letra=space pone los títulos en Space Grotesk (control «Letra», abajo). */
+  --f-titulo: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
-  --t-peso: 600;
-  --t-k: 1;
-  --t-escala: 1.1;
+  --t-peso: 900;
+  --t-k: .22;
+  --t-escala: 1.12;
+  --t-caja: uppercase;
+  --t-alto: .93;
   --f-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --ancho: min(1280px, 100% - 48px);   /* de riel a riel */
@@ -62,6 +69,8 @@
   --suave: cubic-bezier(.16, 1, .3, 1);
 }
 
+
+:root[data-letra="space"] { --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; --t-peso: 700; --t-k: 1.05; --t-escala: 1; --t-caja: none; --t-alto: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 24px); -webkit-text-size-adjust: 100%; background: var(--negro); }
@@ -77,13 +86,18 @@ b, strong { font-weight: 500; }
 ::selection { background: var(--coral); color: #1A0403; }
 
 /* ── Letra ───────────────────────────────────────────────── */
-.titulo { font-family: var(--f-titulo); font-weight: var(--t-peso); letter-spacing: calc(-.045em * var(--t-k)); font-optical-sizing: auto; line-height: 1; text-wrap: balance; }
-.t-l { font-size: clamp(32px, calc(3.5vw * var(--t-escala)), calc(48px * var(--t-escala))); line-height: 1.04; }
+.titulo { font-family: var(--f-titulo); font-weight: var(--t-peso); letter-spacing: calc(-.045em * var(--t-k)); text-transform: var(--t-caja); font-optical-sizing: auto; line-height: 1; text-wrap: balance; }
+/* La palabra que cierra cada título va en coral (consola.js la marca; o <em> en el HTML). */
+.acento { color: var(--coral); }
+.t-l { font-size: clamp(34px, calc(4vw * var(--t-escala)), calc(58px * var(--t-escala))); line-height: calc(1.04 * var(--t-alto)); }
 .t-m { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.15; letter-spacing: calc(-.03em * var(--t-k)); }
 .t-tarjeta { font: 500 16px/1.3 var(--f-texto); letter-spacing: -.005em; }
 .bajada { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--tinta-2); max-width: 54ch; text-wrap: pretty; }
 /* Geist Mono es para datos: fechas, cupos, precios, estados. Sin mayúsculas forzadas. */
 .mono { font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+/* La ceja: ubica cada bloque. Raya coral y rótulo pequeño en mayúsculas. */
+.ceja, .hero-linea, .promesa-nombre, .enlace-cab2 .mono, .enlace-aud .intro .mono, .precios-cab .mono { display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.ceja::before, .hero-linea::before, .promesa-nombre::before, .enlace-cab2 .mono::before, .enlace-aud .intro .mono::before, .precios-cab .mono::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 1px; background: var(--coral); }
 .contexto { display: block; }
 
 .ic { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
@@ -97,7 +111,7 @@ b, strong { font-weight: 500; }
    Los botones cuadrados (flechas, cerrar, menú) son del mismo grafito. */
 .boton, .flecha-boton, .capa-cerrar, .menu-boton {
   position: relative; isolation: isolate; overflow: hidden;
-  border: 1px solid rgba(255, 255, 246, .17); border-radius: 12px;
+  border: 1px solid rgba(255, 255, 246, .17); border-radius: 999px;
   background: linear-gradient(180deg, #2C2C2F 0%, #1B1B1D 50%, #0F0F10 100%);
   color: var(--tinta);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 1px 0 rgba(0, 0, 0, .7), 0 10px 22px rgba(0, 0, 0, .5);
@@ -108,7 +122,12 @@ b, strong { font-weight: 500; }
   min-height: 38px; padding: 0 16px;
   font: 500 14px/1.2 var(--f-texto); text-decoration: none; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, .45);
 }
-.boton-grande { min-height: 52px; padding: 0 24px; font-size: 15.5px; border-radius: 14px; }
+.boton-grande { min-height: 54px; padding: 0 26px; font-size: 15.5px; }
+/* La flecha del botón principal: en un disco oscuro, a la derecha. Avanza al pasar el cursor. */
+.boton-flecha { width: 30px; height: 30px; margin: 0 -14px 0 4px; border-radius: 50%; background-color: #1A0403; -webkit-mask: none; mask: none; position: relative; transition: transform .35s var(--suave); }
+.boton-flecha::after { content: ''; position: absolute; inset: 8px; background: #FFE9E6; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.boton:not(.boton-coral) .boton-flecha { display: none; }
+@media (hover: hover) { .boton:hover .boton-flecha { transform: translateX(4px); } }
 /* La luz de arriba: media cara más clara, como una superficie curva. */
 .boton::before, .flecha-boton::before, .capa-cerrar::before, .menu-boton::before { content: ''; position: absolute; z-index: -1; inset: 0 0 48% 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); pointer-events: none; }
 /* El destello: una franja de luz inclinada que cruza el botón. */
@@ -241,11 +260,10 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 /* El hero mide una pantalla menos 96 px: ahí abajo se ven la línea, la cápsula y su rótulo. */
 .hero-int { --hero-alto: calc(100dvh - var(--barra) - 96px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 5vh, 72px); min-height: min(var(--hero-alto), 760px); }
 .hero-texto { display: grid; gap: clamp(18px, 2.6vh, 28px); justify-items: start; }
-.hero-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 500; color: var(--tinta); }
-.hero-linea::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px rgba(255, 106, 98, .8); }
-.hero-linea span { color: var(--tinta-3); font-weight: 400; }
+.hero-linea span { color: var(--tinta-3); }
+.hero-linea span::before { content: '· '; }
 /* El titular del hero es corto («Filtramos el ruido.»): va muy grande. */
-.hero-titulo { font-size: clamp(56px, calc(7.6vw * var(--t-escala)), calc(112px * var(--t-escala))); line-height: .94; letter-spacing: calc(-.05em * var(--t-k)); }
+.hero-titulo { font-size: clamp(60px, calc(8vw * var(--t-escala)), calc(124px * var(--t-escala))); line-height: calc(.95 * var(--t-alto)); letter-spacing: calc(-.05em * var(--t-k)); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
 .orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
@@ -283,10 +301,9 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 /* ── 1 · Promesa: el hero de cada actor ──────────────────── */
 .promesa { background: none; padding-top: clamp(36px, 4.5vw, 64px); }
 .promesa::before, .promesa::after { display: none; }
-.promesa-int { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.promesa-int { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .promesa-texto { display: grid; gap: 20px; justify-items: start; }
-.promesa-nombre { color: var(--tinta-2); }
-.promesa-titulo { font-size: clamp(36px, calc(4vw * var(--t-escala)), calc(54px * var(--t-escala))); line-height: 1.02; letter-spacing: calc(-.05em * var(--t-k)); }
+.promesa-titulo { font-size: clamp(36px, calc(3.9vw * var(--t-escala)), calc(56px * var(--t-escala))); line-height: calc(1.02 * var(--t-alto)); letter-spacing: calc(-.05em * var(--t-k)); }
 /* El sistema del actor: él al centro y sus herramientas en órbita. */
 .sistema { position: relative; justify-self: end; width: min(100%, 460px); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
 .sistema canvas, .terreno canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -307,7 +324,7 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .demo:hover { color: var(--tinta); }
 .demo[aria-pressed="true"] { background: var(--relleno); color: var(--tinta); }
 .demo[aria-pressed="true"]::before { transform: scaleY(1); }
-.demo b { font: 500 17px/1.3 var(--f-texto); letter-spacing: -.01em; }
+.demo b { font: 600 18px/1.25 var(--f-texto); letter-spacing: -.015em; }
 .demo-texto { display: none; font-size: 14px; line-height: 1.5; color: var(--tinta-3); }
 .demo[aria-pressed="true"] .demo-texto { display: block; }
 
@@ -372,6 +389,8 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .escena-pasos.uno { grid-template-columns: minmax(0, 1fr); }
 .escena-pasos button { display: grid; gap: 10px; align-content: start; width: 100%; font: 500 13px/1.35 var(--f-texto); color: var(--tinta-3); transition: color .3s; }
 .escena-pasos button:hover, .escena-pasos .activo { color: var(--tinta); }
+.paso-num { display: block; margin-bottom: 2px; font: 900 22px/1 'Barlow', var(--f-titulo); letter-spacing: -.01em; color: var(--tinta-3); transition: color .3s; }
+.escena-pasos .activo .paso-num { color: var(--coral); }
 .paso-linea { display: block; height: 2px; background: var(--linea-2); overflow: hidden; }
 .paso-linea i { display: block; height: 100%; background: var(--coral); transform: scaleX(0); transform-origin: left; }
 .escena-pasos .activo .paso-linea i { animation: llena var(--dura, 2.8s) linear forwards; }
@@ -468,7 +487,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .tomos.arrastra { cursor: grabbing; }
 .tomo { flex: none; width: min(340px, 78vw); display: grid; gap: 10px; align-content: start; }
 .tomo .mono { margin-top: 10px; text-transform: lowercase; color: var(--coral); }
-.tomo b { font: var(--t-peso) clamp(22px, 2vw, 28px)/1.08 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); text-wrap: balance; }
+.tomo b { font: var(--t-peso) clamp(22px, 2.1vw, 30px)/1.04 var(--f-titulo); letter-spacing: calc(-.04em * var(--t-k)); text-transform: var(--t-caja); text-wrap: balance; }
 .tomo p { font-size: 14.5px; line-height: 1.5; color: var(--tinta-3); max-width: 34ch; }
 /* La portada: una luz coral que se mueve despacio y, encima, el dibujo de cada formato. */
 .tomo-tapa { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-panel); overflow: hidden; background: radial-gradient(60% 70% at 30% 20%, rgba(255, 106, 98, .62), rgba(255, 106, 98, .12) 55%, transparent 75%) 0 0 / 220% 220% no-repeat, #120807; box-shadow: inset 0 0 0 1px rgba(255, 106, 98, .28); animation: deriva 13s ease-in-out infinite alternate; transition: translate .5s var(--suave), box-shadow .4s; }
@@ -601,11 +620,24 @@ html:has(dialog[open]) { overflow: hidden; }
 .pregunta p { padding: 0 0 24px; font-size: 15.5px; color: var(--tinta-2); max-width: 62ch; }
 
 /* ── 11 · Cierre: el horizonte coral ─────────────────────── */
-#cierre { padding-block: clamp(96px, 11vw, 168px) clamp(140px, 16vw, 240px); overflow: hidden; }
-/* El borde de una esfera coral muy grande asoma por abajo: la misma del hero, de cerca. */
-#cierre > .cierre-luz { position: absolute; left: 50%; bottom: 0; width: 2400px; height: 2400px; margin-left: -1200px; transform: translateY(calc(100% - clamp(72px, 9vw, 132px))); border-radius: 50%; background: radial-gradient(circle at 50% 0, rgba(255, 106, 98, .34), rgba(255, 106, 98, .06) 9%, transparent 16%), #050505; box-shadow: inset 0 1px 0 rgba(255, 150, 142, .9), 0 -1px 60px rgba(255, 106, 98, .22), 0 -40px 160px rgba(255, 106, 98, .1); pointer-events: none; }
-.cierre { position: relative; display: grid; gap: clamp(28px, 4vw, 44px); justify-items: start; }
-.cierre-titulo { font-size: clamp(44px, 7.6vw, 116px); line-height: .94; letter-spacing: calc(-.055em * var(--t-k)); max-width: 12ch; }
+/* Una banda redondeada, más clara que la página, con una luz coral. A la derecha, el anillo. */
+.cta-banda { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 4.6vw, 72px); border-radius: clamp(22px, 2.6vw, 36px); background: radial-gradient(70% 120% at 88% 50%, rgba(255, 106, 98, .2), transparent 62%), linear-gradient(180deg, #141415, #0A0A0A); box-shadow: inset 0 0 0 1px var(--linea-2), inset 0 1px 0 rgba(255, 255, 255, .1), 0 40px 90px rgba(0, 0, 0, .6); overflow: hidden; }
+.cierre { position: relative; display: grid; gap: clamp(20px, 2.6vw, 32px); justify-items: start; }
+.cierre-titulo { font-size: clamp(36px, calc(4.8vw * var(--t-escala)), calc(72px * var(--t-escala))); line-height: calc(.98 * var(--t-alto)); letter-spacing: calc(-.05em * var(--t-k)); max-width: 13ch; }
+/* El anillo: un disco brillante inclinado que gira; debajo, su sombra de canto; alrededor, una
+   estela coral que da vueltas. Todo es CSS. */
+.anillo { position: relative; justify-self: center; width: min(100%, 400px); aspect-ratio: 1.15; perspective: 900px; }
+.anillo i, .anillo b { position: absolute; inset: 10% 4%; border-radius: 50%; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 57%, #000 98%, transparent 100%); mask: radial-gradient(closest-side, transparent 55%, #000 57%, #000 98%, transparent 100%); }
+.anillo b { background: #050505; transform: translateY(18px) rotateX(63deg) rotateZ(-20deg); filter: blur(1px); }
+.anillo i { background: conic-gradient(from 200deg, #0B0B0B 0%, #303033 7%, #FFF3F0 11%, #1B1B1D 17%, #060606 33%, #FF6A62 43%, #FFC2BC 46.5%, #8A231D 52%, #0B0B0B 63%, #3C3C40 77%, #FFFFFF 80.5%, #141415 86%, #0B0B0B 100%); animation: gira-anillo 16s linear infinite; }
+@keyframes gira-anillo { from { transform: rotateX(63deg) rotateZ(-20deg); } to { transform: rotateX(63deg) rotateZ(340deg); } }
+.anillo::before { content: ''; position: absolute; inset: 2% -4%; border-radius: 50%; border: 12px solid transparent; border-top-color: rgba(255, 106, 98, .95); border-right-color: rgba(255, 180, 172, .45); filter: blur(9px); animation: gira-estela 5.5s linear infinite; }
+.anillo::after { content: ''; position: absolute; inset: 2% -4%; border-radius: 50%; border: 2px solid transparent; border-top-color: #FFE3DF; filter: blur(.6px); animation: gira-estela 5.5s linear infinite; }
+@keyframes gira-estela { from { transform: rotateX(68deg) rotateZ(20deg); } to { transform: rotateX(68deg) rotateZ(380deg); } }
+/* La chispa: una estrella de cuatro puntas que late. */
+.chispa { position: absolute; width: 26px; height: 26px; background: var(--coral); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); animation: late-chispa 2.6s ease-in-out infinite alternate; }
+.anillo .chispa { right: 4%; top: 6%; }
+@keyframes late-chispa { from { scale: .55; opacity: .5; rotate: 0deg; } to { scale: 1.15; opacity: 1; rotate: 45deg; } }
 .cierre-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ── Pie Fibonacci: 13 · 8 · 5 · 3, de borde a borde ─────── */
@@ -663,10 +695,18 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .entra.vista .f-corte { opacity: 1; scale: 1; }
   /* Los planes suben desde abajo, inclinados. */
   .js .entra .precio.sube { translate: 0 80px; rotate: x 16deg; transition-delay: calc(.25s + var(--i, 0) * 110ms); }
-  /* El horizonte del cierre sube. */
-  .js #cierre.entra > .cierre-luz { translate: 0 140px; opacity: 0; transition: translate 2s var(--suave) .2s, opacity 1.4s ease .2s; }
-  .js #cierre.entra.vista > .cierre-luz { translate: none; opacity: 1; }
+  /* La banda del cierre crece desde abajo; el anillo llega un poco después. */
+  .js .entra .cta-banda.sube { translate: 0 60px; scale: .96; }
+  .js .entra .anillo.sube { translate: 60px 0; scale: .8; filter: blur(12px); transition-delay: .55s; }
 }
+
+/* ── Control de revisión: letra de los títulos. SOLO para comparar; se quita al decidir. ── */
+.letras { position: fixed; z-index: 60; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--linea-2); border-radius: 12px; background: rgba(10, 10, 10, .92); font: 500 12px/1 var(--f-mono); color: var(--tinta-3); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+.letras > span { padding: 0 8px 0 6px; }
+.letras button { height: 28px; padding: 0 10px; border-radius: 8px; color: var(--tinta-2); transition: background-color .2s, color .2s; }
+.letras button:hover { color: var(--tinta); }
+.letras button[aria-pressed="true"] { background: var(--tinta); color: #0A0A0A; }
+@media print { .letras { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -691,6 +731,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .orbita { justify-self: center; margin-right: 0; width: min(100%, 520px); }
   .enlace-b .enlace-aud .marco { grid-template-columns: minmax(0, 1fr); }
   .financia { margin-right: 0; }
+  .cta-banda { grid-template-columns: minmax(0, 1fr); }
+  .anillo { width: min(70%, 300px); }
   .promesa-int, .demos-int, .enlace-cab2, .simulador, .precios, .precio-membresia, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
   .sistema { justify-self: center; margin-right: 0; width: min(100%, 380px); }
   .guia-b .demos-int { grid-template-columns: minmax(0, 1fr); }
@@ -717,7 +759,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .pastilla .ic { display: none; }
   .actores-marca { height: 34px; }
   .hero-int { padding-block: 28px 40px; gap: 40px; }
-  .hero-titulo { font-size: clamp(52px, 17vw, 84px); }
+  .hero-titulo { font-size: clamp(54px, 17.5vw, 88px); }
+  .hero-linea span { display: none; }
+  .letras { left: 8px; bottom: 66px; }
+  .letras > span { display: none; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
   .leyenda .tag { min-width: 0; }
