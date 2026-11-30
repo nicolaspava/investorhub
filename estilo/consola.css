@@ -309,30 +309,26 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
 .promesa-titulo { font-size: clamp(32px, 4vw, 52px); }
 .sinapsis canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* ── 2 · La Consola y 3 · la guía: el índice de demos y la escena ── */
-/* Son el mismo componente. La guía va en espejo (la escena a la izquierda). */
-.guia-b .demos-int { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
-.guia-b .escena { order: -1; }
-.guia-b .escena-lienzo { background: radial-gradient(90% 70% at 28% -10%, rgba(255, 106, 98, .09), transparent 60%), var(--panel); }
-.guia-b .m { transform: rotateX(calc(13deg + var(--iy, 0) * -5deg)) rotateY(calc(15deg + var(--ix, 0) * 7deg)); }
-.leyenda { display: grid; gap: 8px; font-size: 13.5px; color: var(--tinta-3); }
-.leyenda li { display: flex; align-items: center; gap: 12px; }
-.leyenda .tag { min-width: 122px; }
-.demos-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.demo { position: relative; display: grid; gap: 8px; justify-items: start; width: 100%; padding: 18px 18px 18px 20px; border-top: 1px solid var(--linea); color: var(--tinta-2); transition: background-color .25s, color .25s; }
+/* ── Demo: La Consola y la guía ──────────────────────────── */
+/* Dos bloques cortos e iguales. A la izquierda, el título, la frase y las funciones; a la
+   derecha, la animación de la función elegida. */
+.demos { padding-block: clamp(48px, 6vw, 88px); }
+.demos-int { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.demos-texto { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+/* Las funciones: una fila por función, con su acceso a la derecha. La elegida lleva la raya coral. */
+.demo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 14px 13px 18px; border-top: 1px solid var(--linea); color: var(--tinta-2); transition: background-color .25s, color .25s; }
 .demos-indice li:last-child .demo { border-bottom: 1px solid var(--linea); }
 .demo::before { content: ''; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: var(--coral); transform: scaleY(0); transition: transform .4s var(--suave); }
 .demo:hover { color: var(--tinta); }
 .demo[aria-pressed="true"] { background: var(--relleno); color: var(--tinta); }
 .demo[aria-pressed="true"]::before { transform: scaleY(1); }
-.demo b { font: 600 18px/1.25 var(--f-texto); letter-spacing: -.015em; }
-.demo-texto { display: none; font-size: 14px; line-height: 1.5; color: var(--tinta-3); }
-.demo[aria-pressed="true"] .demo-texto { display: block; }
+.demo b { order: -1; font: 600 16px/1.3 var(--f-texto); letter-spacing: -.01em; }
+.demo .tag { flex: none; }
+.demo-texto { display: none; }
 
 /* La escena: una mesa inclinada en 3D con tres cajas. En cada paso, una caja se levanta
    hacia quien mira y el cursor va hasta ella. El dibujo lo pone consola.js según data-tipo. */
-.escena { position: sticky; top: calc(var(--barra) + 76px); display: grid; gap: 14px; }
-.escena-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 22px; font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); }
+.escena { display: grid; }
 .escena-lienzo { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-panel); background: radial-gradient(90% 70% at 72% -10%, rgba(255, 106, 98, .09), transparent 60%), var(--panel); box-shadow: inset 0 0 0 1px var(--linea); overflow: hidden; perspective: 1100px; }
 /* El piso: una retícula acostada que se pierde hacia el fondo. */
 .escena-lienzo::before { content: ''; position: absolute; left: -30%; right: -30%; bottom: -8%; height: 70%; background: linear-gradient(rgba(237, 237, 230, .1) 1px, transparent 1px) 0 0 / 100% 30px, linear-gradient(90deg, rgba(237, 237, 230, .1) 1px, transparent 1px) 0 0 / 30px 100%; transform: rotateX(74deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); }
@@ -693,7 +689,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .js .entra :is(.orbita, .sinapsis).sube { translate: none; scale: .9; filter: blur(14px); }
   /* El índice de demos entra de lado; la escena sube y crece. */
   .js .entra .demos-indice li.sube { translate: -34px 0; }
-  .js .guia-b.entra .demos-indice li.sube { translate: 34px 0; }
   .js .entra .escena.sube { translate: 0 70px; scale: .93; }
   /* Las portadas llegan desde la derecha, girando hacia el frente. */
   .js .entra .tomo.sube { translate: 140px 0; rotate: y -28deg; transform-origin: 0 50%; transition-delay: calc(.25s + var(--i, 0) * 95ms); }
@@ -738,9 +733,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .cta-banda { grid-template-columns: minmax(0, 1fr); }
   .anillo { width: min(70%, 300px); }
   .demos-int, .enlace-cab2, .simulador, .preguntas, .enlace-pie, .medio-texto { grid-template-columns: minmax(0, 1fr); }
-  .guia-b .demos-int { grid-template-columns: minmax(0, 1fr); }
-  .guia-b .escena { order: 0; }
-  .escena { position: static; }
   .sinapsis { margin-right: 0; }
   .cinta { transform: none; }
   .preguntas-lado, .sim-resultado { position: static; }
@@ -770,8 +762,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-linea span::before { content: none; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }
   .orbita { width: min(100%, 420px); }
-  .leyenda .tag { min-width: 0; }
-  .demo { padding: 14px 14px 14px 16px; }
   .m { inset: 9% 7% 12%; gap: 8px; }
   .caja { padding: 9px; gap: 7px; }
   .escena-pasos button { font-size: 12px; }

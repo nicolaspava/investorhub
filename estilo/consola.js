@@ -747,7 +747,7 @@
       paso = n;
       lienzo.className = 'escena-lienzo ' + ['p1', 'p1 p2', 'p1 p2 p3'][n - 1];
       lienzo.setAttribute('data-paso', n);
-      todos('button', listaPasos).forEach(function (b, k) {
+      (listaPasos ? todos('button', listaPasos) : []).forEach(function (b, k) {
         b.classList.remove('activo');
         b.classList.toggle('visto', k < n - 1);
         if (k === n - 1) { void b.offsetWidth; b.classList.add('activo'); }   // la línea vuelve a llenarse
@@ -770,9 +770,8 @@
       botones.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
       var tipo = b.getAttribute('data-tipo'), pasos = (b.getAttribute('data-pasos') || '').split('|');
       var dato = ACCESOS[b.getAttribute('data-acceso')] || ACCESOS.pronto, video = b.getAttribute('data-video');
-      nombre.textContent = 'Demo: ' + b.querySelector('b').textContent;
-      acceso.className = 'escena-acceso ' + dato[0];
-      acceso.textContent = dato[1];
+      if (nombre) nombre.textContent = 'Demo: ' + b.querySelector('b').textContent;
+      if (acceso) { acceso.className = 'escena-acceso ' + dato[0]; acceso.textContent = dato[1]; }
       if (video) {
         lienzo.innerHTML = '<video src="' + video + '" muted playsinline loop autoplay></video>';
         mesa = null;
@@ -787,9 +786,11 @@
         mesa = null;
       }
       total = PLANTILLAS[tipo] || video ? Math.min(pasos.length, 3) : 1;
-      listaPasos.className = 'escena-pasos' + (total === 1 ? ' uno' : '');
-      listaPasos.innerHTML = pasos.slice(0, total).map(function (p, k2) { return '<li><button type="button"><span class="paso-linea"><i></i></span><b class="paso-num">0' + (k2 + 1) + '</b>' + p + '</button></li>'; }).join('');
-      todos('button', listaPasos).forEach(function (x, k) { x.addEventListener('click', function () { fijada = true; ponerPaso(k + 1); }); });
+      if (listaPasos) {
+        listaPasos.className = 'escena-pasos' + (total === 1 ? ' uno' : '');
+        listaPasos.innerHTML = pasos.slice(0, total).map(function (p, k2) { return '<li><button type="button"><span class="paso-linea"><i></i></span><b class="paso-num">0' + (k2 + 1) + '</b>' + p + '</button></li>'; }).join('');
+        todos('button', listaPasos).forEach(function (x, k) { x.addEventListener('click', function () { fijada = true; ponerPaso(k + 1); }); });
+      }
       if (alMostrar) alMostrar(i, !!deLaPersona);
       ponerPaso(quieto ? total : 1);
       if (deLaPersona && window.lcEvento) window.lcEvento('demo_vista', { demo: b.querySelector('b').textContent });
@@ -1166,7 +1167,7 @@
   if (!quieto && conOjo) {
     // Qué piezas llegan en cada sección, en el orden en que llegan.
     var PIEZAS = '.hero-linea, .hero-texto > .bajada, .hero-texto > .hero-botones, .orbita, ' +
-      '.bloque-cab .bajada, .leyenda, .demos-indice > li, .escena, ' +
+      '.demos-texto .ceja, .demos-texto .bajada, .demos-indice > li, .escena, ' +
       '.enlace-cab2 .mono, .enlace-cab2 .bajada, .sinapsis, .carrusel-flechas, .tomo:not(.copia), .enlace-pie, ' +
       '.villano .ceja, .villano .bajada, .solucion .ceja, .solucion .bajada, ' +
       '.modelo-int .ceja, .modelo-int .bajada, .financia-modelo, .financia, ' +
