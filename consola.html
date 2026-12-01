@@ -55,7 +55,7 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205k">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261205q">
 </head>
 <body>
 <!-- EL FONDO: detrás de toda la página y quieto mientras se baja. Tres luces grandes y
@@ -112,25 +112,34 @@
   </nav>
 
   <!-- HERO: uno por perfil, con el mismo diseño. El titular, la frase y los botones salen del
-       artículo del perfil elegido (su bloque «promesa», más abajo). A la derecha, la animación
-       del sistema de la escena: cinco carriles (audiencias · periodistas · gestores · artistas ·
+       artículo del perfil elegido (su bloque «promesa», más abajo): el titular arriba a la
+       izquierda; la frase y los botones a la derecha. Debajo, a lo ancho, la animación del
+       sistema de la escena: cinco carriles (audiencias · periodistas · gestores · artistas ·
        promotores) que se ordenan al conectarse, los equipos (monitor, portátil y teléfonos de
        tres generaciones) con pantallas reales de la plataforma y, abajo, los pasos de «cómo funciona» para el perfil elegido. Lo que está escrito aquí es
        el hero de entrada (Audienci@), para cuando no hay JavaScript. -->
   <section class="hero">
-    <div class="marco hero-int">
+    <!-- Arriba: el titular corto a la izquierda; a la derecha, una frase y dos botones. -->
+    <div class="marco hero-cab">
       <div class="hero-texto" id="hero-texto" aria-live="polite">
         <p class="hero-linea">La Curaduría <span>Guía cultural con software de gestión de proyectos</span></p>
         <h1 class="titulo hero-titulo" id="hero-titulo">Filtramos el ruido.</h1>
-        <p class="bajada" id="hero-bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
-        <div class="hero-botones" id="hero-botones">
-          <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
-          <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
-        </div>
       </div>
-
+      <div class="hero-lado">
+        <p class="bajada" id="hero-bajada">Vive y gestiona la cultura en una plataforma especializada contra la economía de la atención. Filtra la información sobre arte y cultura en el internet para vivir y gestionar la cultura.</p>
+      <div class="hero-botones" id="hero-botones">
+        <a class="boton boton-coral boton-grande" href="https://lacuraduria.net" data-evento="cta_click">Explorar La Curaduría<i class="ic boton-flecha" style="--i:url(/iconos/arrow-right.svg)" aria-hidden="true"></i></a>
+        <a class="boton boton-grande" href="https://lacuraduria.net/login" data-evento="sign_up_click">Crear mi cuenta gratis</a>
+      </div>
+      </div>
+    </div>
+    <!-- Debajo, a lo ancho: la escena. La red en 3D la dibuja el lienzo; los equipos (monitor,
+         portátil y teléfonos) son HTML y los llena consola.js; abajo, el paso que se cuenta. -->
+    <div class="marco hero-escena">
       <figure class="orbita" id="orbita-caja" aria-label="Animación: cómo funciona La Curaduría para cada perfil. Cinco carriles (audiencias, periodistas, gestores, artistas y promotores) que se ordenan al conectarse, y al lado las pantallas de la plataforma, paso a paso.">
         <canvas id="orbita" aria-hidden="true"></canvas>
+        <div class="equipos" id="equipos" aria-hidden="true"></div>
+        <figcaption class="hero-paso" id="hero-paso" aria-live="polite"></figcaption>
       </figure>
     </div>
   </section>
@@ -1079,6 +1088,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205n" defer></script>
+<script src="/estilo/consola.js?v=20261205r" defer></script>
 </body>
 </html>
