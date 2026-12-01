@@ -55,14 +55,12 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205t">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261206b">
 </head>
 <body>
-<!-- EL FONDO: detrás de toda la página y quieto mientras se baja. Tres luces grandes y
-     desenfocadas (coral, coral oscuro y un azul frío muy tenue) que se mueven despacio, una
-     retícula de puntos que se apaga hacia los bordes y un grano fino. Da profundidad sin
-     tapar nada. Con «reducir movimiento», las luces se quedan quietas. -->
-<div class="fondo" aria-hidden="true"><i class="fondo-luz luz-a"></i><i class="fondo-luz luz-b"></i><i class="fondo-luz luz-c"></i></div>
+<!-- EL FONDO: casi negro, con un grano fino y quieto. Sin luces: el único acento de luz de la
+     página es el coral detrás del producto, en el hero. -->
+<div class="fondo" aria-hidden="true"></div>
 
 <!-- Landing de La Consola de La Curaduría. Dirección: /consola (28 nov – 1 dic 2026).
      ORDEN DE TODA LANDING (regla de Nicolás, 4 dic), igual para cada perfil:
@@ -113,8 +111,8 @@
 
   <!-- HERO: uno por perfil, con el mismo diseño. El titular, la frase y los botones salen del
        artículo del perfil elegido (su bloque «promesa», más abajo): el titular arriba a la
-       izquierda; la frase y los botones a la derecha. Debajo, a lo ancho, la animación del
-       sistema de la escena: cinco carriles (audiencias · periodistas · gestores · artistas ·
+       izquierda; la frase y los botones a la derecha. Debajo, a lo ancho, el producto: La
+       Consola en escritorio y la guía en teléfono. (Texto anterior, ya no aplica al hero: cinco carriles (audiencias · periodistas · gestores · artistas ·
        promotores) que se ordenan al conectarse, los equipos (monitor, portátil y teléfonos de
        tres generaciones) con pantallas reales de la plataforma y, abajo, los pasos de «cómo funciona» para el perfil elegido. Lo que está escrito aquí es
        el hero de entrada (Audiencia), para cuando no hay JavaScript. -->
@@ -133,13 +131,42 @@
       </div>
       </div>
     </div>
-    <!-- Debajo, a lo ancho: la escena. La red en 3D la dibuja el lienzo; los equipos (monitor,
-         portátil y teléfonos) son HTML y los llena consola.js; abajo, el paso que se cuenta. -->
-    <div class="marco hero-escena">
-      <figure class="orbita" id="orbita-caja" aria-label="Animación: cómo se desarrolla una audiencia en La Curaduría, en siete etapas: obra, campaña, contenido, descubre, sigue, en vivo y comunidad. La audiencia nace cuando el contenido circula, crece al seguir y al ir al vivo, y vuelve para la próxima obra. Cada etapa muestra su pantalla en un equipo.">
-        <canvas id="orbita" aria-hidden="true"></canvas>
-        <div class="equipos" id="equipos" aria-hidden="true"></div>
-        <figcaption class="hero-paso" id="hero-paso" aria-live="polite"></figcaption>
+    <!-- Debajo, a lo ancho: EL PRODUCTO. La Consola (el software) en una ventana de escritorio,
+         que llega inclinada y se endereza al bajar la página; y la guía en un teléfono, encima.
+         A la audiencia solo se le muestra la guía: tres teléfonos (regla de venta).
+         La Consola está dibujada con el sistema y lleva la palabra «Ejemplo»: cuando haya una
+         captura real de /pro, va aquí. Las pantallas de la guía son capturas reales. -->
+    <div class="marco hero-producto">
+      <figure class="producto" id="producto" aria-label="La Consola de La Curaduría en un computador y la guía en un teléfono.">
+        <i class="pr-luz" aria-hidden="true"></i>
+        <div class="pr-escritorio" aria-hidden="true">
+          <div class="pr-barra"><i></i><i></i><i></i><span>lacuraduria.net/pro</span><em>Ejemplo</em></div>
+          <div class="pr-consola">
+            <aside><b>La Consola</b><span>Inicio</span><span class="sel">Campañas</span><span>Calendario</span><span>Contactos</span><span>Prensa</span><span>Comunidad</span><span>Tienda</span></aside>
+            <div class="pr-centro">
+              <p class="pr-ceja">Campaña</p>
+              <p class="pr-tit">Gira de lanzamiento</p>
+              <p class="pr-obj">Objetivo: tres fechas y prensa en cada ciudad</p>
+              <i class="pr-avance"><i></i></i>
+              <ul>
+                <li><i style="--c:#00AA74"></i><b>Promotor/a</b><span>Propuesta de fecha</span><em>confirmada</em></li>
+                <li><i style="--c:#00AA74"></i><b>Festival</b><span>Propuesta de fecha</span><em class="no">en curso</em></li>
+                <li><i style="--c:#75E6F9"></i><b>Periodista</b><span>Entrevista y reseña</span><em>agendada</em></li>
+                <li><i style="--c:#FFC335"></i><b>Comunidad</b><span>Aviso a quienes te siguen</span><em>enviado</em></li>
+              </ul>
+            </div>
+            <div class="pr-lado">
+              <p class="pr-ceja">Próximas fechas</p>
+              <ol><li><b>14</b><span>Bogotá</span></li><li><b>21</b><span>Medellín</span></li><li><b>28</b><span>Cali</span></li></ol>
+              <p class="pr-ceja">Comunidad</p>
+              <i class="pr-barras"><i style="--a:38%"></i><i style="--a:52%"></i><i style="--a:47%"></i><i style="--a:70%"></i><i style="--a:86%"></i><i style="--a:100%"></i></i>
+            </div>
+          </div>
+        </div>
+        <div class="pr-movil pr-movil-1" aria-hidden="true"><div class="pr-pantalla"><img src="/img/producto/movil-inicio.jpg" alt="" width="780" height="1688" decoding="async"></div><i class="pr-isla"></i></div>
+        <div class="pr-movil pr-movil-2" aria-hidden="true"><div class="pr-pantalla"><img src="/img/producto/guia-eventos.jpg" alt="" width="585" height="5064" loading="lazy" decoding="async"></div><i class="pr-isla"></i></div>
+        <div class="pr-movil pr-movil-3" aria-hidden="true"><div class="pr-pantalla"><img src="/img/producto/movil-perfil.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async"></div><i class="pr-isla"></i></div>
+        <figcaption class="pr-rotulos"><span class="pr-r-consola"><b>La Consola</b> el software, en tu computador</span><span class="pr-r-guia"><b>La guía</b> en tu teléfono</span></figcaption>
       </figure>
     </div>
   </section>
@@ -669,6 +696,23 @@
       </section>
     </article>
 
+    <!-- CÓMO FUNCIONA: el recorrido de la audiencia (antes estaba en el hero). Es parte de la
+         solución: va justo después de ella y es igual para todos los perfiles; el perfil elegido
+         marca sus etapas. El título es de RELLENO: lo escribe Nicolás. -->
+    <section class="seccion recorrido-b" id="recorrido">
+      <div class="marco">
+        <div class="intro">
+          <p class="ceja">Cómo funciona</p>
+          <h3 class="titulo t-l">Así se desarrolla una audiencia.</h3>
+        </div>
+        <figure class="orbita" id="orbita-caja" aria-label="Animación: cómo se desarrolla una audiencia en La Curaduría, en siete etapas: obra, campaña, contenido, descubre, sigue, en vivo y comunidad. La audiencia nace cuando el contenido circula, crece al seguir y al ir al vivo, y vuelve para la próxima obra. Cada etapa muestra su pantalla en un equipo.">
+          <canvas id="orbita" aria-hidden="true"></canvas>
+          <div class="equipos" id="equipos" aria-hidden="true"></div>
+          <figcaption class="hero-paso" id="hero-paso" aria-live="polite"></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- MODELO DE NEGOCIO: igual para todos los perfiles. El software financia la plataforma, y
          por eso no hay publicidad invasiva. A la derecha, el ciclo: herramientas para el
          ecosistema → más mercado y más oportunidades → más ingresos → economías locales que
@@ -1088,6 +1132,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205x" defer></script>
+<script src="/estilo/consola.js?v=20261206a" defer></script>
 </body>
 </html>

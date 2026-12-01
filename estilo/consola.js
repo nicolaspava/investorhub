@@ -542,6 +542,41 @@
     alTocar: function (n) { elegir(n.clave, true); }
   });
 
+  // El vidrio de la cápsula, con refracción: su borde dobla lo que pasa por detrás, como una
+  // lente. Es un filtro SVG de desplazamiento dentro de backdrop-filter; solo lo dibujan
+  // Chrome y Edge. En Safari y Firefox queda el esmerilado del CSS, que es el respaldo.
+  // (La misma técnica, suelta y explicada, está en ~/dev/vidrio-refraccion.)
+  (function () {
+    if (!tira || !('chrome' in window) || !(window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#x) blur(1px)'))) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true'); svg.style.position = 'absolute';
+    svg.innerHTML = '<filter id="lente-capsula" x="0" y="0" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage x="0" y="0" width="1" height="1" result="mapa" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="mapa" scale="0.1" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(svg);
+    var mapa = svg.querySelector('feImage'), mueve = svg.querySelector('feDisplacementMap');
+    var medirLente = function () {
+      var w = Math.round(tira.offsetWidth), h = Math.round(tira.offsetHeight);
+      if (!w || !h) return;
+      var R = h / 2, B = Math.min(18, h / 2), c = document.createElement('canvas'); c.width = w; c.height = h;
+      var cx = c.getContext('2d'), im = cx.createImageData(w, h), d = im.data, hx = w / 2, hy = h / 2;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var px = x + 0.5 - hx, py = y + 0.5 - hy, sx = px < 0 ? -1 : 1, sy = py < 0 ? -1 : 1;
+        var qx = Math.abs(px) - (hx - R), qy = Math.abs(py) - (hy - R), nx = 0, ny = 0, dist;
+        if (qx > 0 && qy > 0) { var l = Math.sqrt(qx * qx + qy * qy) || 1; dist = l - R; nx = qx / l * sx; ny = qy / l * sy; }
+        else if (qx > qy) { dist = qx - R; nx = sx; } else { dist = qy - R; ny = sy; }
+        var dentro = -dist, tt = dentro >= B ? 0 : dentro <= 0 ? 1 : 1 - dentro / B, m = tt * tt, i = (y * w + x) * 4;
+        d[i] = 128 + nx * m * 127; d[i + 1] = 128 + ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+      }
+      cx.putImageData(im, 0, 0);
+      mueve.setAttribute('scale', (34 / Math.sqrt((w * w + h * h) / 2)).toFixed(4));
+      mapa.setAttribute('href', c.toDataURL());
+    };
+    medirLente();
+    tira.style.backdropFilter = 'url(#lente-capsula) blur(5px) saturate(170%) brightness(.72)';
+    tira.classList.add('con-lente');
+    if ('ResizeObserver' in window) new ResizeObserver(medirLente).observe(tira);
+  })();
+
   // La marca del elegido: un óvalo de vidrio detrás de la pastilla, que se desliza al cambiar.
   var marca = null;
   var moverMarca = function (sinAnimar) {
@@ -1042,7 +1077,7 @@
   // cuándo). Si cambia el actor, las secciones del actor nuevo entran otra vez.
   if (!quieto && conOjo) {
     // Qué piezas llegan en cada sección, en el orden en que llegan.
-    var PIEZAS = '.hero-linea, .hero-lado > .bajada, .hero-lado > .hero-botones, .orbita, ' +
+    var PIEZAS = '.hero-linea, .hero-lado > .bajada, .hero-lado > .hero-botones, .producto, .orbita, .recorrido-b .ceja, ' +
       '.demos-texto .ceja, .demos-texto .bajada, .demos-indice > li, .escena, ' +
       '.enlace-cab .ceja, .enlace-fila .bajada, .carrusel-flechas, .tomo:not(.copia), .enlace-nota, ' +
       '.villano .ceja, .villano .bajada, .solucion .ceja, .solucion .bajada, ' +
