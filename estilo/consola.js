@@ -2,8 +2,8 @@
    1. Menú del índice en pantallas angostas.
    2. Variables comerciales (estudio-config.js) y precios.
    3. Simulador de retorno, en una capa que se abre encima de la página.
-   4. El mapa del hero: la cadena de valor de la música, de un lado a otro (audiencia ⇄
-      periodistas ⇄ artistas ⇄ gestores ⇄ promotores), sobre la escena local.
+   4. El hero: la animación del sistema de la escena (cinco carriles, la plataforma y los
+      pasos de «cómo funciona» para cada perfil).
    5. Perfiles: la cápsula (arriba) elige quién eres y cambia el hero y todo lo que sigue.
    6. Demos (La Consola y la guía): el índice y la escena en 3D, paso a paso.
    7. ENLACE: el carrusel de portadas.
@@ -179,198 +179,363 @@
     if (perfil && ev.detail && ev.detail.nombre) perfil.textContent = ev.detail.nombre;
   });
 
-  // ── 4. El mapa del hero: la cadena de valor de la música ───────────────────────────
-  // Un flujo de un lado a otro, sin círculo:
-  //   audiencia ⇄ periodistas ⇄ artistas ⇄ gestores ⇄ promotores
-  // Los periodistas crean audiencias y las conectan con los artistas; los gestores conectan a
-  // los artistas con los promotores. Entre cada par van dos carriles: por arriba lo que va
-  // hacia la derecha y por abajo lo que vuelve, con luces que los recorren. Debajo de todos,
-  // la escena local, sobre la que se para la cadena: cada agente baja a ella con una línea
-  // blanca punteada. Al entrar está desenfocado y con ruido; una franja coral lo recorre de
-  // izquierda a derecha y lo enfoca. El agente elegido se enciende con sus flujos y rótulos.
+  // ── 4. El hero: el sistema de la escena ───────────────────────────────────────────
+  // La animación «La escena se construye conectando», hecha hero. A la izquierda, la red en
+  // cinco carriles, en el orden de la cadena de valor:
+  //   audiencias · periodistas · gestores · artistas · promotores
+  // (los gestores van al centro: manejan el software). Los nodos son círculos del color de
+  // cada perfil. Al entrar, los nodos están sueltos y torcidos, y se alinean a la retícula:
+  // el ruido se filtra. A la derecha, la ventana de la plataforma con pantallas reales.
+  // Según el perfil elegido en la cápsula, el hero cuenta «cómo funciona para ti» en pasos:
+  // cada paso enciende las conexiones de ese momento (señales cian; hacia el evento, coral),
+  // cambia la pantalla y señala la acción con una caja coral. Los pasos se repiten.
+  // Los TEXTOS DE LOS PASOS son de relleno: los reescribe Nicolás (objeto PASOS, abajo).
   //   op.caja, op.lienzo · op.nodos [{clave, nombre, color}] · op.alTocar(nodo)
   //   devuelve { elegir(clave), reenfocar() }
-  var crearMapa = function (op) {
+  var crearEscena = function (op) {
     var caja = op.caja, lienzo = op.lienzo;
     if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {}, reenfocar: function () {} };
     var ctx = lienzo.getContext('2d');
-    // El orden de la cadena, de izquierda a derecha, y el papel de los que conectan.
-    var ORDEN = ['publico', 'medios', 'artistas', 'equipos', 'espacios'];
-    var PAPEL = { medios: ['crean audiencias', 'y las conectan con artistas'], equipos: ['conectan artistas', 'con promotores'] };
-    // Lo que va por cada par: [hacia la derecha, de vuelta].
-    var TRAMOS = [['atención', 'descubrimiento'], ['audiencias', 'historias'], ['obra', 'carrera'], ['propuestas', 'fechas']];
+    var TINTA = [255, 255, 246], TINTA2 = [184, 184, 176], TINTA3 = [133, 133, 125], CORAL = [255, 106, 98], CIAN = [117, 230, 249];
+    var FT = '"Space Grotesk", sans-serif', FX = '"Geist", sans-serif', FM = '"Geist Mono", ui-monospace, monospace';
+    var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+    var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var tramo = function (t, a, b) { return cl((t - a) / (b - a)); };
+    var sale = function (x) { x = cl(x); return 1 - Math.pow(1 - x, 4); };
+    var lerp = function (a, b, u) { return a + (b - a) * u; };
+    var semilla = 5, az = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
+
+    // Los carriles y cuántos nodos tiene cada uno (filas 0 a 5).
+    var ORDEN = [['publico', [0, 1, 2, 3, 4, 5]], ['medios', [1, 3, 5]], ['equipos', [0, 2, 4]], ['artistas', [0, 2, 3, 5]], ['espacios', [1, 3, 5]]];
+    var info = {};
+    op.nodos.forEach(function (n) { info[n.clave] = n; });
+    var carriles = ORDEN.filter(function (o) { return info[o[0]]; }).map(function (o, ci) {
+      return { clave: o[0], nombre: info[o[0]].nombre, color: info[o[0]].color, ci: ci, nodos: o[1].map(function (f, i) {
+        return { fila: f, i: i, dx: (az() - 0.5) * 70, dy: (az() - 0.5) * 44, f: 0.3 + az() * 0.4, ph: az() * 6.28, demora: az() * 0.7, x: 0, y: 0 };
+      }) };
+    });
     var porClave = {};
-    var nodos = op.nodos.map(function (n) { var o = { clave: n.clave, nombre: n.nombre, color: n.color, luz: 0, x: 0, y: 0 }; porClave[n.clave] = o; return o; });
-    var cadena = ORDEN.map(function (k) { return porClave[k]; }).filter(Boolean);
-    var tramos = [];
-    for (var i = 0; i < cadena.length - 1; i++) {
-      tramos.push({ de: cadena[i], a: cadena[i + 1], que: TRAMOS[i][0], lado: -1, luz: 0, fase: i * 0.23 });
-      tramos.push({ de: cadena[i + 1], a: cadena[i], que: TRAMOS[i][1], lado: 1, luz: 0, fase: 0.5 + i * 0.19 });
-    }
-    var W = 0, H = 0, dpr = 1, U = 1, yC = 0, yE = 0, elegido = null, tInicio = null, tAntes = null, andando = false, aLaVista = false, yaSeVio = false, ruido = [];
+    carriles.forEach(function (c) { porClave[c.clave] = c; });
+
+    // Las pantallas de la plataforma: la imagen, el recorte (en píxeles de la captura) y la
+    // dirección. «consola» se dibuja con el sistema; «movil» va en formato de teléfono.
+    var cargar = function (src) { var i = new Image(); i.decoding = 'async'; i.src = src; return i; };
+    var PANT = {
+      perfil: { im: cargar('/img/producto/perfil-escritorio.jpg'), rec: [0, 0, 1800, 1125], url: 'lacuraduria.net/la-payara' },
+      movil: { im: cargar('/img/producto/movil-perfil.jpg'), rec: [0, 0, 780, 1688], url: '', telefono: true },
+      cartelera: { im: cargar('/img/producto/cartelera.jpg'), rec: [0, 0, 1600, 1100], url: 'lacuraduria.net/eventos' },
+      evento: { im: cargar('/img/producto/evento.jpg'), rec: [0, 0, 1400, 875], url: 'lacuraduria.net/evento/el-vuelo-sinfonico' },
+      contenidos: { im: cargar('/img/producto/contenidos.jpg'), rec: [0, 0, 1400, 498], url: 'lacuraduria.net/publicaciones' },
+      mapa: { im: cargar('/img/producto/mapa.jpg'), rec: [0, 0, 1400, 875], url: 'lacuraduria.net/mapa' },
+      consola: { consola: true, url: 'lacuraduria.net/pro' }
+    };
+    Object.keys(PANT).forEach(function (k) { var p = PANT[k]; if (p.im) p.im.onload = function () { pedir(); }; });
+
+    // Cómo funciona para cada perfil: pasos con su texto (RELLENO), la pantalla, lo que se
+    // señala en ella y las conexiones que se encienden ([carril, nodo, carril, nodo] o
+    // [carril, nodo, 'evento']). «desde» es el nodo del que sale la línea coral a la pantalla.
+    var PASOS = {
+      artistas: [
+        { t: 'Publicas tu página y tu música', p: 'perfil', m: [180, 410, 900, 280], r: 'tu página', desde: ['artistas', 1], e: [] },
+        { t: 'Los periodistas cuentan tu historia', p: 'contenidos', m: [475, 60, 450, 370], r: 'publicación', desde: ['medios', 1], e: [['artistas', 1, 'medios', 0], ['artistas', 1, 'medios', 1], ['artistas', 2, 'medios', 2]] },
+        { t: 'Tu audiencia te encuentra y te sigue', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4], ['publico', 3, 'artistas', 1], ['publico', 5, 'artistas', 2]] },
+        { t: 'Tu gestor y los promotores te llevan al vivo', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'artistas', 1], ['artistas', 1, 'espacios', 1], ['artistas', 1, 'evento'], ['espacios', 1, 'evento']] }
+      ],
+      medios: [
+        { t: 'Encuentras la próxima historia en el catálogo', p: 'perfil', m: [180, 410, 900, 280], r: 'perfil', desde: ['artistas', 2], e: [['medios', 1, 'artistas', 2], ['medios', 0, 'artistas', 0]] },
+        { t: 'Publicas con tu firma', p: 'contenidos', m: [475, 60, 450, 370], r: 'tu publicación', desde: ['medios', 1], e: [['medios', 1, 'artistas', 2]] },
+        { t: 'Le abres audiencias a la escena', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['medios', 0, 'publico', 1], ['medios', 1, 'publico', 3], ['medios', 2, 'publico', 5], ['publico', 3, 'artistas', 2]] },
+        { t: 'Los gestores te buscan para su prensa', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2]] }
+      ],
+      equipos: [
+        { t: 'Manejas tus proyectos en La Consola', p: 'consola', desde: ['equipos', 1], e: [['equipos', 0, 'artistas', 0], ['equipos', 1, 'artistas', 2]] },
+        { t: 'Conectas a tus artistas con promotores', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'artistas', 2], ['equipos', 1, 'espacios', 1], ['equipos', 2, 'espacios', 2], ['equipos', 0, 'espacios', 0]] },
+        { t: 'Llevas la prensa de cada lanzamiento', p: 'contenidos', m: [475, 60, 450, 370], r: 'prensa', desde: ['medios', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2], ['medios', 1, 'publico', 2]] },
+        { t: 'Las fechas se confirman', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'espacios', 1], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
+      ],
+      publico: [
+        { t: 'Descubres lo que pasa en tu ciudad', p: 'cartelera', m: [646, 556, 308, 520], r: 'cartelera', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4]] },
+        { t: 'Sigues a quien te gusta', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['publico', 1, 'artistas', 0], ['publico', 3, 'artistas', 2], ['publico', 5, 'artistas', 3]] },
+        { t: 'Vas al vivo', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 4], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 4, 'evento'], ['espacios', 1, 'evento']] }
+      ],
+      espacios: [
+        { t: 'Encuentras artistas y comunidades', p: 'perfil', m: [180, 410, 900, 280], r: 'artista', desde: ['espacios', 1], e: [['espacios', 1, 'artistas', 2], ['espacios', 0, 'artistas', 0], ['espacios', 2, 'artistas', 3]] },
+        { t: 'Publicas tu fecha en la cartelera', p: 'cartelera', m: [646, 556, 308, 520], r: 'tu fecha', desde: ['espacios', 1], e: [['espacios', 1, 'evento'], ['equipos', 1, 'espacios', 1]] },
+        { t: 'Apareces en el mapa de la ciudad', p: 'mapa', m: [880, 660, 110, 190], r: 'tu lugar', desde: ['espacios', 2], e: [['espacios', 2, 'publico', 5], ['espacios', 1, 'publico', 3]] },
+        { t: 'Se llena el lugar', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 3], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 5, 'evento'], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
+      ]
+    };
+    var DURA = 3.6;                 // segundos por paso
+    // La red de fondo: todas las conexiones de todos los pasos, tenues.
+    var todas = [], vistas = {};
+    Object.keys(PASOS).forEach(function (k) { PASOS[k].forEach(function (p) { p.e.forEach(function (e) { var c = e.join('-'); if (!vistas[c]) { vistas[c] = 1; todas.push(e); } }); }); });
+
+    var W = 0, H = 0, dpr = 1, ancho = true, L = {}, elegido = 'publico', t0 = null, ahora0 = null, tPaso0 = 0, andando = false, aLaVista = false, yaSeVio = false;
     var medir = function () {
       var r = caja.getBoundingClientRect();
       if (!r.width) return false;
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
-      U = W / 560; yC = H * 0.42; yE = H * 0.87;
-      var x0 = W * 0.1, x1 = W * 0.9;
-      cadena.forEach(function (n, k) { n.x = x0 + (x1 - x0) * k / (cadena.length - 1); n.y = yC; });
-      if (!ruido.length) for (var m = 0; m < 160; m++) ruido.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2, a: 0.25 + Math.random() * 0.7, f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.3, coral: Math.random() < 0.14 });
+      ancho = W / H >= 1.15;
+      // Zonas: la red y la ventana, lado a lado (escritorio) o una sobre otra (teléfono).
+      var pad = 4;
+      if (ancho) {
+        L.red = [pad, 0, W * 0.5, H - 64]; L.ven = [W * 0.54, 40, W * 0.46 - pad, H - 112]; L.pie = [pad, H - 40];
+      } else {
+        L.red = [pad, 0, W - pad * 2, H * 0.48]; L.ven = [pad, H * 0.5, W - pad * 2, H * 0.5 - 70]; L.pie = [pad, H - 40];
+      }
+      var rx = L.red[0], rw = L.red[2], ry = L.red[1], rh = L.red[3];
+      var n = carriles.length, x0 = rx + rw * 0.13, x1 = rx + rw * 0.9;
+      L.cab = ry + 14; L.filaY = function (f) { return ry + 66 + (rh - 132) * f / 5; };
+      L.evento = [lerp(x0, x1, 0.5), ry + rh - 34];
+      carriles.forEach(function (c, ci) {
+        c.x = lerp(x0, x1, ci / (n - 1));
+        c.nodos.forEach(function (nd) { nd.x = c.x; nd.y = L.filaY(nd.fila); });
+      });
+      L.r = Math.max(4, Math.min(7, rw / 90));
       return true;
     };
-    // Un punto del carril (u de 0 a 1): arco hacia arriba (lado -1) o hacia abajo (lado 1).
-    var enCarril = function (tr, u) {
-      var ax = tr.de.x, bx = tr.a.x, sep = 16 * U, abre = 28 * U;
-      var x = ax + (bx - ax) * u, y = yC + tr.lado * (sep + abre * Math.sin(u * Math.PI));
-      return { x: x, y: y };
+    // Dónde está un nodo: suelto al empezar, alineado después (el ruido que se filtra).
+    var donde = function (nd, t) {
+      var s = quieto ? 0 : 1 - sale(tramo(t, 0.3 + nd.demora, 1.5 + nd.demora));
+      return [nd.x + (nd.dx + Math.sin(t * nd.f + nd.ph) * 4) * s, nd.y + (nd.dy + Math.cos(t * nd.f + nd.ph) * 3) * s, s];
     };
-    var esfera = function (x, y, radio, c, alfa) {
-      var claro = c.map(function (v) { return Math.round(v + (255 - v) * 0.72); }), oscuro = c.map(function (v) { return Math.round(v * 0.22); });
-      var piel = ctx.createRadialGradient(x - radio * 0.38, y - radio * 0.42, radio * 0.06, x, y, radio * 1.02);
-      piel.addColorStop(0, 'rgb(' + claro.join(',') + ')'); piel.addColorStop(0.42, 'rgb(' + c.join(',') + ')'); piel.addColorStop(1, 'rgb(' + oscuro.join(',') + ')');
-      ctx.globalAlpha = alfa; ctx.beginPath(); ctx.arc(x, y, radio, 0, 6.2832); ctx.fillStyle = piel; ctx.fill(); ctx.globalAlpha = 1;
+    var nodoDe = function (clave, i) { var c = porClave[clave]; return c ? c.nodos[Math.min(i, c.nodos.length - 1)] : null; };
+    // Un trazo a 90°: sale en horizontal, cambia de fila en el canal entre carriles y llega.
+    var ruta = function (e, t, k) {
+      var a = nodoDe(e[0], e[1]), pa = donde(a, t);
+      if (e[2] === 'evento') {
+        var ev = L.evento, xm = pa[0] + (pa[0] < ev[0] ? 1 : -1) * 0;
+        return [[pa[0], pa[1] + L.r + 2], [xm, ev[1] + ((k % 3) - 1) * 4], [ev[0] + (pa[0] < ev[0] ? -9 : 9), ev[1] + ((k % 3) - 1) * 4]];
+      }
+      var b = nodoDe(e[2], e[3]), pb = donde(b, t), s = pb[0] > pa[0] ? 1 : -1;
+      var xm2 = (pa[0] + pb[0]) / 2 + ((k % 5) - 2) * 3;
+      return [[pa[0] + s * (L.r + 3), pa[1]], [xm2, pa[1]], [xm2, pb[1]], [pb[0] - s * (L.r + 3), pb[1]]];
     };
-    var mono = function (tam) { return '500 ' + tam + 'px "Geist Mono", ui-monospace, monospace'; };
-    var dibujar = function (t) {
+    var largo = function (pts) { var s = 0; for (var i = 1; i < pts.length; i++) s += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]); return s; };
+    var punto = function (pts, u) {
+      var f = largo(pts) * cl(u);
+      for (var i = 1; i < pts.length; i++) {
+        var d = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+        if (f <= d || i === pts.length - 1) { var q = d ? cl(f / d) : 0; return [lerp(pts[i - 1][0], pts[i][0], q), lerp(pts[i - 1][1], pts[i][1], q)]; }
+        f -= d;
+      }
+      return pts[pts.length - 1];
+    };
+    var trazar = function (pts, u) {
+      var f = largo(pts) * cl(u);
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) {
+        var d = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+        if (f >= d) { ctx.lineTo(pts[i][0], pts[i][1]); f -= d; } else { var q = d ? f / d : 0; ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], q), lerp(pts[i - 1][1], pts[i][1], q)); break; }
+      }
+      ctx.stroke();
+    };
+    var texto = function (s, x, y, fuente, c, a, alin, esp, base) {
+      if (a <= 0.01 || !s) return;
+      ctx.font = fuente; ctx.textAlign = alin || 'left'; ctx.textBaseline = base || 'alphabetic'; ctx.fillStyle = rgba(c, a);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = (esp || 0) + 'px';
+      ctx.fillText(s, x, y);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    };
+    var circulo = function (x, y, r, c, a) { if (a <= 0.01) return; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = rgba(c, a); ctx.fill(); };
+    var recorte = function (rec, w, h) { var sx = rec[0], sy = rec[1], sw = rec[2], sh = rec[3]; if (sw / sh > w / h) { var nw = sh * w / h; sx += (sw - nw) / 2; sw = nw; } else sh = sw * h / w; return [sx, sy, sw, sh]; };
+
+    // El marco de la ventana para una pantalla (el teléfono es angosto y alto).
+    var marcoDe = function (P) {
+      var v = L.ven, bar = 26;
+      if (P.telefono) { var h = v[3], w = Math.min(v[2], (h - bar) * 0.462); return [v[0] + (v[2] - w) / 2, v[1], w, h]; }
+      var w2 = v[2], h2 = Math.min(v[3], (w2 / 1.6) + bar);
+      return [v[0], v[1] + (v[3] - h2) / 2, w2, h2];
+    };
+
+    var consolaMini = function (x, y, w, h, a, tp) {
+      ctx.fillStyle = rgba([10, 10, 11], a); ctx.fillRect(x, y, w, h);
+      var lado = w >= 460, sb = lado ? Math.round(w * 0.24) : 0, k = Math.min(1, w / 560);
+      if (lado) {
+        ctx.fillStyle = rgba([6, 6, 7], a); ctx.fillRect(x, y, sb, h);
+        ctx.fillStyle = rgba(TINTA, 0.08 * a); ctx.fillRect(x + sb, y, 1, h);
+        texto('La Consola', x + 14, y + 28, '700 ' + Math.round(16 * k) + 'px ' + FT, TINTA, a, 'left', -0.3);
+        ['Inicio', 'Campañas', 'Calendario', 'Contactos', 'Prensa'].forEach(function (it, i) {
+          var yy = y + 58 + i * 24 * k, sel = i === 1;
+          if (sel) { ctx.fillStyle = rgba(CORAL, a); ctx.fillRect(x + 6, yy - 9, 2, 16); }
+          texto(it, x + 16, yy + 3, (sel ? '600 ' : '400 ') + Math.round(12 * k) + 'px ' + FX, sel ? TINTA : TINTA2, a);
+        });
+      }
+      var mx = x + sb + 16, mw = w - sb - 32, my = y + 22;
+      ctx.fillStyle = rgba(CORAL, a); ctx.fillRect(mx, my - 1, 22, 2);
+      texto(lado ? 'CAMPAÑA' : 'LA CONSOLA · CAMPAÑA', mx + 30, my, '600 9px ' + FM, TINTA3, a, 'left', 1.2, 'middle');
+      texto('Gira de lanzamiento', mx, my + 30, '700 ' + Math.round(Math.max(15, 22 * k)) + 'px ' + FT, TINTA, a, 'left', -0.4);
+      var av = sale(tramo(tp, 0.4, 3.2));
+      ctx.fillStyle = rgba(TINTA, 0.1 * a); ctx.fillRect(mx, my + 44, mw, 3);
+      ctx.fillStyle = rgba(CIAN, a); ctx.fillRect(mx, my + 44, mw * (0.2 + 0.6 * av), 3);
+      var filas = [[[0, 170, 116], 'PROMOTOR', 'Propuesta de fecha', 'confirmada'], [[0, 170, 116], 'FESTIVAL', 'Propuesta de fecha', 'en curso'], [[117, 230, 249], 'MEDIO', 'Entrevista', 'agendada'], [[255, 195, 53], 'COMUNIDAD', 'Aviso', 'enviado']];
+      var alto = Math.min(34, (h - 112) / filas.length);
+      filas.forEach(function (fr, i) {
+        var aa = sale(tramo(tp, 0.2 + i * 0.35, 0.7 + i * 0.35)) * a, yy = my + 60 + i * alto;
+        if (aa <= 0.01) return;
+        ctx.fillStyle = rgba(TINTA, 0.08 * aa); ctx.fillRect(mx, yy, mw, 1);
+        circulo(mx + 3, yy + alto / 2, 3, fr[0], aa);
+        texto(fr[1], mx + 12, yy + alto / 2, '600 8.5px ' + FM, TINTA2, aa, 'left', 0.8, 'middle');
+        texto(fr[2], mx + 12 + mw * 0.3, yy + alto / 2, '400 ' + Math.round(Math.max(10, 13 * k)) + 'px ' + FX, TINTA, aa, 'left', 0, 'middle');
+        texto(fr[3].toUpperCase(), mx + mw, yy + alto / 2, '600 8.5px ' + FM, fr[3] === 'en curso' ? TINTA3 : CIAN, aa, 'right', 0.8, 'middle');
+      });
+      texto('EJEMPLO', mx, y + h - 12, '500 8.5px ' + FM, TINTA3, a * 0.8, 'left', 1.2);
+    };
+
+    var contenido = function (P, x, y, w, h, a, tp, paso) {
+      if (a <= 0.01) return;
+      if (P.consola) { consolaMini(x, y, w, h, a, tp); return; }
+      if (!P.im.complete || !P.im.naturalWidth) return;
+      var r = recorte(P.rec, w, h);
+      ctx.globalAlpha = a; ctx.drawImage(P.im, r[0], r[1], r[2], r[3], x, y, w, h); ctx.globalAlpha = 1;
+      if (!paso.m) return;
+      var am = cl((tp - 0.6) / 0.4) * cl((DURA - 0.2 - tp) / 0.3) * a;
+      if (am <= 0.01) return;
+      var bx = x + (paso.m[0] - r[0]) / r[2] * w - 3, by = y + (paso.m[1] - r[1]) / r[3] * h - 3, bw = paso.m[2] / r[2] * w + 6, bh = paso.m[3] / r[3] * h + 6;
+      ctx.strokeStyle = rgba(CORAL, am); ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, bh);
+      ctx.lineWidth = 2.5;
+      [[bx, by, 1, 1], [bx + bw, by, -1, 1], [bx, by + bh, 1, -1], [bx + bw, by + bh, -1, -1]].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 8, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 8); ctx.stroke(); });
+      ctx.font = '600 10px ' + FM; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+      var et = paso.r.toUpperCase(), tw = ctx.measureText(et).width + 12; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      var ly = by - 20 < y + 2 ? by + bh + 3 : by - 20, lx = Math.max(x + 4, Math.min(bx, x + w - tw - 4));
+      ctx.fillStyle = rgba(CORAL, am); ctx.fillRect(lx, ly, tw, 17);
+      texto(et, lx + 6, ly + 9, '600 10px ' + FM, [10, 10, 11], am, 'left', 1, 'middle');
+    };
+
+    var dibujar = function (ahora) {
       if (!W && !medir()) { andando = false; return; }
-      if (tInicio === null) tInicio = t;
-      var dt = tAntes === null ? 0 : Math.min((t - tAntes) / 1000, 0.05);
-      tAntes = t;
-      var seg = (t - tInicio) / 1000, entra = quieto ? 1 : suave(seg / 1.4), abre = quieto ? 1 : suave((seg - 0.6) / 2.2);
-      var desenfoque = 14 * (1 - abre);
-      lienzo.style.filter = desenfoque > 0.25 ? 'blur(' + desenfoque.toFixed(1) + 'px)' : '';
+      if (ahora0 === null) ahora0 = ahora;
+      var t = quieto ? 9 : (ahora - ahora0) / 1000;        // reloj desde que entró
+      var pasos = PASOS[elegido] || PASOS.publico, tp = Math.max(0, t - tPaso0), n = pasos.length;
+      var ip = Math.floor(tp / DURA) % n, tDentro = tp - Math.floor(tp / DURA) * DURA, paso = pasos[ip], ant = pasos[(ip + n - 1) % n];
+      if (quieto) { ip = 0; paso = pasos[0]; ant = paso; tDentro = 2; }
+      var entra = quieto ? 1 : sale(tramo(t, 0, 1));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+
+      // Las filas de la retícula, finas.
       ctx.lineWidth = 1;
-      var hay = !!elegido, chico = W < 460;
-      nodos.forEach(function (n) { n.luz += ((hay ? (n === elegido ? 1 : 0.34) : 0.75) - n.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5)); });
-      tramos.forEach(function (tr) { var suyo = hay && (tr.de === elegido || tr.a === elegido); tr.luz += ((hay ? (suyo ? 1 : 0.22) : 0.55) - tr.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5)); });
+      for (var f = 0; f <= 5; f++) { ctx.fillStyle = rgba(TINTA, 0.035 * entra); ctx.fillRect(L.red[0], Math.round(L.filaY(f)), L.red[2], 1); }
 
-      // La escena local: una franja coral, con su luz, sobre la que se para toda la cadena.
-      ctx.save(); ctx.translate(W / 2, yE); ctx.scale(1, 0.22);
-      var halo = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.5);
-      halo.addColorStop(0, 'rgba(255,106,98,' + (0.3 * entra) + ')'); halo.addColorStop(1, 'rgba(255,106,98,0)');
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, 0, W * 0.5, 0, 6.2832); ctx.fill(); ctx.restore();
-      var franja = ctx.createLinearGradient(W * 0.04, 0, W * 0.96, 0);
-      franja.addColorStop(0, 'rgba(255,106,98,0)'); franja.addColorStop(0.15, 'rgba(255,140,132,' + (0.9 * entra) + ')'); franja.addColorStop(0.85, 'rgba(255,140,132,' + (0.9 * entra) + ')'); franja.addColorStop(1, 'rgba(255,106,98,0)');
-      ctx.fillStyle = franja; ctx.fillRect(W * 0.04, yE - 1, W * 0.92, 2);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.font = '600 ' + (chico ? 12 : 13.5) + 'px "Geist", "Helvetica Neue", Arial, sans-serif';
-      ctx.fillStyle = 'rgba(255,255,246,' + entra + ')'; ctx.fillText('escena local', W / 2, yE + 12 * U);
-      ctx.font = mono(chico ? 9.5 : 10.5);
-      ctx.fillStyle = 'rgba(163,163,156,' + entra + ')'; ctx.fillText('audiencias sostenibles · buen arte', W / 2, yE + 29 * U);
-
-      // Cada agente baja a la escena local: línea blanca punteada y un pulso que baja.
-      ctx.setLineDash([3, 6]);
-      cadena.forEach(function (n) {
-        ctx.strokeStyle = 'rgba(255,255,246,' + ((0.1 + 0.28 * n.luz) * entra) + ')';
-        ctx.beginPath(); ctx.moveTo(n.x, n.y + 98 * U); ctx.lineTo(n.x, yE - 4); ctx.stroke();
-      });
-      ctx.setLineDash([]);
-      if (!quieto) cadena.forEach(function (n, k) {
-        var u = (seg * 0.35 + k * 0.17) % 1, py = n.y + 98 * U + (yE - 4 - n.y - 98 * U) * u;
-        ctx.beginPath(); ctx.arc(n.x, py, 1.8, 0, 6.2832); ctx.fillStyle = 'rgba(255,255,246,' + (0.8 * n.luz * entra * Math.sin(u * 3.1416)) + ')'; ctx.fill();
+      // Los carriles: nombre arriba con su punto de color; la guía vertical cuando se alinean.
+      var orden = sale(tramo(t, 0.6, 2.0));
+      carriles.forEach(function (c) {
+        var suyo = c.clave === elegido, a = entra * (suyo ? 1 : 0.55);
+        var yN = L.cab + (c.ci % 2 ? 22 : 0);
+        circulo(c.x, yN - 4, 3.5, c.color, a);
+        texto(c.nombre.toUpperCase(), c.x, yN + 12, '600 ' + (W < 520 ? 9 : 10) + 'px ' + FM, suyo ? TINTA : TINTA3, a, 'center', 1);
+        if (suyo) { ctx.fillStyle = rgba(CORAL, entra); ctx.fillRect(c.x - 14, yN + 18, 28, 2); }
+        ctx.fillStyle = rgba(c.color, 0.25 * a); ctx.fillRect(Math.round(c.x), yN + 22, 1, L.filaY(0) - 14 - yN - 22);
+        ctx.fillStyle = rgba(c.color, (suyo ? 0.35 : 0.1) * orden * entra);
+        ctx.fillRect(Math.round(c.x), L.filaY(0) - 14, 1, L.filaY(5) - L.filaY(0) + 28);
       });
 
-      // Los carriles: arco, punta de flecha y luces del color de quien envía.
-      tramos.forEach(function (tr) {
-        var alfa = tr.luz * entra, desde = 0.16, hasta = 0.84;
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.1 + 0.34 * alfa) + ')'; ctx.lineWidth = 1 + 0.6 * alfa;
-        ctx.beginPath();
-        for (var s = 0; s <= 24; s++) { var q = enCarril(tr, desde + (hasta - desde) * s / 24); if (s) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }
-        ctx.stroke(); ctx.lineWidth = 1;
-        var p1 = enCarril(tr, hasta), p0 = enCarril(tr, hasta - 0.04), ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
-        ctx.fillStyle = 'rgba(237,237,230,' + (0.2 + 0.5 * alfa) + ')';
-        ctx.beginPath(); ctx.moveTo(p1.x + Math.cos(ang) * 5, p1.y + Math.sin(ang) * 5);
-        ctx.lineTo(p1.x + Math.cos(ang + 2.5) * 5, p1.y + Math.sin(ang + 2.5) * 5); ctx.lineTo(p1.x + Math.cos(ang - 2.5) * 5, p1.y + Math.sin(ang - 2.5) * 5);
-        ctx.closePath(); ctx.fill();
-        if (!quieto) {
-          var c = tr.de.color;
-          for (var l = 0; l < 2; l++) {
-            var uu = desde + (hasta - desde) * ((seg * 0.32 + tr.fase + l * 0.5) % 1), q2 = enCarril(tr, uu);
-            ctx.beginPath(); ctx.arc(q2.x, q2.y, 5 + 2 * alfa, 0, 6.2832); ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.16 * alfa) + ')'; ctx.fill();
-            ctx.beginPath(); ctx.arc(q2.x, q2.y, 1.8 + 0.8 * alfa, 0, 6.2832); ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.3 + 0.7 * alfa) + ')'; ctx.fill();
-          }
-        }
-        // El rótulo de lo que fluye: en los carriles del agente elegido (o en todos, si no hay).
-        if (alfa > 0.5) {
-          var m2 = enCarril(tr, 0.5), ty = m2.y + tr.lado * 13 * U;
-          ctx.font = mono(chico ? 9 : 10.5); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          var tw = ctx.measureText(tr.que).width + 10;
-          ctx.fillStyle = 'rgba(0,0,0,' + (0.75 * alfa) + ')'; ctx.fillRect(m2.x - tw / 2, ty - 8, tw, 16);
-          ctx.fillStyle = 'rgba(255,150,142,' + alfa + ')'; ctx.fillText(tr.que, m2.x, ty + 0.5);
+      // La red de fondo, tenue; las conexiones del paso, encendidas, con señales.
+      var activas = {};
+      paso.e.forEach(function (e) { activas[e.join('-')] = 1; });
+      todas.forEach(function (e, k) {
+        var pts = ruta(e, t, k), on = activas[e.join('-')];
+        var a = (on ? 0.55 : 0.1) * entra * orden;
+        if (a <= 0.01) return;
+        var crece = on ? sale(tramo(tDentro, 0.1, 0.8)) : 1;
+        ctx.strokeStyle = rgba(TINTA, a); ctx.lineWidth = 1; ctx.lineJoin = 'miter';
+        trazar(pts, crece);
+        if (on && crece > 0.99 && !quieto) {
+          var col = e[2] === 'evento' ? CORAL : CIAN, Lg = largo(pts) || 1;
+          for (var q = 0; q < 2; q++) { var v = ((tDentro - 0.8) * 160 / Lg + q / 2) % 1; var pp = punto(pts, v); circulo(pp[0], pp[1], 2.2, col, entra); }
         }
       });
 
-      // Los agentes: esfera de su color y su nombre debajo. El elegido crece y lleva un anillo.
-      cadena.forEach(function (n) {
-        var radio = (13 + 6 * (n === elegido ? n.luz : 0)) * U;
-        if (n === elegido && n.luz > 0.05) {
-          ctx.beginPath(); ctx.arc(n.x, n.y, radio + 9 * U, 0, 6.2832); ctx.strokeStyle = 'rgba(' + n.color.join(',') + ',' + (0.5 * n.luz) + ')'; ctx.stroke();
-          ctx.beginPath(); ctx.arc(n.x, n.y, radio + 18 * U, 0, 6.2832); ctx.fillStyle = 'rgba(' + n.color.join(',') + ',' + (0.1 * n.luz) + ')'; ctx.fill();
-        }
-        esfera(n.x, n.y, radio, n.color, (0.5 + 0.5 * n.luz) * entra);
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.font = mono(chico ? 9.5 : 11.5);
-        ctx.fillStyle = 'rgba(237,237,230,' + ((0.45 + 0.55 * n.luz) * entra) + ')';
-        ctx.fillText(n.nombre, n.x, n.y + 76 * U);
-      });
-      // El papel de los que conectan, arriba de su nombre: siempre a la vista.
-      cadena.forEach(function (n) {
-        var papel = PAPEL[n.clave];
-        if (!papel) return;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-        ctx.font = '500 ' + (chico ? 9.5 : 11) + 'px "Geist", "Helvetica Neue", Arial, sans-serif';
-        ctx.fillStyle = 'rgba(' + n.color.join(',') + ',' + ((0.55 + 0.45 * n.luz) * entra) + ')';
-        ctx.fillText(papel[0], n.x, n.y - 98 * U);
-        ctx.fillText(papel[1], n.x, n.y - 83 * U);
-      });
+      // El evento en vivo, abajo: un círculo coral que late cuando es su paso.
+      var hayEvento = paso.e.some(function (e) { return e[2] === 'evento'; });
+      var ev = L.evento, late = hayEvento ? 0.5 + 0.5 * Math.sin(tDentro * 6) : 0;
+      circulo(ev[0], ev[1], 7 + 2 * late, CORAL, entra * (hayEvento ? 1 : 0.45));
+      if (hayEvento && !quieto) { var fr = (tDentro * 0.9) % 1; ctx.strokeStyle = rgba(CORAL, 0.6 * (1 - fr)); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ev[0], ev[1], 9 + 26 * fr, 0, 6.2832); ctx.stroke(); }
+      texto('EVENTO EN VIVO', ev[0] + 16, ev[1] + 4, '600 ' + (W < 520 ? 9 : 10) + 'px ' + FM, hayEvento ? CORAL : TINTA3, entra, 'left', 1.2);
 
-      // El enfoque: motas por todo el lienzo y una franja coral que lo recorre y las filtra.
-      if (!quieto && abre < 1) {
-        var barre = W * (-0.1 + 1.2 * abre);
-        ruido.forEach(function (g) {
-          var gx = (g.x + 0.012 * Math.sin(seg * g.v + g.f)) * W, gy = (g.y + 0.012 * Math.cos(seg * g.v * 0.8 + g.f)) * H;
-          if (gx < barre) return;   // lo que ya pasó la franja queda limpio
-          var alfaG = g.a * (0.75 + 0.25 * Math.sin(seg * 3 * g.v + g.f));
-          ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, 6.2832);
-          ctx.fillStyle = 'rgba(' + (g.coral ? '255,106,98' : '237,237,230') + ',' + alfaG + ')'; ctx.fill();
+      // Los nodos: círculos. Los del perfil elegido, más grandes y con anillo.
+      var desde = paso.desde ? nodoDe(paso.desde[0], paso.desde[1]) : null;
+      carriles.forEach(function (c) {
+        var suyo = c.clave === elegido;
+        c.nodos.forEach(function (nd) {
+          var p = donde(nd, t), toca = paso.e.some(function (e) { return (e[0] === c.clave && e[1] === nd.i) || (e[2] === c.clave && e[3] === nd.i); });
+          var r = L.r * (suyo ? 1.15 : 1), a = entra * (0.35 + 0.65 * (1 - p[2])) * (suyo || toca ? 1 : 0.55);
+          circulo(p[0], p[1], r, c.color, a);
+          if (suyo) { ctx.strokeStyle = rgba(c.color, 0.45 * a); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p[0], p[1], r + 4, 0, 6.2832); ctx.stroke(); }
+          if (nd === desde) { ctx.strokeStyle = rgba(CORAL, entra); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], r + 7, 0, 6.2832); ctx.stroke(); }
         });
-        var brillo = ctx.createLinearGradient(barre - 50, 0, barre, 0);
-        brillo.addColorStop(0, 'rgba(255,106,98,0)'); brillo.addColorStop(1, 'rgba(255,106,98,.25)');
-        ctx.fillStyle = brillo; ctx.fillRect(barre - 50, 0, 50, H);
-        ctx.fillStyle = 'rgba(255,170,162,.95)'; ctx.fillRect(barre, 0, 1.5, H);
+      });
+
+      // La ventana de la plataforma: cambia de tamaño y de pantalla entre pasos.
+      var P = PANT[paso.p], Pa = PANT[ant.p], cambio = quieto ? 1 : sale(tramo(tDentro, 0, 0.55));
+      var m1 = marcoDe(P), m0 = marcoDe(Pa), m = m1.map(function (v, j) { return lerp(m0[j], v, cambio); });
+      var X = m[0], Y = m[1] + (1 - entra) * 16, Wv = m[2], Hv = m[3], bar = 26;
+      ctx.fillStyle = rgba([10, 10, 11], entra); ctx.fillRect(X, Y, Wv, Hv);
+      ctx.fillStyle = rgba([16, 16, 18], entra); ctx.fillRect(X, Y, Wv, bar);
+      ctx.strokeStyle = rgba(TINTA, 0.16 * entra); ctx.lineWidth = 1; ctx.strokeRect(X + 0.5, Y + 0.5, Wv - 1, Hv - 1);
+      [0, 1, 2].forEach(function (d) { ctx.fillStyle = rgba(d ? TINTA : CORAL, (d ? 0.25 : 0.9) * entra); ctx.fillRect(X + 10 + d * 11, Y + 10, 5, 5); });
+      texto(cambio < 0.5 ? Pa.url : P.url, X + 48, Y + 17, '500 10.5px ' + FM, TINTA3, entra * (Wv > 260 ? 1 : 0), 'left', 0.3);
+      ctx.save(); ctx.beginPath(); ctx.rect(X, Y + bar, Wv, Hv - bar); ctx.clip();
+      var aN = quieto ? 1 : sale(tramo(tDentro, 0.15, 0.6));
+      if (Pa !== P && aN < 0.99) contenido(Pa, X, Y + bar, Wv, Hv - bar, (1 - aN) * entra, DURA, ant);
+      contenido(P, X, Y + bar, Wv, Hv - bar, aN * entra, tDentro, paso);
+      ctx.restore();
+
+      // La línea coral: del nodo que actúa a la ventana, a 90°.
+      if (desde) {
+        var pd = donde(desde, t), al = entra * cl(tDentro / 0.5) * cl((DURA - tDentro) / 0.3);
+        var pts2 = ancho ? [[pd[0] + L.r + 7, pd[1]], [X - 14, pd[1]], [X - 14, Y + Hv * 0.35], [X, Y + Hv * 0.35]]
+          : [[pd[0], pd[1] + L.r + 7], [pd[0], Y - 12], [X + Wv * 0.5, Y - 12], [X + Wv * 0.5, Y]];
+        ctx.strokeStyle = rgba(CORAL, 0.85 * al); ctx.lineWidth = 1.5;
+        trazar(pts2, sale(tramo(tDentro, 0.2, 0.9)));
+        circulo(pts2[3][0], pts2[3][1], 3, CORAL, al);
       }
+
+      // El paso, abajo: «01 / 04» en cian y el texto del paso.
+      var ap = entra * (quieto ? 1 : cl(tDentro / 0.35) * cl((DURA - tDentro) / 0.35));
+      var nro = ('0' + (ip + 1)).slice(-2) + ' / ' + ('0' + n).slice(-2);
+      texto(nro, L.pie[0], L.pie[1], '500 11px ' + FM, CIAN, ap, 'left', 1.5);
+      texto(paso.t, L.pie[0] + 62, L.pie[1] + 1, '600 ' + (W < 520 ? 14 : 17) + 'px ' + FT, TINTA, ap, 'left', -0.2);
+      for (var b = 0; b < n; b++) { ctx.fillStyle = rgba(b === ip ? CIAN : TINTA, (b === ip ? 0.9 : 0.2) * entra); ctx.fillRect(L.pie[0] + b * 16, L.pie[1] + 14, 10, 2); }
       if (andando && !quieto) requestAnimationFrame(dibujar);
     };
+    var pedir = function () { if (quieto || !andando) requestAnimationFrame(dibujar); };
     var arrancar = function () {
-      if (quieto) { tAntes = null; requestAnimationFrame(dibujar); return; }
+      if (quieto) { requestAnimationFrame(dibujar); return; }
       if (andando || !aLaVista) return;
-      andando = true; tAntes = null; requestAnimationFrame(dibujar);
+      andando = true; requestAnimationFrame(dibujar);
     };
+    // Tocar un nodo o el nombre de un carril elige ese perfil.
     var cerca = function (ev) {
-      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 40 * U;
-      cadena.forEach(function (n) { var dx = x - n.x, dy = y - (n.y + 30 * U), d = Math.sqrt(dx * dx + dy * dy); if (d < menor) { menor = d; mejor = n; } });
+      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 26;
+      if (x > L.red[0] + L.red[2]) return null;
+      carriles.forEach(function (c) { var d = Math.abs(x - c.x); if (d < menor && y > L.cab - 16 && y < L.filaY(5) + 20) { menor = d; mejor = c; } });
       return mejor;
     };
     if (op.alTocar) {
       lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
-      lienzo.addEventListener('click', function (ev) { var n = cerca(ev); if (n) op.alTocar(n); });
+      lienzo.addEventListener('click', function (ev) { var c = cerca(ev); if (c) op.alTocar({ clave: c.clave }); });
     }
     medir();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir() && (quieto || !andando)) requestAnimationFrame(dibujar); }).observe(caja);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir()) pedir(); }).observe(caja);
     alVer(caja, function (ver) {
       aLaVista = ver;
       if (!ver) { andando = false; return; }
-      if (yaSeVio) tInicio = null;   // cada vez que el hero vuelve a la pantalla, enfoca de nuevo
+      if (yaSeVio) { ahora0 = null; tPaso0 = 0; }   // al volver al hero, la red se ordena otra vez
       yaSeVio = true;
       arrancar();
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (quieto) requestAnimationFrame(dibujar); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pedir(); });
     return {
-      elegir: function (clave) { elegido = porClave[clave] || null; if (quieto) arrancar(); },
-      reenfocar: function () { if (!quieto) { tInicio = null; arrancar(); } }
+      // Elegir un perfil: sus pasos empiezan desde el primero, sin desordenar la red.
+      elegir: function (clave) {
+        if (!PASOS[clave]) return;
+        if (clave !== elegido) { elegido = clave; tPaso0 = ahora0 === null ? 0 : (performance.now() - ahora0) / 1000; }
+        pedir();
+      },
+      // Volver a entrar: la red se desordena un instante y se vuelve a alinear.
+      reenfocar: function () { if (!quieto) { ahora0 = null; tPaso0 = 0; arrancar(); } }
     };
   };
 
@@ -385,12 +550,11 @@
   var actorActual = null, yaEligio = false;
   var reentrar = null;         // la pone la sección 10: hace que una sección entre otra vez
 
-  // El hero es uno por perfil: mismo diseño, y cambian el texto y el mapa (el agente elegido
-  // se enciende con sus flujos). Cada agente es una esfera de un color de la paleta; el coral
-  // es de la escena local, la franja de abajo.
+  // El hero es uno por perfil: mismo diseño, y cambian el texto y la animación, que cuenta
+  // cómo funciona La Curaduría para ese perfil. Cada agente con el color de su perfil.
   var COLORES = { publico: [255, 195, 53], espacios: [0, 170, 116], equipos: [255, 124, 152], medios: [117, 230, 249], artistas: [237, 237, 230] };
-  var NOMBRES = { publico: 'audiencia', espacios: 'promotores', equipos: 'gestores', medios: 'periodistas', artistas: 'artistas' };
-  var sistemaHero = crearMapa({
+  var NOMBRES = { publico: 'audiencias', espacios: 'promotores', equipos: 'gestores', medios: 'periodistas', artistas: 'artistas' };
+  var sistemaHero = crearEscena({
     caja: id('orbita-caja'), lienzo: id('orbita'),
     nodos: pastillas.map(function (b) {
       var clave = b.getAttribute('data-actor');
@@ -449,7 +613,7 @@
         todos('a[href="#simulador"]', hBotones).forEach(function (a) { a.addEventListener('click', function (ev) { var capaS = id('simulador'); if (capaS && capaS.showModal) { ev.preventDefault(); if (!capaS.open) capaS.showModal(); } }); });
       }
     }
-    // En el mapa, el agente elegido se enciende con sus flujos.
+    // La animación del hero cuenta cómo funciona para este perfil.
     sistemaHero.elegir(clave);
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
     if (clave === actorActual) return;
