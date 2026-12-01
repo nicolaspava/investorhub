@@ -227,7 +227,12 @@
       evento: { im: cargar('/img/producto/evento.jpg'), rec: [0, 0, 1400, 875], url: 'lacuraduria.net/evento/el-vuelo-sinfonico' },
       contenidos: { im: cargar('/img/producto/contenidos.jpg'), rec: [0, 0, 1400, 498], url: 'lacuraduria.net/publicaciones' },
       mapa: { im: cargar('/img/producto/mapa.jpg'), rec: [0, 0, 1400, 875], url: 'lacuraduria.net/mapa' },
-      consola: { consola: true, url: 'lacuraduria.net/pro' }
+      consola: { consola: true, url: 'lacuraduria.net/pro' },
+      // Capturas de teléfono de la guía (585 px de ancho).
+      carteleraMovil: { im: cargar('/img/producto/guia-eventos.jpg'), rec: [0, 0, 585, 1266] },
+      contenidosMovil: { im: cargar('/img/producto/guia-contenidos.jpg'), rec: [0, 0, 585, 1266] },
+      // El mismo perfil en teléfono, recortado más abajo para los teléfonos de pantalla corta.
+      movilCorto: { im: cargar('/img/producto/movil-perfil.jpg'), rec: [0, 250, 780, 1438] }
     };
     Object.keys(PANT).forEach(function (k) { var p = PANT[k]; if (p.im) p.im.onload = function () { pedir(); }; });
 
@@ -236,33 +241,33 @@
     // [carril, nodo, 'evento']). «desde» es el nodo del que sale la línea coral a la pantalla.
     var PASOS = {
       artistas: [
-        { t: 'Publicas tu página y tu música', p: 'perfil', m: [180, 410, 900, 280], r: 'tu página', desde: ['artistas', 1], e: [] },
-        { t: 'Los periodistas cuentan tu historia', p: 'contenidos', m: [475, 60, 450, 370], r: 'publicación', desde: ['medios', 1], e: [['artistas', 1, 'medios', 0], ['artistas', 1, 'medios', 1], ['artistas', 2, 'medios', 2]] },
-        { t: 'Tu audiencia te encuentra y te sigue', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4], ['publico', 3, 'artistas', 1], ['publico', 5, 'artistas', 2]] },
-        { t: 'Tu gestor y los promotores te llevan al vivo', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'artistas', 1], ['artistas', 1, 'espacios', 1], ['artistas', 1, 'evento'], ['espacios', 1, 'evento']] }
+        { t: 'Publicas tu página y tu música', d: 'monitor', p: 'perfil', m: [180, 410, 900, 280], r: 'tu página', desde: ['artistas', 1], e: [] },
+        { t: 'Los periodistas cuentan tu historia', d: 'isla', p: 'contenidosMovil', m: [22, 838, 540, 430], r: 'publicación', desde: ['medios', 1], e: [['artistas', 1, 'medios', 0], ['artistas', 1, 'medios', 1], ['artistas', 2, 'medios', 2]] },
+        { t: 'Tu audiencia te encuentra y te sigue', d: 'boton', p: 'movilCorto', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4], ['publico', 3, 'artistas', 1], ['publico', 5, 'artistas', 2]] },
+        { t: 'Tu gestor y los promotores te llevan al vivo', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'artistas', 1], ['artistas', 1, 'espacios', 1], ['artistas', 1, 'evento'], ['espacios', 1, 'evento']] }
       ],
       medios: [
-        { t: 'Encuentras la próxima historia en el catálogo', p: 'perfil', m: [180, 410, 900, 280], r: 'perfil', desde: ['artistas', 2], e: [['medios', 1, 'artistas', 2], ['medios', 0, 'artistas', 0]] },
-        { t: 'Publicas con tu firma', p: 'contenidos', m: [475, 60, 450, 370], r: 'tu publicación', desde: ['medios', 1], e: [['medios', 1, 'artistas', 2]] },
-        { t: 'Le abres audiencias a la escena', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['medios', 0, 'publico', 1], ['medios', 1, 'publico', 3], ['medios', 2, 'publico', 5], ['publico', 3, 'artistas', 2]] },
-        { t: 'Los gestores te buscan para su prensa', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2]] }
+        { t: 'Encuentras la próxima historia en el catálogo', d: 'portatil', p: 'perfil', m: [180, 410, 900, 280], r: 'perfil', desde: ['artistas', 2], e: [['medios', 1, 'artistas', 2], ['medios', 0, 'artistas', 0]] },
+        { t: 'Publicas con tu firma', d: 'monitor', p: 'contenidos', m: [475, 60, 450, 370], r: 'tu publicación', desde: ['medios', 1], e: [['medios', 1, 'artistas', 2]] },
+        { t: 'Le abres audiencias a la escena', d: 'muesca', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['medios', 0, 'publico', 1], ['medios', 1, 'publico', 3], ['medios', 2, 'publico', 5], ['publico', 3, 'artistas', 2]] },
+        { t: 'Los gestores te buscan para su prensa', d: 'portatil', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2]] }
       ],
       equipos: [
-        { t: 'Manejas tus proyectos en La Consola', p: 'consola', desde: ['equipos', 1], e: [['equipos', 0, 'artistas', 0], ['equipos', 1, 'artistas', 2]] },
-        { t: 'Conectas a tus artistas con promotores', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'artistas', 2], ['equipos', 1, 'espacios', 1], ['equipos', 2, 'espacios', 2], ['equipos', 0, 'espacios', 0]] },
-        { t: 'Llevas la prensa de cada lanzamiento', p: 'contenidos', m: [475, 60, 450, 370], r: 'prensa', desde: ['medios', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2], ['medios', 1, 'publico', 2]] },
-        { t: 'Las fechas se confirman', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'espacios', 1], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
+        { t: 'Manejas tus proyectos en La Consola', d: 'monitor', p: 'consola', desde: ['equipos', 1], e: [['equipos', 0, 'artistas', 0], ['equipos', 1, 'artistas', 2]] },
+        { t: 'Conectas a tus artistas con promotores', d: 'portatil', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'artistas', 2], ['equipos', 1, 'espacios', 1], ['equipos', 2, 'espacios', 2], ['equipos', 0, 'espacios', 0]] },
+        { t: 'Llevas la prensa de cada lanzamiento', d: 'isla', p: 'contenidosMovil', m: [22, 838, 540, 430], r: 'prensa', desde: ['medios', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2], ['medios', 1, 'publico', 2]] },
+        { t: 'Las fechas se confirman', d: 'monitor', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'espacios', 1], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
       ],
       publico: [
-        { t: 'Descubres lo que pasa en tu ciudad', p: 'cartelera', m: [646, 556, 308, 520], r: 'cartelera', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4]] },
-        { t: 'Sigues a quien te gusta', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['publico', 1, 'artistas', 0], ['publico', 3, 'artistas', 2], ['publico', 5, 'artistas', 3]] },
-        { t: 'Vas al vivo', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 4], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 4, 'evento'], ['espacios', 1, 'evento']] }
+        { t: 'Descubres lo que pasa en tu ciudad', d: 'isla', p: 'carteleraMovil', m: [22, 838, 262, 440], r: 'cartelera', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4]] },
+        { t: 'Sigues a quien te gusta', d: 'boton', p: 'movilCorto', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['publico', 1, 'artistas', 0], ['publico', 3, 'artistas', 2], ['publico', 5, 'artistas', 3]] },
+        { t: 'Vas al vivo', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 4], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 4, 'evento'], ['espacios', 1, 'evento']] }
       ],
       espacios: [
-        { t: 'Encuentras artistas y comunidades', p: 'perfil', m: [180, 410, 900, 280], r: 'artista', desde: ['espacios', 1], e: [['espacios', 1, 'artistas', 2], ['espacios', 0, 'artistas', 0], ['espacios', 2, 'artistas', 3]] },
-        { t: 'Publicas tu fecha en la cartelera', p: 'cartelera', m: [646, 556, 308, 520], r: 'tu fecha', desde: ['espacios', 1], e: [['espacios', 1, 'evento'], ['equipos', 1, 'espacios', 1]] },
-        { t: 'Apareces en el mapa de la ciudad', p: 'mapa', m: [880, 660, 110, 190], r: 'tu lugar', desde: ['espacios', 2], e: [['espacios', 2, 'publico', 5], ['espacios', 1, 'publico', 3]] },
-        { t: 'Se llena el lugar', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 3], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 5, 'evento'], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
+        { t: 'Encuentras artistas y comunidades', d: 'portatil', p: 'perfil', m: [180, 410, 900, 280], r: 'artista', desde: ['espacios', 1], e: [['espacios', 1, 'artistas', 2], ['espacios', 0, 'artistas', 0], ['espacios', 2, 'artistas', 3]] },
+        { t: 'Publicas tu fecha en la cartelera', d: 'muesca', p: 'carteleraMovil', m: [22, 838, 262, 440], r: 'tu fecha', desde: ['espacios', 1], e: [['espacios', 1, 'evento'], ['equipos', 1, 'espacios', 1]] },
+        { t: 'Apareces en el mapa de la ciudad', d: 'monitor', p: 'mapa', m: [880, 660, 110, 190], r: 'tu lugar', desde: ['espacios', 2], e: [['espacios', 2, 'publico', 5], ['espacios', 1, 'publico', 3]] },
+        { t: 'Se llena el lugar', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 3], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 5, 'evento'], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
       ]
     };
     var DURA = 3.6;                 // segundos por paso
@@ -280,9 +285,9 @@
       // Zonas: la red y la ventana, lado a lado (escritorio) o una sobre otra (teléfono).
       var pad = 4;
       if (ancho) {
-        L.red = [pad, 0, W * 0.5, H - 64]; L.ven = [W * 0.54, 40, W * 0.46 - pad, H - 112]; L.pie = [pad, H - 40];
+        L.red = [pad, 0, W * 0.5, H - 64]; L.ven = [W * 0.55, 16, W * 0.45 - pad, H - 76]; L.pie = [pad, H - 40];
       } else {
-        L.red = [pad, 0, W - pad * 2, H * 0.48]; L.ven = [pad, H * 0.5, W - pad * 2, H * 0.5 - 70]; L.pie = [pad, H - 40];
+        L.red = [pad, 0, W - pad * 2, H * 0.48]; L.ven = [pad, H * 0.5 + 6, W - pad * 2, H * 0.5 - 62]; L.pie = [pad, H - 40];
       }
       var rx = L.red[0], rw = L.red[2], ry = L.red[1], rh = L.red[3];
       var n = carriles.length, x0 = rx + rw * 0.13, x1 = rx + rw * 0.9;
@@ -341,12 +346,97 @@
     var circulo = function (x, y, r, c, a) { if (a <= 0.01) return; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = rgba(c, a); ctx.fill(); };
     var recorte = function (rec, w, h) { var sx = rec[0], sy = rec[1], sw = rec[2], sh = rec[3]; if (sw / sh > w / h) { var nw = sh * w / h; sx += (sw - nw) / 2; sw = nw; } else sh = sw * h / w; return [sx, sy, sw, sh]; };
 
-    // El marco de la ventana para una pantalla (el teléfono es angosto y alto).
-    var marcoDe = function (P) {
-      var v = L.ven, bar = 26;
-      if (P.telefono) { var h = v[3], w = Math.min(v[2], (h - bar) * 0.462); return [v[0] + (v[2] - w) / 2, v[1], w, h]; }
-      var w2 = v[2], h2 = Math.min(v[3], (w2 / 1.6) + bar);
-      return [v[0], v[1] + (v[3] - h2) / 2, w2, h2];
+    // ── Los equipos ──
+    // Mockups dibujados en el lienzo, sin marcas comerciales: monitor de escritorio, portátil
+    // y teléfonos de tres generaciones (con botón de inicio, con muesca y con isla). Cada uno
+    // se acomoda en la zona de la ventana y devuelve dónde va su pantalla.
+    var redondo = function (x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    };
+    var cuerpo = function (x, y, w, h, r, a) {
+      var g = ctx.createLinearGradient(x, y, x, y + h);
+      g.addColorStop(0, rgba([38, 38, 42], a)); g.addColorStop(1, rgba([16, 16, 18], a));
+      redondo(x, y, w, h, r); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = rgba(TINTA, 0.16 * a); ctx.lineWidth = 1; ctx.stroke();
+      redondo(x + 1.5, y + 1.5, w - 3, h - 3, Math.max(0, r - 1.5)); ctx.strokeStyle = rgba([0, 0, 0], 0.6 * a); ctx.stroke();
+    };
+    var equipo = function (d, zona) {
+      var x = zona[0], y = zona[1], w = zona[2], h = zona[3], g = {};
+      if (d === 'monitor') {
+        var W1 = Math.min(w, h / 0.76), bz = W1 * 0.018, sw = W1 - bz * 2, sh = sw / 1.6, alto = bz + sh + W1 * 0.045 + W1 * 0.085 + W1 * 0.014;
+        var X1 = x + (w - W1) / 2, Y1 = y + (h - alto) / 2;
+        g = { tipo: d, caja: [X1, Y1, W1, bz + sh + W1 * 0.045], pant: [X1 + bz, Y1 + bz, sw, sh], r: W1 * 0.012, ri: 2,
+          pie: [X1 + W1 / 2, Y1 + bz + sh + W1 * 0.045, W1] };
+      } else if (d === 'portatil') {
+        var tapa = Math.min(w / 1.14, h / 0.71), bz2 = tapa * 0.028, sw2 = tapa - bz2 * 2, sh2 = sw2 / 1.6, altoT = bz2 * 1.7 + sh2 + bz2;
+        var X2 = x + (w - tapa) / 2, Y2 = y + (h - altoT - tapa * 0.04) / 2;
+        g = { tipo: d, caja: [X2, Y2, tapa, altoT], pant: [X2 + bz2, Y2 + bz2 * 1.7, sw2, sh2], r: tapa * 0.03, ri: 2, base: [X2 - tapa * 0.07, Y2 + altoT, tapa * 1.14, tapa * 0.04] };
+      } else {
+        // Teléfonos: proporción de la pantalla y de los bordes según la generación.
+        var ap = d === 'boton' ? 0.5625 : 0.462, bl = d === 'boton' ? 0.06 : 0.035, arr = d === 'boton' ? 0.17 : 0.035, aba = d === 'boton' ? 0.19 : 0.035;
+        var Hb = h, Wb = (Hb) / ((1 - 2 * bl) / ap + arr + aba) ;
+        Wb = Math.min(Wb, w * 0.8); Hb = Wb * ((1 - 2 * bl) / ap + arr + aba);
+        var X3 = x + (w - Wb) / 2, Y3 = y + (h - Hb) / 2, sw3 = Wb * (1 - 2 * bl), sh3 = sw3 / ap;
+        g = { tipo: d, caja: [X3, Y3, Wb, Hb], pant: [X3 + Wb * bl, Y3 + Wb * arr, sw3, sh3], r: Wb * (d === 'boton' ? 0.13 : 0.17), ri: d === 'boton' ? 3 : Wb * 0.13 };
+      }
+      return g;
+    };
+    var pintarEquipo = function (g, a) {
+      if (a <= 0.01) return;
+      var c = g.caja, s = g.pant;
+      if (g.tipo === 'monitor') {
+        // Pie: cuello y base.
+        var px = g.pie[0], py = g.pie[1], W1 = g.pie[2];
+        ctx.fillStyle = rgba([28, 28, 31], a);
+        ctx.beginPath(); ctx.moveTo(px - W1 * 0.05, py); ctx.lineTo(px + W1 * 0.05, py); ctx.lineTo(px + W1 * 0.065, py + W1 * 0.085); ctx.lineTo(px - W1 * 0.065, py + W1 * 0.085); ctx.closePath(); ctx.fill();
+        redondo(px - W1 * 0.16, py + W1 * 0.083, W1 * 0.32, W1 * 0.016, W1 * 0.008); ctx.fillStyle = rgba([36, 36, 40], a); ctx.fill();
+        ctx.strokeStyle = rgba(TINTA, 0.12 * a); ctx.lineWidth = 1; ctx.stroke();
+        cuerpo(c[0], c[1], c[2], c[3], g.r, a);
+        ctx.fillStyle = rgba(TINTA, 0.18 * a); ctx.beginPath(); ctx.arc(c[0] + c[2] / 2, c[1] + c[3] - c[2] * 0.022, 1.6, 0, 6.2832); ctx.fill();
+      } else if (g.tipo === 'portatil') {
+        cuerpo(c[0], c[1], c[2], c[3] + 2, g.r, a);
+        ctx.fillStyle = rgba(TINTA, 0.25 * a); ctx.beginPath(); ctx.arc(c[0] + c[2] / 2, c[1] + (s[1] - c[1]) / 2, 1.4, 0, 6.2832); ctx.fill();
+        // La base: un poco más ancha que la tapa, con la muesca para abrirla.
+        var b = g.base, gb = ctx.createLinearGradient(0, b[1], 0, b[1] + b[3]);
+        gb.addColorStop(0, rgba([58, 58, 64], a)); gb.addColorStop(1, rgba([22, 22, 25], a));
+        ctx.beginPath(); ctx.moveTo(b[0] + b[2] * 0.01, b[1]); ctx.lineTo(b[0] + b[2] * 0.99, b[1]); ctx.lineTo(b[0] + b[2], b[1] + b[3] * 0.55);
+        ctx.quadraticCurveTo(b[0] + b[2], b[1] + b[3], b[0] + b[2] - b[3], b[1] + b[3]); ctx.lineTo(b[0] + b[3], b[1] + b[3]);
+        ctx.quadraticCurveTo(b[0], b[1] + b[3], b[0], b[1] + b[3] * 0.55); ctx.closePath(); ctx.fillStyle = gb; ctx.fill();
+        ctx.strokeStyle = rgba(TINTA, 0.14 * a); ctx.lineWidth = 1; ctx.stroke();
+        redondo(b[0] + b[2] / 2 - b[2] * 0.07, b[1], b[2] * 0.14, b[3] * 0.35, b[3] * 0.3); ctx.fillStyle = rgba([10, 10, 11], a); ctx.fill();
+      } else {
+        cuerpo(c[0], c[1], c[2], c[3], g.r, a);
+        // Botones laterales.
+        ctx.fillStyle = rgba([44, 44, 48], a);
+        ctx.fillRect(c[0] + c[2], c[1] + c[3] * 0.2, 2, c[3] * 0.1); ctx.fillRect(c[0] - 2, c[1] + c[3] * 0.16, 2, c[3] * 0.06); ctx.fillRect(c[0] - 2, c[1] + c[3] * 0.25, 2, c[3] * 0.1);
+        if (g.tipo === 'boton') {
+          // Primera generación: parlante, cámara y botón de inicio redondo.
+          redondo(c[0] + c[2] * 0.38, c[1] + c[2] * 0.08, c[2] * 0.24, c[2] * 0.022, c[2] * 0.011); ctx.fillStyle = rgba([8, 8, 9], a); ctx.fill();
+          ctx.beginPath(); ctx.arc(c[0] + c[2] * 0.3, c[1] + c[2] * 0.091, c[2] * 0.016, 0, 6.2832); ctx.fill();
+          var hb = c[1] + c[3] - c[2] * 0.095;
+          ctx.beginPath(); ctx.arc(c[0] + c[2] / 2, hb, c[2] * 0.07, 0, 6.2832); ctx.fillStyle = rgba([12, 12, 13], a); ctx.fill();
+          ctx.strokeStyle = rgba(TINTA, 0.22 * a); ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    };
+    // Lo que va encima de la pantalla en los teléfonos nuevos: la muesca o la isla.
+    var pintarFrente = function (g, a) {
+      if (a <= 0.01) return;
+      var s = g.pant;
+      ctx.fillStyle = rgba([0, 0, 0], a);
+      if (g.tipo === 'muesca') {
+        var mw = s[2] * 0.46, mh = s[2] * 0.075;
+        redondo(s[0] + (s[2] - mw) / 2, s[1] - 4, mw, mh + 4, mh * 0.55); ctx.fill();
+      } else if (g.tipo === 'isla') {
+        var iw = s[2] * 0.3, ih = s[2] * 0.085;
+        redondo(s[0] + (s[2] - iw) / 2, s[1] + s[2] * 0.03, iw, ih, ih / 2); ctx.fill();
+      }
+      // Un brillo diagonal muy suave sobre el vidrio.
+      var gl = ctx.createLinearGradient(s[0], s[1], s[0] + s[2], s[1] + s[3]);
+      gl.addColorStop(0, rgba(TINTA, 0.06 * a)); gl.addColorStop(0.35, rgba(TINTA, 0)); gl.addColorStop(1, rgba(TINTA, 0));
+      redondo(s[0], s[1], s[2], s[3], g.ri); ctx.fillStyle = gl; ctx.fill();
     };
 
     var consolaMini = function (x, y, w, h, a, tp) {
@@ -467,26 +557,31 @@
         });
       });
 
-      // La ventana de la plataforma: cambia de tamaño y de pantalla entre pasos.
-      var P = PANT[paso.p], Pa = PANT[ant.p], cambio = quieto ? 1 : sale(tramo(tDentro, 0, 0.55));
-      var m1 = marcoDe(P), m0 = marcoDe(Pa), m = m1.map(function (v, j) { return lerp(m0[j], v, cambio); });
-      var X = m[0], Y = m[1] + (1 - entra) * 16, Wv = m[2], Hv = m[3], bar = 26;
-      ctx.fillStyle = rgba([10, 10, 11], entra); ctx.fillRect(X, Y, Wv, Hv);
-      ctx.fillStyle = rgba([16, 16, 18], entra); ctx.fillRect(X, Y, Wv, bar);
-      ctx.strokeStyle = rgba(TINTA, 0.16 * entra); ctx.lineWidth = 1; ctx.strokeRect(X + 0.5, Y + 0.5, Wv - 1, Hv - 1);
-      [0, 1, 2].forEach(function (d) { ctx.fillStyle = rgba(d ? TINTA : CORAL, (d ? 0.25 : 0.9) * entra); ctx.fillRect(X + 10 + d * 11, Y + 10, 5, 5); });
-      texto(cambio < 0.5 ? Pa.url : P.url, X + 48, Y + 17, '500 10.5px ' + FM, TINTA3, entra * (Wv > 260 ? 1 : 0), 'left', 0.3);
-      ctx.save(); ctx.beginPath(); ctx.rect(X, Y + bar, Wv, Hv - bar); ctx.clip();
-      var aN = quieto ? 1 : sale(tramo(tDentro, 0.15, 0.6));
-      if (Pa !== P && aN < 0.99) contenido(Pa, X, Y + bar, Wv, Hv - bar, (1 - aN) * entra, DURA, ant);
-      contenido(P, X, Y + bar, Wv, Hv - bar, aN * entra, tDentro, paso);
-      ctx.restore();
+      // El equipo del paso: el anterior se va y el nuevo sube y aparece (0,6 s).
+      var P = PANT[paso.p], Pa = PANT[ant.p], cambio = quieto ? 1 : sale(tramo(tDentro, 0, 0.6));
+      var zona = L.ven, gN = equipo(paso.d || 'monitor', zona), gA = equipo(ant.d || 'monitor', zona);
+      var dibujarEn = function (g, Pp, pp, a, dy, tpp) {
+        if (a <= 0.01) return;
+        ctx.save(); ctx.translate(0, dy);
+        pintarEquipo(g, a);
+        var s = g.pant;
+        ctx.save(); redondo(s[0], s[1], s[2], s[3], g.ri); ctx.clip();
+        ctx.fillStyle = rgba([6, 6, 7], a); ctx.fillRect(s[0], s[1], s[2], s[3]);
+        contenido(Pp, s[0], s[1], s[2], s[3], a, tpp, pp);
+        ctx.restore();
+        pintarFrente(g, a);
+        ctx.restore();
+      };
+      if (ant !== paso && cambio < 0.99) dibujarEn(gA, Pa, ant, (1 - cambio) * entra, cambio * 10, DURA);
+      dibujarEn(gN, P, paso, (ant === paso ? 1 : cambio) * entra, (1 - (ant === paso ? 1 : cambio)) * 14 + (1 - entra) * 16, tDentro);
+      var X = gN.pant[0], Y = gN.pant[1], Wv = gN.pant[2], Hv = gN.pant[3];
 
-      // La línea coral: del nodo que actúa a la ventana, a 90°.
+      // La línea coral: del nodo que actúa a la pantalla del equipo, a 90°.
       if (desde) {
         var pd = donde(desde, t), al = entra * cl(tDentro / 0.5) * cl((DURA - tDentro) / 0.3);
-        var pts2 = ancho ? [[pd[0] + L.r + 7, pd[1]], [X - 14, pd[1]], [X - 14, Y + Hv * 0.35], [X, Y + Hv * 0.35]]
-          : [[pd[0], pd[1] + L.r + 7], [pd[0], Y - 12], [X + Wv * 0.5, Y - 12], [X + Wv * 0.5, Y]];
+        var xIn = gN.caja[0], yIn = Y + Hv * 0.35;
+        var pts2 = ancho ? [[pd[0] + L.r + 7, pd[1]], [xIn - 14, pd[1]], [xIn - 14, yIn], [xIn, yIn]]
+          : [[pd[0], pd[1] + L.r + 7], [pd[0], gN.caja[1] - 12], [X + Wv * 0.5, gN.caja[1] - 12], [X + Wv * 0.5, gN.caja[1]]];
         ctx.strokeStyle = rgba(CORAL, 0.85 * al); ctx.lineWidth = 1.5;
         trazar(pts2, sale(tramo(tDentro, 0.2, 0.9)));
         circulo(pts2[3][0], pts2[3][1], 3, CORAL, al);
