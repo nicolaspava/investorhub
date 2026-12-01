@@ -14,7 +14,8 @@
          periodistas cian, artistas marfil, gestores rosado, promotores verde.
        · Títulos en Space Grotesk, texto en Geist, datos y rótulos en Geist Mono.
      La red vive a la izquierda, en cinco carriles ordenados como la cadena de valor:
-       audiencias · periodistas · artistas · gestores · promotores
+       audiencias · periodistas · gestores · artistas · promotores
+     Los gestores van al centro porque manejan el software; puede haber artistas gestores.
      Los nodos empiezan sueltos y torcidos (escena fragmentada) y se alinean a la retícula a
      medida que se conectan. Las conexiones son trazos a 90° con señales cian que los recorren.
      A la derecha, la plataforma: las pantallas reales de La Curaduría (perfil, teléfono,
@@ -88,8 +89,10 @@
   var CARRILES = [
     { k: 'publico', nombre: 'Audiencias', sub: 'fans · oyentes', color: [255, 195, 53], x: 180, filas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], doble: true, alinea: 13.4 },
     { k: 'medios', nombre: 'Periodistas', sub: 'medios · radio · podcasts', color: [117, 230, 249], x: 372, filas: [1, 3, 5, 7], alinea: 7.6 },
-    { k: 'artistas', nombre: 'Artistas', sub: 'músicos · bandas · DJs', color: [237, 237, 230], x: 564, filas: [0, 2, 4, 6, 8], alinea: 6.4 },
-    { k: 'gestores', nombre: 'Gestores', sub: 'managers · bookers', color: [255, 124, 152], x: 756, filas: [2, 5, 8], alinea: 26.2 },
+    // Los gestores van al centro: son quienes manejan el software. Algunos son artistas que
+    // gestionan su propio proyecto (el «artista gestor», mitad marfil y mitad rosado).
+    { k: 'gestores', nombre: 'Gestores', sub: 'managers · bookers', color: [255, 124, 152], x: 564, filas: [2, 5, 8], alinea: 26.2 },
+    { k: 'artistas', nombre: 'Artistas', sub: 'músicos · bandas · DJs', color: [237, 237, 230], x: 756, filas: [0, 2, 4, 6, 8], alinea: 6.4 },
     { k: 'promotores', nombre: 'Promotores', sub: 'espacios · festivales', color: [0, 170, 116], x: 948, filas: [1, 4, 7], alinea: 19.4 }
   ];
   var nodos = [], de = {};
@@ -107,6 +110,7 @@
     });
   });
   var lanzamiento = de.artistas[2];                // el artista que publica (fila 4)
+  var artistaGestor = de.gestores[2];              // un gestor que también es artista (fila 8)
   var EVENTO = { x: 660, y: EVENTO_Y };
 
   // Cuánto se ha alineado un nodo (0 suelto, 1 en la retícula) y dónde está.
@@ -175,6 +179,8 @@
     unir({ ruta: orto(g, de.promotores[i], k++), t0: 27.1 + i * 0.25, senal: { vel: 0.55, dos: true, n: 2 }, color: C.cian });
     if (i !== 1) unir({ ruta: orto(g, de.medios[i + 1], k++), t0: 27.6 + i * 0.25, senal: { vel: 0.45, dos: true }, color: C.cian });
   });
+
+  unir({ ruta: orto(artistaGestor, de.artistas[4], k++), t0: 28.2, senal: { vel: 0.5, dos: true }, color: C.cian });
 
   // Largo de un trazo y el punto que queda a una fracción u de su largo.
   var medirRuta = function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]); return L; };
@@ -260,7 +266,7 @@
     [6, '02', 'Descubrimiento', 'El artista publica. Los periodistas lo cuentan y le abren audiencias.'],
     [13, '03', 'Comunidad', 'La audiencia lo sigue y se ordena alrededor de lo que comparte.'],
     [19, '04', 'Del público al vivo', 'Los promotores encuentran artistas y comunidades, y los vuelven fechas.'],
-    [26, '05', 'Gestión', 'Los gestores conectan artistas con promotores y medios desde La Consola.'],
+    [26, '05', 'Gestión', 'Los gestores manejan el software: conectan artistas, promotores y medios desde La Consola.'],
     [32, '06', 'La plataforma', 'No un centro: la retícula que hace las relaciones fáciles de encontrar y sostener.'],
     [37.4, '', '', '']
   ];
@@ -390,6 +396,16 @@
       var luz = 0.35 + 0.65 * u;
       if (n.llega) luz = Math.max(luz, 0.35 + 0.65 * sale(tramo(t, n.llega, n.llega + 0.4)));
       cuadrado(p[0], p[1], n.tam, n.c.color, aparece * luz * red, n.giro * (1 - u));
+      if (n === artistaGestor) {
+        // La mitad izquierda en marfil (artista) sobre el rosado (gestor).
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(n.giro * (1 - u));
+        ctx.fillStyle = rgba([237, 237, 230], aparece * luz * red); ctx.fillRect(-n.tam / 2, -n.tam / 2, n.tam / 2, n.tam); ctx.restore();
+        var ag = loma(t, 26.8, 27.3, 31.4, 32) * red;
+        if (ag > 0.01) {
+          ctx.strokeStyle = rgba(C.coral, ag); ctx.lineWidth = 1.5; ctx.strokeRect(p[0] - 12, p[1] - 12, 24, 24);
+          texto('ARTISTA GESTOR', p[0] - 12, p[1] + 30, '600 11px ' + F.mono, C.coral, ag, 'left', 1.2);
+        }
+      }
       // El artista que publica: marco coral y un pulso cuadrado.
       if (n === lanzamiento) {
         var pl = loma(t, 6.3, 6.6, 12.6, 13) * red;
@@ -423,7 +439,7 @@
         cuadrado(xd, ry, 6, C.coral, capa * ud);
         if (t > 33.6) cuadrado(xd, ry + (768 - ry) * (((t - 33.6) * 0.45 + ci * 0.21) % 1), 4, C.coral, capa);
       });
-      ['perfiles', 'contenidos', 'eventos', 'oportunidades', 'fechas'].forEach(function (s, i) {
+      ['comunidades', 'contenidos', 'campañas', 'perfiles', 'fechas'].forEach(function (s, i) {
         var a3 = loma(t, 33.4 + i * 0.25, 33.9 + i * 0.25, 36.8, 37.4);
         texto(s, guia(CARRILES[i]) + 10, ry - 7, '500 11px ' + F.mono, C.cian, a3, 'left', 0.3);
       });
