@@ -241,7 +241,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
    La Consola en una ventana de escritorio y la guía en un teléfono, encima. La ventana llega
    inclinada en perspectiva y se endereza al bajar la página (animación atada al
    desplazamiento; donde no existe, queda con una inclinación leve). Detrás, el único acento
-   de luz de la página. A la audiencia solo se le muestran teléfonos (regla de venta). */
+   de luz de la página. Siempre van los dos: un computador y un teléfono, para todos los perfiles. */
 .hero-producto { padding-bottom: clamp(40px, 6vh, 80px); }
 .producto { position: relative; margin: 0; padding-top: 8px; display: grid; justify-items: center; perspective: 1800px; }
 .pr-luz { position: absolute; left: 12%; right: 12%; top: 18%; height: 64%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 106, 98, .34), rgba(255, 106, 98, 0)); filter: blur(40px); pointer-events: none; }
@@ -281,23 +281,14 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .pr-pantalla { position: absolute; inset: 4.4%; border-radius: 11.5% / 5.3%; overflow: hidden; background: #060607; }
 .pr-pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .pr-isla { position: absolute; left: 50%; top: 6%; width: 30%; height: 3.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
-.pr-movil-2, .pr-movil-3 { display: none; }
 .pr-rotulos { width: min(100%, 1040px); display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); }
 .pr-rotulos b { color: var(--tinta); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
-/* A la audiencia: solo la guía, en tres teléfonos. */
-:root[data-actor="publico"] .pr-escritorio, :root[data-actor="publico"] .pr-r-consola { display: none; }
-:root[data-actor="publico"] .producto { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 40px); flex-wrap: wrap; padding-top: 24px; }
-:root[data-actor="publico"] .pr-movil { position: relative; right: auto; bottom: auto; display: block; width: clamp(110px, 20%, 230px); padding: clamp(4px, .7vw, 8px); }
-:root[data-actor="publico"] .pr-movil-1 { order: 2; width: clamp(130px, 24%, 270px); }
-:root[data-actor="publico"] .pr-movil-2 { order: 1; transform: translateY(-8%) rotate(-4deg); }
-:root[data-actor="publico"] .pr-movil-3 { order: 3; transform: translateY(-8%) rotate(4deg); }
-:root[data-actor="publico"] .pr-rotulos { order: 4; flex-basis: 100%; justify-content: center; }
-:root[data-actor="publico"] .pr-luz { top: 10%; }
+/* Para la audiencia, el teléfono (la guía) va un poco más grande: es lo suyo. */
+:root[data-actor="publico"] .pr-movil { width: clamp(130px, 20%, 236px); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .pr-escritorio { animation: pr-endereza linear both; animation-timeline: scroll(root); animation-range: 0 560px; }
     .pr-movil-1 { animation: pr-sube linear both; animation-timeline: scroll(root); animation-range: 0 560px; }
-    :root[data-actor="publico"] .pr-movil-1 { animation: none; }
   }
 }
 @keyframes pr-endereza { from { transform: rotateX(24deg) scale(.93); } to { transform: rotateX(0) scale(1); } }
