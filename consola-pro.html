@@ -13,13 +13,14 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola-pro.css?v=20261206b">
+<link rel="stylesheet" href="/estilo/consola-pro.css?v=20261206e">
 </head>
 <body>
 <!-- LA CONSOLA · VERSIÓN «PRO» (1 dic 2026). Sigue de cerca la estructura de la landing pro de
      Shotgun, que Nicolás dio como referencia, con la marca de La Curaduría:
        1 hero         título a la izquierda, frase, dos acciones y el producto en isométrico
        2 perfiles     título centrado, pestañas por perfil y una tarjeta grande (texto + mockup)
+         problema y solución del perfil elegido, con el átomo del ruido que cruza el filtro
        3 funciones    título centrado y tres filas: frase resaltada, texto y botón; mockup al lado
        4 respaldo     dos tarjetas: el modelo de negocio y ENLACE
        5 planes       los cuatro planes
@@ -108,6 +109,32 @@
           <div class="mk-flota mk-flota-b"><i class="pt" style="--c:var(--coral)"></i><span id="tp-chip-1">Página</span><i class="pt" style="--c:var(--cian)"></i><span id="tp-chip-2">Prensa</span><i class="pt" style="--c:#FFC335"></i><span id="tp-chip-3">Fechas</span></div>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- EL PROBLEMA Y LA SOLUCIÓN, con el átomo del ruido. Dependen del perfil elegido en las
+       pestañas de arriba (consola-pro.js cambia los textos y las palabras del átomo).
+       El átomo es un solo lienzo que baja con la página: borroso y con nombres de ruido en el
+       problema; al cruzar la línea del filtro queda enfocado, con lo que se ordena.
+       Los textos son los de consola.html (RELLENO: los reescribe Nicolás). -->
+  <section class="seccion" id="ruido">
+    <div class="filas filas-ruido" id="ruido-zona">
+      <article class="fila fila-ruido" id="problema">
+        <div class="fila-texto">
+          <h3><span class="resalta resalta-gris">El problema</span><span id="pr-titulo">Publicas todos los días y sigues dependiendo del algoritmo.</span></h3>
+          <p id="pr-texto">Las redes sociales son un canal más, no el centro.</p>
+        </div>
+        <div class="fila-atomo" aria-hidden="true"></div>
+      </article>
+      <article class="fila fila-ruido" id="solucion">
+        <div class="filtro-linea" aria-hidden="true"><span>filtro</span></div>
+        <div class="fila-texto">
+          <h3><span class="resalta">La solución</span><span id="so-titulo">Cada lanzamiento, una campaña con objetivos y cifras.</span></h3>
+          <p id="so-texto">La Consola te da el panel, tu página y los recursos para dejar de depender del algoritmo.</p>
+          <a class="btn" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+        </div>
+        <div class="fila-atomo" aria-hidden="true"></div>
+      </article>
     </div>
   </section>
 
@@ -241,6 +268,6 @@
 </main>
 
 <script src="/estilo/estudio-config.js?v=20261204"></script>
-<script src="/estilo/consola-pro.js?v=20261206a"></script>
+<script src="/estilo/consola-pro.js?v=20261206c"></script>
 </body>
 </html>

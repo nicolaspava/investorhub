@@ -149,6 +149,21 @@ img { display: block; max-width: 100%; }
 .fila-mock .mk-flota-b span { font: 600 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
 .fila-mock .mk-flota-c { right: clamp(8px, 4vw, 56px); top: 12%; color: var(--coral); }
 
+/* ── El problema y la solución, con el átomo ──
+   Dos filas como las de funciones. El átomo es un lienzo que consola-pro.js mueve entre las
+   dos: va en la columna derecha (en teléfono, al final del problema y al principio de la
+   solución). Entre las dos, la línea del filtro. */
+.filas-ruido { position: relative; margin-top: 0; }
+.fila-ruido { position: relative; min-height: clamp(440px, 44vw, 620px); }
+.fila-ruido .fila-texto { position: relative; z-index: 1; }
+.fila-ruido h3 { gap: 14px; }
+.resalta-gris { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); color: var(--tinta-2); font-size: .62em; letter-spacing: .08em; text-transform: uppercase; font-family: var(--f-mono); font-weight: 500; padding: 6px 9px; }
+.fila-ruido .resalta:not(.resalta-gris) { font-size: .62em; letter-spacing: .08em; text-transform: uppercase; font-family: var(--f-mono); font-weight: 500; padding: 6px 9px; }
+.atomo-capa { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: transform; }
+.atomo-capa.visible { opacity: 1; }
+.filtro-linea { position: absolute; z-index: 1; left: -1px; right: -1px; top: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg, rgba(255, 106, 98, 0) 0%, rgba(255, 106, 98, 0) 30%, var(--coral) 52%, var(--coral) 94%, rgba(255, 106, 98, 0) 100%); box-shadow: 0 0 28px rgba(255, 106, 98, .5), 0 0 6px rgba(255, 106, 98, .8); }
+.filtro-linea span { position: absolute; top: 14px; right: 24px; font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+
 /* ── 4 · Respaldo ── */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 56px); }
 .duo-tarjeta { position: relative; display: grid; align-content: end; justify-items: start; gap: 14px; min-height: clamp(380px, 34vw, 470px); padding: clamp(28px, 3.4vw, 48px); border-radius: 24px; border: 1px solid var(--linea-2); background: radial-gradient(90% 70% at 100% 100%, rgba(255, 106, 98, .08), transparent 70%), #111112; overflow: hidden; }
@@ -211,6 +226,11 @@ img { display: block; max-width: 100%; }
   .fila { grid-template-columns: minmax(0, 1fr); min-height: 0; border-inline: 0; border-top: 1px solid var(--linea); }
   .fila-texto { border-right: 0; padding-bottom: 8px; }
   .fila-mock { padding: 32px var(--borde) 56px; }
+  .fila-ruido { min-height: 0; }
+  .fila-ruido .fila-atomo { min-height: 190px; }
+  #solucion .fila-atomo { order: -1; }
+  #solucion .fila-texto { padding-bottom: 48px; }
+  .filtro-linea { left: 0; right: 0; background: linear-gradient(90deg, rgba(255, 106, 98, 0) 0%, var(--coral) 18%, var(--coral) 82%, rgba(255, 106, 98, 0) 100%); }
   .duo { grid-template-columns: minmax(0, 1fr); }
   .duo-tarjeta { min-height: 420px; }
   .planes { grid-template-columns: minmax(0, 1fr); }
