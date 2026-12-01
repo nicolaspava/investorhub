@@ -255,7 +255,7 @@
   };
   // Un punto de luz con su resplandor.
   var luz = function (p, radio, c, alfa) {
-    if (alfa <= 0.01) return;
+    if (alfa <= 0.01 || !(radio > 0)) return;
     var g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], radio * 4.5);
     g.addColorStop(0, rgba(c, 0.55 * alfa)); g.addColorStop(1, rgba(c, 0));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], radio * 4.5, 0, 6.2832); ctx.fill();
@@ -372,8 +372,8 @@
       luz(p, (6 + 6 * pico) * cam.z, PAL.E, nace * (0.7 + 0.3 * pico));
       for (var o2 = 0; o2 < 3; o2++) {
         var ola = ((t - ev.hora) * 0.8 + o2 / 3);
-        if (t > ev.hora - 0.2 && t < ev.hora + 3) {
-          var fr = ola % 1;
+        if (t > ev.hora && t < ev.hora + 3) {
+          var fr = ((ola % 1) + 1) % 1;
           ctx.strokeStyle = rgba(PAL.E, 0.5 * (1 - fr) * cl((ev.hora + 3 - t))); lw(1);
           ctx.beginPath(); ctx.arc(p[0], p[1], (10 + 70 * fr) * cam.z, 0, 6.2832); ctx.stroke();
         }
