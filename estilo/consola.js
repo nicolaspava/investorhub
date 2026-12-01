@@ -2,8 +2,8 @@
    1. Menú del índice en pantallas angostas.
    2. Variables comerciales (estudio-config.js) y precios.
    3. Simulador de retorno, en una capa que se abre encima de la página.
-   4. El sistema en órbita del hero: La Curaduría y los cinco perfiles; el elegido queda al
-      frente con sus herramientas.
+   4. El mapa del hero: la cadena de valor de la música (los cinco agentes, lo que fluye entre
+      ellos y la escena local al centro).
    5. Perfiles: la cápsula (arriba) elige quién eres y cambia el hero y todo lo que sigue.
    6. Demos (La Consola y la guía): el índice y la escena en 3D, paso a paso.
    7. ENLACE: el carrusel de portadas.
@@ -179,322 +179,180 @@
     if (perfil && ev.detail && ev.detail.nombre) perfil.textContent = ev.detail.nombre;
   });
 
-  // ── 4. Sistemas en órbita ──────────────────────────────────────────────────────────
-  // Una esfera al centro y puntos en órbita. El elegido pasa al frente y su señal viaja al
-  // centro. Lo usan el hero (la esfera es La Curaduría; los puntos, los actores) y cada promesa
-  // (la esfera es el actor; los puntos, sus herramientas, pintadas según su acceso).
-  //   op.caja, op.lienzo · op.nodos [{clave, nombre, anillo, a0, tono}] · op.esfera 'coral'|'perla'
-  //   op.limpio: sin dial (ni círculo, ni marcas, ni cruz) y con la luz más baja
-  //   op.estelas: dos cintas de luz coral que dan vueltas alrededor de la esfera
-  //   op.chispas: tres estrellas pequeñas que titilan
-  //   op.enfoque: al entrar, todo está desenfocado y lleno de ruido; un anillo de enfoque gira,
-  //     se abre y filtra: queda el ecosistema nítido y el ruido desaparece
-  //   op.alTocar(nodo) · devuelve { elegir(clave|null) }
-  var crearSistema = function (op) {
+  // ── 4. El mapa del hero: la cadena de valor de la música ───────────────────────────
+  // Un mapa del sistema. Los cinco agentes (artistas, gestores, promotores, periodistas y
+  // audiencia) alrededor de la escena local. Las flechas dicen qué pasa de uno a otro (obra,
+  // fechas, experiencias, entradas, historias, comunidad…) y unas luces las recorren en su
+  // sentido; cada agente, además, se conecta con la escena local (líneas blancas punteadas).
+  // Todo el circuito sirve a lo mismo: audiencias sostenibles y buen arte.
+  // Al entrar está desenfocado y con ruido; un anillo de enfoque gira y lo filtra. El agente
+  // elegido se enciende con sus flujos (y sus rótulos); los demás quedan a media luz.
+  //   op.caja, op.lienzo · op.nodos [{clave, nombre, color}] · op.alTocar(nodo)
+  //   devuelve { elegir(clave), reenfocar() }
+  var crearMapa = function (op) {
     var caja = op.caja, lienzo = op.lienzo;
     if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {}, reenfocar: function () {} };
     var ctx = lienzo.getContext('2d');
-    // Tres órbitas, medidas en radios de la esfera. incl = cuánto se acuesta el anillo;
-    // giro = cuánto se ladea; vel = radianes por segundo cuando nadie de ese anillo está elegido.
-    var ANILLOS = [
-      { r: 1.78, incl: 0.62, giro: -0.44, vel: 0.050, fase: 0.9 },
-      { r: 2.44, incl: 0.80, giro: 0.36, vel: -0.034, fase: 2.4 },
-      { r: 3.06, incl: 0.46, giro: -0.12, vel: 0.024, fase: 4.1 }
+    // Dónde va cada agente (de 0 a 1 en el lienzo cuadrado): un pentágono alrededor del centro.
+    var SITIO = { artistas: [0.5, 0.15], equipos: [0.87, 0.4], espacios: [0.73, 0.83], publico: [0.27, 0.83], medios: [0.13, 0.4] };
+    // Lo que fluye: de quién a quién, qué, y cuánto se curva la línea (para que no se crucen).
+    var FLUJOS = [
+      ['artistas', 'equipos', 'obra', 0.16], ['equipos', 'espacios', 'fechas', 0.16], ['espacios', 'publico', 'experiencias', 0.16],
+      ['publico', 'medios', 'conversación', 0.16], ['medios', 'artistas', 'difusión', 0.16],
+      ['artistas', 'medios', 'historias', -0.12], ['medios', 'publico', 'reseñas', -0.12], ['publico', 'espacios', 'entradas', -0.12],
+      ['espacios', 'equipos', 'cachet', -0.12], ['equipos', 'artistas', 'carrera', -0.12],
+      ['publico', 'artistas', 'comunidad', 0.08]
     ];
-    var FRENTE = 0.62;   // el ángulo donde queda el elegido: adelante y a la derecha de la esfera
-    var nodos = op.nodos.map(function (n) { return { clave: n.clave, nombre: n.nombre, anillo: n.anillo, a0: n.a0, tono: n.tono || 'claro', color: n.color || null, luz: 0, x: 0, y: 0, d: 0 }; });
-    ANILLOS.forEach(function (an) { an.meta = an.fase; });
-    var COLOR = { claro: '237,237,230', cian: '117,230,249', hueco: '163,163,156' };
-    // Las estelas: cintas de luz que recorren una órbita. La cola se apaga; la cabeza brilla.
-    var ESTELAS = [{ an: 0, vel: 0.62, largo: 2.3, ancho: 8, fase: 0.4 }, { an: 2, vel: -0.4, largo: 1.9, ancho: 6, fase: 2.9 }];
-    var estela = function (seg, delante, entrada) {
-      ctx.globalCompositeOperation = 'lighter';
-      ESTELAS.forEach(function (e) {
-        var an = ANILLOS[e.an], sentido = e.vel > 0 ? 1 : -1, cabeza = e.fase + seg * e.vel, N = 64;
-        // Los puntos de la cinta, de la cola a la cabeza, con su ancho y su fuerza.
-        var pts = [];
-        for (var i = 0; i <= N; i++) {
-          var pp = punto(an, cabeza - sentido * e.largo * (1 - i / N), 1.07), ff = Math.pow(i / N, 2.2);
-          pts.push({ x: pp.x, y: pp.y, d: pp.d, f: ff, a: e.ancho * (0.3 + 1.5 * ff) });
-        }
-        // Se pinta por tramos seguidos del mismo lado de la esfera (delante o detrás). Cada tramo
-        // es una sola figura, así no se ven costuras.
-        var ini = -1;
-        var pintarTramo = function (desde, hasta) {
-          if (hasta - desde < 1) return;
-          var izq = [], der = [];
-          for (var k = desde; k <= hasta; k++) {
-            var q0 = pts[Math.max(k - 1, 0)], q1 = pts[Math.min(k + 1, N)];
-            var ex = q1.x - q0.x, ey = q1.y - q0.y, el = Math.sqrt(ex * ex + ey * ey) || 1, nx = -ey / el, ny = ex / el;
-            izq.push([pts[k].x + nx * pts[k].a, pts[k].y + ny * pts[k].a]); der.push([pts[k].x - nx * pts[k].a, pts[k].y - ny * pts[k].a]);
-          }
-          var A = pts[desde], B = pts[hasta];
-          var brillo = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
-          brillo.addColorStop(0, 'rgba(255,90,80,' + (0.34 * A.f * entrada) + ')'); brillo.addColorStop(1, 'rgba(255,90,80,' + (0.34 * B.f * entrada) + ')');
-          ctx.beginPath();
-          izq.forEach(function (c, k) { if (k) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); });
-          der.reverse().forEach(function (c) { ctx.lineTo(c[0], c[1]); });
-          ctx.closePath(); ctx.fillStyle = brillo; ctx.fill();
-          // El hilo de luz, por el centro.
-          var hilo = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
-          hilo.addColorStop(0, 'rgba(255,170,160,' + (0.9 * A.f * entrada) + ')'); hilo.addColorStop(1, 'rgba(255,240,236,' + (0.95 * B.f * entrada) + ')');
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = hilo; ctx.lineWidth = Math.max(0.8, e.ancho * 0.26 * B.f);
-          ctx.beginPath();
-          for (var m2 = desde; m2 <= hasta; m2++) { if (m2 === desde) ctx.moveTo(pts[m2].x, pts[m2].y); else ctx.lineTo(pts[m2].x, pts[m2].y); }
-          ctx.stroke();
-        };
-        for (var s2 = 0; s2 <= N; s2++) {
-          var suyo = (pts[s2].d >= 0) === delante;
-          if (suyo && ini < 0) ini = s2;
-          if ((!suyo || s2 === N) && ini >= 0) { pintarTramo(ini, suyo ? s2 : s2 - 1); ini = -1; }
-        }
-      });
-      ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt'; ctx.lineWidth = 1;
-    };
-    // Las chispas: estrellas de cuatro puntas en tres sitios fijos del lienzo.
-    var CHISPAS = [[0.8, 0.17, 9], [0.13, 0.72, 6], [0.92, 0.66, 5]];
-    var chispas = function (seg, entrada) {
-      CHISPAS.forEach(function (c, k) {
-        var x = c[0] * W, y = c[1] * H, tam = c[2] * (0.75 + 0.25 * Math.sin(seg * 1.3 + k * 2)), alfa = (0.45 + 0.45 * Math.sin(seg * 1.7 + k * 1.9)) * entrada;
-        ctx.beginPath();
-        for (var v = 0; v < 8; v++) { var ang = v * 0.7854, rad = v % 2 ? tam * 0.24 : tam; if (v) ctx.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad); else ctx.moveTo(x + rad, y); }
-        ctx.closePath(); ctx.fillStyle = 'rgba(255,' + (k ? '235,230' : '106,98') + ',' + alfa + ')'; ctx.fill();
-      });
-    };
-    var W = 0, H = 0, U = 0, cx = 0, cy = 0, dpr = 1;
-    var elegido = null, tInicio = null, tAntes = null, tSenal = 0, andando = false, aLaVista = false;
-    var ruido = [], yaSeVio = false;   // el ruido del enfoque (op.enfoque)
-    var lunas = [], segAhora = 0;       // las herramientas del elegido, que giran a su alrededor
-
+    var nodos = op.nodos.map(function (n) { return { clave: n.clave, nombre: n.nombre, color: n.color, luz: 0, x: 0, y: 0 }; });
+    var porClave = {};
+    nodos.forEach(function (n) { porClave[n.clave] = n; });
+    var flujos = FLUJOS.filter(function (f) { return porClave[f[0]] && porClave[f[1]]; }).map(function (f, k) {
+      return { de: porClave[f[0]], a: porClave[f[1]], que: f[2], curva: f[3], luz: 0, fase: (k * 0.37) % 1, vel: 0.18 + (k % 3) * 0.04 };
+    });
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, U = 0, elegido = null, tInicio = null, tAntes = null, andando = false, aLaVista = false, yaSeVio = false;
+    var ruido = [];
     var medir = function () {
       var r = caja.getBoundingClientRect();
       if (!r.width) return false;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
-      U = W * 0.118; cx = W * 0.5; cy = H * 0.5;
-      if (op.enfoque && !ruido.length) {
-        // Motas repartidas por todo el lienzo. Casi todas marfil; unas pocas, coral.
-        for (var m = 0; m < 190; m++) ruido.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2.2, a: 0.25 + Math.random() * 0.75, f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.4, coral: Math.random() < 0.14 });
-      }
+      cx = W * 0.5; cy = H * 0.52; U = W / 520;
+      nodos.forEach(function (n) { var s = SITIO[n.clave] || [0.5, 0.5]; n.x = s[0] * W; n.y = s[1] * H; });
+      if (!ruido.length) for (var m = 0; m < 170; m++) ruido.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2, a: 0.25 + Math.random() * 0.7, f: Math.random() * 6.28, v: 0.4 + Math.random() * 1.3, coral: Math.random() < 0.14 });
       return true;
     };
-    // Un punto del anillo, ya puesto en la pantalla. d > 0 = delante de la esfera.
-    var punto = function (an, a, escala) {
-      var x = an.r * Math.cos(a), z = an.r * Math.sin(a);
-      var y = z * Math.sin(an.incl), d = z * Math.cos(an.incl);
-      var c = Math.cos(an.giro), s = Math.sin(an.giro), k = U * (escala || 1);
-      return { x: cx + (x * c - y * s) * k, y: cy + (x * s + y * c) * k, d: d };
+    // Un punto de la curva de un flujo (u de 0 a 1). La curva se abre hacia afuera del centro.
+    var enCurva = function (fl, u) {
+      var ax = fl.de.x, ay = fl.de.y, bx = fl.a.x, by = fl.a.y, mx = (ax + bx) / 2, my = (ay + by) / 2;
+      var dx = bx - ax, dy = by - ay, largo = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / largo, ny = dx / largo;
+      // La normal que apunta hacia afuera del centro.
+      if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; }
+      var qx = mx + nx * largo * fl.curva, qy = my + ny * largo * fl.curva, w = 1 - u;
+      return { x: w * w * ax + 2 * w * u * qx + u * u * bx, y: w * w * ay + 2 * w * u * qy + u * u * by };
     };
-    var medioAnillo = function (an, deA, hastaA, escala) {
-      ctx.beginPath();
-      for (var i = 0; i <= 48; i++) {
-        var p = punto(an, deA + (hastaA - deA) * i / 48, escala);
-        if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
-      }
-      ctx.stroke();
+    var esfera = function (x, y, radio, c, alfa) {
+      var claro = c.map(function (v) { return Math.round(v + (255 - v) * 0.72); }), oscuro = c.map(function (v) { return Math.round(v * 0.22); });
+      var piel = ctx.createRadialGradient(x - radio * 0.38, y - radio * 0.42, radio * 0.06, x, y, radio * 1.02);
+      piel.addColorStop(0, 'rgb(' + claro.join(',') + ')'); piel.addColorStop(0.42, 'rgb(' + c.join(',') + ')'); piel.addColorStop(1, 'rgb(' + oscuro.join(',') + ')');
+      ctx.globalAlpha = alfa;
+      ctx.beginPath(); ctx.arc(x, y, radio, 0, 6.2832); ctx.fillStyle = piel; ctx.fill();
+      ctx.globalAlpha = 1;
     };
-    var dibujarNodo = function (n, entrada) {
-      var delante = n.d >= 0, es = n === elegido, aro = es ? n.luz : 0, rgb = COLOR[n.tono];
-      var alfa = (delante ? 1 : 0.42) * entrada, radio = (delante ? 3.4 : 2.6) + n.luz * 1.8;
-      if (aro > 0.01 && !n.color) {
-        ctx.beginPath(); ctx.arc(n.x, n.y, 9 + aro * 3, 0, 6.2832);
-        ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.4 * aro * entrada) + ')'; ctx.lineWidth = 1; ctx.stroke();
-      }
-      if (n.color) {
-        // Un planeta: una esfera pequeña con su luz arriba a la izquierda y su sombra abajo.
-        // Detrás de la esfera grande se ve más chico y apagado; el elegido crece.
-        radio = (delante ? 7.5 : 6) + n.luz * 4;
-        var c = n.color, claro = c.map(function (v) { return Math.round(v + (255 - v) * 0.72); }), oscuro = c.map(function (v) { return Math.round(v * 0.22); });
-        var piel = ctx.createRadialGradient(n.x - radio * 0.38, n.y - radio * 0.42, radio * 0.06, n.x, n.y, radio * 1.02);
-        piel.addColorStop(0, 'rgb(' + claro.join(',') + ')'); piel.addColorStop(0.42, 'rgb(' + c.join(',') + ')'); piel.addColorStop(1, 'rgb(' + oscuro.join(',') + ')');
-        ctx.globalAlpha = (delante ? 1 : 0.72) * entrada;
-        if (n.luz > 0.05) { ctx.beginPath(); ctx.arc(n.x, n.y, radio + 7, 0, 6.2832); ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.2 * n.luz) + ')'; ctx.fill(); }
-        ctx.beginPath(); ctx.arc(n.x, n.y, radio, 0, 6.2832); ctx.fillStyle = piel; ctx.fill();
-        ctx.globalAlpha = 1;
-      } else if (n.tono === 'hueco') {
-        ctx.beginPath(); ctx.arc(n.x, n.y, radio, 0, 6.2832);
-        // Lo que todavía no está: un punto vacío.
-        ctx.fillStyle = '#000'; ctx.fill();
-        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alfa * (0.6 + 0.4 * n.luz)) + ')'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.lineWidth = 1;
-      } else {
-        ctx.beginPath(); ctx.arc(n.x, n.y, radio, 0, 6.2832);
-        ctx.fillStyle = 'rgba(' + rgb + ',' + (alfa * (0.55 + 0.45 * n.luz)) + ')'; ctx.fill();
-      }
-      // Los electrones del elegido: sus herramientas, que giran a su alrededor. Van en azul.
-      if (es && lunas.length && n.luz > 0.05) {
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.16 * n.luz * entrada) + ')';
-        ctx.beginPath(); ctx.ellipse(n.x, n.y, 30, 13, -0.35, 0, 6.2832); ctx.stroke();
-        lunas.forEach(function (tono, k) {
-          var al = segAhora * 0.85 + k * 6.2832 / lunas.length, lx0 = Math.cos(al) * 30, ly0 = Math.sin(al) * 13;
-          var lx = n.x + lx0 * 0.94 + ly0 * 0.34, ly = n.y - lx0 * 0.34 + ly0 * 0.94;
-          ctx.beginPath(); ctx.arc(lx, ly, 6, 0, 6.2832); ctx.fillStyle = 'rgba(117,230,249,' + (0.18 * n.luz * entrada) + ')'; ctx.fill();
-          ctx.beginPath(); ctx.arc(lx, ly, 2.6, 0, 6.2832); ctx.fillStyle = 'rgba(117,230,249,' + (n.luz * entrada) + ')'; ctx.fill();
-        });
-      }
-      // El nombre va hacia afuera: a la derecha si el punto está a la derecha del centro.
-      var aLaDerecha = n.x >= cx;
-      ctx.font = '500 ' + (W < 420 ? 10.5 : 11.5) + 'px "Geist Mono", ui-monospace, monospace';
-      var separa = (n.color ? radio + 9 : 14) + n.luz * (es && lunas.length ? 24 : 3);
-      // Si el nombre no cabe a la derecha, va debajo del planeta (a la izquierda taparía a otros).
-      var abajo = aLaDerecha && n.x + separa + ctx.measureText(n.nombre).width > W - 2;
-      ctx.textAlign = abajo ? 'center' : aLaDerecha ? 'left' : 'right'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(237,237,230,' + (alfa * (0.46 + 0.54 * n.luz)) + ')';
-      if (abajo) ctx.fillText(n.nombre, Math.min(n.x, W - ctx.measureText(n.nombre).width / 2 - 2), n.y + (es && lunas.length ? 32 : radio + 14));
-      else ctx.fillText(n.nombre, n.x + (aLaDerecha ? 1 : -1) * separa, n.y + 0.5);
-    };
-
     var dibujar = function (t) {
       if (!W && !medir()) { andando = false; return; }
       if (tInicio === null) tInicio = t;
       var dt = tAntes === null ? 0 : Math.min((t - tAntes) / 1000, 0.05);
       tAntes = t;
-      var seg = (t - tInicio) / 1000, entra = quieto ? 1 : suave(seg / 1.5);
-      segAhora = seg;
-
-      // Cada anillo sigue su meta: si lleva al elegido, la meta es el frente; si no, deriva.
-      ANILLOS.forEach(function (an, k) {
-        if (elegido && elegido.anillo === k) {
-          var quiere = FRENTE - elegido.a0 + (quieto ? 0 : 0.1 * Math.sin(seg * 0.45));
-          an.meta = quiere + Math.round((an.fase - quiere) / 6.2832) * 6.2832;   // por el camino corto
-        } else {
-          an.meta += an.vel * dt;
-        }
-        an.fase += (an.meta - an.fase) * (quieto ? 1 : 1 - Math.exp(-dt * 2.6));
-      });
-      nodos.forEach(function (n) {
-        var p = punto(ANILLOS[n.anillo], n.a0 + ANILLOS[n.anillo].fase);
-        n.x = p.x; n.y = p.y; n.d = p.d;
-        // Sin nadie elegido, todos se ven igual, a media luz.
-        var quiereLuz = elegido ? (n === elegido ? 1 : 0) : 0.55;
-        n.luz += (quiereLuz - n.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5));
-      });
-
+      var seg = (t - tInicio) / 1000, entra = quieto ? 1 : suave(seg / 1.4);
+      // El enfoque: desenfocado y con ruido al principio; el anillo gira, se abre y lo filtra.
+      var abre = quieto ? 1 : suave((seg - 0.8) / 2);
+      var desenfoque = 14 * (1 - abre);
+      lienzo.style.filter = desenfoque > 0.25 ? 'blur(' + desenfoque.toFixed(1) + 'px)' : '';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.lineWidth = 1;
-
-      if (!op.limpio) {
-        // El dial: un círculo con marcas cada 5° y una cruz fina en el centro.
-        var R = U * 3.62;
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.07 * entra) + ')';
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
-        for (var g = 0; g < 72; g++) {
-          var ang = g * 0.087266, largo = g % 6 === 0 ? 9 : 4;
-          ctx.strokeStyle = 'rgba(237,237,230,' + ((g % 6 === 0 ? 0.3 : 0.14) * entra) + ')';
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-          ctx.lineTo(cx + Math.cos(ang) * (R + largo), cy + Math.sin(ang) * (R + largo));
-          ctx.stroke();
-        }
-      }
-
-      // El enfoque (solo el hero): en el primer segundo todo está fuera de foco; después el
-      // anillo gira y se abre, y la imagen queda nítida. «abre» va de 0 a 1.
-      var abre = 1;
-      if (op.enfoque && !quieto) {
-        abre = suave((seg - 0.9) / 2.1);
-        var desenfoque = 15 * (1 - abre);
-        lienzo.style.filter = desenfoque > 0.25 ? 'blur(' + desenfoque.toFixed(1) + 'px)' : '';
-        var radio = U * (1.25 + 2.37 * abre), vuelta = -2.6 * (1 - abre), enVivo = Math.max(0, 1 - Math.abs(abre - 0.55) * 2.2);
-        // El anillo: mientras enfoca se ve fuerte, con todas sus marcas; al terminar queda apenas.
-        ctx.strokeStyle = 'rgba(237,237,230,' + (0.08 + 0.34 * enVivo) + ')';
-        ctx.beginPath(); ctx.arc(cx, cy, radio, 0, 6.2832); ctx.stroke();
-        for (var q2 = 0; q2 < 72; q2++) {
-          var grande = q2 % 6 === 0, aq = q2 * 0.087266 + vuelta, lq = grande ? 9 : 4;
-          var alfaM = grande ? 0.14 + 0.5 * enVivo : 0.5 * enVivo;
-          if (alfaM < 0.02) continue;
-          ctx.strokeStyle = 'rgba(237,237,230,' + alfaM + ')';
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(aq) * radio, cy + Math.sin(aq) * radio);
-          ctx.lineTo(cx + Math.cos(aq) * (radio + lq), cy + Math.sin(aq) * (radio + lq));
-          ctx.stroke();
-        }
-      } else if (op.enfoque) {
-        lienzo.style.filter = '';
-      }
-
-      // La luz detrás de todo: coral para La Curaduría, marfil para el actor.
-      var perla = op.esfera === 'perla', tinte = perla ? '237,237,230' : '255,106,98';
-      var luz = ctx.createRadialGradient(cx, cy, U * 0.6, cx, cy, U * 3.5);
-      var fuerza = op.limpio ? 0.62 : 1;
-      luz.addColorStop(0, 'rgba(' + tinte + ',' + ((perla ? 0.13 : 0.26) * fuerza * entra) + ')');
-      luz.addColorStop(0.45, 'rgba(' + tinte + ',' + ((perla ? 0.035 : 0.07) * fuerza * entra) + ')');
-      luz.addColorStop(1, 'rgba(' + tinte + ',0)');
-      ctx.fillStyle = luz; ctx.fillRect(0, 0, W, H);
-
-      // Las mitades de atrás de los anillos y los puntos que están detrás.
-      ANILLOS.forEach(function (an, k) {
-        var e = quieto ? 1 : suave((seg - 0.15 * k) / 1.4), suyo = elegido && elegido.anillo === k;
-        ctx.strokeStyle = 'rgba(237,237,230,' + ((suyo ? 0.16 : 0.1) * e) + ')';
-        medioAnillo(an, Math.PI, 6.2832, 0.9 + 0.1 * e);
+      var hay = !!elegido;
+      nodos.forEach(function (n) { n.luz += ((hay ? (n === elegido ? 1 : 0.32) : 0.7) - n.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5)); });
+      flujos.forEach(function (fl) {
+        var suyo = hay && (fl.de === elegido || fl.a === elegido);
+        fl.luz += ((hay ? (suyo ? 1 : 0.18) : 0.5) - fl.luz) * (quieto ? 1 : 1 - Math.exp(-dt * 5));
       });
-      nodos.forEach(function (n) { if (n.d < 0) dibujarNodo(n, entra); });
-      if (op.estelas) estela(quieto ? 3 : seg, false, entra);
 
-      // La esfera.
-      var cuerpo = ctx.createRadialGradient(cx - U * 0.36, cy - U * 0.42, U * 0.04, cx, cy, U * 1.02);
-      if (perla) {
-        cuerpo.addColorStop(0, '#FFFFFF'); cuerpo.addColorStop(0.2, '#EDEDE6'); cuerpo.addColorStop(0.52, '#B9B9B1');
-        cuerpo.addColorStop(0.82, '#5C5C57'); cuerpo.addColorStop(1, '#1C1C1A');
-      } else {
-        cuerpo.addColorStop(0, '#FFD0CB'); cuerpo.addColorStop(0.16, '#FF8F88'); cuerpo.addColorStop(0.48, '#FF6A62');
-        cuerpo.addColorStop(0.8, '#B92F28'); cuerpo.addColorStop(1, '#4A0F0C');
-      }
-      ctx.globalAlpha = entra;
-      ctx.beginPath(); ctx.arc(cx, cy, U * (0.9 + 0.1 * entra), 0, 6.2832); ctx.fillStyle = cuerpo; ctx.fill();
-      ctx.globalAlpha = 1;
+      // La luz de la escena local, detrás de todo.
+      var halo = ctx.createRadialGradient(cx, cy, 10 * U, cx, cy, 200 * U);
+      halo.addColorStop(0, 'rgba(255,106,98,' + (0.2 * entra) + ')'); halo.addColorStop(1, 'rgba(255,106,98,0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
 
-      // La señal: una línea blanca del elegido al borde de la esfera y un pulso que la recorre.
-      if (elegido && elegido.luz > 0.05) {
-        var dx = elegido.x - cx, dy = elegido.y - cy, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        var ux = dx / dist, uy = dy / dist, bx = cx + ux * U * 1.04, by = cy + uy * U * 1.04;
-        if (dist > U * 1.2) {
-          ctx.strokeStyle = 'rgba(255,255,246,' + (0.42 * elegido.luz) + ')';
-          ctx.beginPath(); ctx.moveTo(elegido.x - ux * 10, elegido.y - uy * 10); ctx.lineTo(bx, by); ctx.stroke();
-          if (!quieto) {
-            tSenal += dt;
-            var ciclo = (tSenal % 2.8) / 2.8;
-            if (ciclo < 0.5) {
-              var q = suave(ciclo / 0.5), px = elegido.x + (bx - elegido.x) * q, py = elegido.y + (by - elegido.y) * q;
-              ctx.beginPath(); ctx.arc(px, py, 2.4, 0, 6.2832); ctx.fillStyle = 'rgba(255,255,246,' + elegido.luz + ')'; ctx.fill();
-              ctx.beginPath(); ctx.arc(px, py, 7, 0, 6.2832); ctx.fillStyle = 'rgba(255,255,246,' + (0.16 * elegido.luz) + ')'; ctx.fill();
-            } else {
-              // El pulso llegó: una onda sale de la esfera y se apaga.
-              var o = (ciclo - 0.5) / 0.5;
-              ctx.strokeStyle = 'rgba(' + (perla ? '237,237,230' : '255,138,131') + ',' + (0.5 * (1 - o) * elegido.luz) + ')';
-              ctx.beginPath(); ctx.arc(cx, cy, U * (1.04 + 0.7 * suave(o)), 0, 6.2832); ctx.stroke();
-            }
+      // Las conexiones con la escena local: blancas, punteadas, con su pulso hacia el centro.
+      ctx.setLineDash([3, 6]);
+      nodos.forEach(function (n) {
+        ctx.strokeStyle = 'rgba(255,255,246,' + ((0.1 + 0.3 * n.luz) * entra) + ')';
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(cx, cy); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      if (!quieto) nodos.forEach(function (n, k) {
+        var u = ((seg * 0.22 + k * 0.2) % 1), px = n.x + (cx - n.x) * u, py = n.y + (cy - n.y) * u;
+        ctx.beginPath(); ctx.arc(px, py, 1.6, 0, 6.2832); ctx.fillStyle = 'rgba(255,255,246,' + (0.7 * n.luz * entra * Math.sin(u * 3.1416)) + ')'; ctx.fill();
+      });
+
+      // Los flujos: la curva, la punta de flecha y las luces que la recorren en su sentido.
+      flujos.forEach(function (fl) {
+        var alfa = fl.luz * entra;
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.08 + 0.32 * alfa) + ')';
+        ctx.lineWidth = 1 + 0.6 * alfa;
+        ctx.beginPath();
+        for (var i = 0; i <= 30; i++) { var q = enCurva(fl, 0.1 + 0.8 * i / 30); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }
+        ctx.stroke();
+        // La punta de flecha, cerca del destino.
+        var p1 = enCurva(fl, 0.86), p0 = enCurva(fl, 0.82), ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+        ctx.fillStyle = 'rgba(237,237,230,' + (0.18 + 0.5 * alfa) + ')';
+        ctx.beginPath(); ctx.moveTo(p1.x + Math.cos(ang) * 5, p1.y + Math.sin(ang) * 5);
+        ctx.lineTo(p1.x + Math.cos(ang + 2.5) * 5, p1.y + Math.sin(ang + 2.5) * 5); ctx.lineTo(p1.x + Math.cos(ang - 2.5) * 5, p1.y + Math.sin(ang - 2.5) * 5);
+        ctx.closePath(); ctx.fill();
+        // Las luces: del color de quien la envía.
+        if (!quieto) {
+          for (var s = 0; s < 2; s++) {
+            var uu = 0.1 + 0.8 * ((seg * fl.vel + fl.fase + s * 0.5) % 1), q2 = enCurva(fl, uu), c = fl.de.color;
+            ctx.beginPath(); ctx.arc(q2.x, q2.y, 5 + 2 * alfa, 0, 6.2832); ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.16 * alfa) + ')'; ctx.fill();
+            ctx.beginPath(); ctx.arc(q2.x, q2.y, 1.8 + 0.8 * alfa, 0, 6.2832); ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.3 + 0.7 * alfa) + ')'; ctx.fill();
           }
         }
-      }
-
-      // Las mitades de adelante y los puntos que están delante.
-      ANILLOS.forEach(function (an, k) {
-        var e = quieto ? 1 : suave((seg - 0.15 * k) / 1.4), suyo = elegido && elegido.anillo === k;
-        ctx.strokeStyle = 'rgba(237,237,230,' + ((suyo ? 0.42 : 0.2) * e) + ')';
-        medioAnillo(an, 0, Math.PI, 0.9 + 0.1 * e);
+        // El rótulo de lo que fluye: solo en los flujos del agente elegido.
+        if (alfa > 0.55) {
+          // El rótulo va un poco más allá de la curva, del lado hacia donde se abre: así los dos
+          // flujos de un mismo par (ida y vuelta) no se tapan.
+          var mid = enCurva(fl, 0.5), cxm = (fl.de.x + fl.a.x) / 2, cym = (fl.de.y + fl.a.y) / 2, ox = mid.x - cxm, oy = mid.y - cym, ol = Math.sqrt(ox * ox + oy * oy) || 1;
+          mid = { x: mid.x + ox / ol * 11, y: mid.y + oy / ol * 11 };
+          ctx.font = '500 ' + (W < 420 ? 9.5 : 10.5) + 'px "Geist Mono", ui-monospace, monospace';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          var tw = ctx.measureText(fl.que).width + 10;
+          ctx.fillStyle = 'rgba(0,0,0,' + (0.72 * alfa) + ')'; ctx.fillRect(mid.x - tw / 2, mid.y - 8, tw, 16);
+          ctx.fillStyle = 'rgba(255,150,142,' + alfa + ')'; ctx.fillText(fl.que, mid.x, mid.y + 0.5);
+        }
       });
-      if (op.estelas) estela(quieto ? 3 : seg, true, entra);
-      nodos.forEach(function (n) { if (n.d >= 0) dibujarNodo(n, entra); });
-      if (op.chispas) chispas(seg, entra);
+      ctx.lineWidth = 1;
 
-      if (op.enfoque && !quieto && ruido.length) {
-        // Al terminar de enfocar no queda ninguna mota: ni adentro del anillo ni afuera.
-        var limite = U * (1.25 + 2.37 * abre), calma = 1 - abre;
+      // La escena local: la esfera coral al centro, con su nombre y para qué sirve.
+      esfera(cx, cy, 34 * U * (0.9 + 0.1 * entra), [255, 106, 98], entra);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + (W < 420 ? 11 : 12.5) + 'px "Geist", "Helvetica Neue", Arial, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,246,' + entra + ')'; ctx.fillText('escena local', cx, cy + 50 * U);
+      ctx.font = '500 ' + (W < 420 ? 9 : 10) + 'px "Geist Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(163,163,156,' + entra + ')'; ctx.fillText('audiencias sostenibles · buen arte', cx, cy + 66 * U);
+
+      // Los agentes: esferas de su color. El elegido crece y lleva un anillo.
+      nodos.forEach(function (n) {
+        var radio = (13 + 7 * (n === elegido ? n.luz : 0)) * U;
+        if (n === elegido && n.luz > 0.05) {
+          ctx.beginPath(); ctx.arc(n.x, n.y, radio + 9 * U, 0, 6.2832); ctx.strokeStyle = 'rgba(' + n.color.join(',') + ',' + (0.5 * n.luz) + ')'; ctx.stroke();
+          ctx.beginPath(); ctx.arc(n.x, n.y, radio + 18 * U, 0, 6.2832); ctx.fillStyle = 'rgba(' + n.color.join(',') + ',' + (0.1 * n.luz) + ')'; ctx.fill();
+        }
+        esfera(n.x, n.y, radio, n.color, (0.45 + 0.55 * n.luz) * entra);
+        ctx.font = '500 ' + (W < 420 ? 10.5 : 11.5) + 'px "Geist Mono", ui-monospace, monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillStyle = 'rgba(237,237,230,' + ((0.4 + 0.6 * n.luz) * entra) + ')';
+        ctx.fillText(n.nombre, n.x, n.y + radio + 8 * U);
+      });
+
+      // El ruido del enfoque: motas por todo el lienzo que desaparecen al enfocar.
+      if (!quieto && abre < 1) {
         ruido.forEach(function (g) {
           var gx = (g.x + 0.012 * Math.sin(seg * g.v + g.f)) * W, gy = (g.y + 0.012 * Math.cos(seg * g.v * 0.8 + g.f)) * H;
-          var dc = Math.sqrt((gx - cx) * (gx - cx) + (gy - cy) * (gy - cy));
-          // Adentro del anillo la mota se apaga; cerca del borde, a medias.
-          var pasa = abre <= 0 ? 1 : Math.min(Math.max((dc - limite + 26) / 26, 0), 1);
-          var alfaG = g.a * calma * pasa * (0.75 + 0.25 * Math.sin(seg * 3 * g.v + g.f));
+          var alfaG = g.a * (1 - abre) * (0.75 + 0.25 * Math.sin(seg * 3 * g.v + g.f));
           if (alfaG < 0.02) return;
           ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, 6.2832);
           ctx.fillStyle = 'rgba(' + (g.coral ? '255,106,98' : '237,237,230') + ',' + alfaG + ')'; ctx.fill();
         });
+        // El anillo de enfoque: gira y se abre mientras enfoca; al final se va.
+        var radioA = (120 + 150 * abre) * U, vuelta = -2.6 * (1 - abre), vivo = Math.max(0, 1 - Math.abs(abre - 0.5) * 2);
+        ctx.strokeStyle = 'rgba(237,237,230,' + (0.42 * vivo) + ')';
+        ctx.beginPath(); ctx.arc(cx, cy, radioA, 0, 6.2832); ctx.stroke();
+        for (var g2 = 0; g2 < 72; g2++) {
+          var aq = g2 * 0.087266 + vuelta, lq = g2 % 6 === 0 ? 9 : 4;
+          ctx.strokeStyle = 'rgba(237,237,230,' + ((g2 % 6 === 0 ? 0.6 : 0.4) * vivo) + ')';
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(aq) * radioA, cy + Math.sin(aq) * radioA); ctx.lineTo(cx + Math.cos(aq) * (radioA + lq), cy + Math.sin(aq) * (radioA + lq)); ctx.stroke();
+        }
       }
-
       if (andando && !quieto) requestAnimationFrame(dibujar);
     };
     var arrancar = function () {
@@ -502,47 +360,29 @@
       if (andando || !aLaVista) return;
       andando = true; tAntes = null; requestAnimationFrame(dibujar);
     };
-
-    // Tocar un punto (o su nombre) en el dibujo.
+    // Tocar un agente (o su nombre) lo elige.
     var cerca = function (ev) {
-      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 26;
-      nodos.forEach(function (n) {
-        var ancho = n.nombre.length * 7 + 18, dx = x - n.x, dy = y - n.y;
-        var enNombre = Math.abs(dy) < 12 && (n.x >= cx ? dx > 0 && dx < ancho : dx < 0 && -dx < ancho);
-        var d = enNombre ? 0 : Math.sqrt(dx * dx + dy * dy);
-        if (d < menor) { menor = d; mejor = n; }
-      });
+      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 34 * U;
+      nodos.forEach(function (n) { var dx = x - n.x, dy = y - (n.y + 10 * U), d = Math.sqrt(dx * dx + dy * dy); if (d < menor) { menor = d; mejor = n; } });
       return mejor;
     };
     if (op.alTocar) {
       lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
       lienzo.addEventListener('click', function (ev) { var n = cerca(ev); if (n) op.alTocar(n); });
     }
-
     medir();
     if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir() && (quieto || !andando)) requestAnimationFrame(dibujar); }).observe(caja);
     alVer(caja, function (ver) {
       aLaVista = ver;
       if (!ver) { andando = false; return; }
-      // Cada vez que el hero vuelve a la pantalla, enfoca de nuevo.
-      if (op.enfoque && yaSeVio) tInicio = null;
+      if (yaSeVio) tInicio = null;   // cada vez que el hero vuelve a la pantalla, enfoca de nuevo
       yaSeVio = true;
       arrancar();
     });
-    if (document.fonts && document.fonts.load) document.fonts.load('500 12px "Geist Mono"').then(function () { if (quieto) requestAnimationFrame(dibujar); });
-
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (quieto) requestAnimationFrame(dibujar); });
     return {
-      // Elige un punto. «susLunas» son los tonos de sus herramientas (opcional).
-      elegir: function (clave, susLunas) {
-        var nuevo = null;
-        nodos.forEach(function (n) { if (n.clave === clave) nuevo = n; });
-        lunas = susLunas || [];
-        if (nuevo === elegido) return;
-        elegido = nuevo; tSenal = 0;
-        if (quieto) arrancar();
-      },
-      // Vuelve a empezar: desenfocado y con ruido, y el anillo lo filtra otra vez.
-      reenfocar: function () { if (op.enfoque && !quieto) { tInicio = null; arrancar(); } }
+      elegir: function (clave) { elegido = porClave[clave] || null; if (quieto) arrancar(); },
+      reenfocar: function () { if (!quieto) { tInicio = null; arrancar(); } }
     };
   };
 
@@ -557,18 +397,18 @@
   var actorActual = null, yaEligio = false;
   var reentrar = null;         // la pone la sección 10: hace que una sección entre otra vez
 
-  // El hero es uno por perfil: mismo diseño, y cambian el texto y el dibujo (el perfil elegido
-  // queda al frente, con sus herramientas girando a su alrededor).
-  var SITIOS = { artistas: [0, 0], equipos: [1, 0], espacios: [1, Math.PI], medios: [2, 0], publico: [2, Math.PI * 0.86] };
-  // Cada perfil es un planeta de un color de la paleta. El coral queda para el núcleo.
-  var PLANETAS = { publico: [255, 195, 53], espacios: [0, 170, 116], equipos: [255, 124, 152], medios: [117, 230, 249], artistas: [237, 237, 230] };
-  var sistemaHero = crearSistema({
-    caja: id('orbita-caja'), lienzo: id('orbita'), esfera: 'coral', limpio: true, enfoque: true, estelas: true,
+  // El hero es uno por perfil: mismo diseño, y cambian el texto y el mapa (el agente elegido
+  // se enciende con sus flujos). Cada agente es una esfera de un color de la paleta; el coral
+  // es de la escena local, al centro.
+  var COLORES = { publico: [255, 195, 53], espacios: [0, 170, 116], equipos: [255, 124, 152], medios: [117, 230, 249], artistas: [237, 237, 230] };
+  var NOMBRES = { publico: 'audiencia', espacios: 'promotores', equipos: 'gestores', medios: 'periodistas', artistas: 'artistas' };
+  var sistemaHero = crearMapa({
+    caja: id('orbita-caja'), lienzo: id('orbita'),
     nodos: pastillas.map(function (b) {
-      var clave = b.getAttribute('data-actor'), s = SITIOS[clave] || [0, 0];
-      return { clave: clave, nombre: b.textContent.trim().toLowerCase(), anillo: s[0], a0: s[1], color: PLANETAS[clave] };
+      var clave = b.getAttribute('data-actor');
+      return { clave: clave, nombre: NOMBRES[clave] || b.textContent.trim().toLowerCase(), color: COLORES[clave] || [237, 237, 230] };
     }),
-    // Tocar un perfil en el dibujo lo elige, igual que en la cápsula.
+    // Tocar un agente en el mapa lo elige, igual que en la cápsula.
     alTocar: function (n) { elegir(n.clave, true); }
   });
 
@@ -621,8 +461,8 @@
         todos('a[href="#simulador"]', hBotones).forEach(function (a) { a.addEventListener('click', function (ev) { var capaS = id('simulador'); if (capaS && capaS.showModal) { ev.preventDefault(); if (!capaS.open) capaS.showModal(); } }); });
       }
     }
-    // En el dibujo, el perfil queda al frente con sus herramientas (el tono de cada una es su acceso).
-    sistemaHero.elegir(clave, todos('.demo', actor).map(function (d) { var a = d.getAttribute('data-acceso'); return a === 'gratis' ? 'cian' : a === 'pronto' ? 'hueco' : 'claro'; }));
+    // En el mapa, el agente elegido se enciende con sus flujos.
+    sistemaHero.elegir(clave);
     document.dispatchEvent(new CustomEvent('lc:actor', { detail: { actor: clave, sim: actor.getAttribute('data-sim'), nombre: actor.getAttribute('data-nombre') } }));
     if (clave === actorActual) return;
     actorActual = clave;
