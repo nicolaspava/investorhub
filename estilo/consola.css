@@ -267,7 +267,9 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-paso b { font: 600 clamp(15px, 1.3vw, 18px)/1.25 var(--f-titulo); letter-spacing: -.01em; color: var(--tinta); }
 .hero-paso .paso-rayas { flex-basis: 100%; display: flex; gap: 6px; }
 .hero-paso .paso-rayas i { width: 12px; height: 2px; background: rgba(255, 255, 246, .2); }
+.hero-paso .paso-rayas i.tuya { background: rgba(255, 106, 98, .45); }
 .hero-paso .paso-rayas i.on { background: var(--cian); }
+.hero-paso .paso-tu { font: 600 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #1A0403; background: var(--coral); padding: 4px 7px; border-radius: 4px; align-self: center; }
 .hero-paso.entra-paso b { animation: entra-paso .5s var(--suave) both; }
 @keyframes entra-paso { from { opacity: 0; transform: translateY(6px); } }
 

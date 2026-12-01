@@ -179,97 +179,62 @@
     if (perfil && ev.detail && ev.detail.nombre) perfil.textContent = ev.detail.nombre;
   });
 
-  // ── 4. El hero: el sistema de la escena, en 3D ─────────────────────────────────────
-  // La red vive sobre un plano visto en perspectiva, que gira muy despacio. Cinco carriles
-  // en el orden de la cadena de valor (audiencias · periodistas · gestores · artistas ·
-  // promotores). Los nodos son esferas del color de cada perfil. Al entrar flotan sueltos y
-  // bajan al plano: el ruido se filtra. Las conexiones son arcos que se levantan del plano,
-  // con señales que los recorren (cian; hacia el evento, coral).
-  // A la derecha (en teléfono, debajo) van los equipos: monitor, portátil y teléfonos de
-  // tres generaciones, hechos en HTML y CSS con pantallas reales de la plataforma. Según el
-  // perfil elegido, el hero cuenta «cómo funciona» en pasos: cada paso enciende sus
-  // conexiones, muestra su pantalla en su equipo y señala la acción con una caja coral.
-  // Los TEXTOS DE LOS PASOS son de relleno: los reescribe Nicolás (objeto PASOS).
+  // ── 4. El hero: cómo se desarrolla una audiencia ─────────────────────────────────
+  // Un recorrido en siete etapas sobre un piso en perspectiva, de izquierda a derecha:
+  //   01 obra (artista) · 02 campaña (gestor/a) · 03 contenido (periodista) ·
+  //   04 descubre (audiencia) · 05 sigue (audiencia) · 06 en vivo (promotor/a) ·
+  //   07 comunidad
+  // La audiencia son puntos amarillos: no existe al principio, nace cuando el contenido
+  // circula, crece cuando la gente sigue y va al vivo, y al final vuelve a la primera etapa:
+  // la próxima obra ya tiene a quién llegarle. Cada etapa enciende su estación, dice quién la
+  // mueve y muestra su pantalla en un equipo (monitor, portátil o teléfono) a la derecha.
+  // El perfil elegido en la cápsula marca sus etapas («tu parte») y el recorrido empieza ahí.
+  // Los TEXTOS DE LAS ETAPAS son de relleno: los reescribe Nicolás (objeto ETAPAS).
   //   op.caja, op.lienzo, op.equipos, op.paso · op.nodos [{clave, nombre, color}] · op.alTocar
   //   devuelve { elegir(clave), reenfocar() }
   var crearEscena = function (op) {
     var caja = op.caja, lienzo = op.lienzo, zonaEq = op.equipos, rotulo = op.paso;
     if (!caja || !lienzo || !lienzo.getContext) return { elegir: function () {}, reenfocar: function () {} };
     var ctx = lienzo.getContext('2d');
-    var TINTA = [255, 255, 246], TINTA3 = [133, 133, 125], CORAL = [255, 106, 98], CIAN = [117, 230, 249];
-    var FM = '"Geist Mono", ui-monospace, monospace';
+    var TINTA = [255, 255, 246], TINTA3 = [133, 133, 125], CORAL = [255, 106, 98], CIAN = [117, 230, 249], AMARILLO = [255, 195, 53];
+    var FM = '"Geist Mono", ui-monospace, monospace', FT = '"Space Grotesk", sans-serif';
     var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
     var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
     var tramo = function (t, a, b) { return cl((t - a) / (b - a)); };
     var sale = function (x) { x = cl(x); return 1 - Math.pow(1 - x, 4); };
     var lerp = function (a, b, u) { return a + (b - a) * u; };
-    var semilla = 5, az = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
+    var semilla = 9, az = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
+    var color = {};
+    op.nodos.forEach(function (n) { color[n.clave] = n.color; });
 
-    // ── La red ──
-    var ORDEN = [['publico', [0, 1, 2, 3, 4, 5]], ['medios', [1, 3, 5]], ['equipos', [0, 2, 4]], ['artistas', [0, 2, 3, 5]], ['espacios', [1, 3, 5]]];
-    var info = {};
-    op.nodos.forEach(function (n) { info[n.clave] = n; });
-    var FILA = 0.78;                 // distancia entre filas en el plano
-    var carriles = ORDEN.filter(function (o) { return info[o[0]]; }).map(function (o, ci, todosC) {
-      var X = ci - (todosC.length - 1) / 2;
-      return { clave: o[0], nombre: info[o[0]].nombre, color: info[o[0]].color, ci: ci, X: X, nodos: o[1].map(function (f, i) {
-        return { fila: f, i: i, X: X, Z: (2.5 - f) * FILA, sx: (az() - 0.5) * 0.9, sy: 0.4 + az() * 1.3, sz: (az() - 0.5) * 0.9, f: 0.4 + az() * 0.5, ph: az() * 6.28, demora: az() * 0.8 };
-      }) };
-    });
-    var porClave = {};
-    carriles.forEach(function (c) { porClave[c.clave] = c; });
-    var EVENTO = { X: 0, Y: 0, Z: 2.5 * FILA + 1.45 };
-
-    // ── Las pantallas ──
+    // Las pantallas reales de la plataforma.
     var PANT = {
       perfil: { src: '/img/producto/perfil-escritorio.jpg', rec: [0, 0, 1800, 1125] },
-      cartelera: { src: '/img/producto/cartelera.jpg', rec: [0, 0, 1600, 1100] },
       evento: { src: '/img/producto/evento.jpg', rec: [0, 0, 1400, 875] },
-      contenidos: { src: '/img/producto/contenidos.jpg', rec: [0, 0, 1400, 498] },
-      mapa: { src: '/img/producto/mapa.jpg', rec: [0, 0, 1400, 875] },
-      movil: { src: '/img/producto/movil-perfil.jpg', rec: [0, 0, 780, 1688] },
       movilCorto: { src: '/img/producto/movil-perfil.jpg', rec: [0, 250, 780, 1438] },
       carteleraMovil: { src: '/img/producto/guia-eventos.jpg', rec: [0, 0, 585, 1266] },
       contenidosMovil: { src: '/img/producto/guia-contenidos.jpg', rec: [0, 0, 585, 1266] },
       consola: { consola: true }
     };
-    // Cómo funciona para cada perfil (RELLENO). d = equipo; p = pantalla; m = lo que se
-    // señala (en píxeles de la captura); e = conexiones [carril, nodo, carril, nodo] o
-    // [carril, nodo, 'evento']; desde = el nodo del que sale la línea coral al equipo.
-    var PASOS = {
-      artistas: [
-        { t: 'Publicas tu página y tu música', d: 'monitor', p: 'perfil', m: [180, 410, 900, 280], r: 'tu página', desde: ['artistas', 1], e: [] },
-        { t: 'Los periodistas cuentan tu historia', d: 'isla', p: 'contenidosMovil', m: [22, 838, 540, 430], r: 'publicación', desde: ['medios', 1], e: [['artistas', 1, 'medios', 0], ['artistas', 1, 'medios', 1], ['artistas', 2, 'medios', 2]] },
-        { t: 'Tu audiencia te encuentra y te sigue', d: 'boton', p: 'movilCorto', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4], ['publico', 3, 'artistas', 1], ['publico', 5, 'artistas', 2]] },
-        { t: 'Tu gestor y los promotores te llevan al vivo', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'artistas', 1], ['artistas', 1, 'espacios', 1], ['artistas', 1, 'evento'], ['espacios', 1, 'evento']] }
-      ],
-      medios: [
-        { t: 'Encuentras la próxima historia en el catálogo', d: 'portatil', p: 'perfil', m: [180, 410, 900, 280], r: 'perfil', desde: ['artistas', 2], e: [['medios', 1, 'artistas', 2], ['medios', 0, 'artistas', 0]] },
-        { t: 'Publicas con tu firma', d: 'monitor', p: 'contenidos', m: [475, 60, 450, 370], r: 'tu publicación', desde: ['medios', 1], e: [['medios', 1, 'artistas', 2]] },
-        { t: 'Le abres audiencias a la escena', d: 'muesca', p: 'movil', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['medios', 0, 'publico', 1], ['medios', 1, 'publico', 3], ['medios', 2, 'publico', 5], ['publico', 3, 'artistas', 2]] },
-        { t: 'Los gestores te buscan para su prensa', d: 'portatil', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2]] }
-      ],
-      equipos: [
-        { t: 'Manejas tus proyectos en La Consola', d: 'monitor', p: 'consola', desde: ['equipos', 1], e: [['equipos', 0, 'artistas', 0], ['equipos', 1, 'artistas', 2]] },
-        { t: 'Conectas a tus artistas con promotores', d: 'portatil', p: 'consola', desde: ['equipos', 1], e: [['equipos', 1, 'artistas', 2], ['equipos', 1, 'espacios', 1], ['equipos', 2, 'espacios', 2], ['equipos', 0, 'espacios', 0]] },
-        { t: 'Llevas la prensa de cada lanzamiento', d: 'isla', p: 'contenidosMovil', m: [22, 838, 540, 430], r: 'prensa', desde: ['medios', 1], e: [['equipos', 1, 'medios', 1], ['equipos', 2, 'medios', 2], ['medios', 1, 'publico', 2]] },
-        { t: 'Las fechas se confirman', d: 'monitor', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['espacios', 1], e: [['equipos', 1, 'espacios', 1], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
-      ],
-      publico: [
-        { t: 'Descubres lo que pasa en tu ciudad', d: 'isla', p: 'carteleraMovil', m: [22, 838, 262, 440], r: 'cartelera', desde: ['publico', 2], e: [['medios', 0, 'publico', 0], ['medios', 1, 'publico', 2], ['medios', 2, 'publico', 4]] },
-        { t: 'Sigues a quien te gusta', d: 'boton', p: 'movilCorto', m: [346, 1424, 306, 88], r: 'seguir', desde: ['publico', 3], e: [['publico', 1, 'artistas', 0], ['publico', 3, 'artistas', 2], ['publico', 5, 'artistas', 3]] },
-        { t: 'Vas al vivo', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 4], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 4, 'evento'], ['espacios', 1, 'evento']] }
-      ],
-      espacios: [
-        { t: 'Encuentras artistas y comunidades', d: 'portatil', p: 'perfil', m: [180, 410, 900, 280], r: 'artista', desde: ['espacios', 1], e: [['espacios', 1, 'artistas', 2], ['espacios', 0, 'artistas', 0], ['espacios', 2, 'artistas', 3]] },
-        { t: 'Publicas tu fecha en la cartelera', d: 'muesca', p: 'carteleraMovil', m: [22, 838, 262, 440], r: 'tu fecha', desde: ['espacios', 1], e: [['espacios', 1, 'evento'], ['equipos', 1, 'espacios', 1]] },
-        { t: 'Apareces en el mapa de la ciudad', d: 'monitor', p: 'mapa', m: [880, 660, 110, 190], r: 'tu lugar', desde: ['espacios', 2], e: [['espacios', 2, 'publico', 5], ['espacios', 1, 'publico', 3]] },
-        { t: 'Se llena el lugar', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', desde: ['publico', 3], e: [['publico', 2, 'evento'], ['publico', 3, 'evento'], ['publico', 5, 'evento'], ['espacios', 1, 'evento'], ['artistas', 2, 'evento']] }
-      ]
-    };
-    var DURA = 4.2;                  // segundos por paso
-    var todas = [], vistas = {};
-    Object.keys(PASOS).forEach(function (k) { PASOS[k].forEach(function (p) { p.e.forEach(function (e) { var c = e.join('-'); if (!vistas[c]) { vistas[c] = 1; todas.push(e); } }); }); });
+    // Las etapas (RELLENO): quién la mueve (perfil), su texto, el equipo, la pantalla, lo que
+    // se señala y cuánta audiencia hay al llegar a ella (de 0 a 1).
+    var ETAPAS = [
+      { k: 'artistas', n: 'Obra', t: 'La artista publica su obra y su página', d: 'monitor', p: 'perfil', m: [180, 410, 900, 280], r: 'su página', aud: 0 },
+      { k: 'equipos', n: 'Campaña', t: 'Su gestor/a arma la campaña en La Consola', d: 'portatil', p: 'consola', aud: 0 },
+      { k: 'medios', n: 'Contenido', t: 'Un/a periodista cuenta la historia', d: 'isla', p: 'contenidosMovil', m: [22, 838, 540, 430], r: 'publicación', aud: 0 },
+      { k: 'publico', n: 'Descubre', t: 'La audiencia la descubre en la guía', d: 'muesca', p: 'carteleraMovil', m: [22, 838, 262, 440], r: 'cartelera', aud: 0.3 },
+      { k: 'publico', n: 'Sigue', t: 'La sigue y recibe sus novedades', d: 'boton', p: 'movilCorto', m: [346, 1424, 306, 88], r: 'seguir', aud: 0.55 },
+      { k: 'espacios', n: 'En vivo', t: 'Un/a promotor/a la lleva a una fecha en vivo', d: 'portatil', p: 'evento', m: [718, 354, 204, 50], r: 'entradas', aud: 0.8 },
+      { k: 'comunidad', n: 'Comunidad', t: 'La comunidad crece y vuelve para lo que sigue', d: 'monitor', p: 'consola', aud: 1 }
+    ];
+    var DURA = 3.6;                  // segundos por etapa
+    var TOTAL = 48;                  // puntos de audiencia cuando la comunidad está completa
+    var ESPACIO = 1.05;              // distancia entre estaciones
+    // Las estaciones: en fila, con una curva suave en profundidad.
+    var est = ETAPAS.map(function (e, i) { return { X: (i - 3) * ESPACIO, Z: 0.35 * Math.sin(i * 0.9 + 0.4) }; });
+    // Cada punto de audiencia: su lugar alrededor de la estación (en anillos) y su pulso.
+    var gente = [];
+    for (var g = 0; g < TOTAL; g++) gente.push({ a: g * 2.39996, r: 0.1 + 0.055 * Math.sqrt(g), f: 0.6 + az() * 0.8, ph: az() * 6.28, d: az() * 0.5 });
 
     // ── Los equipos, en HTML ──
     // Cada uno es un marco con su pantalla; la pantalla lleva la captura (o La Consola) y la
@@ -332,8 +297,7 @@
 
     // ── Proyección 3D ──
     var W = 0, H = 0, dpr = 1, ancho = true, R = [0, 0, 0, 0], foco = 1, cy0 = 0, cx0 = 0;
-    var PITCH = 0.74, DIST = 7.5;
-    var yaw = 0;
+    var PITCH = 0.62, DIST = 8, yaw = 0;
     var proyectar = function (X, Y, Z) {
       var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(PITCH), sp = Math.sin(PITCH);
       var xr = X * cy - Z * sy, zr = X * sy + Z * cy;
@@ -347,74 +311,65 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
       ancho = W / H >= 1.2;
-      R = ancho ? [0, 0, W * 0.54, H - 56] : [0, 0, W, H * 0.5];
-      // El foco y el centro para que el plano quepa en su zona.
-      yaw = -0.12; foco = 1; cx0 = 0; cy0 = 0;
+      R = ancho ? [0, 0, W * 0.6, H - 64] : [0, 0, W, H * 0.48];
+      yaw = 0.2; foco = 1; cx0 = 0; cy0 = 0;
       var ext = function () {
         var xs = [], ys = [];
-        [[-2.4, 0, 2.5 * FILA + 1.7], [2.4, 0, 2.5 * FILA + 1.7], [-2.4, 0, -2.5 * FILA - 0.4], [2.4, 0, -2.5 * FILA - 0.4], [0, 0.9, 0]].forEach(function (p) { var q = proyectar(p[0], p[1], p[2]); xs.push(q[0]); ys.push(q[1]); });
+        // Lo que ocupa el recorrido: las estaciones, sus rótulos de arriba y el arco de vuelta.
+        est.forEach(function (s) { [0, 0.75].forEach(function (Y) { [-0.55, 0.6].forEach(function (dz) { var q = proyectar(s.X, Y, s.Z + dz); xs.push(q[0]); ys.push(q[1]); }); }); });
+        var qa = proyectar(0, 1.3, -0.6); ys.push(qa[1]);
         return [Math.min.apply(null, xs), Math.max.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, ys)];
       };
-      var e = ext(); foco = Math.min((R[2] * 0.92) / (e[1] - e[0]), (R[3] * 0.86) / (e[3] - e[2]));
-      e = ext(); cx0 = R[0] + R[2] / 2 - (e[0] + e[1]) / 2; cy0 = R[1] + R[3] / 2 - (e[2] + e[3]) / 2 + (ancho ? 6 : 10);
+      var e = ext(); foco = Math.min((R[2] * (ancho ? 0.94 : 0.84)) / (e[1] - e[0]), (R[3] * 0.78) / (e[3] - e[2]));
+      e = ext(); cx0 = R[0] + R[2] / 2 - (e[0] + e[1]) / 2; cy0 = R[1] + R[3] / 2 - (e[2] + e[3]) / 2;
       if (zonaEq) {
-        zonaEq.style.left = (ancho ? W * 0.53 : 0) + 'px'; zonaEq.style.top = (ancho ? 0 : H * 0.5) + 'px';
-        zonaEq.style.width = (ancho ? W * 0.47 : W) + 'px'; zonaEq.style.height = (ancho ? H - 56 : H * 0.5 - 64) + 'px';
+        zonaEq.style.left = (ancho ? W * 0.6 : 0) + 'px'; zonaEq.style.top = (ancho ? 0 : H * 0.48) + 'px';
+        zonaEq.style.width = (ancho ? W * 0.4 : W) + 'px'; zonaEq.style.height = (ancho ? H - 64 : H * 0.52 - 70) + 'px';
       }
       medirEquipos();
       return true;
     };
-
-    // Dónde está un nodo: flota suelto al empezar y baja al plano.
-    var donde = function (nd, t) {
-      var s = quieto ? 0 : 1 - sale(tramo(t, 0.2 + nd.demora, 1.6 + nd.demora));
-      return [nd.X + (nd.sx + Math.sin(t * nd.f + nd.ph) * 0.06) * s, (nd.sy + Math.cos(t * nd.f + nd.ph) * 0.08) * s, nd.Z + nd.sz * s, s];
-    };
-    var nodoDe = function (clave, i) { var c = porClave[clave]; return c ? c.nodos[Math.min(i, c.nodos.length - 1)] : null; };
-    // Un arco que se levanta del plano entre dos puntos (24 puntos ya proyectados).
-    var arco = function (a, b) {
-      var dx = b[0] - a[0], dz = b[2] - a[2], alto = 0.22 + 0.16 * Math.sqrt(dx * dx + dz * dz), pts = [];
-      for (var i = 0; i <= 24; i++) {
-        var u = i / 24, w = 1 - u;
-        var X = w * a[0] + u * b[0], Z = w * a[2] + u * b[2], Y = w * w * a[1] + 2 * w * u * (Math.max(a[1], b[1]) + alto) + u * u * b[1];
-        pts.push(proyectar(X, Y, Z));
-      }
-      return pts;
-    };
-    var trazar = function (pts, u) {
-      var n = Math.max(1, Math.round((pts.length - 1) * cl(u)));
-      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-      for (var i = 1; i <= n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
-    };
-    var enArco = function (pts, u) { var f = cl(u) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), q = f - i; return [lerp(pts[i][0], pts[i + 1][0], q), lerp(pts[i][1], pts[i + 1][1], q)]; };
     var esfera = function (x, y, r, c, a, brillo) {
       if (a <= 0.01 || r <= 0) return;
-      if (brillo > 0.01) { var g0 = ctx.createRadialGradient(x, y, 0, x, y, r * 4); g0.addColorStop(0, rgba(c, 0.35 * brillo * a)); g0.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 6.2832); ctx.fill(); }
+      if (brillo > 0.01) { var g0 = ctx.createRadialGradient(x, y, 0, x, y, r * 4); g0.addColorStop(0, rgba(c, 0.32 * brillo * a)); g0.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 6.2832); ctx.fill(); }
       var claro = c.map(function (v) { return Math.round(v + (255 - v) * 0.7); }), oscuro = c.map(function (v) { return Math.round(v * 0.25); });
-      var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
-      g.addColorStop(0, rgba(claro, a)); g.addColorStop(0.45, rgba(c, a)); g.addColorStop(1, rgba(oscuro, a));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      var gr = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
+      gr.addColorStop(0, rgba(claro, a)); gr.addColorStop(0.45, rgba(c, a)); gr.addColorStop(1, rgba(oscuro, a));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
     };
-    var texto = function (s, x, y, fuente, c, a, alin) {
+    var texto = function (s, x, y, fuente, c, a, alin, esp) {
       if (a <= 0.01 || !s) return;
       ctx.font = fuente; ctx.textAlign = alin || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = rgba(c, a);
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = (esp == null ? 1 : esp) + 'px';
       ctx.fillText(s, x, y);
       if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     };
+    // Un disco sobre el piso (una estación), visto en perspectiva.
+    var disco = function (X, Z, rad, c, a, lleno) {
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++) { var an = i / 40 * 6.2832, q = proyectar(X + Math.cos(an) * rad, 0, Z + Math.sin(an) * rad); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+      ctx.closePath();
+      if (lleno) { ctx.fillStyle = rgba(c, lleno * a); ctx.fill(); }
+      ctx.strokeStyle = rgba(c, a); ctx.lineWidth = 1; ctx.stroke();
+    };
+    // Dónde queda el punto g de la audiencia en la etapa i (alrededor de su estación).
+    var lugar = function (gi, i, t) {
+      var p = gente[gi], s = est[i], abre = i === 6 ? 1.5 : 1;
+      return [s.X + Math.cos(p.a) * p.r * abre, 0.06 + 0.03 * Math.sin(t * p.f + p.ph), s.Z + Math.sin(p.a) * p.r * abre * 0.8];
+    };
+    var cuantos = function (i) { return Math.round(TOTAL * ETAPAS[i].aud); };
 
     var elegido = 'publico', ahora0 = null, tPaso0 = 0, andando = false, aLaVista = false, yaSeVio = false, pasoActual = null;
-    // Pone en la página el paso que toca: el equipo, su pantalla y el rótulo de abajo.
-    var aplicar = function (pasos, ip) {
-      var paso = pasos[ip];
-      if (pasoActual === paso) return;
-      pasoActual = paso;
-      Object.keys(eqs).forEach(function (d) { eqs[d].classList.toggle('activo', d === paso.d); });
-      if (eqs[paso.d]) ajustar(eqs[paso.d], PANT[paso.p], paso);
+    var suyas = function (i) { return ETAPAS[i].k === elegido; };
+    var aplicar = function (ip) {
+      var et = ETAPAS[ip];
+      if (pasoActual === et) return;
+      pasoActual = et;
+      Object.keys(eqs).forEach(function (d) { eqs[d].classList.toggle('activo', d === et.d); });
+      if (eqs[et.d]) ajustar(eqs[et.d], PANT[et.p], et);
       if (rotulo) {
-        rotulo.innerHTML = '<span class="paso-num">' + ('0' + (ip + 1)).slice(-2) + ' / ' + ('0' + pasos.length).slice(-2) + '</span><b>' + paso.t + '</b><span class="paso-rayas">' +
-          pasos.map(function (x, k) { return '<i' + (k === ip ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+        rotulo.innerHTML = '<span class="paso-num">' + ('0' + (ip + 1)).slice(-2) + ' / 07</span><b>' + et.t + '</b>' + (suyas(ip) ? '<span class="paso-tu">tu parte</span>' : '') +
+          '<span class="paso-rayas">' + ETAPAS.map(function (x, k) { return '<i class="' + (k === ip ? 'on' : '') + (suyas(k) ? ' tuya' : '') + '"></i>'; }).join('') + '</span>';
         rotulo.classList.remove('entra-paso'); void rotulo.offsetWidth; rotulo.classList.add('entra-paso');
       }
     };
@@ -422,102 +377,101 @@
     var dibujar = function (ahora) {
       if (!W && !medir()) { andando = false; return; }
       if (ahora0 === null) ahora0 = ahora;
-      var t = quieto ? 9 : (ahora - ahora0) / 1000;
-      var pasos = PASOS[elegido] || PASOS.publico, n = pasos.length, tp = Math.max(0, t - tPaso0);
-      var ip = quieto ? 0 : Math.floor(tp / DURA) % n, tDentro = quieto ? 2 : tp - Math.floor(tp / DURA) * DURA, paso = pasos[ip];
-      aplicar(pasos, ip);
-      var entra = quieto ? 1 : sale(tramo(t, 0, 1.2));
-      yaw = -0.12 + (quieto ? 0 : 0.05 * Math.sin(t * 0.22));
+      var t = quieto ? 9 : (ahora - ahora0) / 1000, n = ETAPAS.length;
+      var tp = Math.max(0, t - tPaso0), ip = quieto ? n - 1 : Math.floor(tp / DURA) % n, tD = quieto ? 3 : tp - Math.floor(tp / DURA) * DURA;
+      aplicar(ip);
+      var entra = quieto ? 1 : sale(tramo(t, 0, 1));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      // El plano: las líneas de los carriles y de las filas, que se apagan con la distancia.
-      var asienta = sale(tramo(t, 0.6, 2.2));
+      // El piso: líneas finas que se apagan hacia el fondo.
       ctx.lineWidth = 1;
-      carriles.forEach(function (c) {
-        var suyo = c.clave === elegido;
-        var a = proyectar(c.X, 0, 2.5 * FILA + 0.6), b = proyectar(c.X, 0, -2.5 * FILA - 0.4);
-        var g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
-        g.addColorStop(0, rgba(suyo ? c.color : TINTA, (suyo ? 0.4 : 0.12) * entra * asienta)); g.addColorStop(1, rgba(TINTA, 0));
-        ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      for (var f = 0; f <= 5; f++) {
-        var Z = (2.5 - f) * FILA, a1 = proyectar(-2.5, 0, Z), b1 = proyectar(2.5, 0, Z);
-        ctx.strokeStyle = rgba(TINTA, 0.05 * entra * (1 - f / 7)); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+      for (var x = -4; x <= 4; x += 1) { var a1 = proyectar(x * ESPACIO, 0, 1.4), b1 = proyectar(x * ESPACIO, 0, -1.4), gl = ctx.createLinearGradient(a1[0], a1[1], b1[0], b1[1]); gl.addColorStop(0, rgba(TINTA, 0.06 * entra)); gl.addColorStop(1, rgba(TINTA, 0)); ctx.strokeStyle = gl; ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke(); }
+      [-1, 0, 1].forEach(function (z) { var a2 = proyectar(-4 * ESPACIO, 0, z), b2 = proyectar(4 * ESPACIO, 0, z); ctx.strokeStyle = rgba(TINTA, 0.04 * entra); ctx.beginPath(); ctx.moveTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke(); });
+
+      // El camino: une las estaciones; lo recorrido va en coral y lo que falta, tenue.
+      var camino = [];
+      for (var s = 0; s < n - 1; s++) for (var u = 0; u <= 12; u++) { var w = u / 12; camino.push([lerp(est[s].X, est[s + 1].X, w), 0, lerp(est[s].Z, est[s + 1].Z, w) + 0.08 * Math.sin(w * Math.PI) * (s % 2 ? 1 : -1), s + w]); }
+      var avance = ip + sale(tramo(tD, 0, 1.2));
+      ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (var c = 1; c < camino.length; c++) {
+        var A = proyectar(camino[c - 1][0], 0, camino[c - 1][2]), B = proyectar(camino[c][0], 0, camino[c][2]), hecho = camino[c][3] <= avance;
+        ctx.strokeStyle = hecho ? rgba(CORAL, 0.75 * entra) : rgba(TINTA, 0.12 * entra);
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      ctx.lineCap = 'butt';
+      // La señal que avanza por el camino hasta la etapa nueva.
+      if (!quieto && ip > 0 && tD < 1.2) {
+        var pos = (ip - 1) + sale(tramo(tD, 0, 1.2)), seg = Math.min(n - 2, Math.floor(pos)), fr = pos - seg;
+        var q0 = proyectar(lerp(est[seg].X, est[seg + 1].X, fr), 0.05, lerp(est[seg].Z, est[seg + 1].Z, fr));
+        esfera(q0[0], q0[1], 3, CIAN, entra, 1);
       }
 
-      // Las conexiones: arcos. Las del paso, encendidas y con señales.
-      var activas = {};
-      paso.e.forEach(function (e) { activas[e.join('-')] = 1; });
-      todas.forEach(function (e) {
-        var A = nodoDe(e[0], e[1]), pa = donde(A, t), pb;
-        if (e[2] === 'evento') pb = [EVENTO.X, 0, EVENTO.Z]; else pb = donde(nodoDe(e[2], e[3]), t);
-        var on = activas[e.join('-')], pts = arco(pa, pb);
-        var a = (on ? 0.5 : 0.08) * entra * asienta;
-        if (a <= 0.01) return;
-        var crece = on ? sale(tramo(tDentro, 0.15, 1.0)) : 1;
-        ctx.strokeStyle = rgba(on && e[2] === 'evento' ? CORAL : TINTA, a); ctx.lineWidth = on ? 1.3 : 1;
-        trazar(pts, crece);
-        if (on && crece > 0.99 && !quieto) {
-          var col = e[2] === 'evento' ? CORAL : CIAN;
-          for (var q = 0; q < 2; q++) { var p = enArco(pts, ((tDentro - 1) * 0.55 + q / 2) % 1); esfera(p[0], p[1], 2.2, col, entra, 1); }
-        }
+      // Las estaciones: un disco en el piso con el color de quien la mueve; la actual, más viva.
+      ETAPAS.forEach(function (et, i) {
+        var s = est[i], c2 = et.k === 'comunidad' ? AMARILLO : (color[et.k] || TINTA), act = i === ip, pasada = i < ip, mia = suyas(i);
+        var a = entra * (act ? 1 : pasada ? 0.7 : 0.4);
+        disco(s.X, s.Z, act ? 0.3 : 0.24, act ? c2 : TINTA, a * (act ? 0.9 : 0.35), act ? 0.12 : 0);
+        if (act && !quieto) { var o = (tD * 0.6) % 1; disco(s.X, s.Z, 0.3 + 0.35 * o, c2, entra * 0.5 * (1 - o), 0); }
+        if (mia) disco(s.X, s.Z, 0.38, CORAL, entra * 0.7, 0);
+        // Quien mueve la etapa: una esfera de su color (en la audiencia, son los puntos).
+        if (et.k !== 'publico' && et.k !== 'comunidad') { var qa = proyectar(s.X, 0.2, s.Z); esfera(qa[0], qa[1], 0.17 * qa[2], c2, a, act ? 0.9 : 0); }
+        // El rótulo: número y nombre arriba; quién, abajo.
+        // En pantallas angostas, los rótulos van en dos alturas para que no se monten.
+        var chico = W < 600, qt = proyectar(s.X, chico && i % 2 ? 1.15 : 0.62, s.Z), qb = proyectar(s.X, 0, s.Z + 0.42);
+        texto(('0' + (i + 1)).slice(-2), qt[0], qt[1] - (chico ? 14 : 18), '500 ' + (chico ? 8.5 : 10) + 'px ' + FM, act ? CIAN : TINTA3, entra * (act ? 1 : 0.7), 'center');
+        texto(et.n.toUpperCase(), qt[0], qt[1] - 3, '600 ' + (chico ? 9 : 11) + 'px ' + FM, act ? TINTA : TINTA3, entra * (act ? 1 : 0.75), 'center');
+        if (!chico || act) texto(et.k === 'comunidad' ? 'todos' : (op.nodos.filter(function (x) { return x.clave === et.k; })[0] || {}).nombre, qb[0], qb[1] + 14, '500 ' + (chico ? 8.5 : 10) + 'px ' + FM, mia ? CORAL : TINTA3, entra * (act || mia ? 1 : 0.55), 'center');
       });
 
-      // El evento en vivo: una esfera coral al frente, con su onda sobre el plano.
-      var hayEvento = paso.e.some(function (e) { return e[2] === 'evento'; });
-      var pe = proyectar(EVENTO.X, 0.12, EVENTO.Z);
-      if (hayEvento && !quieto) {
-        var fr = (tDentro * 0.7) % 1;
-        ctx.save(); ctx.translate(pe[0], pe[1] + 4); ctx.scale(1, Math.sin(PITCH) * 0.9);
-        ctx.strokeStyle = rgba(CORAL, 0.55 * (1 - fr) * entra); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, (0.1 + 0.5 * fr) * pe[2], 0, 6.2832); ctx.stroke(); ctx.restore();
+      // La audiencia: los puntos llegan desde la etapa anterior (los nuevos, desde el contenido).
+      var ahoraN = cuantos(ip), antesN = ip > 0 ? cuantos(ip - 1) : 0;
+      var lista = [];
+      for (var gi = 0; gi < ahoraN; gi++) {
+        var p = gente[gi], dest = lugar(gi, ip, t), orig;
+        if (gi < antesN) orig = lugar(gi, ip - 1, t);
+        else { var sc = est[2]; orig = [sc.X, 0.3, sc.Z]; }
+        var u2 = quieto ? 1 : sale(tramo(tD, 0.25 + p.d, 1.4 + p.d));
+        var alto = Math.sin(u2 * Math.PI) * 0.35;
+        var P3 = [lerp(orig[0], dest[0], u2), lerp(orig[1], dest[1], u2) + alto, lerp(orig[2], dest[2], u2)];
+        var nuevo = gi >= antesN;
+        lista.push({ q: proyectar(P3[0], P3[1], P3[2]), a: entra * (nuevo ? cl(u2 * 3) : 1) });
       }
-      esfera(pe[0], pe[1], 0.12 * pe[2], CORAL, entra * (hayEvento ? 1 : 0.5), hayEvento ? 1 : 0.3);
-      texto('EVENTO EN VIVO', pe[0], pe[1] + 0.12 * pe[2] + 16, '600 10px ' + FM, hayEvento ? CORAL : TINTA3, entra, 'center');
-
-      // Los nodos: esferas, de atrás para adelante. Los del perfil elegido, más grandes.
-      var desde = paso.desde ? nodoDe(paso.desde[0], paso.desde[1]) : null, lista = [];
-      carriles.forEach(function (c) {
-        c.nodos.forEach(function (nd) {
-          var p = donde(nd, t), q = proyectar(p[0], p[1] + 0.09, p[2]);
-          var toca = paso.e.some(function (e) { return (e[0] === c.clave && e[1] === nd.i) || (e[2] === c.clave && e[3] === nd.i); });
-          lista.push({ c: c, nd: nd, q: q, s: p[3], toca: toca });
-        });
-      });
       lista.sort(function (a, b) { return b.q[3] - a.q[3]; });
-      lista.forEach(function (o) {
-        var suyo = o.c.clave === elegido, r = (suyo ? 0.1 : 0.08) * o.q[2];
-        // La sombra sobre el plano mientras flota.
-        if (o.s > 0.02) { var sh = proyectar(o.nd.X, 0, o.nd.Z); ctx.fillStyle = rgba([0, 0, 0], 0.35 * o.s * entra); ctx.beginPath(); ctx.ellipse(sh[0], sh[1], r * 1.2, r * 0.45, 0, 0, 6.2832); ctx.fill(); }
-        var a = entra * (0.45 + 0.55 * (1 - o.s)) * (suyo || o.toca ? 1 : 0.5);
-        esfera(o.q[0], o.q[1], r, o.c.color, a, suyo || o.toca ? 0.8 : 0);
-        if (o.nd === desde) { ctx.strokeStyle = rgba(CORAL, entra); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(o.q[0], o.q[1], r + 6, 0, 6.2832); ctx.stroke(); }
-      });
+      lista.forEach(function (o) { esfera(o.q[0], o.q[1], 0.055 * o.q[2], AMARILLO, o.a, 0.3); });
+      // En la comunidad, una parte vuelve en arco a la primera etapa: la próxima obra.
+      if (ip === n - 1) {
+        var vu = sale(tramo(tD, 1.4, 2.6)), s0 = est[0], s6 = est[6];
+        if (vu > 0) {
+          ctx.setLineDash([4, 6]); ctx.strokeStyle = rgba(CORAL, 0.7 * entra); ctx.lineWidth = 1.4; ctx.beginPath();
+          for (var k = 0; k <= 40 * vu; k++) { var uu = k / 40, X = lerp(s6.X, s0.X, uu), Z = lerp(s6.Z, s0.Z, uu) - 0.6 * Math.sin(uu * Math.PI), Y = 1.1 * Math.sin(uu * Math.PI), q = proyectar(X, Y, Z); if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+          ctx.stroke(); ctx.setLineDash([]);
+          for (var v = 0; v < 6 && !quieto; v++) {
+            var uv = ((tD - 1.6) * 0.45 + v / 6) % 1; if (tD < 1.6) break;
+            var qv = proyectar(lerp(s6.X, s0.X, uv), 1.1 * Math.sin(uv * Math.PI), lerp(s6.Z, s0.Z, uv) - 0.6 * Math.sin(uv * Math.PI));
+            esfera(qv[0], qv[1], 0.04 * qv[2], AMARILLO, entra, 0.4);
+          }
+          var qm = proyectar((s0.X + s6.X) / 2, 1.25, (s0.Z + s6.Z) / 2 - 0.6);
+          texto('VUELVE PARA LA PRÓXIMA OBRA', qm[0], qm[1] - 6, '600 ' + (W < 600 ? 8.5 : 10) + 'px ' + FM, CORAL, entra * vu, 'center');
+        }
+      }
 
-      // Los nombres de los carriles, al frente del plano.
-      carriles.forEach(function (c) {
-        // En pantallas angostas, los nombres van en dos alturas para que no se monten.
-        var suyo = c.clave === elegido, q = proyectar(c.X, 0, 2.5 * FILA + 0.35 + (W < 760 && c.ci % 2 ? 0.42 : 0));
-        texto(c.nombre.toUpperCase(), q[0], q[1] + 12, '600 ' + (W < 520 ? 8.5 : 10) + 'px ' + FM, suyo ? TINTA : TINTA3, entra * (suyo ? 1 : 0.8), 'center');
-        if (suyo) { ctx.fillStyle = rgba(CORAL, entra); ctx.fillRect(q[0] - 12, q[1] + 18, 24, 2); }
-      });
-
-      // La línea coral, curva, del nodo que actúa al equipo.
-      var el = eqs[paso.d];
-      if (desde && el && el.classList.contains('activo')) {
+      // La línea coral, curva, de la estación actual al equipo.
+      var el = eqs[ETAPAS[ip].d];
+      if (el && el.classList.contains('activo')) {
         var cr = caja.getBoundingClientRect(), er = el.querySelector('.eq-pantalla').getBoundingClientRect();
-        var pd = donde(desde, t), qd = proyectar(pd[0], pd[1] + 0.09, pd[2]);
-        var al = entra * cl((tDentro - 0.3) / 0.5) * cl((DURA - tDentro) / 0.4);
+        var qs = proyectar(est[ip].X, 0.3, est[ip].Z), al = entra * cl((tD - 0.4) / 0.5) * cl((DURA - tD) / 0.4);
         if (al > 0.01 && er.width) {
           var x2 = ancho ? er.left - cr.left : er.left - cr.left + er.width / 2, y2 = ancho ? er.top - cr.top + er.height * 0.4 : er.top - cr.top;
-          var x1 = qd[0], y1 = qd[1], pts = [];
-          for (var i = 0; i <= 30; i++) {
-            var u = i / 30, w = 1 - u, mx = ancho ? (x1 + x2) / 2 : x1, my = ancho ? y1 : (y1 + y2) / 2, nx = ancho ? (x1 + x2) / 2 : x2, ny = ancho ? y2 : (y1 + y2) / 2;
-            pts.push([w * w * w * x1 + 3 * w * w * u * mx + 3 * w * u * u * nx + u * u * u * x2, w * w * w * y1 + 3 * w * w * u * my + 3 * w * u * u * ny + u * u * u * y2]);
+          var x1 = qs[0], y1 = qs[1] - 0.35 * qs[2], pts = [];
+          for (var i2 = 0; i2 <= 30; i2++) {
+            var u3 = i2 / 30, w3 = 1 - u3, mx = ancho ? (x1 + x2) / 2 : x1, my = ancho ? y1 - 40 : (y1 + y2) / 2, nx = ancho ? (x1 + x2) / 2 : x2, ny = ancho ? y2 : (y1 + y2) / 2;
+            pts.push([w3 * w3 * w3 * x1 + 3 * w3 * w3 * u3 * mx + 3 * w3 * u3 * u3 * nx + u3 * u3 * u3 * x2, w3 * w3 * w3 * y1 + 3 * w3 * w3 * u3 * my + 3 * w3 * u3 * u3 * ny + u3 * u3 * u3 * y2]);
           }
-          ctx.strokeStyle = rgba(CORAL, 0.8 * al); ctx.lineWidth = 1.4;
-          trazar(pts, sale(tramo(tDentro, 0.3, 1.1)));
-          if (tDentro > 1.1) { var pv = enArco(pts, ((tDentro - 1.1) * 0.5) % 1); esfera(pv[0], pv[1], 2.4, CORAL, al, 1); }
+          var hasta = Math.round(30 * sale(tramo(tD, 0.4, 1.2)));
+          ctx.strokeStyle = rgba(CORAL, 0.75 * al); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+          for (var i3 = 1; i3 <= hasta; i3++) ctx.lineTo(pts[i3][0], pts[i3][1]);
+          ctx.stroke();
         }
       }
       if (andando && !quieto) requestAnimationFrame(dibujar);
@@ -528,34 +482,37 @@
       if (andando || !aLaVista) return;
       andando = true; requestAnimationFrame(dibujar);
     };
-    // Tocar un carril (cerca de sus nodos) elige ese perfil.
+    // Tocar una estación lleva el recorrido a esa etapa.
     var cerca = function (ev) {
-      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = null, menor = 30;
-      carriles.forEach(function (c) { c.nodos.forEach(function (nd) { var q = proyectar(nd.X, 0.09, nd.Z), d = Math.hypot(x - q[0], y - q[1]); if (d < menor) { menor = d; mejor = c; } }); });
+      var r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, mejor = -1, menor = 40;
+      est.forEach(function (s, i) { var q = proyectar(s.X, 0.2, s.Z), d = Math.hypot(x - q[0], y - q[1]); if (d < menor) { menor = d; mejor = i; } });
       return mejor;
     };
-    if (op.alTocar) {
-      lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) ? 'pointer' : ''; });
-      lienzo.addEventListener('click', function (ev) { var c = cerca(ev); if (c) op.alTocar({ clave: c.clave }); });
-    }
+    lienzo.addEventListener('pointermove', function (ev) { lienzo.style.cursor = cerca(ev) > -1 ? 'pointer' : ''; });
+    lienzo.addEventListener('click', function (ev) {
+      var i = cerca(ev);
+      if (i < 0) return;
+      tPaso0 = (ahora0 === null ? 0 : (performance.now() - ahora0) / 1000) - i * DURA; pasoActual = null; pedir();
+    });
     medir();
     if ('ResizeObserver' in window) new ResizeObserver(function () { W = 0; if (medir()) { if (pasoActual && eqs[pasoActual.d]) ajustar(eqs[pasoActual.d], PANT[pasoActual.p], pasoActual); pedir(); } }).observe(caja);
     Object.keys(eqs).forEach(function (d) { var im = eqs[d].querySelector('img'); im.addEventListener('load', function () { if (pasoActual && pasoActual.d === d) ajustar(eqs[d], PANT[pasoActual.p], pasoActual); }); });
     alVer(caja, function (ver) {
       aLaVista = ver;
       if (!ver) { andando = false; return; }
-      if (yaSeVio) { ahora0 = null; tPaso0 = 0; }
+      if (!yaSeVio) tPaso0 = 0;
       yaSeVio = true;
       arrancar();
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pedir(); });
+    // Al elegir un perfil, el recorrido salta a su primera etapa.
+    var aSuEtapa = function () {
+      var i = 0; ETAPAS.some(function (e, k) { if (e.k === elegido) { i = k; return true; } return false; });
+      tPaso0 = (ahora0 === null ? 0 : (performance.now() - ahora0) / 1000) - i * DURA; pasoActual = null;
+    };
     return {
-      elegir: function (clave) {
-        if (!PASOS[clave]) return;
-        if (clave !== elegido) { elegido = clave; pasoActual = null; tPaso0 = ahora0 === null ? 0 : (performance.now() - ahora0) / 1000; }
-        pedir();
-      },
-      reenfocar: function () { if (!quieto) { ahora0 = null; tPaso0 = 0; pasoActual = null; arrancar(); } }
+      elegir: function (clave) { if (clave !== elegido) { elegido = clave; aSuEtapa(); } pedir(); },
+      reenfocar: function () { if (!quieto) { aSuEtapa(); arrancar(); } }
     };
   };
 
