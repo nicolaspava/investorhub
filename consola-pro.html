@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Consola de La Curaduría · Software de gestión cultural</title>
+<meta name="description" content="La Consola de La Curaduría: software para gestionar proyectos culturales, con campañas, prensa, fechas y comunidad.">
+<meta name="theme-color" content="#0D0D0E">
+<!-- Borrador en revisión: no aparece en buscadores. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo/consola-pro.css?v=20261206b">
+</head>
+<body>
+<!-- LA CONSOLA · VERSIÓN «PRO» (1 dic 2026). Sigue de cerca la estructura de la landing pro de
+     Shotgun, que Nicolás dio como referencia, con la marca de La Curaduría:
+       1 hero         título a la izquierda, frase, dos acciones y el producto en isométrico
+       2 perfiles     título centrado, pestañas por perfil y una tarjeta grande (texto + mockup)
+       3 funciones    título centrado y tres filas: frase resaltada, texto y botón; mockup al lado
+       4 respaldo     dos tarjetas: el modelo de negocio y ENLACE
+       5 planes       los cuatro planes
+       6 cierre       icono, una frase y un botón
+     LOS MOCKUPS SON PROVISIONALES: dibujos en gris con la forma de las pantallas. Cada uno es
+     un <figure class="mock" data-captura="…">; cuando esté la captura real, se reemplaza su
+     contenido por <img src="/img/pro/NOMBRE.png" alt="…"> y listo (el marco ya tiene la forma).
+     Los textos vienen de consola.html: los de Nicolás van tal cual; los demás son de relleno.
+     La página larga por perfil sigue en /consola. Estilos: estilo/consola-pro.css. -->
+
+<header class="nav">
+  <div class="ancho nav-int">
+    <a class="nav-logo" href="/consola-pro" aria-label="La Curaduría"><img src="/img/logo-lc.svg" alt="La Curaduría" width="150" height="30"></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#perfiles">Soluciones</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#respaldo">ENLACE</a>
+      <a href="#planes">Precios</a>
+    </nav>
+    <div class="nav-lado">
+      <a class="nav-entrar" href="https://lacuraduria.net/login">Entrar</a>
+      <a class="btn" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · HERO. Título y frase de Nicolás (hero de Artista). -->
+  <section class="hero">
+    <div class="ancho">
+      <h1 class="hero-titulo">Gestiona proyectos con las herramientas necesarias</h1>
+      <p class="hero-bajada">Crea campañas con objetivos y lógralos usando herramientas de mercadeo, ventas y datos para crear comunidades sostenibles.</p>
+      <div class="hero-acciones">
+        <a class="btn btn-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+        <a class="enlace" href="https://lacuraduria.net">Explorar la guía</a>
+      </div>
+    </div>
+    <!-- El producto en isométrico: La Consola en escritorio y la guía en teléfono, sobre el mismo plano. -->
+    <div class="iso" aria-hidden="true">
+      <div class="iso-plano">
+        <figure class="mock iso-escritorio" data-captura="consola-inicio">
+          <div class="mk-barra"><span>Campañas</span><span>Calendario</span><span>Contactos</span><span>Prensa</span><span>Comunidad</span></div>
+          <div class="mk-cuerpo">
+            <aside><i class="sk w60"></i><i class="sk w80 on"></i><i class="sk w50"></i><i class="sk w70"></i><i class="sk w40"></i></aside>
+            <div class="mk-centro">
+              <p class="mk-tit">Gira de lanzamiento</p>
+              <i class="sk w40"></i>
+              <div class="mk-cifras"><div><span>Fechas</span><i class="sk alto"></i></div><div><span>Prensa</span><i class="sk alto"></i></div><div><span>Comunidad</span><i class="sk alto"></i></div><div><span>Ventas</span><i class="sk alto"></i></div></div>
+              <div class="mk-barras"><i style="--a:30%"></i><i style="--a:44%"></i><i style="--a:38%"></i><i style="--a:58%"></i><i style="--a:72%"></i><i style="--a:64%"></i><i style="--a:88%" class="on"></i><i style="--a:100%" class="on"></i></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="mock iso-movil" data-captura="guia-perfil">
+          <div class="mk-foto"></div>
+          <p class="mk-tit">Tu proyecto</p>
+          <i class="sk w50 centro"></i>
+          <span class="mk-seguir">Seguir</span>
+          <i class="sk w70"></i><i class="sk w90"></i>
+          <div class="mk-evento"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · PERFILES. Las pestañas cambian la tarjeta (consola-pro.js). Títulos y frases: los de
+       cada perfil en consola.html (Artista y Audiencia son de Nicolás; los otros tres, relleno). -->
+  <section class="seccion" id="perfiles">
+    <div class="ancho">
+      <h2 class="titulo-centro">Una plataforma para cada oficio de la cultura</h2>
+      <div class="pestanas" role="tablist" aria-label="Perfiles">
+        <button class="pestana" role="tab" type="button" data-perfil="artistas" aria-selected="true">Artista</button>
+        <button class="pestana" role="tab" type="button" data-perfil="equipos" aria-selected="false">Gestor/a</button>
+        <button class="pestana" role="tab" type="button" data-perfil="espacios" aria-selected="false">Promotor/a</button>
+        <button class="pestana" role="tab" type="button" data-perfil="medios" aria-selected="false">Periodista</button>
+        <button class="pestana" role="tab" type="button" data-perfil="publico" aria-selected="false">Audiencia</button>
+      </div>
+      <div class="tarjeta-perfil" id="tarjeta-perfil" role="tabpanel">
+        <div class="tp-texto">
+          <h3 id="tp-titulo">Gestiona proyectos con las herramientas necesarias.</h3>
+          <p id="tp-bajada">Crea campañas con objetivos y lógralos usando herramientas de mercadeo, ventas y datos para crear comunidades sostenibles.</p>
+          <a class="enlace enlace-flecha" id="tp-enlace" href="/consola?para=artistas">La Curaduría para artistas</a>
+        </div>
+        <figure class="mock tp-mock" id="tp-mock" data-captura="perfil-artistas" aria-hidden="true">
+          <div class="mk-foto mk-foto-grande"></div>
+          <div class="mk-flota mk-flota-a"><span>Campaña</span><i class="sk w80"></i><i class="sk w50"></i></div>
+          <div class="mk-flota mk-flota-b"><i class="pt" style="--c:var(--coral)"></i><span id="tp-chip-1">Página</span><i class="pt" style="--c:var(--cian)"></i><span id="tp-chip-2">Prensa</span><i class="pt" style="--c:#FFC335"></i><span id="tp-chip-3">Fechas</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · FUNCIONES. El título es el lema de La Curaduría. Las tres filas: frase resaltada +
+       segunda línea, texto (de los beneficios del plan Pro) y botón; al lado, el mockup. -->
+  <section class="seccion" id="funciones">
+    <div class="ancho"><h2 class="titulo-centro">Tecnología para la circulación de la cultura</h2></div>
+    <div class="filas">
+      <article class="fila">
+        <div class="fila-texto">
+          <h3><span class="resalta">Campañas con objetivos</span>y cifras para decidir</h3>
+          <p>Cada lanzamiento es una campaña con objetivos, indicadores y acciones. Planea tus publicaciones y mira qué funcionó.</p>
+          <a class="btn" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+        </div>
+        <figure class="mock fila-mock" data-captura="funcion-campanas" aria-hidden="true">
+          <div class="mk-panel">
+            <p class="mk-tit">Campaña</p>
+            <div class="mk-cifra"><span>Objetivo</span><i class="sk alto w50"></i></div>
+            <div class="mk-linea"><svg viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M0 70 C60 66 90 30 150 28 S240 52 300 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+          </div>
+          <div class="mk-flota mk-flota-a"><span>Acciones</span><i class="sk w80"></i><i class="sk w60"></i></div>
+          <div class="mk-flota mk-flota-c"><i class="pt" style="--c:var(--coral)"></i><span>Nueva campaña</span></div>
+        </figure>
+      </article>
+      <article class="fila">
+        <div class="fila-texto">
+          <h3><span class="resalta">Prensa y fechas</span>en un solo lugar</h3>
+          <p>Herramientas para campañas de prensa y búsqueda de fechas, con bases de datos de medios, festivales, promotores y artistas.</p>
+          <a class="btn" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+        </div>
+        <figure class="mock fila-mock" data-captura="funcion-prensa" aria-hidden="true">
+          <div class="mk-panel">
+            <p class="mk-tit">Contactos</p>
+            <ul class="mk-lista"><li><i class="pt" style="--c:var(--cian)"></i><i class="sk w60"></i><em>medio</em></li><li><i class="pt" style="--c:#00AA74"></i><i class="sk w70"></i><em>festival</em></li><li><i class="pt" style="--c:#00AA74"></i><i class="sk w50"></i><em>promotor/a</em></li><li><i class="pt" style="--c:var(--cian)"></i><i class="sk w80"></i><em>medio</em></li></ul>
+          </div>
+          <div class="mk-flota mk-flota-b"><span>Propuesta de fecha</span><i class="sk w70"></i></div>
+        </figure>
+      </article>
+      <article class="fila">
+        <div class="fila-texto">
+          <h3><span class="resalta">Tu comunidad</span>sin depender de las redes</h3>
+          <p>Tu página en la guía, correos a tu comunidad con sus métricas y tienda en tu perfil. Tu público te encuentra y vuelve.</p>
+          <a class="btn" data-href="urlCompra" href="https://lacuraduria.net/pricing">Empezar ahora</a>
+        </div>
+        <figure class="mock fila-mock" data-captura="funcion-comunidad" aria-hidden="true">
+          <div class="mk-telefono">
+            <div class="mk-foto"></div>
+            <p class="mk-tit">Tu proyecto</p>
+            <span class="mk-seguir">Seguir</span>
+            <i class="sk w80"></i><i class="sk w60"></i>
+          </div>
+          <div class="mk-flota mk-flota-a"><span>Próximos eventos</span><i class="sk w80"></i><i class="sk w50"></i></div>
+          <div class="mk-flota mk-flota-c"><i class="pt" style="--c:#FFC335"></i><span>Comunidad</span></div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 · RESPALDO: el modelo de negocio y ENLACE. Textos de Nicolás. -->
+  <section class="seccion" id="respaldo">
+    <div class="ancho">
+      <h2 class="titulo-centro">Lo que sostiene la plataforma</h2>
+      <div class="duo">
+        <article class="duo-tarjeta">
+          <div class="duo-arte" aria-hidden="true"><i class="ficha f1"><img src="/img/icono-180.png" alt="" width="64" height="64"></i><i class="ficha f2"><img src="/img/icono-180.png" alt="" width="64" height="64"></i><i class="ficha f3"><img src="/img/icono-180.png" alt="" width="64" height="64"></i></div>
+          <h3>Financiamos la plataforma con software</h3>
+          <p>Por eso nunca vamos a tener publicidad invasiva ni enfocada en la economía de la atención. Le damos herramientas al ecosistema para agrandar el mercado y hacer crecer las economías locales de arte y cultura.</p>
+          <a class="enlace" href="#planes">Ver los planes</a>
+        </article>
+        <article class="duo-tarjeta">
+          <div class="duo-arte" aria-hidden="true"><i class="hoja h1"></i><i class="hoja h2"></i><i class="hoja h3"></i></div>
+          <h3>ENLACE, nuestro manual de supervivencia <em class="pronto">Pronto</em></h3>
+          <p>No tienes que descubrirlo todo desde cero. ENLACE reúne lecturas, bibliografía, blogs, podcasts, guías, plantillas y prompts para ayudarte a desarrollar tus campañas con criterio y autonomía.</p>
+          <a class="enlace" href="/consola#enlace">Conocer ENLACE</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PLANES: «Un plan para cada quien» (textos de Nicolás, 4 dic). Los precios salen de
+       estilo/estudio-config.js (consola-pro.js los pone; los de aquí son el respaldo). -->
+  <section class="seccion" id="planes">
+    <div class="ancho">
+      <h2 class="titulo-centro">Un plan para cada quien</h2>
+      <div class="planes">
+        <article class="plan" data-plan="basico">
+          <h3>Básico</h3>
+          <p class="plan-para">Para descubrir cultura y tener tu página.</p>
+          <p class="plan-precio"><b>$0</b> <span>siempre</span></p>
+          <p class="plan-regular">&nbsp;</p>
+          <a class="btn btn-gris" href="https://lacuraduria.net/login">Crear mi cuenta</a>
+          <ul><li>Tu página de artista, espacio o colectivo.</li><li>Publicación de eventos y contenidos.</li><li>Envío de música a la radio.</li><li>Acceso a la radio, el catálogo y la revista.</li></ul>
+        </article>
+        <article class="plan" data-plan="membresia">
+          <h3>Lista</h3>
+          <p class="plan-para">Para vivir la cultura con acceso especial.</p>
+          <p class="plan-precio"><b data-p="preventa">$100.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$200.000</s></p>
+          <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
+          <ul><li>Entradas con descuento.</li><li>Acceso a listas de invitados.</li><li>Preventas y anuncios exclusivos.</li><li>Invitaciones especiales.</li><li>Contenido exclusivo.</li></ul>
+          <p class="plan-nota">Entradas e invitaciones sujetas a cupos, disponibilidad y condiciones de cada evento.</p>
+        </article>
+        <article class="plan destacado" data-plan="consola">
+          <h3>Pro <span class="plan-cupos"><span data-p="cupos">50</span> cupos de fundadores</span></h3>
+          <p class="plan-para">Para gestionar y hacer crecer tu proyecto.</p>
+          <p class="plan-precio"><b data-p="preventa">$200.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$400.000</s></p>
+          <a class="btn btn-coral" data-p="url" href="https://lacuraduria.net/pricing">Pagar <span data-p="preventa">$200.000</span></a>
+          <ul><li>La Consola para gestionar tu proyecto con tu equipo.</li><li>Campañas con objetivos, indicadores y acciones.</li><li>Herramientas para campañas de prensa y búsqueda de fechas.</li><li>Bases de datos de medios, festivales, promotores y artistas.</li><li>Plan de publicaciones para tus redes.</li><li>Correos a tu comunidad y métricas.</li><li>Tienda en tu perfil y Link Corp.</li><li>Acceso a todo el programa ENLACE. <em class="pronto">Pronto</em></li></ul>
+          <p class="plan-nota">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas. Tienes 5 días hábiles para retractarte.</p>
+        </article>
+        <article class="plan" data-plan="combo">
+          <h3>Lista Pro</h3>
+          <p class="plan-para">La Consola y los beneficios de Lista, juntos.</p>
+          <p class="plan-precio"><b data-p="preventa">$230.000</b> <span>/ año</span></p>
+          <p class="plan-regular">Regular <s data-p="regular">$500.000</s></p>
+          <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
+          <ul><li>Todo el software y las herramientas de Pro.</li><li>Acceso completo a ENLACE y las bases de datos. <em class="pronto">Pronto</em></li><li>Todos los beneficios de Lista.</li></ul>
+        </article>
+      </div>
+      <p class="planes-nota">Tu suscripción también sostiene La Curaduría: contribuyes al desarrollo de nuestras herramientas y al periodismo cultural independiente. El plan dura un año desde el pago.</p>
+    </div>
+  </section>
+
+  <!-- 6 · CIERRE: el icono, una frase y un botón. -->
+  <section class="cierre">
+    <i class="cierre-icono" aria-hidden="true"><img src="/img/icono-180.png" alt="" width="78" height="78"></i>
+    <h2>Filtramos el ruido.</h2>
+    <a class="btn btn-grande" data-href="urlCompra" href="https://lacuraduria.net/pricing">Quiero ser parte de La Consola</a>
+  </section>
+</main>
+
+<script src="/estilo/estudio-config.js?v=20261204"></script>
+<script src="/estilo/consola-pro.js?v=20261206a"></script>
+</body>
+</html>
