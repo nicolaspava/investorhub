@@ -276,7 +276,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 .hero-titulo.muy-largo { font-size: clamp(38px, calc(4.2vw * var(--t-escala)), calc(64px * var(--t-escala))); }
 .hero-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 /* El instrumento: La Curaduría al centro, los actores en órbita. Lo dibuja consola.js. */
-.orbita { position: relative; justify-self: end; width: min(100%, 560px, max(320px, calc(100dvh - var(--barra) - 96px - 72px))); aspect-ratio: 1; margin-right: calc(var(--canal) * -.5); }
+.orbita { position: relative; justify-self: end; width: min(100%, 600px); aspect-ratio: 6 / 5; margin-right: calc(var(--canal) * -.5); }
 .orbita canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .orbita-leyenda, .orbita-pie { position: absolute; left: 0; display: grid; gap: 2px; font: 500 12px/1.5 var(--f-mono); color: var(--tinta-3); pointer-events: none; }
 .orbita-leyenda { top: 0; display: flex; align-items: center; gap: 8px; }
