@@ -573,7 +573,8 @@
   // El hero es uno por perfil: mismo diseño, y cambian el texto y la animación, que cuenta
   // cómo funciona La Curaduría para ese perfil. Cada agente con el color de su perfil.
   var COLORES = { publico: [255, 195, 53], espacios: [0, 170, 116], equipos: [255, 124, 152], medios: [117, 230, 249], artistas: [237, 237, 230] };
-  var NOMBRES = { publico: 'audiencias', espacios: 'promotores', equipos: 'gestores', medios: 'periodistas', artistas: 'artistas' };
+  // Los nombres de los carriles, como en la cápsula (con /a, regla de Nicolás del 5 dic).
+  var NOMBRES = { publico: 'audiencia', espacios: 'promotor/a', equipos: 'gestor/a', medios: 'periodista', artistas: 'artista' };
   var sistemaHero = crearEscena({
     caja: id('orbita-caja'), lienzo: id('orbita'), equipos: id('equipos'), paso: id('hero-paso'),
     nodos: pastillas.map(function (b) {

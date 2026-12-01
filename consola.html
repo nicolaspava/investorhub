@@ -55,7 +55,7 @@
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/consola.css?v=20261205q">
+<link rel="stylesheet" href="/estilo/consola.css?v=20261205s">
 </head>
 <body>
 <!-- EL FONDO: detrás de toda la página y quieto mientras se baja. Tres luces grandes y
@@ -98,16 +98,16 @@
   <div class="primera">
 
   <!-- Los perfiles, arriba: una cápsula de vidrio con las cinco categorías, en el orden que
-       definió Nicolás: Audienci@ · Promotor@ · Gestor@ · Periodist@ · Artist@. Elegir una
+       definió Nicolás: Audiencia · Promotor/a · Gestor/a · Periodista · Artista. Elegir una
        cambia el hero y todo lo que sigue. Al cargar queda elegida la de data-entrada, salvo que
        el enlace traiga ?para=artistas | equipos | espacios | medios | publico. -->
   <nav class="actores" id="actores" aria-label="Qué haces en la cultura">
     <div class="actores-lista" id="actores-lista" data-entrada="publico" role="tablist" aria-label="Qué haces en la cultura">
-      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="true" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Audienci@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Promotor@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Gestor@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Periodist@</button>
-      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="false" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artist@</button>
+      <button class="pastilla" type="button" role="tab" id="tab-publico" aria-controls="actor-publico" aria-selected="true" data-actor="publico"><i class="ic" style="--i:url(/iconos/ticket.svg)" aria-hidden="true"></i>Audiencia</button>
+      <button class="pastilla" type="button" role="tab" id="tab-espacios" aria-controls="actor-espacios" aria-selected="false" data-actor="espacios"><i class="ic" style="--i:url(/iconos/buildings.svg)" aria-hidden="true"></i>Promotor/a</button>
+      <button class="pastilla" type="button" role="tab" id="tab-equipos" aria-controls="actor-equipos" aria-selected="false" data-actor="equipos"><i class="ic" style="--i:url(/iconos/users-three.svg)" aria-hidden="true"></i>Gestor/a</button>
+      <button class="pastilla" type="button" role="tab" id="tab-medios" aria-controls="actor-medios" aria-selected="false" data-actor="medios"><i class="ic" style="--i:url(/iconos/newspaper.svg)" aria-hidden="true"></i>Periodista</button>
+      <button class="pastilla" type="button" role="tab" id="tab-artistas" aria-controls="actor-artistas" aria-selected="false" data-actor="artistas"><i class="ic" style="--i:url(/iconos/star.svg)" aria-hidden="true"></i>Artista</button>
     </div>
   </nav>
 
@@ -117,7 +117,7 @@
        sistema de la escena: cinco carriles (audiencias · periodistas · gestores · artistas ·
        promotores) que se ordenan al conectarse, los equipos (monitor, portátil y teléfonos de
        tres generaciones) con pantallas reales de la plataforma y, abajo, los pasos de «cómo funciona» para el perfil elegido. Lo que está escrito aquí es
-       el hero de entrada (Audienci@), para cuando no hay JavaScript. -->
+       el hero de entrada (Audiencia), para cuando no hay JavaScript. -->
   <section class="hero">
     <!-- Arriba: el titular corto a la izquierda; a la derecha, una frase y dos botones. -->
     <div class="marco hero-cab">
@@ -155,8 +155,8 @@
        perfil (ahí se cambian los textos). El modelo, ENLACE y precios van una sola vez, al final
        de la zona: el CSS (.zona, con «order») los pone en su sitio.
        Sin JavaScript se ven los cinco perfiles seguidos y después el modelo, ENLACE y precios.
-       REGLA DE VENTA (Nicolás, 1 dic): a los profesionales (Artist@, Gestor@, Promotor@,
-       Periodist@) se les vende La Consola y después la guía; a la audiencia, solo la guía.
+       REGLA DE VENTA (Nicolás, 1 dic): a los profesionales (Artista, Gestor/a, Promotor/a,
+       Periodista) se les vende La Consola y después la guía; a la audiencia, solo la guía.
        Enlaces por perfil: ?para=artistas | equipos | espacios | medios | publico. -->
   <div class="zona" id="quien">
     <span class="ancla ancla-solucion" id="solucion"></span>
@@ -1088,6 +1088,6 @@
 
 <script src="/estilo/estudio-config.js?v=20261128f" defer></script>
 <script src="/estilo/medicion.js?v=20261116" defer></script>
-<script src="/estilo/consola.js?v=20261205r" defer></script>
+<script src="/estilo/consola.js?v=20261205s" defer></script>
 </body>
 </html>

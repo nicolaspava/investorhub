@@ -241,6 +241,7 @@ main::before { content: ''; position: absolute; z-index: 2; inset-block: 0; left
 /* El hero mide una pantalla menos la barra y la cápsula de perfiles. */
 /* Arriba: el titular a la izquierda y, a la derecha, la frase y los botones, abajo alineados. */
 .hero-cab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 72px); align-items: end; padding-block: clamp(24px, 4vh, 48px) clamp(20px, 3vh, 32px); }
+.hero-texto, .hero-lado { min-width: 0; }
 .hero-lado { display: grid; gap: 20px; justify-items: start; padding-bottom: 6px; }
 .hero-lado .hero-botones { flex-wrap: nowrap; }
 .hero-lado .boton-grande { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
@@ -845,6 +846,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-titulo.largo { font-size: clamp(40px, 11.5vw, 60px); }
   .hero-titulo.muy-largo { font-size: clamp(34px, 9.6vw, 50px); }
   .hero-linea { flex-wrap: wrap; row-gap: 2px; }
+  .hero-linea { white-space: normal; }
   .hero-linea span { flex-basis: 100%; padding-left: 46px; }
   .hero-linea span::before { content: none; }
   .hero-botones .boton, .cierre-botones .boton { flex: 1 1 100%; }

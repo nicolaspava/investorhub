@@ -91,9 +91,9 @@
     { k: 'medios', nombre: 'Periodistas', sub: 'medios · radio · podcasts', color: [117, 230, 249], x: 372, filas: [1, 3, 5, 7], alinea: 7.6 },
     // Los gestores van al centro: son quienes manejan el software. Algunos son artistas que
     // gestionan su propio proyecto (el «artista gestor», mitad marfil y mitad rosado).
-    { k: 'gestores', nombre: 'Gestores', sub: 'managers · bookers', color: [255, 124, 152], x: 564, filas: [2, 5, 8], alinea: 26.2 },
+    { k: 'gestores', nombre: 'Gestores/as', sub: 'managers · bookers', color: [255, 124, 152], x: 564, filas: [2, 5, 8], alinea: 26.2 },
     { k: 'artistas', nombre: 'Artistas', sub: 'músicos · bandas · DJs', color: [237, 237, 230], x: 756, filas: [0, 2, 4, 6, 8], alinea: 6.4 },
-    { k: 'promotores', nombre: 'Promotores', sub: 'espacios · festivales', color: [0, 170, 116], x: 948, filas: [1, 4, 7], alinea: 19.4 }
+    { k: 'promotores', nombre: 'Promotores/as', sub: 'espacios · festivales', color: [0, 170, 116], x: 948, filas: [1, 4, 7], alinea: 19.4 }
   ];
   var nodos = [], de = {};
   CARRILES.forEach(function (c, ci) {
@@ -403,7 +403,7 @@
         var ag = loma(t, 26.8, 27.3, 31.4, 32) * red;
         if (ag > 0.01) {
           ctx.strokeStyle = rgba(C.coral, ag); ctx.lineWidth = 1.5; ctx.strokeRect(p[0] - 12, p[1] - 12, 24, 24);
-          texto('ARTISTA GESTOR', p[0] - 12, p[1] + 30, '600 11px ' + F.mono, C.coral, ag, 'left', 1.2);
+          texto('ARTISTA GESTOR/A', p[0] - 12, p[1] + 30, '600 11px ' + F.mono, C.coral, ag, 'left', 1.2);
         }
       }
       // El artista que publica: marco coral y un pulso cuadrado.
