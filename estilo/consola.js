@@ -979,7 +979,148 @@
       arrancarC();
     }, 0.2);
   };
-  todos('canvas.campo').forEach(crearCampo);
+  // Los campos de puntos quedaron guardados (el CSS los oculta): su lugar lo tomó el átomo.
+  todos('canvas.campo').forEach(function (cv) { if (cv.offsetParent !== null) crearCampo(cv); });
+
+  // ── El átomo: del ruido al enfoque ─────────────────────────────────────────────────
+  // «Filtramos el ruido», dibujado. Un átomo (un núcleo coral y cinco cosas que lo orbitan)
+  // acompaña la lectura desde «El problema» hasta «La solución»: se queda cerca del centro
+  // de la pantalla mientras se baja. Entre los dos bloques hay una línea, el filtro. Lo que
+  // está por encima de la línea se ve sin filtrar: borroso, con motas, con las órbitas rotas
+  // y las cosas dando tumbos, cada una con el nombre de un ruido. Lo que ya cruzó la línea
+  // queda enfocado: órbitas limpias, electrones cian y el nombre de lo que La Curaduría
+  // ordena. El átomo se filtra de abajo hacia arriba a medida que cruza.
+  // Cada perfil tiene sus cinco ruidos y sus cinco soluciones (RELLENO: los escribe Nicolás).
+  (function () {
+    var zonaA = id('quien');
+    if (!zonaA || !document.createElement('canvas').getContext) return;
+    var COSAS = {
+      publico: { ruido: ['publicidad', 'algoritmo', 'scroll infinito', 'eventos repetidos', 'notificaciones'], orden: ['cartelera', 'mapa', 'radio', 'revista', 'lo que sigues'] },
+      artistas: { ruido: ['algoritmo', 'publicar a diario', 'mensajes sueltos', 'hojas de cálculo', 'fechas perdidas'], orden: ['tu página', 'campañas', 'prensa', 'fechas', 'comunidad'] },
+      equipos: { ruido: ['chats', 'hojas de cálculo', 'correos', 'redes', 'cifras regadas'], orden: ['un panel', 'campañas', 'calendario', 'contactos', 'cifras'] },
+      espacios: { ruido: ['algoritmo', 'flyers perdidos', 'pauta', 'grupos de chat', 'boletería suelta'], orden: ['cartelera', 'mapa', 'campañas', 'artistas', 'comunidad'] },
+      medios: { ruido: ['mil cuentas', 'comunicados', 'algoritmo', 'enlaces rotos', 'rumores'], orden: ['catálogo', 'perfiles', 'agenda', 'tu firma', 'audiencia'] }
+    };
+    var COLOR = [[255, 195, 53], [117, 230, 249], [255, 124, 152], [0, 170, 116], [237, 237, 230]];
+    var CORAL_A = [255, 106, 98], CIAN_A = [117, 230, 249], TINTA_A = [255, 255, 246], GRIS_A = [133, 133, 125];
+    var rgbaA = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+    var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var liso = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+    var capa = document.createElement('canvas');
+    capa.className = 'atomo-capa'; capa.setAttribute('aria-hidden', 'true');
+    zonaA.appendChild(capa);
+    var cx2 = capa.getContext('2d');
+    // Las órbitas: radio, inclinación y giro de cada anillo; y en cuál va cada cosa.
+    var ANILLOS = [{ r: 0.42, inc: 1.12, giro: -0.35 }, { r: 0.68, inc: 1.2, giro: 0.5 }, { r: 0.92, inc: 1.05, giro: -0.1 }];
+    var cosas = [0, 1, 1, 2, 2].map(function (an, i) { return { an: an, a0: i * 2.4 + 0.6, v: (0.34 - an * 0.08) * (i % 2 ? 1 : -1), f: 0.7 + i * 0.23, ph: i * 1.7 }; });
+    var motas = [];
+    for (var m = 0; m < 110; m++) motas.push({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 2.2, f: 0.5 + Math.random() * 1.5, ph: Math.random() * 6.28, coral: Math.random() < 0.15 });
+    var Wc = 0, Hc = 0, dprA = 1, vivo = false, anda = false, visibles = 0;
+    document.addEventListener('lc:actor', function () { if (quieto) pedirA(); });
+    // La línea del filtro, al principio de cada «solución».
+    todos('.solucion', zonaA).forEach(function (s) { var l = document.createElement('div'); l.className = 'filtro-linea'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = '<span>filtro</span>'; s.insertBefore(l, s.firstChild); });
+
+    var esferaA = function (x, y, r, c, enfoque) {
+      // Sin filtrar: una mancha suave. Enfocada: una esfera con luz y sombra.
+      if (enfoque < 0.98) { var g0 = cx2.createRadialGradient(x, y, 0, x, y, r * 2.4); g0.addColorStop(0, rgbaA(c, 0.5 * (1 - enfoque))); g0.addColorStop(1, rgbaA(c, 0)); cx2.fillStyle = g0; cx2.beginPath(); cx2.arc(x, y, r * 2.4, 0, 6.2832); cx2.fill(); }
+      if (enfoque > 0.02) {
+        var claro = c.map(function (v) { return Math.round(v + (255 - v) * 0.7); }), oscuro = c.map(function (v) { return Math.round(v * 0.25); });
+        var g = cx2.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r);
+        g.addColorStop(0, rgbaA(claro, enfoque)); g.addColorStop(0.45, rgbaA(c, enfoque)); g.addColorStop(1, rgbaA(oscuro, enfoque));
+        cx2.fillStyle = g; cx2.beginPath(); cx2.arc(x, y, r, 0, 6.2832); cx2.fill();
+      }
+    };
+    var pintarA = function (ms) {
+      // Los dos bloques del perfil que se ve, y dónde va el átomo en la página.
+      var prob = zonaA.querySelector('.actor:not([hidden]) .villano'), sol = zonaA.querySelector('.actor:not([hidden]) .solucion');
+      if (!prob || !sol) { anda = false; return; }
+      var rz = zonaA.getBoundingClientRect(), rp = prob.getBoundingClientRect(), rs = sol.getBoundingClientRect();
+      var angosto = window.innerWidth < 900, marco = prob.querySelector('.marco').getBoundingClientRect();
+      var w = angosto ? Math.min(marco.width, 380) : Math.min(marco.width * 0.5, 600), h = angosto ? 330 : 540;
+      if (w !== Wc || h !== Hc) { Wc = w; Hc = h; dprA = Math.min(window.devicePixelRatio || 1, 2); capa.width = Math.round(w * dprA); capa.height = Math.round(h * dprA); capa.style.width = w + 'px'; capa.style.height = h + 'px'; }
+      // En pantallas anchas va a la derecha del texto. En angostas, al final del problema y al
+      // principio de la solución (su texto va abajo): así cruza el filtro sin pasar sobre el texto.
+      var yP = angosto ? rp.bottom - h * 0.5 - 8 : rp.top + rp.height / 2, yS = angosto ? rs.top + h * 0.5 + 16 : rs.top + rs.height / 2;
+      var yA = quieto ? yS : Math.max(yP, Math.min(yS, window.innerHeight * 0.52));
+      var izq = angosto ? marco.left + (marco.width - w) / 2 : marco.right - w;
+      capa.style.transform = 'translate3d(' + (izq - rz.left) + 'px,' + (yA - h / 2 - rz.top) + 'px,0)';
+      var filtro = rs.top - (yA - h / 2);       // la línea del filtro, dentro del lienzo
+      // Cuánto se ha filtrado un punto según su altura (0 sin filtrar, 1 enfocado).
+      var enf = function (y) { return quieto ? 1 : liso((y - filtro) / 70 + 0.5); };
+      var t = quieto ? 3 : ms / 1000, cx = w / 2, cy = h / 2, U = Math.min(w, h) * (angosto ? 0.36 : 0.36), L = COSAS[document.documentElement.getAttribute('data-actor')] || COSAS.publico;
+      cx2.setTransform(dprA, 0, 0, dprA, 0, 0);
+      cx2.clearRect(0, 0, w, h);
+
+      // Las motas del ruido: solo por encima del filtro.
+      motas.forEach(function (mo) {
+        var mx = (mo.x + 0.02 * Math.sin(t * mo.f + mo.ph)) * w, my = (mo.y + 0.02 * Math.cos(t * mo.f * 0.8 + mo.ph)) * h, a = (1 - enf(my)) * (0.35 + 0.45 * Math.abs(Math.sin(t * 2 * mo.f + mo.ph)));
+        var lejos = Math.hypot(mx - cx, my - cy) / (U * 1.5);
+        a *= cl(1.25 - lejos);
+        if (a < 0.02) return;
+        cx2.fillStyle = rgbaA(mo.coral ? CORAL_A : TINTA_A, a); cx2.beginPath(); cx2.arc(mx, my, mo.r, 0, 6.2832); cx2.fill();
+      });
+
+      // Un punto de un anillo: en limpio, sobre su elipse; sin filtrar, la órbita tiembla.
+      var enAnillo = function (an, ang, tiembla) {
+        var A = ANILLOS[an], rr = A.r * U * (1 + tiembla * 0.16 * Math.sin(ang * 5 + t * 2.3 + an));
+        var x0 = Math.cos(ang) * rr, y0 = Math.sin(ang) * rr * Math.cos(A.inc), cg = Math.cos(A.giro), sg = Math.sin(A.giro);
+        return [cx + x0 * cg - y0 * sg + tiembla * 9 * Math.sin(ang * 9 + t * 3), cy + x0 * sg + y0 * cg + tiembla * 9 * Math.cos(ang * 7 - t * 2.6), Math.sin(ang)];
+      };
+      // Los anillos, por tramos: cada tramo decide si ya cruzó el filtro.
+      cx2.lineWidth = 1;
+      ANILLOS.forEach(function (A, an) {
+        var antes = null;
+        for (var s = 0; s <= 90; s++) {
+          var ang = s / 90 * 6.2832, base = enAnillo(an, ang, 0), e = enf(base[1]), pt = enAnillo(an, ang, 1 - e);
+          if (antes) { cx2.strokeStyle = rgbaA(TINTA_A, 0.07 + 0.25 * e - (1 - e) * 0.03 * Math.sin(ang * 11 + t * 4)); cx2.beginPath(); cx2.moveTo(antes[0], antes[1]); cx2.lineTo(pt[0], pt[1]); cx2.stroke(); }
+          antes = pt;
+        }
+      });
+
+      // Las cosas que orbitan, de atrás para adelante, con el núcleo en medio.
+      var lista = cosas.map(function (co, i) {
+        var ang = co.a0 + t * co.v, base = enAnillo(co.an, ang, 0), e = enf(base[1]);
+        // Sin filtrar, la cosa se sale de su órbita y da tumbos.
+        var x = base[0] + (1 - e) * 26 * Math.sin(t * co.f * 2.1 + co.ph), y = base[1] + (1 - e) * 20 * Math.cos(t * co.f * 1.7 + co.ph * 2);
+        return { i: i, x: x, y: y, z: base[2], e: e, co: co };
+      });
+      var eN = enf(cy);
+      var dibujarCosa = function (o) {
+        var r = (9 + 3 * o.z) * (angosto ? 0.85 : 1);
+        // La conexión con el núcleo: blanca, y solo cuando ya está enfocada.
+        if (o.e > 0.05) { cx2.strokeStyle = rgbaA(TINTA_A, 0.22 * o.e * eN); cx2.lineWidth = 1; cx2.beginPath(); cx2.moveTo(cx, cy); cx2.lineTo(o.x, o.y); cx2.stroke(); }
+        esferaA(o.x, o.y, r, COLOR[o.i], o.e);
+        // Los electrones: dos puntos cian que giran alrededor, cuando hay orden.
+        if (o.e > 0.3) for (var k = 0; k < 2; k++) { var ae = t * (1.6 + k * 0.5) + o.i + k * 3.14; cx2.fillStyle = rgbaA(CIAN_A, o.e); cx2.beginPath(); cx2.arc(o.x + Math.cos(ae) * (r + 7), o.y + Math.sin(ae) * (r + 7) * 0.55, 1.7, 0, 6.2832); cx2.fill(); }
+        // El nombre: el del ruido arriba del filtro (gris, tembloroso); el del orden, abajo.
+        var derecha = o.x >= cx, tam = angosto ? 10.5 : 12;
+        // Si el nombre no cabe de su lado, pasa al otro: nunca se corta contra el borde.
+        cx2.font = '600 ' + tam + 'px "Geist Mono", ui-monospace, monospace';
+        var anchoT = Math.max(cx2.measureText(L.ruido[o.i]).width, cx2.measureText(L.orden[o.i]).width) + r + 14;
+        if (derecha && o.x + anchoT > w) derecha = false; else if (!derecha && o.x - anchoT < 0) derecha = true;
+        var tx = o.x + (derecha ? r + 10 : -r - 10);
+        cx2.textAlign = derecha ? 'left' : 'right'; cx2.textBaseline = 'middle';
+        if (o.e < 0.95) { cx2.font = '500 ' + tam + 'px "Geist Mono", ui-monospace, monospace'; cx2.fillStyle = rgbaA(GRIS_A, (1 - o.e) * (0.55 + 0.35 * Math.sin(t * 5 + o.i))); cx2.fillText(L.ruido[o.i], tx + 2 * Math.sin(t * 9 + o.i), o.y + 2 * Math.cos(t * 7 + o.i)); }
+        if (o.e > 0.05) { cx2.font = '600 ' + tam + 'px "Geist Mono", ui-monospace, monospace'; cx2.fillStyle = rgbaA(TINTA_A, o.e); cx2.fillText(L.orden[o.i], tx, o.y); }
+      };
+      lista.filter(function (o) { return o.z < 0; }).sort(function (a, b) { return a.z - b.z; }).forEach(dibujarCosa);
+      esferaA(cx, cy, U * 0.17, CORAL_A, eN);
+      lista.filter(function (o) { return o.z >= 0; }).sort(function (a, b) { return a.z - b.z; }).forEach(dibujarCosa);
+      if (anda && !quieto) requestAnimationFrame(pintarA);
+    };
+    var pedirA = function () { if (quieto || !anda) requestAnimationFrame(pintarA); };
+    var arrancarA = function () {
+      if (quieto) { requestAnimationFrame(pintarA); return; }
+      if (anda || !vivo) return;
+      anda = true; requestAnimationFrame(pintarA);
+    };
+    // Solo corre mientras se ve alguno de los dos bloques.
+    todos('.villano, .solucion', zonaA).forEach(function (s) {
+      var ve = false;
+      alVer(s, function (v) { if (v === ve) return; ve = v; visibles += v ? 1 : -1; vivo = visibles > 0; capa.classList.toggle('visible', vivo); if (vivo) arrancarA(); else anda = false; }, 0.01);
+    });
+    if (quieto) window.addEventListener('resize', pedirA);
+  })();
 
   // ── 7. ENLACE: el carrusel ─────────────────────────────────────────────────────────
   // El carrusel de portadas (artículos, cartillas y videos). Se mueve solo, despacio, y da la

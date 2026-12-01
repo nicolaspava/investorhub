@@ -419,9 +419,17 @@ html:not(.js) .orbita { background: radial-gradient(circle at 44% 42%, #FFC2BC 0
    En el problema los puntos van sin orden y con interferencias; en la solución, una línea coral
    los atraviesa y los deja en retícula. El texto va encima, a la izquierda. */
 .villano, .solucion { overflow: hidden; }
-.villano > .marco, .solucion > .marco { position: relative; display: grid; align-content: center; min-height: clamp(360px, 46vw, 520px); }
+.villano > .marco, .solucion > .marco { position: relative; z-index: 1; display: grid; align-content: center; min-height: clamp(420px, 46vw, 560px); }
 .villano .intro, .solucion .intro { max-width: 620px; }
-.campo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); }
+/* EL ÁTOMO: una sola capa para los dos bloques. consola.js la mueve con la página: borrosa
+   en el problema, enfocada en la solución. Entre los dos bloques, la línea del filtro. */
+.atomo-capa { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: transform; }
+.atomo-capa.visible { opacity: 1; }
+/* La línea del filtro: la pone consola.js al principio de cada «solución». */
+.filtro-linea { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg, rgba(255, 106, 98, 0) 0%, rgba(255, 106, 98, 0) 36%, var(--coral) 54%, var(--coral) 94%, rgba(255, 106, 98, 0) 100%); box-shadow: 0 0 28px rgba(255, 106, 98, .55), 0 0 6px rgba(255, 106, 98, .8); }
+.filtro-linea span { position: absolute; top: 14px; right: max(var(--canal), calc((100vw - var(--ancho)) / 2 + var(--canal))); font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+.campo { display: none !important; }
+.campo { display: none; position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 34%, #000 62%); }
 .villano .titulo { text-shadow: 0 0 40px #000; }
 .bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 
@@ -913,7 +921,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .cinta .tc { width: 192px; }
   .estados-lista { grid-template-columns: minmax(0, 1fr); }
   .campo { opacity: .5; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
-  .villano > .marco, .solucion > .marco { min-height: 420px; align-content: start; }
+  .villano > .marco, .solucion > .marco { min-height: 600px; align-content: start; }
+  .solucion > .marco { align-content: end; }
+  .filtro-linea { background: linear-gradient(90deg, rgba(255, 106, 98, 0) 0%, var(--coral) 18%, var(--coral) 82%, rgba(255, 106, 98, 0) 100%); }
   .planes { grid-template-columns: minmax(0, 1fr); }
   .plan-para { min-height: 0; }
   /* En teléfono, Pro va de primero: es el que se vende. */
