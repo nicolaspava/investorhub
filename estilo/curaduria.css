@@ -375,6 +375,25 @@ a { color: inherit; }
 .btn-linea:hover { --cara: rgba(22, 4, 3, .2); }
 .cierre-panel :focus-visible { outline-color: #160403; }
 
+/* ── Pie de página: como el de Shotgun Pro. Logo y lema a la izquierda, columnas de enlaces,
+   una línea fina y, abajo, el año y las redes. ── */
+.pie { width: min(100%, calc(var(--ancho) + var(--borde) * 2)); margin-inline: auto; padding: clamp(56px, 7vw, 96px) var(--borde) 32px; }
+.pie-int { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 48px; }
+.pie .pie-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--tinta); text-decoration: none; }
+.pie-logo .icono-svg { height: 26px; width: auto; color: var(--coral); }
+.pie-logo .marca-svg { height: 13px; width: auto; }
+.pie-lema { margin-top: 18px; max-width: 18em; font-size: 14.5px; color: var(--tinta-2); text-wrap: balance; }
+.pie-contacto { margin-top: 14px; font-size: 13.5px; line-height: 1.6; color: var(--tinta-3); }
+.pie-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.pie-titulo { margin-bottom: 16px; font: 500 14.5px/1.2 var(--f-titulo); color: var(--tinta); }
+.pie-col ul { display: grid; gap: 11px; }
+.pie a { color: var(--tinta-2); text-decoration: none; transition: color var(--rapido); }
+.pie a:hover { color: var(--tinta); }
+.pie-col a, .pie-contacto a { font-size: 14px; }
+.pie-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--linea); font-size: 13px; color: var(--tinta-3); }
+.pie-redes { display: flex; gap: 20px; }
+.pie-redes a { font-size: 13px; }
+
 /* ── Pedir un demo ── */
 .demo { width: min(540px, calc(100vw - 32px)); padding: 28px; border: 1px solid var(--linea-2); border-radius: 16px; background: #111112; color: var(--tinta); }
 .demo::backdrop { background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -397,6 +416,7 @@ a { color: inherit; }
 @media (max-width: 1020px) {
   .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tope-planes { display: none; }
+  .pie-int { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .accion { grid-template-columns: minmax(0, 1fr); }
   .accion-texto { text-align: center; }
   .accion-texto .ceja { margin-left: auto; }
@@ -439,4 +459,6 @@ a { color: inherit; }
   .e-app .agenda > div { font-size: 3.6cqw; } .e-app .agenda small { font-size: 2.5cqw; }
   .accion-pie { flex-direction: column; align-items: flex-start; }
   .planes { grid-template-columns: minmax(0, 1fr); }
+  .pie-int { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pie-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
