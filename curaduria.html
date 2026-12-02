@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Curaduría · Infraestructura digital para circuitos locales</title>
-<meta name="description" content="La Curaduría: infraestructura digital para circuitos locales de música, arte y entretenimiento. La Consola organiza las relaciones; La Guía desarrolla audiencias.">
+<title>La Curaduría · Tecnología y comunicaciones para los circuitos locales</title>
+<meta name="description" content="La Curaduría: tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento. La Guía desarrolla audiencias; La Consola consolida comunidades.">
 <meta name="theme-color" content="#000000">
 <!-- Borrador en revisión: no aparece en buscadores. -->
 <meta name="robots" content="noindex">
@@ -13,163 +13,221 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261207b">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261208d">
 </head>
 <body>
-<!-- LA CURADURÍA · landing minimalista (1 dic 2026), con el guion que escribió Nicolás:
-     estética tipo Resend (letra protagonista, mucho espacio, interfaces precisas, poco texto),
-     Space Grotesk y el coral como acento. La página se entiende mirando el producto.
-       1 hero        logotipo en una línea, titular, una frase; La Consola en escritorio y dos
-                     teléfonos de La Guía; un selector flotante Consola / Guía
-       2 escena      problema → solución: las mismas piezas, dispersas y luego conectadas
-       3 producto    cuatro acciones, cada una con un esquema grande y una frase
-       4 ecosistema  cinco pestañas, cada una con una interfaz y una frase
-       5 planes      cuatro tarjetas compactas; Pro con el único botón coral
-       6 cierre      propósito y dos acciones
-     EL SELECTOR Consola / Guía pone data-producto en <html>: destaca ese producto en el hero
-     y en la escena, y cambia las acciones del bloque 3 y la pestaña con que abre el bloque 4.
-     MOCKUPS: La Consola y los esquemas del bloque 3 están dibujados (provisionales, hasta tener
-     capturas de la plataforma terminada); La Guía, Perfil, Eventos y Publicaciones son capturas
-     reales. Para reemplazar uno: cambiar el contenido de su <figure data-captura="…"> por un <img>.
-     Textos: los del guion van tal cual. Son de relleno (míos) las frases de las cuatro acciones
-     y todo el modo Guía del bloque 3. Estilos: estilo/curaduria.css. Guion: estilo/curaduria.js. -->
+<!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
+     Downloads/Wireframe_La_Curaduria_3_Productos.html (el hero y los textos) y
+     Documents/Landing-page-diseño.png (las secciones, en este orden):
+       1 cabecera y hero   icono · logotipo · botones; titular y frase; la ÓRBITA que rota entre
+                           los tres productos (Guía · Consola · Apps), cada uno con su equipo y
+                           sus fichas; el selector de vidrio; una frase y dos botones por producto
+       2 oportunidad       el texto de la oportunidad, a lo ancho
+       3 en acción         lista de acciones a la izquierda, mockup a la derecha y «Simular»
+       4 ENLACE            el programa de profesionalización y tres recursos
+       5 la escena         el círculo: la escena crece → más oportunidades → más inversión
+       6 precios           cuatro planes; Pro destacado, con el único botón coral del bloque
+       7 cierre            «Cambia el algoritmo por La Curaduría.» y dos botones
+     EL SELECTOR pone data-producto en <html>: gira la órbita y cambia la frase, los botones y
+     el bloque 3. Con Apps se ocultan ENLACE y los precios (así lo hace el wireframe).
+     MOCKUPS: La Consola y Apps están dibujados (provisionales, «representación conceptual»);
+     La Guía usa capturas reales. Para reemplazar uno: cambiar el contenido de su figura.
+     Estilos: estilo/curaduria.css. Guion (órbita, selector, acciones, simular): estilo/curaduria.js. -->
 
 <header class="tope">
-  <a class="marca" href="/curaduria" aria-label="La Curaduría"><svg class="marca-svg" viewBox="350 127 1822 118" fill="currentColor" role="img" aria-label="La Curaduría" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 126.7)"><path d="M427.103 115.917H350.58V1.36438H388.842V77.7438H503.626C503.626 98.8361 486.497 115.934 465.365 115.934H427.103V115.917Z"/><path d="M627.503 1.36443H665.765V115.934H627.503V77.7439C627.503 98.8362 610.373 115.934 589.241 115.934H512.718V77.7439C512.718 35.4606 547.06 1.28223 589.324 1.28223H627.585L627.503 1.38087V1.36443ZM627.602 77.7439V39.5542H589.34C568.208 39.5542 551.079 56.6516 551.079 77.7439H627.602Z"/></g><g transform="translate(376 0)"><path d="M427.153 204.446H503.626V242.619H427.153C384.889 242.619 350.58 208.391 350.58 166.19C350.58 145.065 367.726 128.017 388.825 128.017H503.544C503.544 149.142 486.398 166.19 465.299 166.19H388.825L388.908 166.272C388.908 187.398 406.054 204.446 427.153 204.446Z"/><path d="M512.735 166.24V128.05H550.996V166.24C550.996 187.332 568.126 204.429 589.258 204.429H627.52V128.05H665.781V242.619H589.258L589.357 242.718C547.093 242.718 512.751 208.539 512.751 166.256L512.735 166.24Z"/><path d="M713.283 128.116H789.756C810.921 128.116 828.001 145.229 828.001 166.289C828.001 187.348 810.855 204.462 789.756 204.462H751.511C730.346 204.462 713.266 221.576 713.266 242.635H675.021C675.021 200.451 709.313 166.207 751.594 166.207H675.12V128.033L675.037 128.116H713.283ZM828.067 242.701H789.822V204.528C810.987 204.528 828.067 221.642 828.067 242.701Z"/><path d="M951.96 128.05H990.222V242.619H951.96V204.429C951.96 225.522 934.831 242.619 913.699 242.619H837.176V204.429C837.176 162.146 871.517 127.968 913.781 127.968H952.043L951.96 128.066V128.05ZM952.043 204.429V166.24H913.781C892.649 166.24 875.52 183.337 875.52 204.429H952.043Z"/><path d="M1037.59 128.033H1075.84C1118.12 128.033 1152.41 162.245 1152.41 204.462C1152.41 225.604 1135.26 242.635 1114.16 242.635H999.429V128.116L999.347 128.033H1037.59ZM1037.66 166.207V204.38H1114.13C1114.13 183.238 1097 166.207 1075.89 166.207H1037.64H1037.66Z"/><path d="M1155.37 166.24V128.05H1193.64V166.24C1193.64 187.332 1210.77 204.429 1231.9 204.429H1270.16V128.05H1308.42V242.619H1231.9L1232 242.718C1189.73 242.718 1155.39 208.539 1155.39 166.256L1155.37 166.24Z"/><path d="M1355.76 128.116H1432.23C1453.4 128.116 1470.48 145.229 1470.48 166.289C1470.48 187.348 1453.33 204.462 1432.23 204.462H1393.99C1372.82 204.462 1355.74 221.576 1355.74 242.635H1317.5C1317.5 200.451 1351.79 166.207 1394.07 166.207H1317.59V128.033L1317.51 128.116H1355.76ZM1470.56 242.701H1432.31V204.528C1453.48 204.528 1470.56 221.642 1470.56 242.701Z"/><path d="M1518.06 242.619H1479.82V204.446H1556.29V166.272H1518.04C1496.94 166.272 1479.8 149.241 1479.8 128.099H1594.6V204.429H1632.85V242.603H1518.04L1518.06 242.619Z"/><path d="M1756.74 128.05H1795V242.619H1756.74V204.429C1756.74 225.522 1739.61 242.619 1718.48 242.619H1641.95V204.429C1641.95 162.146 1676.3 127.968 1718.56 127.968H1756.82L1756.74 128.066V128.05ZM1756.84 204.429V166.24H1718.58C1697.44 166.24 1680.31 183.337 1680.31 204.429H1756.84Z"/></g></svg></a>
-  <a class="tope-entrar" href="https://lacuraduria.net/login">Entrar</a>
+  <a class="tope-icono" href="/curaduria" aria-label="La Curaduría"><svg class="icono-svg" viewBox="0 0 315 244" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M210.859 70.1488H84.9397C76.8361 70.1488 70.2807 76.7083 70.2807 84.7802V140.298H126.693C134.368 140.298 140.578 146.512 140.578 154.156V210.463H70.2972C31.4592 210.463 0 179.063 0 140.314V70.1652C0 31.4001 31.4756 0 70.2807 0H210.859C249.664 0 281.139 31.4165 281.139 70.1488H210.842H210.859ZM280.843 70.3132H281.156V140.462C242.351 140.462 210.875 171.878 210.875 210.611H140.43C140.43 133.13 203.233 70.4447 280.859 70.2967L280.843 70.3132Z"/><path d="M276.495 244C297.499 244 314.526 227.005 314.526 206.04C314.526 185.076 297.499 168.081 276.495 168.081C255.491 168.081 238.464 185.076 238.464 206.04C238.464 227.005 255.491 244 276.495 244Z"/></svg></a>
+  <a class="marca" href="/curaduria" aria-hidden="true" tabindex="-1"><svg class="marca-svg" viewBox="350 127 1770 118" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 126.7)"><path d="M427.103 115.917H350.58V1.36438H388.842V77.7438H503.626C503.626 98.8361 486.497 115.934 465.365 115.934H427.103V115.917Z"/><path d="M627.503 1.36443H665.765V115.934H627.503V77.7439C627.503 98.8362 610.373 115.934 589.241 115.934H512.718V77.7439C512.718 35.4606 547.06 1.28223 589.324 1.28223H627.585L627.503 1.38087V1.36443ZM627.602 77.7439V39.5542H589.34C568.208 39.5542 551.079 56.6516 551.079 77.7439H627.602Z"/></g><g transform="translate(324.3 0)"><path d="M427.153 204.446H503.626V242.619H427.153C384.889 242.619 350.58 208.391 350.58 166.19C350.58 145.065 367.726 128.017 388.825 128.017H503.544C503.544 149.142 486.398 166.19 465.299 166.19H388.825L388.908 166.272C388.908 187.398 406.054 204.446 427.153 204.446Z"/><path d="M512.735 166.24V128.05H550.996V166.24C550.996 187.332 568.126 204.429 589.258 204.429H627.52V128.05H665.781V242.619H589.258L589.357 242.718C547.093 242.718 512.751 208.539 512.751 166.256L512.735 166.24Z"/><path d="M713.283 128.116H789.756C810.921 128.116 828.001 145.229 828.001 166.289C828.001 187.348 810.855 204.462 789.756 204.462H751.511C730.346 204.462 713.266 221.576 713.266 242.635H675.021C675.021 200.451 709.313 166.207 751.594 166.207H675.12V128.033L675.037 128.116H713.283ZM828.067 242.701H789.822V204.528C810.987 204.528 828.067 221.642 828.067 242.701Z"/><path d="M951.96 128.05H990.222V242.619H951.96V204.429C951.96 225.522 934.831 242.619 913.699 242.619H837.176V204.429C837.176 162.146 871.517 127.968 913.781 127.968H952.043L951.96 128.066V128.05ZM952.043 204.429V166.24H913.781C892.649 166.24 875.52 183.337 875.52 204.429H952.043Z"/><path d="M1037.59 128.033H1075.84C1118.12 128.033 1152.41 162.245 1152.41 204.462C1152.41 225.604 1135.26 242.635 1114.16 242.635H999.429V128.116L999.347 128.033H1037.59ZM1037.66 166.207V204.38H1114.13C1114.13 183.238 1097 166.207 1075.89 166.207H1037.64H1037.66Z"/><path d="M1155.37 166.24V128.05H1193.64V166.24C1193.64 187.332 1210.77 204.429 1231.9 204.429H1270.16V128.05H1308.42V242.619H1231.9L1232 242.718C1189.73 242.718 1155.39 208.539 1155.39 166.256L1155.37 166.24Z"/><path d="M1355.76 128.116H1432.23C1453.4 128.116 1470.48 145.229 1470.48 166.289C1470.48 187.348 1453.33 204.462 1432.23 204.462H1393.99C1372.82 204.462 1355.74 221.576 1355.74 242.635H1317.5C1317.5 200.451 1351.79 166.207 1394.07 166.207H1317.59V128.033L1317.51 128.116H1355.76ZM1470.56 242.701H1432.31V204.528C1453.48 204.528 1470.56 221.642 1470.56 242.701Z"/><path d="M1518.06 242.619H1479.82V204.446H1556.29V166.272H1518.04C1496.94 166.272 1479.8 149.241 1479.8 128.099H1594.6V204.429H1632.85V242.603H1518.04L1518.06 242.619Z"/><path d="M1756.74 128.05H1795V242.619H1756.74V204.429C1756.74 225.522 1739.61 242.619 1718.48 242.619H1641.95V204.429C1641.95 162.146 1676.3 127.968 1718.56 127.968H1756.82L1756.74 128.066V128.05ZM1756.84 204.429V166.24H1718.58C1697.44 166.24 1680.31 183.337 1680.31 204.429H1756.84Z"/></g></svg></a>
+  <div class="tope-acciones">
+    <a class="btn btn-ch btn-gris tope-entrar" href="https://lacuraduria.net/login">Entrar</a>
+    <a class="btn btn-ch tope-inicia" href="https://lacuraduria.net/login">Inicia gratis</a>
+  </div>
 </header>
 
 <main>
   <!-- 1 · HERO -->
   <section class="hero">
     <h1 class="hero-titulo">Desarrollamos audiencias.<br>Consolidamos comunidades.</h1>
-    <p class="hero-bajada">Infraestructura digital para circuitos locales de música, arte y entretenimiento.</p>
+    <p class="hero-bajada">Tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento.</p>
+  </section>
+
+  <!-- La órbita: tres productos en círculo. El de adelante es el elegido; los otros dos esperan
+       detrás, a los lados. Se gira con el selector, tocando un producto de atrás, deslizando
+       con el dedo o con las flechas del teclado. -->
+  <section class="orbita" id="orbita" aria-label="Los tres productos de La Curaduría">
+    <div class="orb" data-producto="guia" data-lugar="izq">
+      <p class="orb-nombre">La Guía</p>
+      <div class="orb-equipo">
+        <figure class="telefono" data-captura="guia-inicio"><img src="/img/producto/movil-inicio.jpg" alt="La Guía: inicio" width="780" height="1688" decoding="async"></figure>
+        <figure class="telefono t2" data-captura="guia-eventos"><img src="/img/producto/guia-eventos.jpg" alt="La Guía: eventos" width="585" height="5064" decoding="async"></figure>
+      </div>
+      <ul class="orb-fichas" style="--n:4"><li>Radio</li><li>Agenda</li><li>Revista</li><li>Mapa</li></ul>
+    </div>
+    <div class="orb" data-producto="consola" data-lugar="frente">
+      <p class="orb-nombre">La Consola</p>
+      <div class="orb-equipo">
+        <figure class="escritorio" data-captura="consola-campana" aria-label="La Consola, en escritorio">
+          <div class="vent-barra"><i></i><i></i><i></i><span>lacuraduria.net/pro</span></div>
+          <div class="consola">
+            <aside><b>La Consola</b><span>Proyecto</span><span class="sel">Campañas</span><span>Contactos</span><span>Prensa</span><span>Calendario</span><span>ENLACE</span></aside>
+            <div class="consola-centro">
+              <p class="c-ceja">Campaña</p>
+              <p class="c-tit">Mi campaña de prensa</p>
+              <i class="c-avance"><i></i></i>
+              <div class="c-tres">
+                <div><span>Objetivo</span><i class="sk" style="width:80%"></i><i class="sk" style="width:56%"></i></div>
+                <div><span>Acciones</span><i class="sk" style="width:72%"></i><i class="sk" style="width:84%"></i><i class="sk" style="width:48%"></i></div>
+                <div><span>Seguimiento</span><i class="sk" style="width:64%"></i><i class="sk cian" style="width:40%"></i></div>
+              </div>
+              <ul class="c-filas"><li><i class="pt"></i><i class="sk" style="width:34%"></i><em>Medio</em></li><li><i class="pt"></i><i class="sk" style="width:42%"></i><em>Festival</em></li><li><i class="pt"></i><i class="sk" style="width:28%"></i><em>Promotor/a</em></li></ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <ul class="orb-fichas seis" style="--n:6"><li>Campañas</li><li>Contactos</li><li>Prensa</li><li>Calendario</li><li>Comunidad</li><li>Tienda</li></ul>
+    </div>
+    <div class="orb" data-producto="apps" data-lugar="der">
+      <p class="orb-nombre">Apps</p>
+      <div class="orb-equipo">
+        <figure class="telefono dibujado" data-captura="app-festival" aria-label="Una miniapp de festival (composición de ejemplo)">
+          <span class="ap-ceja">Festival</span><i class="ap-foto"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:52%"></i><span class="ap-ceja">Programa</span><i class="ap-fila"></i><i class="ap-fila"></i><i class="ap-fila"></i>
+        </figure>
+        <div class="agenda" aria-hidden="true">
+          <div><small>10:00 · Auditorio</small>Conversaciones</div>
+          <div><small>14:00 · Encuentro</small>Participantes</div>
+          <div><small>19:00 · Escenario</small>Programación</div>
+        </div>
+      </div>
+      <ul class="orb-fichas" style="--n:3"><li>Programa</li><li>Actividades</li><li>Participantes</li></ul>
+    </div>
   </section>
 
   <div class="cuerpo">
-    <!-- El selector flotante: se queda arriba mientras se recorren los bloques 1 a 4. -->
+    <!-- El selector de vidrio. Nace bajo la órbita y se queda arriba mientras se recorre la página. -->
     <div class="selector" id="selector">
       <div class="selector-caja" role="tablist" aria-label="Producto">
-        <button type="button" role="tab" data-producto="consola" aria-selected="true">Consola</button>
         <button type="button" role="tab" data-producto="guia" aria-selected="false">Guía</button>
+        <button type="button" role="tab" data-producto="consola" aria-selected="true">Consola</button>
+        <button type="button" role="tab" data-producto="apps" aria-selected="false">Apps</button>
         <i class="selector-marca" aria-hidden="true"></i>
       </div>
     </div>
-
-    <!-- El producto: La Consola en escritorio (izquierda) y dos teléfonos de La Guía (derecha). -->
-    <section class="escenario" aria-label="La Consola y La Guía">
-      <figure class="escritorio" data-captura="consola-campana" aria-label="La Consola, en escritorio">
-        <div class="vent-barra"><i></i><i></i><i></i><span>lacuraduria.net/pro</span></div>
-        <div class="consola">
-          <aside><b>La Consola</b><span>Inicio</span><span class="sel">Campañas</span><span>Calendario</span><span>Contactos</span><span>Prensa</span><span>Comunidad</span><span>Tienda</span></aside>
-          <div class="consola-centro">
-            <p class="c-ceja">Campaña</p>
-            <p class="c-tit">Gira de lanzamiento</p>
-            <i class="c-avance"><i></i></i>
-            <ul>
-              <li><i style="--c:#00AA74"></i><b>Promotor/a</b><span>Propuesta de fecha</span><em>confirmada</em></li>
-              <li><i style="--c:#00AA74"></i><b>Festival</b><span>Propuesta de fecha</span><em class="no">en curso</em></li>
-              <li><i style="--c:#75E6F9"></i><b>Periodista</b><span>Entrevista y reseña</span><em>agendada</em></li>
-              <li><i style="--c:#FFC335"></i><b>Comunidad</b><span>Aviso a quienes te siguen</span><em>enviado</em></li>
-            </ul>
-          </div>
-        </div>
-      </figure>
-      <div class="telefonos" aria-label="La Guía, en teléfono">
-        <figure class="telefono t1" data-captura="guia-inicio"><img src="/img/producto/movil-inicio.jpg" alt="La Guía: inicio" width="780" height="1688" decoding="async"></figure>
-        <figure class="telefono t2" data-captura="guia-eventos"><img src="/img/producto/guia-eventos.jpg" alt="La Guía: eventos" width="585" height="5064" decoding="async"></figure>
+    <div class="hero-pie">
+      <p class="hero-frase" id="orbita-frase" aria-live="polite">Organiza tu proyecto. Consolida tu comunidad.</p>
+      <div class="hero-acciones">
+        <a class="btn btn-coral" id="accion-1" href="https://lacuraduria.net/login">Inicia gratis</a>
+        <a class="btn btn-gris" id="accion-2" href="#planes">Conocer los planes</a>
       </div>
+    </div>
+
+    <!-- 2 · OPORTUNIDAD -->
+    <section class="seccion oportunidad" id="oportunidad">
+      <p class="ceja">Oportunidad</p>
+      <p class="manifiesto"><span>El sector cultural es uno de los que menos ha adaptado las nuevas tecnologías. Se trabaja con mucha incertidumbre.</span> Usarlas ayudaría a crecer el sector por medio del desarrollo de audiencias con <b>La Guía</b> y la consolidación de comunidades con <b>La Consola</b>.</p>
     </section>
 
-    <!-- 2 · PROBLEMA → SOLUCIÓN: una sola escena. A la izquierda, las piezas dispersas; a la
-         derecha, las mismas piezas conectadas a La Guía y a La Consola. Sin párrafos. -->
-    <section class="seccion">
-      <div class="escena" id="escena">
-        <div class="mitad suelto">
-          <h2>Mucho movimiento.<br>Todo desconectado.</h2>
-          <div class="piezas" aria-hidden="true">
-            <span class="pieza p1" data-t="mensaje">Mensaje</span><span class="pieza p2" data-t="contacto">Contacto</span><span class="pieza p3" data-t="publicacion">Publicación</span><span class="pieza p4" data-t="evento">Evento</span>
-            <span class="pieza p5" data-t="mensaje">Mensaje</span><span class="pieza p6" data-t="evento">Evento</span><span class="pieza p7" data-t="contacto">Contacto</span><span class="pieza p8" data-t="publicacion">Publicación</span>
-          </div>
+    <!-- 3 · EN ACCIÓN: lista a la izquierda, mockup a la derecha. Todo lo pone curaduria.js
+         según el producto elegido. -->
+    <section class="seccion" id="accion">
+      <div class="accion">
+        <div class="accion-texto">
+          <p class="ceja" id="ac-ceja">La Consola en acción</p>
+          <h2 class="titulo-izq" id="ac-titulo">Tu próximo paso, organizado.</h2>
+          <p class="bajada-izq" id="ac-bajada" hidden></p>
+          <div class="lista" id="ac-lista" role="tablist" aria-orientation="vertical" aria-label="Acciones"></div>
         </div>
-        <div class="mitad unido">
-          <h2>Que cada conexión<br>construya comunidad.</h2>
-          <div class="piezas red" aria-hidden="true">
-            <svg class="hilos"><line x1="50%" y1="23%" x2="50%" y2="77%" pathLength="1"/><line x1="50%" y1="23%" x2="14%" y2="10%" pathLength="1"/><line x1="50%" y1="23%" x2="86%" y2="10%" pathLength="1"/><line x1="50%" y1="23%" x2="14%" y2="36%" pathLength="1"/><line x1="50%" y1="23%" x2="86%" y2="36%" pathLength="1"/><line x1="50%" y1="77%" x2="14%" y2="64%" pathLength="1"/><line x1="50%" y1="77%" x2="86%" y2="64%" pathLength="1"/><line x1="50%" y1="77%" x2="14%" y2="90%" pathLength="1"/><line x1="50%" y1="77%" x2="86%" y2="90%" pathLength="1"/></svg>
-            <span class="pieza q1" data-t="evento">Evento</span><span class="pieza q2" data-t="publicacion">Publicación</span><span class="pieza q3" data-t="evento">Evento</span><span class="pieza q4" data-t="publicacion">Publicación</span>
-            <span class="pieza q5" data-t="mensaje">Mensaje</span><span class="pieza q6" data-t="contacto">Contacto</span><span class="pieza q7" data-t="mensaje">Mensaje</span><span class="pieza q8" data-t="contacto">Contacto</span>
-            <span class="nudo n-guia"><b>La Guía</b><i>desarrolla audiencias</i></span>
-            <span class="nudo n-consola"><b>La Consola</b><i>organiza las relaciones</i></span>
+        <div class="accion-vista">
+          <figure class="marco" id="ac-marco" aria-live="polite"></figure>
+          <div class="accion-pie">
+            <p class="accion-frase" id="ac-frase"></p>
+            <span id="ac-boton"></span>
           </div>
+          <p class="nota" id="ac-nota"></p>
         </div>
       </div>
     </section>
 
-    <!-- 3 · PRODUCTO: cuatro acciones. El esquema y la frase los pone curaduria.js. -->
-    <section class="seccion" id="producto">
-      <h2 class="titulo">Tu próximo paso, organizado.</h2>
-      <div class="acciones" id="acciones" role="tablist" aria-label="Acciones"></div>
-      <p class="frase" id="accion-frase"></p>
-      <figure class="marco" id="accion-marco" aria-live="polite"></figure>
+    <!-- 4 · ENLACE -->
+    <section class="seccion" id="enlace">
+      <p class="ceja">ENLACE · Ruta de autogestión cultural <em class="pronto">Pronto</em></p>
+      <h2 class="titulo titulo-m">Hazlo de la mano de un programa de profesionalización, con recursos teóricos y prácticos para hacer proyectos sostenibles.</h2>
+      <div class="recursos">
+        <article class="recurso">
+          <div class="recurso-vista" aria-hidden="true"><div class="hoja"><b>Guía</b><i style="width:86%"></i><i style="width:72%"></i><i style="width:80%"></i><i style="width:44%"></i><i class="hueco"></i><i style="width:78%"></i><i style="width:60%"></i></div></div>
+          <h3>Guías</h3>
+          <p>Comprende tu siguiente paso.</p>
+        </article>
+        <article class="recurso">
+          <div class="recurso-vista" aria-hidden="true"><div class="lienzo"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>Lienzos</h3>
+          <p>Ordena ideas y toma decisiones.</p>
+        </article>
+        <article class="recurso">
+          <div class="recurso-vista" aria-hidden="true"><div class="guion"><i style="width:40%"></i><i style="width:88%"></i><i style="width:74%"></i><i style="width:82%"></i><i class="cursor" style="width:30%"></i></div></div>
+          <h3>Prompts</h3>
+          <p>Trabaja con apoyo y criterio.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- 4 · ECOSISTEMA: cinco pestañas, cada una con una interfaz y una frase. -->
-    <section class="seccion" id="ecosistema">
-      <h2 class="titulo">Todo parte de tu proyecto.</h2>
-      <div class="acciones" id="pestanas" role="tablist" aria-label="Partes del ecosistema">
-        <button type="button" role="tab" data-parte="perfil" aria-selected="true">Perfil</button>
-        <button type="button" role="tab" data-parte="eventos" aria-selected="false">Eventos</button>
-        <button type="button" role="tab" data-parte="publicaciones" aria-selected="false">Publicaciones</button>
-        <button type="button" role="tab" data-parte="tienda" aria-selected="false">Tienda</button>
-        <button type="button" role="tab" data-parte="enlace" aria-selected="false">ENLACE <em class="pronto">Pronto</em></button>
+    <!-- 5 · LA ESCENA: un círculo que se alimenta a sí mismo. -->
+    <section class="seccion" id="escena">
+      <h2 class="titulo titulo-m">La escena crece, genera más oportunidades y se multiplica la inversión.</h2>
+      <div class="rueda" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle class="rueda-aro" cx="100" cy="100" r="92"/><circle class="rueda-arco" cx="100" cy="100" r="92" pathLength="100"/></svg>
+        <span class="rueda-centro"><svg class="icono-svg" viewBox="0 0 315 244" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M210.859 70.1488H84.9397C76.8361 70.1488 70.2807 76.7083 70.2807 84.7802V140.298H126.693C134.368 140.298 140.578 146.512 140.578 154.156V210.463H70.2972C31.4592 210.463 0 179.063 0 140.314V70.1652C0 31.4001 31.4756 0 70.2807 0H210.859C249.664 0 281.139 31.4165 281.139 70.1488H210.842H210.859ZM280.843 70.3132H281.156V140.462C242.351 140.462 210.875 171.878 210.875 210.611H140.43C140.43 133.13 203.233 70.4447 280.859 70.2967L280.843 70.3132Z"/><path d="M276.495 244C297.499 244 314.526 227.005 314.526 206.04C314.526 185.076 297.499 168.081 276.495 168.081C255.491 168.081 238.464 185.076 238.464 206.04C238.464 227.005 255.491 244 276.495 244Z"/></svg></span>
+        <span class="rueda-paso r1">La escena crece</span>
+        <span class="rueda-paso r2">Más oportunidades</span>
+        <span class="rueda-paso r3">Más inversión</span>
       </div>
-      <p class="frase" id="parte-frase">Tu propuesta, lista para conectar.</p>
-      <figure class="marco" id="parte-marco"><img src="/img/producto/perfil-escritorio.jpg" alt="Un perfil en La Curaduría" width="1800" height="1125" decoding="async"></figure>
     </section>
   </div>
 
-  <!-- 5 · PLANES. Precios de preventa y regulares: los definidos por Nicolás. Sin condiciones
-       ni cuotas. Pro es la única tarjeta destacada y tiene el único botón coral. -->
+  <!-- 6 · PRECIOS. Los precios y los regulares son los definidos por Nicolás. Sin cuotas.
+       Pro es la tarjeta destacada (borde cian) y tiene el único botón coral del bloque. -->
   <section class="seccion" id="planes">
+    <p class="ceja">Precios</p>
     <h2 class="titulo">Un plan para cada quien.</h2>
     <div class="planes">
       <article class="plan">
         <h3>Básico</h3>
-        <p class="precio"><b>Gratis</b></p>
         <p class="regular">&nbsp;</p>
+        <p class="precio"><b>$0</b></p>
+        <p class="plazo">Siempre</p>
         <a class="btn btn-gris" href="https://lacuraduria.net/login">Inicia gratis</a>
-        <ul><li>Tu página de artista, espacio o colectivo.</li><li>Publicación de eventos y contenidos.</li><li>Envío de música a la radio.</li><li>Acceso a la radio, el catálogo y la revista.</li></ul>
+        <ul><li>Tu página</li><li>Eventos y publicaciones</li><li>Envíos a radio</li></ul>
       </article>
       <article class="plan">
         <h3>Lista</h3>
-        <p class="precio"><b>$100.000</b><span>/ año</span></p>
-        <p class="regular">Regular <s>$200.000</s></p>
+        <p class="regular"><s>$200.000</s></p>
+        <p class="precio"><b>$100.000</b></p>
+        <p class="plazo">Por un año · 50 % menos</p>
         <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
-        <ul><li>Entradas con descuento.</li><li>Acceso a listas de invitados.</li><li>Preventas y anuncios exclusivos.</li><li>Invitaciones especiales.</li></ul>
-        <details><summary>Ver todo</summary><ul><li>Contenido exclusivo.</li></ul><p>Entradas e invitaciones sujetas a cupos, disponibilidad y condiciones de cada evento.</p></details>
+        <ul><li>Entradas con descuento</li><li>Invitaciones especiales</li><li>Exclusivas</li></ul>
       </article>
       <article class="plan destacado">
         <h3>Pro <span>50 cupos fundadores</span></h3>
-        <p class="precio"><b>$200.000</b><span>/ año</span></p>
-        <p class="regular">Regular <s>$400.000</s></p>
+        <p class="regular"><s>$400.000</s></p>
+        <p class="precio"><b>$200.000</b></p>
+        <p class="plazo">Por un año · 50 % menos</p>
         <a class="btn btn-coral" href="https://lacuraduria.net/pricing">Comprar Pro</a>
-        <ul><li>La Consola para gestionar tu proyecto con tu equipo.</li><li>Campañas con objetivos, indicadores y acciones.</li><li>Herramientas para campañas de prensa y búsqueda de fechas.</li><li>Bases de datos de medios, festivales, promotores y artistas.</li></ul>
-        <details><summary>Ver todo</summary><ul><li>Plan de publicaciones para tus redes.</li><li>Correos a tu comunidad y métricas.</li><li>Tienda en tu perfil y Link Corp.</li><li>Acceso a todo el programa ENLACE. <em class="pronto">Pronto</em></li></ul></details>
+        <ul><li>La Consola</li><li>Campañas y contactos</li><li>ENLACE y recursos <em class="pronto">Pronto</em></li></ul>
       </article>
       <article class="plan">
         <h3>Lista Pro</h3>
-        <p class="precio"><b>$230.000</b><span>/ año</span></p>
-        <p class="regular">Regular <s>$500.000</s></p>
+        <p class="regular"><s>$500.000</s></p>
+        <p class="precio"><b>$230.000</b></p>
+        <p class="plazo">Por un año · 54 % menos</p>
         <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
-        <ul><li>Todo el software y las herramientas de Pro.</li><li>Todos los beneficios de Lista.</li><li>Acceso completo a ENLACE y las bases de datos. <em class="pronto">Pronto</em></li></ul>
+        <ul><li>Todo Pro</li><li>Todo Lista</li><li>En un solo plan</li></ul>
       </article>
     </div>
+    <p class="planes-nota"><b>Tu suscripción también construye escena.</b> Mejor diseño · Más comunidad · Producción propia · Cobertura cultural</p>
+    <p class="nota centro">Precios en COP.</p>
   </section>
 
-  <!-- 6 · PROPÓSITO Y CIERRE -->
+  <!-- 7 · CIERRE -->
   <section class="cierre">
-    <h2 class="titulo">Tu suscripción también construye escena.</h2>
-    <p class="frase">Mejor software, más comunidad y periodismo cultural independiente.</p>
+    <h2 class="titulo">Cambia el algoritmo<br>por La Curaduría.</h2>
     <div class="cierre-acciones">
       <a class="btn btn-gris" href="https://lacuraduria.net/login">Inicia gratis</a>
       <a class="btn" href="https://lacuraduria.net/pricing">Separa tu cupo</a>
@@ -177,6 +235,20 @@
   </section>
 </main>
 
-<script src="/estilo/curaduria.js?v=20261207b"></script>
+<!-- Pedir un demo de Apps. Como en el wireframe: no envía nada; deja copiar un brief.
+     PENDIENTE: conectar el canal de contacto (correo o formulario) cuando Nicolás lo defina. -->
+<dialog class="demo" id="demo" aria-labelledby="demo-titulo">
+  <form method="dialog"><button class="demo-cerrar" aria-label="Cerrar">Cerrar</button></form>
+  <h2 id="demo-titulo">Conversemos sobre tu evento.</h2>
+  <p>Copia este brief y compártelo con el equipo de La Curaduría.</p>
+  <textarea id="demo-brief" aria-label="Brief para pedir un demo">Evento o proyecto:
+Fecha y ciudad:
+Tipo de encuentro:
+Qué necesitas organizar:
+Contacto profesional:</textarea>
+  <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
+</dialog>
+
+<script src="/estilo/curaduria.js?v=20261208d"></script>
 </body>
 </html>
