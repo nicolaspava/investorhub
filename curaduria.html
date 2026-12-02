@@ -13,7 +13,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261210d">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261210f">
 </head>
 <body>
 <!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
@@ -30,7 +30,8 @@
        7 cierre            un bloque coral con «Cambia el algoritmo por La Curaduría.»
        pie                 logo, lema, contacto; productos, descubrir, empresa, legal; redes
      EL SELECTOR pone data-producto en <html>: gira la órbita y cambia la frase, los botones y
-     el bloque 3. Con Apps se ocultan ENLACE y los precios (así lo hace el wireframe).
+     el bloque 3. Con Apps se oculta ENLACE; los precios salen siempre. Con Consola y con Apps,
+     Pro lleva «Recomendado» (con Guía no: a las audiencias solo se les ofrece la guía).
      MOCKUPS: La Consola y Apps están dibujados (provisionales, «representación conceptual»);
      La Guía usa capturas reales. Para reemplazar uno: cambiar el contenido de su figura.
      Estilos: estilo/curaduria.css. Guion (órbita, selector, acciones, simular): estilo/curaduria.js. -->
@@ -308,6 +309,7 @@
         <p class="plan-nota">Entradas e invitaciones sujetas a cupos, disponibilidad y condiciones de cada evento.</p>
       </article>
       <article class="plan destacado">
+        <p class="plan-reco">Recomendado</p>
         <h3>Pro <span>50 cupos de fundadores</span></h3>
         <p class="plan-para">Para gestionar y hacer crecer tu proyecto.</p>
         <p class="precio"><b>$200.000</b><span>/ año</span></p>
@@ -426,6 +428,6 @@ Contacto profesional:</textarea>
   <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
 </dialog>
 
-<script src="/estilo/curaduria.js?v=20261210d"></script>
+<script src="/estilo/curaduria.js?v=20261210f"></script>
 </body>
 </html>

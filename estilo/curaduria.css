@@ -359,7 +359,11 @@ a { color: inherit; }
 .plan-nota { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 12.5px; line-height: 1.5; color: var(--tinta-3); }
 .planes-sostiene { max-width: 40em; margin: 40px auto 0; text-align: center; font-size: 15.5px; color: var(--tinta-2); text-wrap: balance; }
 .planes-sostiene b { display: block; margin-bottom: 6px; font: 500 clamp(19px, 1.8vw, 24px)/1.2 var(--f-titulo); letter-spacing: -.02em; color: var(--tinta); }
-:root[data-producto="apps"] #enlace, :root[data-producto="apps"] #planes { display: none; }
+/* «Recomendado»: una pestaña cian sobre el borde de Pro. Con La Guía no sale. */
+.plan.destacado { position: relative; }
+.plan-reco { position: absolute; top: -12px; left: 24px; padding: 5px 10px; border-radius: 4px; background: var(--cian); color: #04161A; font: 500 12px/1 var(--f-texto); }
+:root[data-producto="guia"] .plan-reco { display: none; }
+:root[data-producto="apps"] #enlace { display: none; }
 
 /* ── 7 · Cierre: el único bloque coral de la página ── */
 .cierre { padding: clamp(96px, 12vw, 184px) var(--borde) clamp(40px, 5vw, 80px); }
@@ -459,6 +463,7 @@ a { color: inherit; }
   .e-app .agenda > div { font-size: 3.6cqw; } .e-app .agenda small { font-size: 2.5cqw; }
   .accion-pie { flex-direction: column; align-items: flex-start; }
   .planes { grid-template-columns: minmax(0, 1fr); }
+  .plan.destacado { margin-top: 12px; }
   .pie-int { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .pie-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
