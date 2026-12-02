@@ -13,7 +13,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261210f">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261211f">
 </head>
 <body>
 <!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
@@ -22,7 +22,7 @@
        1 cabecera y hero   icono · logotipo · botones; titular y frase; la ÓRBITA que rota entre
                            los tres productos (Guía · Consola · Apps); el selector de vidrio;
                            una frase y dos botones por producto (provisional: falta la web app)
-       2 oportunidad       una frase corta por producto y el simulador de retorno
+       2 propuesta         una frase por producto y el botón del simulador (que se abre en una capa)
        3 la demo           lista de acciones, mockup y «Simular» (provisional: falta la web app)
        4 ENLACE            el de consola.html: título a lo ancho y carrusel de portadas
        5 cómo funciona     la animación de gravedad: colaboración → atracción → conexión → crecimiento
@@ -118,55 +118,12 @@
       </div>
     </div>
 
-    <!-- 2 · OPORTUNIDAD -->
-    <!-- 2 · OPORTUNIDAD: una frase corta, distinta para cada producto (la pone curaduria.js;
-         son de RELLENO), y el simulador de retorno de la otra landing. Todo sale de los
-         números de la persona y de su propio supuesto: no promete resultados. -->
+    <!-- 2 · LA PROPUESTA DE VALOR: una frase por producto (las escribió Nicolás; las pone
+         curaduria.js) y el botón que abre el simulador en una capa. -->
     <section class="seccion oportunidad" id="oportunidad">
       <p class="ceja">Oportunidad</p>
-      <h2 class="titulo oport-frase" id="op-frase">Menos incertidumbre. Más comunidad.</h2>
-      <div class="sim" id="sim">
-        <form class="sim-datos" id="sim-form" novalidate>
-          <h3 class="sim-titulo">Calcula cuánto podrías ganar usando La Curaduría.</h3>
-          <fieldset class="sim-modo">
-            <legend>Cómo recibes ingresos</legend>
-            <label><input type="radio" name="modo" value="entradas" checked><span>Vendo entradas</span></label>
-            <label><input type="radio" name="modo" value="fechas"><span>Me contratan por fecha</span></label>
-          </fieldset>
-          <div class="sim-campo">
-            <label for="sim-eventos"><span id="sim-eventos-rotulo">Eventos al año</span><output id="sim-eventos-valor" for="sim-eventos">6</output></label>
-            <input id="sim-eventos" type="range" min="1" max="40" step="1" value="6">
-          </div>
-          <div class="sim-campo" id="sim-cantidad-campo">
-            <label for="sim-cantidad"><span>Entradas que vendes por evento</span><output id="sim-cantidad-valor" for="sim-cantidad">80</output></label>
-            <input id="sim-cantidad" type="range" min="10" max="2000" step="10" value="80">
-          </div>
-          <div class="sim-campo">
-            <label for="sim-precio"><span id="sim-precio-rotulo">Precio promedio de la entrada</span><output id="sim-precio-valor" for="sim-precio">$40.000</output></label>
-            <input id="sim-precio" type="range" min="10000" max="300000" step="5000" value="40000">
-          </div>
-          <div class="sim-campo">
-            <label for="sim-pct"><span id="sim-pct-rotulo">Cuánto más crees que puedes vender</span><output id="sim-pct-valor" for="sim-pct">15 %</output></label>
-            <input id="sim-pct" type="range" min="0" max="50" step="1" value="15">
-            <small>Es tu supuesto. Muévelo y mira qué cambia.</small>
-          </div>
-        </form>
-        <div class="sim-resultado" aria-live="polite">
-          <span class="sim-rotulo">Ingresos adicionales al año</span>
-          <p class="sim-cifra" id="sim-adicional">$0</p>
-          <p class="sim-frase" id="sim-frase"></p>
-          <div class="sim-barras" id="sim-barras" aria-hidden="true">
-            <div class="sim-barra"><span>Suscripción Pro</span><i id="sim-barra-costo"></i><b id="sim-costo"></b></div>
-            <div class="sim-barra sim-barra-gana"><span>Lo que vendes de más</span><i id="sim-barra-gana"></i><b id="sim-gana"></b></div>
-          </div>
-          <dl class="sim-detalle">
-            <div><dt>Hoy, al año</dt><dd id="sim-base"></dd></div>
-            <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
-            <div id="sim-retorno-fila"><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
-          </dl>
-          <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
-        </div>
-      </div>
+      <h2 class="titulo oport-frase" id="op-frase">Construye comunidad sin volverte creador de contenido.</h2>
+      <p class="oport-accion"><a class="btn btn-gris" href="#simulador">Calcula cuánto podrías ganar</a></p>
     </section>
 
 
@@ -250,11 +207,11 @@
     </section>
 
 
-    <!-- 5 · LA ESCENA: un círculo que se alimenta a sí mismo. -->
     <!-- 5 · CÓMO FUNCIONA: una animación en lienzo (curaduria.js), en cuatro tiempos.
          Colaboración: los agentes se juntan y nace el núcleo. Atracción: su gravedad trae
          audiencias. Conexión: las audiencias se enlazan. Crecimiento: el núcleo crece y el
-         circuito se cierra. Las frases de los cuatro pasos son de RELLENO. -->
+         circuito se cierra. La animación va sobre el fondo, sin recuadro; debajo, los cuatro
+         pasos en una línea de tiempo que avanza con ella. Las frases de los pasos son de RELLENO. -->
     <section class="seccion" id="escena">
       <p class="ceja">Cómo funciona</p>
       <h2 class="titulo titulo-m">La escena crece, genera más oportunidades y se multiplica la inversión.</h2>
@@ -278,7 +235,13 @@
   <section class="seccion" id="planes">
     <p class="ceja">Planes</p>
     <h2 class="titulo">Un plan para cada quien.</h2>
-    <p class="planes-calcula"><a class="btn btn-gris" href="#oportunidad">Calcular mi retorno</a></p>
+    <!-- El periodo de gracia (Nicolás, 2 dic): se compra ya y se usa desde ya; diciembre, enero y
+         febrero son de gracia y el año empieza a contar en marzo, con la app. -->
+    <div class="gracia">
+      <span class="gracia-punto" aria-hidden="true"></span>
+      <p><b>Compras hoy y accedes desde ya.</b> Diciembre, enero y febrero son de gracia: tu año empieza a contar en marzo de 2027, con la app.</p>
+    </div>
+    <p class="planes-calcula"><a class="btn btn-gris" href="#simulador">Calcular mi retorno</a></p>
     <div class="planes">
       <article class="plan">
         <h3>Básico</h3>
@@ -325,7 +288,7 @@
           <li>Tienda en tu perfil y Link Corp.</li>
           <li>Acceso a todo el programa <b>ENLACE</b>: guías, cartillas, bibliografía, podcasts, plantillas y prompts. <em class="pronto">Pronto</em></li>
         </ul>
-        <p class="plan-nota">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas. Tienes 5 días hábiles para retractarte.</p>
+        <p class="plan-nota">Accedes desde el día de la compra; tu año empieza a contar en marzo de 2027. Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas. Tienes 5 días hábiles para retractarte.</p>
       </article>
       <article class="plan">
         <h3>Lista Pro</h3>
@@ -341,7 +304,7 @@
       </article>
     </div>
     <p class="planes-sostiene"><b>Tu suscripción también sostiene La Curaduría.</b> Contribuyes al desarrollo de nuestras herramientas y al periodismo cultural independiente.</p>
-    <p class="nota centro">El plan dura un año desde el pago y tienes 5 días hábiles para retractarte. Quienes entran como fundadores renuevan con 30 % de descuento. Precios en COP.</p>
+    <p class="nota centro">Diciembre, enero y febrero son de gracia: el año del plan empieza a contar en marzo de 2027. Tienes 5 días hábiles para retractarte. Quienes entran como fundadores renuevan con 30 % de descuento. Precios en COP.</p>
   </section>
 
   <!-- 7 · CIERRE: el único bloque coral de la página. -->
@@ -414,6 +377,57 @@
   </div>
 </footer>
 
+<!-- EL SIMULADOR: una capa que se abre encima de la página desde cualquier enlace a #simulador
+     (el botón de la propuesta de valor y el de precios). Traído de consola.html. Todo sale de
+     los números de la persona y de su propio supuesto: no promete resultados. -->
+<dialog class="capa" id="simulador" aria-labelledby="sim-titulo">
+  <div class="capa-cab">
+    <h2 class="sim-titulo" id="sim-titulo">Calcula cuánto podrías ganar usando La Curaduría.</h2>
+    <form method="dialog"><button class="capa-cerrar" aria-label="Cerrar el simulador"><i class="ic" style="--i:url(/iconos/x.svg)" aria-hidden="true"></i></button></form>
+  </div>
+    <div class="sim" id="sim">
+      <form class="sim-datos" id="sim-form" novalidate>
+        <fieldset class="sim-modo">
+          <legend>Cómo recibes ingresos</legend>
+          <label><input type="radio" name="modo" value="entradas" checked><span>Vendo entradas</span></label>
+          <label><input type="radio" name="modo" value="fechas"><span>Me contratan por fecha</span></label>
+        </fieldset>
+        <div class="sim-campo">
+          <label for="sim-eventos"><span id="sim-eventos-rotulo">Eventos al año</span><output id="sim-eventos-valor" for="sim-eventos">6</output></label>
+          <input id="sim-eventos" type="range" min="1" max="40" step="1" value="6">
+        </div>
+        <div class="sim-campo" id="sim-cantidad-campo">
+          <label for="sim-cantidad"><span>Entradas que vendes por evento</span><output id="sim-cantidad-valor" for="sim-cantidad">80</output></label>
+          <input id="sim-cantidad" type="range" min="10" max="2000" step="10" value="80">
+        </div>
+        <div class="sim-campo">
+          <label for="sim-precio"><span id="sim-precio-rotulo">Precio promedio de la entrada</span><output id="sim-precio-valor" for="sim-precio">$40.000</output></label>
+          <input id="sim-precio" type="range" min="10000" max="300000" step="5000" value="40000">
+        </div>
+        <div class="sim-campo">
+          <label for="sim-pct"><span id="sim-pct-rotulo">Cuánto más crees que puedes vender</span><output id="sim-pct-valor" for="sim-pct">15 %</output></label>
+          <input id="sim-pct" type="range" min="0" max="50" step="1" value="15">
+          <small>Es tu supuesto. Muévelo y mira qué cambia.</small>
+        </div>
+      </form>
+      <div class="sim-resultado" aria-live="polite">
+        <span class="sim-rotulo">Ingresos adicionales al año</span>
+        <p class="sim-cifra" id="sim-adicional">$0</p>
+        <p class="sim-frase" id="sim-frase"></p>
+        <div class="sim-barras" id="sim-barras" aria-hidden="true">
+          <div class="sim-barra"><span>Suscripción Pro</span><i id="sim-barra-costo"></i><b id="sim-costo"></b></div>
+          <div class="sim-barra sim-barra-gana"><span>Lo que vendes de más</span><i id="sim-barra-gana"></i><b id="sim-gana"></b></div>
+        </div>
+        <dl class="sim-detalle">
+          <div><dt>Hoy, al año</dt><dd id="sim-base"></dd></div>
+          <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
+          <div id="sim-retorno-fila"><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
+        </dl>
+        <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
+      </div>
+    </div>
+</dialog>
+
 <!-- Pedir un demo de Apps. Como en el wireframe: no envía nada; deja copiar un brief.
      PENDIENTE: conectar el canal de contacto (correo o formulario) cuando Nicolás lo defina. -->
 <dialog class="demo" id="demo" aria-labelledby="demo-titulo">
@@ -428,6 +442,6 @@ Contacto profesional:</textarea>
   <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
 </dialog>
 
-<script src="/estilo/curaduria.js?v=20261210f"></script>
+<script src="/estilo/curaduria.js?v=20261211f"></script>
 </body>
 </html>

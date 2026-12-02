@@ -55,9 +55,9 @@ a { color: inherit; }
 /* ── Cabecera: icono · logotipo · botones ── */
 .tope { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: clamp(18px, 2.2vw, 26px) var(--borde) 0; }
 .tope-icono { justify-self: start; display: block; color: var(--coral); }
-.icono-svg { display: block; height: clamp(28px, 2.8vw, 38px); width: auto; }
+.icono-svg { display: block; height: clamp(32px, 3.3vw, 46px); width: auto; }
 .marca { display: block; color: var(--tinta); }
-.marca-svg { display: block; height: clamp(12px, 1.45vw, 19px); width: auto; }
+.marca-svg { display: block; height: clamp(16px, 2.1vw, 28px); width: auto; }
 .tope-acciones { justify-self: end; display: flex; gap: 10px; }
 .tope-entrar .corto { display: none; }
 .ic { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
@@ -140,10 +140,11 @@ a { color: inherit; }
 .nota.centro { margin-top: 12px; text-align: center; }
 
 /* ── 2 · Oportunidad: una frase corta y el simulador ── */
-.oport-frase { transition: opacity .18s; }
-.sim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); border-radius: var(--r-panel); overflow: hidden; background: var(--panel); border: 1px solid var(--linea); }
+.oport-frase { max-width: 17em; margin-inline: auto; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.06; transition: opacity .18s; }
+.oport-accion { margin-top: clamp(28px, 3vw, 40px); text-align: center; }
+.sim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
 .sim-datos { display: grid; align-content: start; gap: 22px; padding: clamp(24px, 3.2vw, 44px); }
-.sim-titulo { font: 500 clamp(20px, 1.8vw, 25px)/1.15 var(--f-titulo); letter-spacing: -.02em; text-wrap: balance; }
+.sim-titulo { max-width: 22em; font: 500 clamp(22px, 2.2vw, 30px)/1.12 var(--f-titulo); letter-spacing: -.025em; text-wrap: balance; }
 .sim-modo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
 .sim-modo legend { padding: 0; margin-bottom: 10px; font-size: 13px; color: var(--tinta-3); }
 .sim-modo label { cursor: pointer; }
@@ -187,7 +188,7 @@ a { color: inherit; }
 .lista button:hover { color: var(--tinta); }
 .lista button[aria-selected="true"] { color: var(--tinta); border-left-color: var(--coral); background: linear-gradient(90deg, rgba(255, 106, 98, .1), rgba(255, 106, 98, 0)); }
 .lista button:focus-visible { outline: 2px solid var(--coral); outline-offset: -2px; }
-.marco { border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--linea-2), 0 50px 110px rgba(0, 0, 0, .8); aspect-ratio: 16 / 9.8; --u: 1.32cqw; container-type: inline-size; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; transition: opacity .18s; }
+.marco { border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--linea-2), 0 50px 110px rgba(0, 0, 0, .8); aspect-ratio: 16 / 10.8; --u: 1.22cqw; container-type: inline-size; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; transition: opacity .18s; }
 .accion-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
 .accion-frase { font-size: clamp(15px, 1.25vw, 17px); color: var(--tinta); transition: opacity .18s; }
 .accion-vista .nota { margin-top: 10px; }
@@ -221,6 +222,16 @@ a { color: inherit; }
 .e-btn { justify-self: start; display: inline-block; font: 500 calc(1.4 * var(--u))/1 var(--f-texto); padding: calc(1.1 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(.7 * var(--u)); border: 1px solid var(--linea-2); color: var(--tinta-2); white-space: nowrap; }
 .e-btn.on { background: var(--tinta); border-color: var(--tinta); color: #0A0A0B; }
 .e-buscar { padding: calc(1.6 * var(--u)); border: 1px solid var(--linea); border-radius: calc(1 * var(--u)); }
+.e-avance { display: block; height: calc(.6 * var(--u)); border-radius: calc(.3 * var(--u)); background: rgba(255, 255, 255, .1); }
+.e-avance > i { display: block; width: 71%; height: 100%; border-radius: inherit; background: var(--cian); }
+.e-boletas { display: grid; gap: calc(1 * var(--u)); }
+.e-boletas p { display: flex; align-items: center; gap: calc(1.4 * var(--u)); padding: calc(1.3 * var(--u)) calc(1.6 * var(--u)); border: 1px solid var(--linea); border-radius: calc(.8 * var(--u)); }
+.e-boletas span { width: calc(9 * var(--u)); font-size: calc(1.4 * var(--u)); color: var(--tinta-2); }
+.e-boletas b { margin-left: auto; font: 500 calc(1.5 * var(--u))/1 var(--f-titulo); font-variant-numeric: tabular-nums; }
+.e-prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(2 * var(--u)); }
+.e-prods > div { display: grid; gap: calc(1 * var(--u)); }
+.e-prods .e-foto { aspect-ratio: 4 / 3; }
+.e-prods span { font-size: calc(1.4 * var(--u)); color: var(--tinta-2); }
 .e-barras { display: flex; align-items: end; gap: calc(1 * var(--u)); height: calc(9 * var(--u)); }
 .e-barras > i { flex: 1; height: var(--a); background: rgba(255, 255, 255, .12); }
 .e-barras > i.on { background: var(--cian); }
@@ -321,24 +332,33 @@ a { color: inherit; }
 .tapa-hojas u:last-child { width: 58%; }
 .enlace-nota { padding-top: clamp(20px, 2.4vw, 32px); font-size: 13px; color: var(--tinta-3); }
 
-/* ── 5 · Cómo funciona: la animación de gravedad y sus cuatro tiempos ── */
-.gravedad { margin-top: clamp(36px, 4.4vw, 60px); border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--linea); background: radial-gradient(60% 80% at 50% 45%, rgba(255, 106, 98, .08), rgba(255, 106, 98, 0) 70%), #040404; }
-.gravedad canvas { display: block; width: 100%; aspect-ratio: 16 / 7.8; }
-.gravedad-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
-.gravedad-pasos li + li { border-left: 1px solid var(--linea); }
-.gravedad-pasos button { all: unset; box-sizing: border-box; position: relative; display: grid; align-content: start; gap: 6px; width: 100%; height: 100%; padding: 20px 22px 24px; cursor: pointer; color: var(--tinta-3); transition: color .4s, background-color .4s; }
+/* ── 5 · Cómo funciona: la animación sobre el fondo, sin recuadro, y una línea de tiempo ── */
+.gravedad { position: relative; margin: clamp(8px, 2vw, 24px) calc(50% - 50vw) 0; }
+/* El lienzo va a todo lo ancho y se desvanece hacia los bordes: no hay caja. */
+.gravedad canvas { display: block; width: 100%; height: clamp(440px, 50vw, 720px); -webkit-mask-image: radial-gradient(ellipse 54% 58% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 54% 58% at 50% 50%, #000 62%, transparent 100%); }
+/* La línea de tiempo: cuatro hitos sobre una línea que se llena con la animación (--avance). */
+.gravedad-pasos { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100% - var(--borde) * 2, var(--ancho)); margin: 0 auto; }
+.gravedad-pasos::before, .gravedad-pasos::after { content: ''; position: absolute; top: 7px; left: 12.5%; height: 1px; }
+.gravedad-pasos::before { right: 12.5%; background: var(--linea-2); }
+.gravedad-pasos::after { width: calc(75% * var(--avance, 0)); background: linear-gradient(90deg, rgba(255, 106, 98, .3), var(--coral)); }
+.gravedad-pasos button { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; width: 100%; padding: 0 14px; text-align: center; cursor: pointer; color: var(--tinta-3); transition: color .4s; }
+.gravedad-pasos button::before { content: ''; position: relative; z-index: 1; width: 15px; height: 15px; margin-bottom: 14px; border-radius: 50%; background: var(--fondo); box-shadow: inset 0 0 0 1px var(--linea-2); transition: background-color .4s, box-shadow .4s; }
 .gravedad-pasos button:hover { color: var(--tinta-2); }
-.gravedad-pasos button:focus-visible { outline: 2px solid var(--coral); outline-offset: -3px; }
+.gravedad-pasos button:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; border-radius: 6px; }
 .gravedad-pasos b { font: 500 17px/1.15 var(--f-titulo); letter-spacing: -.015em; }
-.gravedad-pasos span { font-size: 13.5px; line-height: 1.45; }
-/* El paso en curso: se enciende y su borde de arriba se llena con el avance. */
-.gravedad-pasos button::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--tinta); transform-origin: left; transform: scaleX(0); }
-.gravedad[data-fase="0"] li:nth-child(1) button, .gravedad[data-fase="1"] li:nth-child(2) button, .gravedad[data-fase="2"] li:nth-child(3) button, .gravedad[data-fase="3"] li:nth-child(4) button { color: var(--tinta); background: rgba(255, 255, 255, .04); }
-.gravedad[data-fase="0"] li:nth-child(1) button::before, .gravedad[data-fase="1"] li:nth-child(2) button::before, .gravedad[data-fase="2"] li:nth-child(3) button::before, .gravedad[data-fase="3"] li:nth-child(4) button::before { transform: scaleX(var(--p, 0)); }
+.gravedad-pasos span { max-width: 17em; font-size: 13.5px; line-height: 1.45; }
+/* Los hitos que ya pasaron, en blanco; el de ahora, en coral y con su halo. */
+.gravedad[data-fase="1"] li:nth-child(-n + 1) button::before, .gravedad[data-fase="2"] li:nth-child(-n + 2) button::before, .gravedad[data-fase="3"] li:nth-child(-n + 3) button::before { background: var(--tinta); box-shadow: none; }
+.gravedad[data-fase="0"] li:nth-child(1) button, .gravedad[data-fase="1"] li:nth-child(2) button, .gravedad[data-fase="2"] li:nth-child(3) button, .gravedad[data-fase="3"] li:nth-child(4) button { color: var(--tinta); }
+.gravedad[data-fase="0"] li:nth-child(1) button::before, .gravedad[data-fase="1"] li:nth-child(2) button::before, .gravedad[data-fase="2"] li:nth-child(3) button::before, .gravedad[data-fase="3"] li:nth-child(4) button::before { background: var(--coral); box-shadow: 0 0 0 6px rgba(255, 106, 98, .16), 0 0 24px rgba(255, 106, 98, .5); }
 .gravedad[data-fase="0"] li:nth-child(1) span, .gravedad[data-fase="1"] li:nth-child(2) span, .gravedad[data-fase="2"] li:nth-child(3) span, .gravedad[data-fase="3"] li:nth-child(4) span { color: var(--tinta-2); }
 
 /* ── 6 · Precios: el pricing completo ── */
-.planes-calcula { margin-top: 24px; text-align: center; }
+.gracia { display: flex; align-items: flex-start; gap: 12px; width: fit-content; max-width: 100%; margin: 24px auto 0; padding: 12px 18px; border-radius: var(--r-tarjeta); background: rgba(117, 230, 249, .07); box-shadow: inset 0 0 0 1px rgba(117, 230, 249, .2); font-size: 15px; color: var(--tinta-2); text-wrap: balance; }
+.gracia b { font-weight: 500; color: var(--tinta); }
+.gracia-punto { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--cian); box-shadow: 0 0 0 4px rgba(117, 230, 249, .15); animation: late-punto 2.4s ease-in-out infinite; }
+@keyframes late-punto { 50% { box-shadow: 0 0 0 7px rgba(117, 230, 249, .05); } }
+.planes-calcula { margin-top: 20px; text-align: center; }
 .planes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(32px, 4vw, 52px); }
 .plan { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 26px 24px; border-radius: var(--r-tarjeta); background: var(--panel); border: 1px solid var(--linea); transition: border-color var(--rapido), translate .5s var(--suave); }
 .plan:not(.destacado):hover { border-color: var(--linea-2); }
@@ -398,6 +418,19 @@ a { color: inherit; }
 .pie-redes { display: flex; gap: 20px; }
 .pie-redes a { font-size: 13px; }
 
+/* ── La capa del simulador ── */
+.capa { width: min(1080px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; border: 1px solid var(--linea-2); border-radius: var(--r-panel); background: var(--panel); color: var(--tinta); box-shadow: 0 40px 120px rgba(0, 0, 0, .7); }
+.capa::backdrop { background: rgba(5, 5, 5, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.capa[open] { animation: capa-entra .35s var(--suave); }
+.capa[open]::backdrop { animation: capa-fondo .35s ease; }
+@keyframes capa-entra { from { opacity: 0; translate: 0 16px; scale: .985; } }
+@keyframes capa-fondo { from { opacity: 0; } }
+.capa-cab { display: flex; align-items: start; justify-content: space-between; gap: 24px; padding: clamp(22px, 3vw, 36px) clamp(24px, 3.2vw, 44px); }
+.capa-cerrar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; cursor: pointer; border: 0; border-radius: var(--r-boton); background: rgba(255, 255, 255, .08); color: var(--tinta); transition: background-color var(--rapido); }
+.capa-cerrar:hover { background: rgba(255, 255, 255, .14); }
+.capa-cerrar .ic { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .capa[open], .capa[open]::backdrop { animation: none; } }
+
 /* ── Pedir un demo ── */
 .demo { width: min(540px, calc(100vw - 32px)); padding: 28px; border: 1px solid var(--linea-2); border-radius: 16px; background: #111112; color: var(--tinta); }
 .demo::backdrop { background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -413,7 +446,7 @@ a { color: inherit; }
 .js .entra { opacity: 0; translate: 0 16px; transition: opacity .7s var(--suave), translate .7s var(--suave); }
 .js .plan.entra:nth-child(2) { transition-delay: .07s; } .js .plan.entra:nth-child(3) { transition-delay: .14s; } .js .plan.entra:nth-child(4) { transition-delay: .21s; }
 .js .entra.vista { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .orb, .selector-marca { transition: none; } .tomo-tapa, .tomo-tapa * { animation: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .gracia-punto { animation: none; } .orb, .selector-marca { transition: none; } .tomo-tapa, .tomo-tapa * { animation: none !important; } html { scroll-behavior: auto; } }
 @media (prefers-reduced-transparency: reduce) { .selector-caja { background: #1C1C1E; -webkit-backdrop-filter: none; backdrop-filter: none !important; } }
 
 /* ── Tableta ── */
@@ -434,16 +467,20 @@ a { color: inherit; }
 /* ── Teléfono: composiciones simples ── */
 @media (max-width: 760px) {
   .tope-entrar .largo { display: none; }
+  .tope { gap: 12px; }
+  .tope .marca-svg { height: 14px; }
+  .tope .icono-svg { height: 30px; }
   .tope-entrar .corto { display: inline; }
   .sim { grid-template-columns: minmax(0, 1fr); }
   .sim-resultado { border-left: 0; border-top: 1px solid var(--linea); }
   .sim-barra { grid-template-columns: minmax(0, 1fr) auto; }
   .sim-barra i { grid-column: 1 / -1; order: 3; }
-  .gravedad canvas { aspect-ratio: 1 / .84; }
-  .gravedad-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gravedad-pasos li:nth-child(3) { border-left: 0; }
-  .gravedad-pasos li:nth-child(n + 3) { border-top: 1px solid var(--linea); }
-  .gravedad-pasos button { padding: 16px 16px 18px; }
+  .gravedad canvas { height: min(100vw, 480px); -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 66%, transparent 100%); }
+  .gravedad-pasos { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .gravedad-pasos::before { top: 8px; bottom: 8px; left: 7px; right: auto; width: 1px; height: auto; }
+  .gravedad-pasos::after { display: none; }
+  .gravedad-pasos button { grid-template-columns: 15px minmax(0, 1fr); justify-items: start; column-gap: 16px; row-gap: 4px; padding: 0; text-align: left; }
+  .gravedad-pasos button::before { grid-row: span 2; margin: 2px 0 0; }
   .btn-xl { min-height: 52px; padding: 0 24px; font-size: 16px; }
   .orbita { --w: min(78vw, 60svh); height: calc(var(--w) * .6 + 66px); perspective: 900px; }
   .c-filas { display: none; }

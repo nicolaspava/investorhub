@@ -18,7 +18,7 @@
   // ══ Mockups dibujados (provisionales, hasta tener capturas de la plataforma) ══
   var sk = function (w, c) { return '<i class="sk' + (c ? ' ' + c : '') + '" style="width:' + w + '%"></i>'; };
   var barra = function (url) { return '<div class="vent-barra"><i></i><i></i><i></i><span>' + url + '</span></div>'; };
-  var lado = function (sel) { return '<aside class="e-lado"><b>La Consola</b>' + ['Proyecto', 'Campañas', 'Contactos', 'Prensa', 'Calendario', 'ENLACE'].map(function (x) { return '<span' + (x === sel ? ' class="sel"' : '') + '>' + x + '</span>'; }).join('') + '</aside>'; };
+  var lado = function (sel) { return '<aside class="e-lado"><b>La Consola</b>' + ['Proyecto', 'Campañas', 'Contactos', 'Prensa', 'Ventas', 'Calendario', 'ENLACE'].map(function (x) { return '<span' + (x === sel ? ' class="sel"' : '') + '>' + x + '</span>'; }).join('') + '</aside>'; };
   // Una parte del mockup que se enciende en el paso n de «Simular».
   var p = function (n, html, clase) { return '<div class="' + (clase || 'e-parte') + '" data-s="' + n + '">' + html + '</div>'; };
   var campo = function (rotulo, html) { return '<div class="e-campo"><span>' + rotulo + '</span>' + html + '</div>'; };
@@ -43,6 +43,16 @@
       '<div class="e-dos e-kit">' + p(1, '<div class="e-foto"></div>') +
       '<div class="e-col">' + p(2, campo('Fecha', sk(48, 'alto')) + campo('Lugar', sk(66, 'alto')), 'e-parte e-col') + p(3, '<b class="e-btn on">Publicar</b>') + p(4, '<em class="e-chip">En la agenda</em>') + '</div></div>',
       ['Sube la imagen', 'Completa los datos', 'Publica', 'Convoca']); },
+    boleteria: function () { return ventana('lacuraduria.net/pro/boleteria', 'Ventas', 'Boletería',
+      '<div class="e-dos e-kit">' + p(1, '<div class="e-foto"></div>') +
+      '<div class="e-col">' + p(2, '<div class="e-boletas"><p><span>Preventa</span>' + sk(28) + '<b>$30.000</b></p><p><span>General</span>' + sk(22) + '<b>$40.000</b></p><p><span>Puerta</span>' + sk(26) + '<b>$50.000</b></p></div>', 'e-parte e-col') +
+      p(3, '<b class="e-btn on">Abrir venta</b>') + p(4, campo('Vendidas', '<i class="e-avance"><i></i></i><div class="e-chips"><em class="on">212 de 300</em></div>'), 'e-parte e-col') + '</div></div>',
+      ['Crea el evento', 'Pon los precios', 'Abre la venta', 'Sigue lo vendido']); },
+    merch: function () { return ventana('lacuraduria.net/pro/tienda', 'Ventas', 'Tienda',
+      p(1, '<div class="e-prods">' + ['Camiseta', 'Vinilo', 'Afiche'].map(function (x, i) { return '<div><div class="e-foto"></div><span>' + x + '</span>' + sk(40 + i * 8) + '</div>'; }).join('') + '</div>') +
+      '<div class="e-dos">' + p(2, campo('Precios y tallas', '<div class="e-chips"><em>S</em><em class="on">M</em><em>L</em><em>XL</em></div>')) +
+      '<div class="e-col">' + p(3, '<b class="e-btn on">Publicar en tu perfil</b>') + p(4, '<em class="e-chip">3 pedidos nuevos</em>') + '</div></div>',
+      ['Sube tus productos', 'Precios y tallas', 'Publica', 'Recibe pedidos']); },
     contratos: function () { return ventana('lacuraduria.net/pro/documentos', 'Proyecto', 'Cotización',
       '<div class="e-dos e-doc"><div class="e-papel">' + p(1, '<i style="width:46%" class="alto"></i><i style="width:70%"></i><i style="width:58%"></i>') + p(2, '<p><i style="width:52%"></i><i style="width:14%"></i></p><p><i style="width:44%"></i><i style="width:14%"></i></p><p><i style="width:60%"></i><i style="width:14%"></i></p>', 'e-parte e-items') + p(3, '<p><b>Total</b><i style="width:22%" class="alto"></i></p>', 'e-parte e-total') + '</div>' +
       '<div class="e-col">' + campo('Documento', '<div class="e-chips"><em class="on">Cotización</em><em>Contrato</em></div>') + p(4, '<b class="e-btn on">Enviar</b><em class="e-chip">Listo para enviar</em>', 'e-parte e-col') + '</div></div>',
@@ -70,13 +80,13 @@
   };
 
   // ══ Los tres productos ══
-  // Textos del wireframe de Nicolás. Son de relleno (míos): «op» (la frase corta de la
-  // oportunidad), los pasos de «Simular» y las frases de «Hacer eventos» y «Generar contratos
-  // y cotizaciones».
+  // Textos del wireframe de Nicolás; «op» (la propuesta de valor de la segunda sección) también
+  // es suya. Son de relleno (míos): los pasos de «Simular» y las frases de «Hacer eventos» y
+  // «Generar contratos y cotizaciones».
   var ORDEN = ['guia', 'consola', 'apps'];
   var PRODUCTOS = {
     guia: {
-      op: 'Más público para lo que pasa en tu ciudad.',
+      op: 'Decide qué hacer con toda la información a la mano.',
       frase: 'Descubre y conecta con tu escena.', a1: ['Explorar La Guía', GUIA], a2: ['Crear mi cuenta', ENTRAR],
       ceja: 'La Guía', titulo: 'Descubre tu escena.', bajada: 'Música, eventos e historias conectados con quienes los hacen.',
       boton: ['Explorar La Guía', GUIA], nota: '',
@@ -88,7 +98,7 @@
       ]
     },
     consola: {
-      op: 'Menos incertidumbre. Más comunidad.',
+      op: 'Construye comunidad sin volverte creador de contenido.',
       frase: 'Organiza tu proyecto. Consolida tu comunidad.', a1: ['Inicia gratis', ENTRAR], a2: ['Conocer los planes', '#planes'],
       ceja: 'La Consola en acción', titulo: 'Tu próximo paso, organizado.', bajada: '',
       boton: 'simular', nota: 'Representación conceptual.',
@@ -96,6 +106,9 @@
         { n: 'Buscar bookings', pronto: true, f: 'Organiza oportunidades de circulación.', m: ESQUEMAS.bookings },
         { n: 'Enviar comunicados de prensa', f: 'Prepara materiales y registra tu propuesta.', m: ESQUEMAS.comunicados },
         { n: 'Hacer eventos', f: 'Publica tu fecha y convoca a tu comunidad.', m: ESQUEMAS.eventos },
+        // Boletería: sin confirmar que ya exista, va con «Pronto». La tienda sí está en Pro.
+        { n: 'Vender boletería', pronto: true, f: 'Vende las entradas de tu evento sin intermediarios.', m: ESQUEMAS.boleteria },
+        { n: 'Vender merch', f: 'Tu tienda en tu perfil: camisetas, discos y más.', m: ESQUEMAS.merch },
         { n: 'Generar contratos y cotizaciones', f: 'Documentos claros, listos para enviar.', m: ESQUEMAS.contratos },
         { n: 'Tener listas de contactos', f: 'Conserva conversaciones y próximos pasos.', m: ESQUEMAS.contactos },
         { n: 'Hacer y aplicar a convocatorias', pronto: true, f: 'Reúne tu propuesta y sus materiales.', m: ESQUEMAS.convocatorias },
@@ -103,7 +116,7 @@
       ]
     },
     apps: {
-      op: 'Tu evento, con tecnología propia.',
+      op: 'Expande tu evento y crea canales de comunicación con tu audiencia.',
       frase: 'Tu evento, conectado en una miniapp.', a1: ['Pedir un demo', '#demo'], a2: ['Ver cómo funciona', '#accion'],
       ceja: 'Miniapps para conferencias y festivales', titulo: 'Tu evento, conectado en una miniapp.', bajada: 'Una experiencia digital con la identidad de tu encuentro.',
       boton: ['Pedir un demo', '#demo'], nota: 'Composición de ejemplo. El alcance y las funciones se acuerdan para cada proyecto.',
@@ -247,6 +260,12 @@
     simForm.addEventListener('submit', function (ev) { ev.preventDefault(); });
   }
   var simProducto = function (clave) { prodSim = clave; calcular(); };
+  var capaSim = id('simulador');
+  if (capaSim && capaSim.showModal) {
+    todos('a[href="#simulador"]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); calcular(); capaSim.showModal(); }); });
+    capaSim.addEventListener('click', function (ev) { if (ev.target === capaSim) capaSim.close(); });
+    if (location.hash === '#simulador') capaSim.showModal();
+  }
 
   // ══ La órbita y el selector ══
   var orbita = id('orbita'), orbs = todos('.orb', orbita), opciones = todos('#selector button'), marca = document.querySelector('.selector-marca');
@@ -423,7 +442,8 @@
       var t = quieto ? 20.6 : ((ahora - t0) / 1000) % VUELTA; if (t < 0) t += VUELTA;
       var fase = t < 5 ? 0 : t < 10 ? 1 : t < 15 ? 2 : 3;
       if (fase !== faseAct) { faseAct = fase; caja.setAttribute('data-fase', fase); }
-      caja.style.setProperty('--p', quieto ? 1 : cl((t - INICIO[fase]) / ((fase === 3 ? FIN : INICIO[fase + 1]) - INICIO[fase])).toFixed(3));
+      var pf = quieto ? 1 : cl((t - INICIO[fase]) / ((fase === 3 ? FIN : INICIO[fase + 1]) - INICIO[fase]));
+      caja.style.setProperty('--avance', Math.min(1, (fase + pf) / 3).toFixed(4));
       var chico = W < 560, cx = W / 2, cy = H * 0.5, UX = Math.min(W * 0.36, H * 0.95), UY = Math.min((H / 2 - 36) / 1.31, UX * 0.62);
       var velo = quieto ? 1 : liso(t / 0.8) * (1 - liso((t - (VUELTA - 1.3)) / 1.3));
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.globalAlpha = velo;
@@ -523,7 +543,7 @@
 
   // ══ Entradas ══
   if (quieto || !('IntersectionObserver' in window)) return;
-  var piezas = todos('.hero-pie, .ceja, .titulo, .sim, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .gravedad, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
+  var piezas = todos('.hero-pie, .ceja, .titulo, .oport-accion, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .gravedad-pasos, .gracia, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
   piezas.forEach(function (el) { el.classList.add('entra'); });
   var ojo = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ojo.unobserve(e.target); } });
