@@ -13,7 +13,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261211f">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261212a">
 </head>
 <body>
 <!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
@@ -23,6 +23,7 @@
                            los tres productos (Guía · Consola · Apps); el selector de vidrio;
                            una frase y dos botones por producto (provisional: falta la web app)
        2 propuesta         una frase por producto y el botón del simulador (que se abre en una capa)
+       2b la escena        la animación del ecosistema (ecosistema.html incrustada) y sus seis escenas
        3 la demo           lista de acciones, mockup y «Simular» (provisional: falta la web app)
        4 ENLACE            el de consola.html: título a lo ancho y carrusel de portadas
        5 cómo funciona     la animación de gravedad: colaboración → atracción → conexión → crecimiento
@@ -126,6 +127,26 @@
       <p class="oport-accion"><a class="btn btn-gris" href="#simulador">Calcula cuánto podrías ganar</a></p>
     </section>
 
+
+    <!-- 2b · LA ESCENA SE CONSTRUYE CONECTANDO: la animación de ecosistema.html, incrustada
+         (?incrustado=1: sin fondo, sin cabecera ni rótulos, sin cierre). Va sobre el fondo, sin
+         recuadro; debajo, sus seis escenas en una línea de tiempo que avanza con ella y salta al
+         tocarla. Solo corre mientras se ve (curaduria.js le habla por postMessage). -->
+    <section class="seccion" id="conectando">
+      <p class="ceja">La escena</p>
+      <h2 class="titulo">La escena se construye conectando.</h2>
+      <figure class="eco">
+        <iframe id="eco-marco" src="/ecosistema.html?incrustado=1" title="Animación: los cinco actores de la escena se conectan sobre La Curaduría" loading="lazy" tabindex="-1"></iframe>
+        <ol class="linea-t" id="eco-pasos" style="--n:6">
+          <li><button type="button"><b>Una escena fragmentada</b><span>Cinco actores de la cultura que todavía no se encuentran.</span></button></li>
+          <li><button type="button"><b>Descubrimiento</b><span>El artista publica. Los periodistas lo cuentan y le abren audiencias.</span></button></li>
+          <li><button type="button"><b>Comunidad</b><span>La audiencia lo sigue y se ordena alrededor de lo que comparte.</span></button></li>
+          <li><button type="button"><b>Del público al vivo</b><span>Los promotores encuentran artistas y comunidades, y los vuelven fechas.</span></button></li>
+          <li><button type="button"><b>Gestión</b><span>Los gestores manejan La Consola: conectan artistas, promotores y medios.</span></button></li>
+          <li><button type="button"><b>La plataforma</b><span>La retícula que hace las relaciones fáciles de encontrar y sostener.</span></button></li>
+        </ol>
+      </figure>
+    </section>
 
     <!-- 3 · LA DEMO: lista a la izquierda, mockup a la derecha. Todo lo pone curaduria.js según
          el producto elegido. PROVISIONAL: se termina con pantallazos de la web app. -->
@@ -442,6 +463,6 @@ Contacto profesional:</textarea>
   <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
 </dialog>
 
-<script src="/estilo/curaduria.js?v=20261211f"></script>
+<script src="/estilo/curaduria.js?v=20261212a"></script>
 </body>
 </html>

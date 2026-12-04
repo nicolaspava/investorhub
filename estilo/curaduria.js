@@ -532,6 +532,29 @@
     if (document.fonts && document.fonts.load) { document.fonts.load('500 12px "Geist Mono"'); document.fonts.load('600 14px "Space Grotesk"'); }
   })();
 
+  // ══ La escena se construye conectando: la animación incrustada y su línea de tiempo ══
+  // La animación (ecosistema.html?incrustado=1) avisa en qué segundo va; aquí se marca su
+  // escena en la línea de tiempo. Tocar una escena la salta; solo corre mientras se ve.
+  (function () {
+    var marcoEco = id('eco-marco'), lineaEco = id('eco-pasos');
+    if (!marcoEco || !lineaEco) return;
+    var pasosEco = todos('li', lineaEco), INI = [0, 6, 13, 19, 26, 32], FIN = 37.4, visto = false;
+    var enviar = function (m) { if (marcoEco.contentWindow) marcoEco.contentWindow.postMessage(m, location.origin); };
+    window.addEventListener('message', function (ev) {
+      if (ev.origin !== location.origin || ev.source !== marcoEco.contentWindow || !ev.data || ev.data.eco !== 't') return;
+      var t = Number(ev.data.t) || 0, k = 0;
+      INI.forEach(function (s, i) { if (t >= s) k = i; });
+      pasosEco.forEach(function (li, i) { li.classList.toggle('hecho', i < k); li.classList.toggle('ahora', i === k); });
+      var fin = k < INI.length - 1 ? INI[k + 1] : FIN, p = Math.min(1, (t - INI[k]) / (fin - INI[k]));
+      lineaEco.style.setProperty('--avance', Math.min(1, (k + p) / (INI.length - 1)).toFixed(4));
+    });
+    pasosEco.forEach(function (li, i) { li.querySelector('button').addEventListener('click', function () { enviar({ eco: 'saltar', t: INI[i] + 0.05 }); }); });
+    var mandar = function () { enviar({ eco: 'pausa', v: !visto }); };
+    marcoEco.addEventListener('load', mandar);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visto = es[0].isIntersecting; mandar(); }, { threshold: 0.05 }).observe(marcoEco);
+    else visto = true;
+  })();
+
   // ══ Pedir un demo ══
   var copiar = id('demo-copiar');
   if (copiar) copiar.addEventListener('click', function () {
@@ -543,7 +566,7 @@
 
   // ══ Entradas ══
   if (quieto || !('IntersectionObserver' in window)) return;
-  var piezas = todos('.hero-pie, .ceja, .titulo, .oport-accion, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .gravedad-pasos, .gracia, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
+  var piezas = todos('.hero-pie, .ceja, .titulo, .oport-accion, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .linea-t, .gravedad-pasos, .gracia, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
   piezas.forEach(function (el) { el.classList.add('entra'); });
   var ojo = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ojo.unobserve(e.target); } });

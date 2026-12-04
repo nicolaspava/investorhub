@@ -23,6 +23,10 @@
        01 fragmentado (0–6 s) · 02 descubrimiento (6–13) · 03 comunidad (13–19)
        04 del vivo (19–26) · 05 gestión (26–32) · 06 la plataforma (32–37) · cierre (37–42)
      Controles: espacio pausa; la barra de abajo salta de escena; ?t=20 empieza en ese segundo.
+     ?incrustado=1 (la usa curaduria.html dentro de un iframe): sin fondo, sin cabecera, sin
+     rótulos de escena, sin controles y sin el cierre; recorta el alto vacío de arriba y abajo.
+     Habla con la página por postMessage: recibe {eco:'saltar', t} y {eco:'pausa', v} y
+     manda {eco:'t', t} cuatro veces por segundo.
      Para grabar: ?captura=1 apaga el reloj y window.renderAt(t) dibuja el segundo t.
      Todo es determinista: siempre sale igual. La versión 1 (la red libre, lima y lavanda)
      quedó en el historial de git. -->
@@ -30,6 +34,7 @@
   @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: block; }
   @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
   @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   .ctl { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(720px, calc(100% - 32px)); display: flex; align-items: center; gap: 16px; opacity: .3; transition: opacity .3s; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; color: #FFFFF6; }
@@ -41,6 +46,8 @@
   .linea i { position: absolute; left: 0; top: 9px; height: 2px; background: #FF6A62; }
   .linea b { position: absolute; top: 6px; width: 1px; height: 8px; background: rgba(255, 255, 246, .5); }
   .captura .ctl { display: none; }
+  .incrustado, .incrustado body { background: transparent; }
+  .incrustado .ctl { display: none; }
 </style>
 </head>
 <body>
@@ -56,7 +63,9 @@
   var Q = new URLSearchParams(location.search);
   var CAPTURA = Q.has('captura');
   if (CAPTURA) document.documentElement.classList.add('captura');
-  var DUR = 42;
+  var INC = Q.has('incrustado');
+  if (INC) document.documentElement.classList.add('incrustado');
+  var DUR = INC ? 37.4 : 42;
 
   // ── Marca ───────────────────────────────────────────────────────────────────────────
   var C = {
@@ -233,9 +242,9 @@
   var medir = function () {
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
-    S = Math.min(W / 1920, H / 1080);
+    S = Math.min(W / 1920, H / (INC ? 790 : 1080));
   };
-  var marco = function () { ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * (W / 2 - 960 * S), dpr * (H / 2 - 540 * S)); };
+  var marco = function () { ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * (W / 2 - 960 * S), dpr * (H / 2 - (INC ? 530 : 540) * S)); };
   var texto = function (s, x, y, fuente, c, alfa, alinear, espaciado, base) {
     if (alfa <= 0.01 || !s) return;
     ctx.font = fuente; ctx.textAlign = alinear || 'left'; ctx.textBaseline = base || 'alphabetic'; ctx.fillStyle = rgba(c, alfa);
@@ -276,7 +285,8 @@
   var dibujar = function (t) {
     tAhora = t;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = C.negro; ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+    if (INC) ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+    else { ctx.fillStyle = C.negro; ctx.fillRect(0, 0, lienzo.width, lienzo.height); }
     marco();
     var cierre = suave(tramo(t, 37.2, 38.2));          // todo se apaga para el cierre
     var red = 1 - 0.85 * cierre;
@@ -315,7 +325,7 @@
     }
 
     // ── Cabecera ──
-    var cab = suave(tramo(t, 0.6, 1.6)) * (1 - cierre);
+    var cab = INC ? 0 : suave(tramo(t, 0.6, 1.6)) * (1 - cierre);
     texto('LA CURADURÍA', MARGEN, 128, '600 13px ' + F.mono, C.tinta, cab, 'left', 2);
     texto('/  SISTEMA DE LA ESCENA', MARGEN + 136, 128, '500 13px ' + F.mono, C.tinta3, cab, 'left', 2);
     var esc = ESCENAS.filter(function (e) { return e[1] && e[0] <= t; }).pop();
@@ -491,7 +501,7 @@
 
     // ── El rótulo de la escena, abajo a la izquierda ──
     ESCENAS.forEach(function (e, i) {
-      if (!e[1]) return;
+      if (!e[1] || INC) return;
       var fin = ESCENAS[i + 1][0];
       var a = loma(t, e[0] + 0.2, e[0] + 0.8, fin - 0.6, fin), y = 948 + (1 - sale(tramo(t, e[0] + 0.2, e[0] + 0.9))) * 12;
       ctx.fillStyle = rgba(C.coral, a); ctx.fillRect(MARGEN, y - 33, 34 * a, 2);
@@ -501,7 +511,7 @@
     });
 
     // ── El cierre ──
-    if (t > 37.4) {
+    if (t > 37.4 && !INC) {
       var f1 = sale(tramo(t, 37.8, 38.9)), f2 = sale(tramo(t, 39.4, 40.3)), f3 = sale(tramo(t, 39.9, 40.8));
       ctx.fillStyle = rgba(C.coral, f1); ctx.fillRect(colX(2), 383, 34 * f1, 2);
       texto('LA CURADURÍA', colX(2) + 46, 384, '600 13px ' + F.mono, C.tinta3, f1, 'left', 2, 'middle');
@@ -518,8 +528,10 @@
       texto('lacuraduria.net', 1920 - MARGEN, 960, '500 13px ' + F.mono, C.cian, f3, 'right', 2);
     }
     // Fundido al negro al principio y al final, para que la vuelta no tenga corte.
-    var negro = Math.max(1 - tramo(t, 0, 0.5), tramo(t, 41.3, 42));
-    if (negro > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(0,0,0,' + negro + ')'; ctx.fillRect(0, 0, lienzo.width, lienzo.height); }
+    var negro = Math.max(1 - tramo(t, 0, 0.5), INC ? tramo(t, 36.6, 37.4) : tramo(t, 41.3, 42));
+    // Incrustada no hay negro que pintar: se desvanece el lienzo entero.
+    if (INC) lienzo.style.opacity = String(1 - negro);
+    else if (negro > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(0,0,0,' + negro + ')'; ctx.fillRect(0, 0, lienzo.width, lienzo.height); }
   };
 
   // El contenido de una pantalla: captura real, La Consola (en código) o el mosaico.
@@ -618,6 +630,13 @@
   medir();
   window.addEventListener('resize', function () { medir(); if (pausa) dibujar(tAhora); });
   window.renderAt = function (t) { dibujar(((t % DUR) + DUR) % DUR); return true; };
+  // Incrustada: avisa a la página en qué segundo va, y obedece sus órdenes.
+  var ultimo = -1;
+  var contar = function (t) {
+    if (!INC || parent === window) return;
+    var k = Math.floor(t * 4);
+    if (k !== ultimo) { ultimo = k; parent.postMessage({ eco: 't', t: t }, location.origin); }
+  };
   var pausa = false, t0 = null, inicio = Number(Q.get('t')) || 0, avance = document.getElementById('avance'), reloj = document.getElementById('reloj');
   var linea = document.getElementById('linea');
   ESCENAS.forEach(function (e) { var b = document.createElement('b'); b.style.left = (e[0] / DUR * 100) + '%'; linea.appendChild(b); });
@@ -638,6 +657,7 @@
     if (t0 === null) t0 = ahora - inicio * 1000;
     var t = ((ahora - t0) / 1000) % DUR;
     dibujar(t);
+    contar(t);
     avance.style.width = (t / DUR * 100) + '%';
     linea.setAttribute('aria-valuenow', String(Math.floor(t)));
     reloj.textContent = '00:' + String(Math.floor(t)).padStart(2, '0');
@@ -645,9 +665,14 @@
   };
   var arrancar = function () {
     if (CAPTURA) { dibujar(inicio); return; }
-    if (quieto) { pausa = true; document.getElementById('pausa').textContent = 'Seguir'; dibujar(40.5); return; }
+    if (quieto) { pausa = true; document.getElementById('pausa').textContent = 'Seguir'; dibujar(INC ? 34.5 : 40.5); contar(INC ? 34.5 : 40.5); return; }
     requestAnimationFrame(cuadro);
   };
+  if (INC) window.addEventListener('message', function (ev) {
+    if (ev.origin !== location.origin || !ev.data || ev.source !== parent) return;
+    if (ev.data.eco === 'saltar') { poner(Number(ev.data.t) || 0); if (pausa) { dibujar(inicio); contar(inicio); } }
+    if (ev.data.eco === 'pausa' && !quieto && !!ev.data.v !== pausa) alternar();
+  });
   // El lienzo no pide letras ni imágenes por sí solo: se cargan antes del primer cuadro.
   var cargas = [];
   if (document.fonts && document.fonts.load) ['700 40px "Space Grotesk"', '600 13px "Geist Mono"', '500 13px "Geist Mono"', '400 18px "Geist"', '600 14px "Geist"'].forEach(function (f) { cargas.push(document.fonts.load(f)); });

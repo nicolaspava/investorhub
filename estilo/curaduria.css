@@ -332,6 +332,26 @@ a { color: inherit; }
 .tapa-hojas u:last-child { width: 58%; }
 .enlace-nota { padding-top: clamp(20px, 2.4vw, 32px); font-size: 13px; color: var(--tinta-3); }
 
+/* ── 2b · La escena se construye conectando: la animación incrustada, sin recuadro ── */
+.eco { width: min(100vw, 1600px); margin: clamp(8px, 2vw, 24px) calc(50% - min(50vw, 800px)) 0; }
+.eco iframe { display: block; width: 100%; aspect-ratio: 1920 / 790; border: 0; background: transparent; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+/* Una línea de tiempo reutilizable: n hitos sobre una línea que se llena (--avance). JS marca
+   cada <li> con .hecho (ya pasó) o .ahora (el de este momento). */
+.linea-t { --n: 4; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(100% - var(--borde) * 2, var(--ancho)); margin: 8px auto 0; }
+.linea-t::before, .linea-t::after { content: ''; position: absolute; top: 7px; left: calc(50% / var(--n)); height: 1px; }
+.linea-t::before { right: calc(50% / var(--n)); background: var(--linea-2); }
+.linea-t::after { width: calc((100% - 100% / var(--n)) * var(--avance, 0)); background: linear-gradient(90deg, rgba(255, 106, 98, .3), var(--coral)); }
+.linea-t button { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; width: 100%; padding: 0 10px; text-align: center; cursor: pointer; color: var(--tinta-3); transition: color .4s; }
+.linea-t button::before { content: ''; position: relative; z-index: 1; width: 15px; height: 15px; margin-bottom: 14px; border-radius: 50%; background: var(--fondo); box-shadow: inset 0 0 0 1px var(--linea-2); transition: background-color .4s, box-shadow .4s; }
+.linea-t button:hover { color: var(--tinta-2); }
+.linea-t button:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; border-radius: 6px; }
+.linea-t b { font: 500 16px/1.15 var(--f-titulo); letter-spacing: -.015em; }
+.linea-t span { max-width: 16em; font-size: 13px; line-height: 1.45; }
+.linea-t .hecho button::before { background: var(--tinta); box-shadow: none; }
+.linea-t .ahora button { color: var(--tinta); }
+.linea-t .ahora button::before { background: var(--coral); box-shadow: 0 0 0 6px rgba(255, 106, 98, .16), 0 0 24px rgba(255, 106, 98, .5); }
+.linea-t .ahora span { color: var(--tinta-2); }
+
 /* ── 5 · Cómo funciona: la animación sobre el fondo, sin recuadro, y una línea de tiempo ── */
 .gravedad { position: relative; margin: clamp(8px, 2vw, 24px) calc(50% - 50vw) 0; }
 /* El lienzo va a todo lo ancho y se desvanece hacia los bordes: no hay caja. */
@@ -477,6 +497,12 @@ a { color: inherit; }
   .sim-barra i { grid-column: 1 / -1; order: 3; }
   .gravedad canvas { height: min(100vw, 480px); -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, #000 66%, transparent 100%); }
   .gravedad-pasos { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .eco iframe { aspect-ratio: 16 / 10; }
+  .linea-t { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+  .linea-t::before { top: 8px; bottom: 8px; left: 7px; right: auto; width: 1px; height: auto; }
+  .linea-t::after { display: none; }
+  .linea-t button { grid-template-columns: 15px minmax(0, 1fr); justify-items: start; column-gap: 16px; row-gap: 4px; padding: 0; text-align: left; }
+  .linea-t button::before { grid-row: span 2; margin: 2px 0 0; }
   .gravedad-pasos::before { top: 8px; bottom: 8px; left: 7px; right: auto; width: 1px; height: auto; }
   .gravedad-pasos::after { display: none; }
   .gravedad-pasos button { grid-template-columns: 15px minmax(0, 1fr); justify-items: start; column-gap: 16px; row-gap: 4px; padding: 0; text-align: left; }
