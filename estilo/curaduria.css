@@ -9,10 +9,12 @@
 @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
-  color-scheme: dark;
-  --fondo: #0A0A0A; --panel: #111111; --panel-2: #161616; --panel-3: #1C1C1C;
-  --linea: rgba(255, 255, 255, .08); --linea-2: rgba(255, 255, 255, .14);
-  --tinta: #FFFFFF; --tinta-2: #A3A3A3; --tinta-3: #6E6E6E;
+  color-scheme: light;
+  /* Híbrido neobrutalista (12 dic): marfil, tinta negra, borde negro de 2 px y sombra dura. */
+  --fondo: #FBFAF2; --panel: #FFFFFF; --panel-2: #F3F1E6; --panel-3: #ECEADD;
+  --linea: rgba(17, 17, 17, .14); --linea-2: rgba(17, 17, 17, .26);
+  --tinta: #111111; --tinta-2: #4A4A44; --tinta-3: #77776F;
+  --negro: #111111; --trazo: 2px solid var(--negro); --sombra: 5px 5px 0 var(--negro);
   --coral: #FF6A62; --cian: #75E6F9;
   --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
@@ -558,4 +560,157 @@ a { color: inherit; }
   .plan.destacado { margin-top: 12px; }
   .pie-int { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .pie-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════════════════
+   HÍBRIDO NEOBRUTALISTA (12 dic, decisión de Nicolás)
+   Interfaz cuadrada: marfil, borde negro de 2 px, sombra dura desplazada, esquinas a 90°,
+   rótulos y etiquetas en mono encajonados (como el artifact «Ruta Enlace»).
+   Botones: vidrio líquido curvo, en cápsula. Navegación (cabecera y selector): igual que antes.
+   El producto sigue oscuro: los mockups y las dos animaciones van en cajas negras.
+   Todo este bloque va al final para pisar lo anterior sin tocar la composición.
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* El producto, oscuro: se le devuelven los tonos de la versión nocturna. */
+.orb-equipo, .marco, .eco, .gravedad canvas, .agenda {
+  --fondo: #0A0A0A; --panel: #111111; --panel-2: #161616; --panel-3: #1C1C1C;
+  --linea: rgba(255, 255, 255, .08); --linea-2: rgba(255, 255, 255, .14);
+  --tinta: #FFFFFF; --tinta-2: #A3A3A3; --tinta-3: #6E6E6E;
+}
+.marco, .orb-equipo, .agenda { color: var(--tinta); }
+
+/* Fondo liso: sin niebla ni luces. */
+body::before { display: none; }
+.orbita::before, .orbita::after { display: none; }
+
+/* Letra: títulos más pesados, como la referencia. */
+.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo { font-weight: 700; letter-spacing: -.035em; }
+.hero-titulo { color: var(--tinta); }
+.plan h3, .trio-carta b, .gravedad-pasos b, .linea-t b, .sim-titulo, .tomo b, .pie-titulo { font-weight: 700; }
+
+/* Rótulos de sección: etiqueta encajonada, en mono y mayúsculas. */
+.ceja { padding: 5px 9px; border: var(--trazo); border-radius: 0; background: var(--panel); color: var(--negro); font: 600 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--negro); }
+.ceja .pronto { border-left-color: var(--negro); color: var(--tinta-2); }
+.pronto { border-radius: 0; background: var(--negro); color: #FFFFFF; font: 600 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; }
+
+/* Tarjetas y cajas: blancas, borde negro, sombra dura, esquinas rectas. */
+.trio-carta, .cmp, .plan, .gracia, .capa, .demo, .recurso, .hero-datos li, .trio-precio, .sim-modo span, .plan h3 span, .plan-reco {
+  border-radius: 0;
+}
+.trio-carta, .cmp, .plan { background: var(--panel); border: var(--trazo); box-shadow: var(--sombra); }
+.trio-carta { transition: transform .15s ease, box-shadow .15s ease; }
+.trio-carta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--negro); border-color: var(--negro); }
+:root[data-producto="guia"] .trio-carta[data-producto="guia"], :root[data-producto="consola"] .trio-carta[data-producto="consola"], :root[data-producto="apps"] .trio-carta[data-producto="apps"] { background: var(--panel); border-color: var(--negro); box-shadow: 5px 5px 0 var(--coral); }
+.trio-verbo { color: var(--tinta-3); }
+.trio-precio { background: var(--panel-2); border: 1.5px solid var(--negro); color: var(--negro); font: 600 11.5px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 5px 7px; }
+.cmp-fila { border-top: var(--trazo); }
+.cmp-fila:first-child { border-top: 0; }
+.cmp-cab { background: var(--negro); color: #FFFFFF; font: 600 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.cmp-cab span:nth-child(2) { color: #BDBDB5; }
+.cmp-cab span:nth-child(3) { color: var(--coral); }
+.hero-datos li { background: var(--panel); border: var(--trazo); box-shadow: 3px 3px 0 var(--negro); color: var(--tinta-2); }
+.hero-datos b { font-weight: 700; color: var(--negro); }
+.gracia { background: #E4FAFD; border: var(--trazo); box-shadow: var(--sombra); color: var(--tinta-2); }
+.gracia-punto { background: #0B8AA3; box-shadow: 0 0 0 4px rgba(11, 138, 163, .2); }
+
+/* Precios: Pro con sombra coral y la pestaña «Recomendado» encajonada en cian. */
+.plan:not(.destacado):hover { border-color: var(--negro); }
+.plan.destacado { background: var(--panel); border: var(--trazo); box-shadow: 7px 7px 0 var(--coral); }
+.plan h3 span { background: var(--panel-2); border: 1.5px solid var(--negro); color: var(--negro); font: 600 10.5px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 6px; }
+.plan-reco { top: -14px; background: #75E6F9; color: var(--negro); border: var(--trazo); font: 700 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; }
+.regular b { color: #0B8AA3; }
+.plan li::before { background: var(--negro); }
+.plan-nota { border-top: var(--trazo); }
+
+/* La demo: la lista con borde negro a la izquierda; el marco del mockup encajonado. */
+.lista button { border-left: 3px solid var(--linea-2); }
+.lista button[aria-selected="true"] { border-left-color: var(--negro); background: var(--panel); box-shadow: inset 0 0 0 2px var(--negro); }
+.marco { border-radius: 0; border: var(--trazo); box-shadow: 7px 7px 0 var(--negro); }
+
+/* El hero: los equipos de la órbita con borde negro y sombra dura. */
+.escritorio { border-radius: 0; box-shadow: 0 0 0 2px var(--negro), 7px 7px 0 2px var(--negro); }
+.telefono { box-shadow: 0 0 0 2px var(--negro), 5px 5px 0 2px var(--negro); }
+.agenda > div { border-color: var(--negro); }
+.orb-nombre { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); }
+.orb[data-lugar="frente"] .orb-nombre { color: var(--negro); }
+.orb[data-lugar="izq"], .orb[data-lugar="der"] { opacity: .55; filter: saturate(.6); }
+
+/* Las animaciones: cajas negras con borde y sombra dura (ya no a todo lo ancho). */
+.eco, .gravedad { width: auto; margin: clamp(24px, 3vw, 40px) 0 0; }
+.eco iframe, .gravedad canvas { background: #0A0A0A; border: var(--trazo); box-shadow: 7px 7px 0 var(--negro); -webkit-mask-image: none; mask-image: none; }
+.linea-t, .gravedad-pasos { width: 100%; margin-top: 28px; }
+.linea-t::before, .gravedad-pasos::before { background: var(--negro); height: 2px; }
+.linea-t button::before, .gravedad-pasos button::before { border-radius: 0; background: var(--panel); box-shadow: inset 0 0 0 2px var(--negro); }
+.linea-t .hecho button::before, .gravedad[data-fase="1"] li:nth-child(-n + 1) button::before, .gravedad[data-fase="2"] li:nth-child(-n + 2) button::before, .gravedad[data-fase="3"] li:nth-child(-n + 3) button::before { background: var(--negro); box-shadow: none; }
+.linea-t .ahora button::before, .gravedad[data-fase="0"] li:nth-child(1) button::before, .gravedad[data-fase="1"] li:nth-child(2) button::before, .gravedad[data-fase="2"] li:nth-child(3) button::before, .gravedad[data-fase="3"] li:nth-child(4) button::before { background: var(--coral); box-shadow: 0 0 0 2px var(--negro); }
+
+/* ENLACE: las portadas encajonadas. */
+.tomo-tapa { border-radius: 0; box-shadow: 0 0 0 2px var(--negro), 5px 5px 0 2px var(--negro); }
+@media (hover: hover) { .tomo:hover .tomo-tapa { box-shadow: 0 0 0 2px var(--negro), 8px 8px 0 2px var(--coral); } }
+.tomo-tipo { font: 600 11.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* El simulador y el demo, en capas blancas encajonadas. */
+.capa, .demo { background: var(--panel); color: var(--tinta); border: var(--trazo); box-shadow: 8px 8px 0 var(--negro); }
+.capa::backdrop, .demo::backdrop { background: rgba(251, 250, 242, .7); }
+.sim { border-top: var(--trazo); }
+.sim-resultado { background: var(--panel-2); border-left: var(--trazo); }
+.sim input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 0; background: linear-gradient(90deg, var(--negro) var(--v, 50%), rgba(17, 17, 17, .14) var(--v, 50%)); }
+.sim input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border-radius: 0; background: var(--coral); box-shadow: 0 0 0 2px var(--negro), 3px 3px 0 2px var(--negro); }
+.sim input[type="range"]::-moz-range-track { height: 6px; border-radius: 0; background: rgba(17, 17, 17, .14); }
+.sim input[type="range"]::-moz-range-progress { height: 6px; border-radius: 0; background: var(--negro); }
+.sim input[type="range"]::-moz-range-thumb { border-radius: 0; background: var(--coral); box-shadow: 0 0 0 2px var(--negro); }
+.sim-modo span { background: var(--panel); border: var(--trazo); color: var(--tinta-2); }
+.sim-modo input:checked + span { background: var(--negro); color: #FFFFFF; }
+.sim-barra i { border-radius: 0; background: rgba(17, 17, 17, .25); }
+.sim-barra-gana i { background: var(--coral); }
+.sim-detalle { border-top: var(--trazo); }
+.demo textarea { background: var(--panel-2); color: var(--tinta); border: var(--trazo); border-radius: 0; }
+
+/* El cierre: el bloque coral, encajonado. */
+.cierre-panel { border-radius: 0; border: var(--trazo); box-shadow: 9px 9px 0 var(--negro); background: var(--coral); }
+
+/* El pie: una línea negra arriba. */
+.pie { border-top: var(--trazo); }
+.pie-base { border-top: var(--trazo); }
+
+/* ── Botones: vidrio líquido curvo ──
+   Cápsula translúcida con brillo arriba, sombra suave y un leve desenfoque de lo que hay detrás.
+   El principal es vidrio coral con letra negra; el secundario, vidrio claro. */
+.btn {
+  --cara: rgba(255, 255, 255, .5);
+  min-height: 46px; padding: 0 22px; border-radius: 999px; color: var(--negro); font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .35) 52%, rgba(255, 255, 255, .55) 100%), var(--cara);
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -2px 4px rgba(17, 17, 17, .08), 0 0 0 1px rgba(17, 17, 17, .1), 0 8px 22px rgba(17, 17, 17, .14);
+  transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:hover { --cara: rgba(255, 255, 255, .75); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -2px 4px rgba(17, 17, 17, .08), 0 0 0 1px rgba(17, 17, 17, .16), 0 12px 28px rgba(17, 17, 17, .18); }
+.btn:active { transform: scale(.97); }
+.btn-gris { --cara: rgba(255, 255, 255, .45); color: var(--negro); }
+.btn-gris:hover { --cara: rgba(255, 255, 255, .7); }
+.btn-coral { --cara: rgba(255, 106, 98, .92); color: #160403; border-color: rgba(255, 200, 196, .95);
+  background: linear-gradient(180deg, rgba(255, 190, 186, .85) 0%, rgba(255, 106, 98, .2) 50%, rgba(255, 140, 134, .35) 100%), var(--cara);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .9), inset 0 -3px 6px rgba(150, 30, 25, .25), 0 0 0 1px rgba(17, 17, 17, .12), 0 10px 26px rgba(255, 106, 98, .4); }
+.btn-coral:hover { --cara: rgba(255, 120, 112, .96); }
+.btn-pronto { --cara: rgba(255, 255, 255, .3); color: var(--tinta-3); }
+.btn-ch { min-height: 40px; padding: 0 16px; }
+.btn-xl { min-height: 56px; padding: 0 30px; border-radius: 999px; }
+.btn-negro { --cara: rgba(17, 17, 17, .88); color: #FFFFFF; border-color: rgba(255, 255, 255, .35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .06) 100%), var(--cara);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .45), 0 10px 26px rgba(17, 17, 17, .3); }
+.btn-negro:hover { --cara: rgba(40, 40, 40, .92); }
+.btn-linea { --cara: rgba(255, 255, 255, .28); color: #160403; }
+.btn-linea:hover { --cara: rgba(255, 255, 255, .45); }
+.flecha-boton, .capa-cerrar { border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .45)); color: var(--negro); box-shadow: inset 0 1px 1px #FFFFFF, 0 0 0 1px rgba(17, 17, 17, .14), 0 6px 16px rgba(17, 17, 17, .12); }
+.flecha-boton:hover, .capa-cerrar:hover { background: #FFFFFF; }
+
+@media (prefers-reduced-transparency: reduce) { .btn { -webkit-backdrop-filter: none; backdrop-filter: none; --cara: #FFFFFF; } .btn-coral { --cara: var(--coral); } .btn-negro { --cara: var(--negro); } }
+@media (max-width: 760px) {
+  .eco iframe { box-shadow: 4px 4px 0 var(--negro); }
+  .gravedad canvas { height: min(100vw, 480px); box-shadow: 4px 4px 0 var(--negro); }
+  .gravedad-pasos::before, .linea-t::before { width: 2px; height: auto; }
+  .trio-carta, .cmp, .plan { box-shadow: 4px 4px 0 var(--negro); }
+  .plan.destacado { box-shadow: 5px 5px 0 var(--coral); }
 }
