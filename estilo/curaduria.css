@@ -778,15 +778,11 @@ body::before { display: none; }
 .indice a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 @media (max-width: 1100px) { .tope { flex-wrap: wrap; } .indice { order: 3; flex-basis: 100%; margin-inline: calc(var(--borde) * -1); padding: 8px var(--borde) 0; } .indice a { padding-left: 0; padding-right: 18px; } }
 
-/* ── Prueba de letra (12 dic): ITC Avant Garde en el hero y los títulos de sección.
-   OJO: es una letra comercial. Aquí se usa la copia instalada en el equipo de Nicolás con
-   local(): solo se ve en su computador; quien no la tenga ve Space Grotesk. El archivo NO se
-   sube al repo (es público y la licencia de escritorio no permite servirla en la web). Para
-   publicarla hace falta una licencia web, o cambiar a una alternativa libre. ── */
-@font-face { font-family: 'Avant Garde Local'; src: local('AvantGarde-Demi'), local('ITC Avant Garde Gothic Demi'); font-weight: 600 700; }
-@font-face { font-family: 'Avant Garde Local'; src: local('ITCAvantGardeStd-Bold'), local('ITC Avant Garde Gothic Std Bold'); font-weight: 800 900; }
-@font-face { font-family: 'Avant Garde Local'; src: local('ITCAvantGardeStd-Bk'), local('ITC Avant Garde Gothic Std Book'); font-weight: 300 500; }
+/* ── Letra de los títulos (12 dic): TeX Gyre Adventor, el clon libre de ITC Avant Garde
+   (GUST e-foundry, licencia GUST Font License, que permite servirla y redistribuirla).
+   Archivo: fuentes/texgyreadventor-bold.otf. Va en el hero y los títulos de sección. ── */
+@font-face { font-family: 'TeX Gyre Adventor'; src: url('/fuentes/texgyreadventor-bold.otf') format('opentype'); font-weight: 600 800; font-display: swap; }
 .hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo, .trio-verbo {
-  font-family: 'Avant Garde Local', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -.02em;
+  font-family: 'TeX Gyre Adventor', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -.02em;
 }
 .hero-titulo { font-size: clamp(30px, 4.3vw, 60px); line-height: 1.04; }
