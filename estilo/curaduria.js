@@ -302,6 +302,8 @@
   opciones.forEach(function (b) { b.addEventListener('click', function () { elegir(b.getAttribute('data-producto'), true); }); });
   conFlechas(opciones);
   orbs.forEach(function (o) { o.addEventListener('click', function () { if (o.getAttribute('data-lugar') !== 'frente') elegir(o.getAttribute('data-producto'), true); }); });
+  // Las tarjetas de la propuesta de valor también eligen el producto.
+  todos('.trio-carta').forEach(function (b) { b.addEventListener('click', function () { elegir(b.getAttribute('data-producto'), true); }); });
   // Deslizar con el dedo sobre la órbita.
   var x0 = null;
   orbita.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
@@ -566,7 +568,7 @@
 
   // ══ Entradas ══
   if (quieto || !('IntersectionObserver' in window)) return;
-  var piezas = todos('.hero-pie, .ceja, .titulo, .oport-accion, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .linea-t, .gravedad-pasos, .gracia, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
+  var piezas = todos('.hero-pie, .ceja, .titulo, .trio-carta, .cmp, .oport-accion, .accion-texto, .accion-vista, .enlace-titulo, .enlace-fila, .linea-t, .gravedad-pasos, .gracia, .planes-calcula, .plan, .planes-sostiene, .cierre-panel');
   piezas.forEach(function (el) { el.classList.add('entra'); });
   var ojo = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ojo.unobserve(e.target); } });

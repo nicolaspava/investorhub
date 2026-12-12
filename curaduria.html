@@ -13,7 +13,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261212a">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261213b">
 </head>
 <body>
 <!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
@@ -22,7 +22,8 @@
        1 cabecera y hero   icono · logotipo · botones; titular y frase; la ÓRBITA que rota entre
                            los tres productos (Guía · Consola · Apps); el selector de vidrio;
                            una frase y dos botones por producto (provisional: falta la web app)
-       2 propuesta         una frase por producto y el botón del simulador (que se abre en una capa)
+       2 propuesta         tres productos con un verbo cada uno, la comparación con el software de
+                           afuera y el botón del simulador (que se abre en una capa)
        2b la escena        la animación del ecosistema (ecosistema.html incrustada) y sus seis escenas
        3 la demo           lista de acciones, mockup y «Simular» (provisional: falta la web app)
        4 ENLACE            el de consola.html: título a lo ancho y carrusel de portadas
@@ -51,6 +52,12 @@
   <section class="hero">
     <h1 class="hero-titulo">Desarrollamos audiencias.<br>Consolidamos comunidades.</h1>
     <p class="hero-bajada">Tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento.</p>
+    <!-- Precio y condiciones en el hero, como hace Artist Growth con su plan. -->
+    <ul class="hero-datos">
+      <li><b>Gratis</b> para empezar</li>
+      <li><b>$200.000</b> al año con Pro</li>
+      <li>Tu año empieza en <b>marzo</b></li>
+    </ul>
   </section>
 
   <!-- La órbita: tres productos en círculo. El de adelante es el elegido; los otros dos esperan
@@ -119,11 +126,30 @@
       </div>
     </div>
 
-    <!-- 2 · LA PROPUESTA DE VALOR: una frase por producto (las escribió Nicolás; las pone
-         curaduria.js) y el botón que abre el simulador en una capa. -->
-    <section class="seccion oportunidad" id="oportunidad">
-      <p class="ceja">Oportunidad</p>
-      <h2 class="titulo oport-frase" id="op-frase">Construye comunidad sin volverte creador de contenido.</h2>
+    <!-- 2 · LA PROPUESTA DE VALOR (12 dic, con la investigación de Artist Growth y Gigwell):
+         · Un verbo por producto, como los «descubrir · reservar · seguir» de Gigwell. Las frases
+           son las de Nicolás. La tarjeta del producto elegido se enciende; tocar otra lo elige.
+         · La diferencia frente al software de gestión musical de Estados Unidos: ellos venden
+           herramientas; La Curaduría, herramientas y audiencia. Los datos de la columna de
+           afuera salen de la investigación (precios publicados de Artist Growth y Gigwell).
+         · El botón abre el simulador en una capa. -->
+    <section class="seccion propuesta" id="oportunidad">
+      <p class="ceja">Propuesta de valor</p>
+      <h2 class="titulo">Herramientas y audiencia, en un solo lugar.</h2>
+      <p class="frase">Otras plataformas te dan software. La Curaduría también te da a quién mostrarle lo que haces.</p>
+      <div class="trio" id="trio">
+        <button type="button" class="trio-carta" data-producto="guia"><span class="trio-verbo">Descubre</span><b>La Guía</b><span class="trio-texto">Decide qué hacer con toda la información a la mano.</span><span class="trio-precio">Gratis</span></button>
+        <button type="button" class="trio-carta" data-producto="consola"><span class="trio-verbo">Gestiona</span><b>La Consola</b><span class="trio-texto">Construye comunidad sin volverte creador de contenido.</span><span class="trio-precio">Pro · $200.000 al año</span></button>
+        <button type="button" class="trio-carta" data-producto="apps"><span class="trio-verbo">Conecta</span><b>Apps</b><span class="trio-texto">Expande tu evento y crea canales de comunicación con tu audiencia.</span><span class="trio-precio">Con demo, por evento</span></button>
+      </div>
+      <div class="cmp" role="table" aria-label="La Curaduría frente al software de gestión musical de Estados Unidos">
+        <div class="cmp-fila cmp-cab" role="row"><span></span><span>Software de gestión musical de EE. UU.</span><span>La Curaduría</span></div>
+          <div class="cmp-fila" role="row"><span>Audiencia propia: guía, radio y revista</span><span>No</span><span>Sí</span></div>
+          <div class="cmp-fila" role="row"><span>Booking y prensa en el mismo lugar</span><span>Por separado</span><span>Sí</span></div>
+          <div class="cmp-fila" role="row"><span>En español, en pesos, con Mercado Pago y PSE</span><span>No</span><span>Sí</span></div>
+          <div class="cmp-fila" role="row"><span>Para empezar</span><span>Prueba de 7 días, o nada</span><span>Plan Básico gratis</span></div>
+          <div class="cmp-fila" role="row"><span>Precio</span><span>De US$22 a US$99 al mes</span><span>$200.000 al año</span></div>
+      </div>
       <p class="oport-accion"><a class="btn btn-gris" href="#simulador">Calcula cuánto podrías ganar</a></p>
     </section>
 
@@ -278,11 +304,11 @@
         </ul>
       </article>
       <article class="plan">
-        <h3>Lista</h3>
+        <h3>Lista <span>100 cupos de fundadores</span></h3>
         <p class="plan-para">Para vivir la cultura con acceso especial.</p>
         <p class="precio"><b>$100.000</b><span>/ año</span></p>
         <p class="regular">Regular <s>$200.000</s> <b>50 % menos</b></p>
-        <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
+        <a class="btn btn-gris" href="https://lacuraduria.net/pricing">Comprar Lista</a>
         <ul>
           <li>Entradas con descuento.</li>
           <li>Acceso a listas de invitados.</li>
@@ -316,12 +342,13 @@
         <p class="plan-para">La Consola y los beneficios de Lista, juntos.</p>
         <p class="precio"><b>$230.000</b><span>/ año</span></p>
         <p class="regular">Regular <s>$500.000</s> <b>54 % menos</b></p>
-        <span class="btn btn-gris btn-pronto" aria-disabled="true">Abre pronto</span>
+        <a class="btn btn-gris" href="https://lacuraduria.net/pricing">Comprar Lista Pro</a>
         <ul>
           <li>Todo el software y las herramientas de <b>Pro</b>.</li>
           <li>Acceso completo a <b>ENLACE</b> y las bases de datos. <em class="pronto">Pronto</em></li>
           <li>Todos los beneficios de <b>Lista</b>.</li>
         </ul>
+        <p class="plan-nota">Cuenta como uno de los 50 cupos de fundadores de Pro.</p>
       </article>
     </div>
     <p class="planes-sostiene"><b>Tu suscripción también sostiene La Curaduría.</b> Contribuyes al desarrollo de nuestras herramientas y al periodismo cultural independiente.</p>
@@ -463,6 +490,6 @@ Contacto profesional:</textarea>
   <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
 </dialog>
 
-<script src="/estilo/curaduria.js?v=20261212a"></script>
+<script src="/estilo/curaduria.js?v=20261213b"></script>
 </body>
 </html>

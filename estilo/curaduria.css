@@ -66,11 +66,14 @@ a { color: inherit; }
 /* ── 1 · Hero ── */
 .hero { display: grid; justify-items: center; gap: 12px; padding: clamp(22px, 2.8vw, 38px) var(--borde) 0; text-align: center; }
 .hero-titulo { font: 500 clamp(32px, 4.3vw, 60px)/1.08 var(--f-titulo); letter-spacing: -.03em; text-wrap: balance; color: var(--tinta); }
+.hero-datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.hero-datos li { padding: 7px 12px; border-radius: var(--r-boton); background: rgba(255, 255, 255, .06); font-size: 14px; color: var(--tinta-2); }
+.hero-datos b { font-weight: 500; color: var(--tinta); }
 .hero-bajada { max-width: 31em; font-size: clamp(15px, 1.25vw, 18px); color: var(--tinta-2); text-wrap: balance; }
 
 /* La órbita: tres productos en círculo. El de adelante es el elegido; los otros dos esperan
    detrás, a los lados, girados hacia el centro. Cada uno: su nombre, su equipo y sus fichas. */
-.orbita { --w: min(600px, 78vw, 60svh); position: relative; height: calc(var(--w) * .6 + 62px); margin-top: clamp(16px, 2vw, 26px); perspective: 1400px; isolation: isolate; overflow-x: clip; }
+.orbita { --w: min(600px, 78vw, 56svh); position: relative; height: calc(var(--w) * .6 + 62px); margin-top: clamp(16px, 2vw, 26px); perspective: 1400px; isolation: isolate; overflow-x: clip; }
 /* El piso: un aro tendido y la luz coral del producto elegido. */
 .orbita::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -60px; width: min(1100px, 130vw); height: 220px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 106, 98, .12), rgba(255, 106, 98, 0)); filter: blur(10px); pointer-events: none; }
 .orbita::after { content: ''; position: absolute; z-index: -1; left: 50%; top: 12%; width: calc(var(--w) * .9); height: 64%; translate: -50% 0; background: radial-gradient(closest-side, rgba(255, 106, 98, .14), rgba(255, 106, 98, 0)); filter: blur(46px); pointer-events: none; }
@@ -140,6 +143,27 @@ a { color: inherit; }
 .nota.centro { margin-top: 12px; text-align: center; }
 
 /* ── 2 · Oportunidad: una frase corta y el simulador ── */
+/* La propuesta: tres productos, un verbo cada uno. La del producto elegido se enciende. */
+.propuesta .frase { max-width: 34em; margin: 18px auto 0; text-align: center; font-size: clamp(16px, 1.35vw, 19px); color: var(--tinta-2); text-wrap: balance; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(32px, 4vw, 52px); }
+.trio-carta { all: unset; box-sizing: border-box; display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: var(--r-tarjeta); background: var(--panel); border: 1px solid var(--linea); cursor: pointer; transition: border-color var(--rapido), background-color var(--rapido); }
+.trio-carta:hover { border-color: var(--linea-2); }
+.trio-carta:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+.trio-verbo { font: 500 clamp(30px, 3.4vw, 44px)/1 var(--f-titulo); letter-spacing: -.03em; color: var(--tinta-3); transition: color var(--rapido); }
+.trio-carta b { font: 500 17px/1.2 var(--f-titulo); color: var(--tinta); }
+.trio-texto { font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
+.trio-precio { justify-self: start; margin-top: 8px; padding: 4px 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); font-size: 13px; color: var(--tinta-2); }
+:root[data-producto="guia"] .trio-carta[data-producto="guia"], :root[data-producto="consola"] .trio-carta[data-producto="consola"], :root[data-producto="apps"] .trio-carta[data-producto="apps"] { border-color: rgba(255, 106, 98, .55); background: linear-gradient(180deg, rgba(255, 106, 98, .08), rgba(255, 106, 98, 0) 60%), var(--panel); }
+:root[data-producto="guia"] .trio-carta[data-producto="guia"] .trio-verbo, :root[data-producto="consola"] .trio-carta[data-producto="consola"] .trio-verbo, :root[data-producto="apps"] .trio-carta[data-producto="apps"] .trio-verbo { color: var(--coral); }
+/* La comparación con el software de gestión de afuera. */
+.cmp { margin-top: clamp(28px, 3.4vw, 44px); border-radius: var(--r-tarjeta); border: 1px solid var(--linea); overflow: hidden; }
+.cmp-fila { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 14px 22px; border-top: 1px solid var(--linea); font-size: 15px; }
+.cmp-fila:first-child { border-top: 0; }
+.cmp-fila span:nth-child(2) { color: var(--tinta-3); }
+.cmp-fila span:nth-child(3) { color: var(--tinta); font-weight: 500; }
+.cmp-cab { background: var(--panel); font-size: 13.5px; }
+.cmp-cab span:nth-child(2) { color: var(--tinta-2); font-weight: 400; }
+.cmp-cab span:nth-child(3) { color: var(--coral); }
 .oport-frase { max-width: 17em; margin-inline: auto; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.06; transition: opacity .18s; }
 .oport-accion { margin-top: clamp(28px, 3vw, 40px); text-align: center; }
 .sim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
@@ -487,6 +511,11 @@ a { color: inherit; }
 /* ── Teléfono: composiciones simples ── */
 @media (max-width: 760px) {
   .tope-entrar .largo { display: none; }
+  .trio { grid-template-columns: minmax(0, 1fr); }
+  .cmp-fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; padding: 14px 16px; }
+  .cmp-fila span:first-child { grid-column: 1 / -1; color: var(--tinta-2); font-size: 13.5px; }
+  .cmp-cab span:first-child { display: none; }
+  .hero-datos li { font-size: 13px; padding: 6px 10px; }
   .tope { gap: 12px; }
   .tope .marca-svg { height: 14px; }
   .tope .icono-svg { height: 30px; }
