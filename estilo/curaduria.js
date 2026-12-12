@@ -557,6 +557,19 @@
     else visto = true;
   })();
 
+  // ══ El índice: se enciende la parte que se está viendo ══
+  (function () {
+    var enlaces = todos('#indice a'); if (!enlaces.length || !('IntersectionObserver' in window)) return;
+    var partes = enlaces.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var marcarIndice = function (k) { enlaces.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    var ojoIndice = new IntersectionObserver(function () {
+      var k = -1, medio = innerHeight * 0.35;
+      partes.forEach(function (s, i) { if (s && s.offsetParent !== null && s.getBoundingClientRect().top <= medio) k = i; });
+      marcarIndice(k);
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    partes.forEach(function (s) { if (s) ojoIndice.observe(s); });
+  })();
+
   // ══ Pedir un demo ══
   var copiar = id('demo-copiar');
   if (copiar) copiar.addEventListener('click', function () {

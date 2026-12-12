@@ -768,3 +768,18 @@ body::before { display: none; }
 .btn:not(.btn-gris):not(.btn-pronto):not(.btn-coral):not(.btn-negro):not(.btn-linea):hover { --cara: #FFFFFF; }
 .sim-barra-gana i { background: var(--coral); }
 .plan-reco { color: #0A0A0A; }
+
+/* ── El índice (12 dic): pestañas de solo texto, en gris, entre el logo y los botones. ── */
+.indice { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.indice::-webkit-scrollbar { display: none; }
+.indice a { flex: none; padding: 8px 12px; color: var(--tinta-3); font: 500 14.5px/1 var(--f-texto); text-decoration: none; transition: color var(--rapido); }
+.indice a:hover { color: var(--tinta-2); }
+.indice a[aria-current="true"] { color: var(--tinta); }
+.indice a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+@media (max-width: 1100px) { .tope { flex-wrap: wrap; } .indice { order: 3; flex-basis: 100%; margin-inline: calc(var(--borde) * -1); padding: 8px var(--borde) 0; } .indice a { padding-left: 0; padding-right: 18px; } }
+
+/* ── Prueba de letra (12 dic): Syne en el hero y los títulos de sección. ── */
+.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo, .trio-verbo {
+  font-family: 'Syne', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -.02em;
+}
+.hero-titulo { font-size: clamp(30px, 4vw, 56px); line-height: 1.06; }
