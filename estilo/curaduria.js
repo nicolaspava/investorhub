@@ -348,7 +348,7 @@
       mapa.setAttribute('href', c.toDataURL());
     };
     medir();
-    caja.style.backdropFilter = 'url(#lente-selector) blur(8px) saturate(180%) brightness(1.04)';
+    caja.style.backdropFilter = 'url(#lente-selector) blur(8px) saturate(180%) brightness(.9)';
     if ('ResizeObserver' in window) new ResizeObserver(medir).observe(caja);
   })();
 
