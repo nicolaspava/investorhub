@@ -6,6 +6,7 @@
    Identidad: Space Grotesk en títulos, Geist en texto, Geist Mono en rótulos; coral = acción,
    cian = detalle. El vidrio va solo en lo que flota: el selector. */
 @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/fuentes/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
@@ -17,6 +18,8 @@
   --negro: #111111; --trazo: 2px solid var(--negro); --sombra: 5px 5px 0 var(--negro);
   --coral: #FF6A62; --cian: #75E6F9;
   --f-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  /* Letra de los titulares (12 dic, prueba): la de los nombres de artistas en «Ruta Enlace». */
+  --f-display: 'Bricolage Grotesque', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
   --ancho: 1200px; --borde: clamp(20px, 4vw, 48px);
@@ -723,3 +726,10 @@ body::before { display: none; }
   .trio-carta, .cmp, .plan { box-shadow: 4px 4px 0 var(--negro); }
   .plan.destacado { box-shadow: 5px 5px 0 var(--coral); }
 }
+
+/* ── Prueba de letra (12 dic): Bricolage Grotesque 800 en el hero y los títulos de sección,
+   como los nombres de artistas de «Ruta Enlace». El resto sigue en Space Grotesk y Geist. ── */
+.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo, .trio-verbo {
+  font-family: var(--f-display); font-weight: 800; letter-spacing: -.015em; font-optical-sizing: auto;
+}
+.hero-titulo { line-height: 1.02; }
