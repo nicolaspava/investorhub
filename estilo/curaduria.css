@@ -825,3 +825,17 @@ body::before { display: none; }
 @media (max-width: 720px) { .hero-fotos { min-height: 100svh; padding-top: 170px; } }
 .tope .indice a { color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .7); }
 .tope .indice a:hover { color: var(--tinta); }
+
+/* Hero más sobrio (12 dic): DM Sans más pequeña, el texto más abajo y dos botones cuadrados
+   como los de SpeedlyLab/client. */
+@font-face { font-family: 'DM Sans'; src: url('/fuentes/dm-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fuentes/dm-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+.hero-fotos { align-content: end; padding-bottom: clamp(64px, 9vh, 112px); }
+.hero-fotos .hero-titulo { font: 500 clamp(30px, 3.3vw, 50px)/1.12 'DM Sans', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.015em; }
+.hero-fotos .hero-bajada { font-size: clamp(16px, 1.3vw, 19px); }
+.hero-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.hb-boton { display: inline-flex; height: 48px; padding: 0 22px; align-items: center; justify-content: center; border-radius: 0; font: 600 15px/1 'DM Sans', 'Helvetica Neue', Arial, sans-serif; text-decoration: none; white-space: nowrap; transition: filter .15s ease; }
+.hb-coral { background: var(--coral); color: #160403; }
+.hb-blanco { background: var(--tinta); color: var(--fondo); }
+.hb-boton:hover { filter: brightness(1.08); }
+.hb-boton:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
