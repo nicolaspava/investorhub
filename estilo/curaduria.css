@@ -587,7 +587,6 @@ body::before { display: none; }
 .orbita::before, .orbita::after { display: none; }
 
 /* Letra: títulos más pesados, como la referencia. */
-.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo { font-weight: 700; letter-spacing: -.035em; }
 .hero-titulo { color: var(--tinta); }
 .plan h3, .trio-carta b, .gravedad-pasos b, .linea-t b, .sim-titulo, .tomo b, .pie-titulo { font-weight: 700; }
 
@@ -778,14 +777,15 @@ body::before { display: none; }
 .indice a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 @media (max-width: 1100px) { .tope { flex-wrap: wrap; } .indice { order: 3; flex-basis: 100%; margin-inline: calc(var(--borde) * -1); padding: 8px var(--borde) 0; } .indice a { padding-left: 0; padding-right: 18px; } }
 
-/* ── Letra de los títulos (12 dic): TeX Gyre Adventor, el clon libre de ITC Avant Garde
-   (GUST e-foundry, licencia GUST Font License, que permite servirla y redistribuirla).
-   Archivo: fuentes/texgyreadventor-bold.otf. Va en el hero y los títulos de sección. ── */
-@font-face { font-family: 'TeX Gyre Adventor'; src: url('/fuentes/texgyreadventor-bold.otf') format('opentype'); font-weight: 600 800; font-display: swap; }
-.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo, .trio-verbo {
-  font-family: 'TeX Gyre Adventor', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -.02em;
+/* ── Letra de los títulos (12 dic, Nicolás: «usa DM Sans en todos los títulos»): DM Sans, de
+   Google Fonts (licencia OFL), servida desde /fuentes. Reemplaza a TeX Gyre Adventor. ── */
+@font-face { font-family: 'DM Sans'; src: url('/fuentes/dm-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fuentes/dm-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --f-titulo: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; }
+.hero-titulo, .titulo, .titulo-izq, .enlace-titulo, .cierre-titulo, .trio-verbo, .sim-cifra, .precio b {
+  font-family: var(--f-titulo); font-weight: 500; letter-spacing: -.02em;
 }
-.hero-titulo { font-size: clamp(30px, 4.3vw, 60px); line-height: 1.04; }
+.titulo, .titulo-izq { line-height: 1.1; }
 
 /* ── Fotos de fiestas (12 dic) ─────────────────────────────────────────────────────────── */
 /* Hero clásico: foto a pantalla completa, fundido entre fotos, sombra a la izquierda. */
