@@ -60,8 +60,13 @@
 </header>
 
 <main>
-  <!-- 1 · HERO -->
-  <section class="hero">
+  <!-- 1 · HERO. Fondo: la galería de fotos de fiestas de Nicolás (12 dic), dos filas que se
+       mueven despacio en sentidos opuestos, oscurecidas para que el titular se lea. -->
+  <section class="hero hero-fotos">
+    <div class="hero-galeria" aria-hidden="true">
+      <div class="hg-fila"><div class="hg-pista"><img src="/img/fiestas/fiesta-05.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-02.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-08.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-04.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-07.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-11.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-01.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-05.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-02.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-08.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-04.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-07.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-11.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-01.jpg" alt="" loading="eager" decoding="async"></div></div>
+      <div class="hg-fila"><div class="hg-pista"><img src="/img/fiestas/fiesta-06.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-10.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-03.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-09.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-12.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-05.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-02.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-06.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-10.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-03.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-09.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-12.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-05.jpg" alt="" loading="eager" decoding="async"><img src="/img/fiestas/fiesta-02.jpg" alt="" loading="eager" decoding="async"></div></div>
+    </div>
     <h1 class="hero-titulo">Una red para conectar el circuito de música, arte y entretenimiento.</h1>
     <p class="hero-bajada">Tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento.</p>
     <!-- Precio y condiciones en el hero, como hace Artist Growth con su plan. -->
@@ -184,6 +189,19 @@
           <li><button type="button"><b>La plataforma</b><span>La retícula que hace las relaciones fáciles de encontrar y sostener.</span></button></li>
         </ol>
       </figure>
+    </section>
+
+
+    <!-- 2c · LA ESCENA, EN FOTOS: fotos de fiestas de Nicolás en marcos (12 dic). Se desliza de lado. -->
+    <section class="seccion fotos-escena" aria-label="Fotos de la escena">
+      <ul class="fe-lista">
+        <li><figure><img src="/img/fiestas/fiesta-04.jpg" alt="Público en una bodega con luces de neón rosadas" loading="lazy"><figcaption>Bodega · neón</figcaption></figure></li>
+        <li><figure><img src="/img/fiestas/fiesta-07.jpg" alt="Banda en tarima bajo luces moradas y público con celulares" loading="lazy"><figcaption>En vivo</figcaption></figure></li>
+        <li><figure><img src="/img/fiestas/fiesta-03.jpg" alt="Dúo de música electrónica frente a un muro de ladrillo" loading="lazy"><figcaption>Electrónica</figcaption></figure></li>
+        <li><figure><img src="/img/fiestas/fiesta-11.jpg" alt="Bola de espejos entre humo verde" loading="lazy"><figcaption>Pista</figcaption></figure></li>
+        <li><figure><img src="/img/fiestas/fiesta-01.jpg" alt="Banda de guitarras en un cuarto rojo" loading="lazy"><figcaption>Rock</figcaption></figure></li>
+        <li><figure><img src="/img/fiestas/fiesta-08.jpg" alt="Público frente a una tarima magenta" loading="lazy"><figcaption>Festival</figcaption></figure></li>
+      </ul>
     </section>
 
     <!-- 3 · LA DEMO: lista a la izquierda, mockup a la derecha. Todo lo pone curaduria.js según
@@ -370,6 +388,7 @@
   <!-- 7 · CIERRE: el único bloque coral de la página. -->
   <section class="cierre">
     <div class="cierre-panel">
+      <img class="cierre-foto" src="/img/fiestas/fiesta-02.jpg" alt="" aria-hidden="true" loading="lazy">
       <span class="cierre-icono" aria-hidden="true"><svg class="icono-svg" viewBox="0 0 315 244" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M210.859 70.1488H84.9397C76.8361 70.1488 70.2807 76.7083 70.2807 84.7802V140.298H126.693C134.368 140.298 140.578 146.512 140.578 154.156V210.463H70.2972C31.4592 210.463 0 179.063 0 140.314V70.1652C0 31.4001 31.4756 0 70.2807 0H210.859C249.664 0 281.139 31.4165 281.139 70.1488H210.842H210.859ZM280.843 70.3132H281.156V140.462C242.351 140.462 210.875 171.878 210.875 210.611H140.43C140.43 133.13 203.233 70.4447 280.859 70.2967L280.843 70.3132Z"/><path d="M276.495 244C297.499 244 314.526 227.005 314.526 206.04C314.526 185.076 297.499 168.081 276.495 168.081C255.491 168.081 238.464 185.076 238.464 206.04C238.464 227.005 255.491 244 276.495 244Z"/></svg></span>
       <h2 class="cierre-titulo">Cambia el algoritmo<br>por La Curaduría.</h2>
       <div class="cierre-acciones">
