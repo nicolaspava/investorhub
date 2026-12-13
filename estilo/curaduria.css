@@ -817,3 +817,11 @@ body::before { display: none; }
 .cierre-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; opacity: .36; filter: grayscale(1) contrast(1.2); pointer-events: none; }
 .cierre-panel > :not(.cierre-foto, .cierre-icono) { position: relative; }
 
+
+/* Cabecera transparente sobre la foto del hero (12 dic): flota arriba y la foto sube hasta el borde. */
+.tope { position: absolute; inset: 0 0 auto; z-index: 10; background: transparent; }
+.hero-fotos { min-height: 100svh; padding-top: clamp(128px, 12vw, 180px); }
+.hero-galeria::before { content: ""; position: absolute; inset: 0 0 auto; height: 200px; z-index: 1; background: linear-gradient(180deg, rgba(10, 10, 10, .55), rgba(10, 10, 10, 0)); }
+@media (max-width: 720px) { .hero-fotos { min-height: 100svh; padding-top: 170px; } }
+.tope .indice a { color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(0, 0, 0, .7); }
+.tope .indice a:hover { color: var(--tinta); }
