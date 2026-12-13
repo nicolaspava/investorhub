@@ -646,3 +646,51 @@ a { color: inherit; }
 .hb-blanco { background: var(--tinta); color: var(--fondo); }
 .hb-boton:hover { filter: brightness(1.08); }
 .hb-boton:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
+
+/* ════════════════════════════════════════════════════════════════════════════════════════
+   BOTONES DE LA WEB APP (12 dic, Nicolás: «traelos a la landing»): los de .lc-boton-cli.
+   Blancos con filo coral de 1 px, letra negra en mayúsculas y, a la derecha, el ícono en un
+   círculo coral. La acción principal va llena en coral, con el círculo en negro translúcido.
+   Colores de la web app: coral #FF736C, blanco #FFFFFF, negro #000000.
+   El ícono es un ::after con --icono, así sobrevive cuando el guion cambia el texto.
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+.btn, .hb-boton {
+  --icono: url('/iconos/arrow-right.svg');
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 44px; padding: 0 5px 0 16px; border-radius: 10px; border: 1px solid #FF736C;
+  background: #FFFFFF; color: #000000; cursor: pointer; white-space: nowrap;
+  font: 500 14px/1 var(--f-texto); letter-spacing: .03em; text-transform: uppercase;
+  transition: filter .15s ease, background-color .15s ease;
+}
+.btn::after, .hb-boton::after {
+  content: ''; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: #FF736C var(--icono) center / 17px no-repeat;
+}
+.btn:hover, .hb-boton:hover { filter: brightness(1.05); text-decoration: none; }
+.btn:active, .hb-boton:active { filter: brightness(.96); }
+.btn:focus-visible, .hb-boton:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
+/* La acción principal: llena en coral. */
+.btn-coral, .btn-negro, .hb-coral { background: #FF736C; border-color: #FF736C; color: #000000; }
+.btn-coral::after, .btn-negro::after, .hb-coral::after { background-color: rgba(0, 0, 0, .14); }
+/* Lo que todavía no abre. */
+.btn-pronto { cursor: default; opacity: .5; }
+/* Tamaño de la cabecera. */
+.btn-ch { height: 36px; padding: 0 4px 0 12px; gap: 8px; border-radius: 8px; font-size: 13px; }
+.btn-ch::after { width: 28px; height: 28px; background-size: 14px; }
+.btn-xl { height: 52px; padding: 0 6px 0 20px; font-size: 15px; }
+.btn-xl::after { width: 40px; height: 40px; background-size: 19px; }
+/* Sobre el bloque coral del cierre el filo blanco separa el botón del fondo. */
+.cierre-panel .btn-negro { background: #000000; border-color: #000000; color: #FFFFFF; }
+.cierre-panel .btn-negro::after { background-color: #FF736C; }
+.cierre-panel .btn-linea { border-color: #FFFFFF; }
+/* Cada botón con su ícono, según lo que hace. */
+a.btn[href*="login"], a.hb-boton[href*="login"] { --icono: url('/iconos/user-circle.svg'); }
+a.btn[href*="pricing"] { --icono: url('/iconos/ticket.svg'); }
+a.btn[href="#planes"], a.hb-boton[href="#planes"] { --icono: url('/iconos/caret-down.svg'); }
+a.btn[href="#simulador"] { --icono: url('/iconos/chart-bar.svg'); }
+a.btn[href="#demo"] { --icono: url('/iconos/chat-circle-text.svg'); }
+#demo-copiar { --icono: url('/iconos/check.svg'); }
+#ac-boton button.btn { --icono: url('/iconos/play.svg'); }
+.hero-acciones, .hero-botones, .cierre-acciones { align-items: center; }
+/* En tableta y teléfono la cabecera deja solo «Entrar»: «Planes» ya está en el índice. */
+@media (max-width: 1020px) { .btn.tope-planes { display: none; } }
