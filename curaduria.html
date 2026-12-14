@@ -1,69 +1,49 @@
 <!doctype html>
-<html lang="es" data-producto="consola">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Curaduría · Tecnología y comunicaciones para los circuitos locales</title>
-<meta name="description" content="La Curaduría: tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento. La Guía desarrolla audiencias; La Consola consolida comunidades.">
+<title>La Curaduría · Crece tu proyecto sin volverte influencer</title>
+<meta name="description" content="La Curaduría es un sistema de crecimiento colaborativo para los circuitos de música, arte y cultura que integra tecnología, conocimiento y relaciones profesionales para desarrollar audiencias y consolidar comunidades.">
 <meta name="theme-color" content="#0A0A0A">
-<!-- Borrador en revisión: no aparece en buscadores. -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/img/icono-180.png">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/fuentes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fuentes/texgyreadventor-bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/fuentes/dm-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo/curaduria.css?v=20261215f">
+<link rel="stylesheet" href="/estilo/curaduria.css?v=20261214b">
 </head>
-<body>
-<!-- LA CURADURÍA · landing (2 dic 2026). Sigue el wireframe de Nicolás:
-     Downloads/Wireframe_La_Curaduria_3_Productos.html (el hero y los textos) y
-     Documents/Landing-page-diseño.png (las secciones, en este orden):
-       1 cabecera y hero   icono · logotipo · botones; titular y frase; la ÓRBITA que rota entre
-                           los tres productos (Guía · Consola · Apps); el selector de vidrio;
-                           una frase y dos botones por producto (provisional: falta la web app)
-       2 propuesta         tres productos con un verbo cada uno, la comparación con el software de
-                           afuera y el botón del simulador (que se abre en una capa)
-       2b la escena        la animación del ecosistema (ecosistema.html incrustada) y sus seis escenas
-       3 la demo           lista de acciones, mockup y «Simular» (provisional: falta la web app)
-       4 ENLACE            el de consola.html: título a lo ancho y carrusel de portadas
-       5 cómo funciona     la animación de gravedad: colaboración → atracción → conexión → crecimiento
-       6 precios           el pricing completo; Pro destacado, con el único botón coral del bloque
-       7 cierre            un bloque coral con «Cambia el algoritmo por La Curaduría.»
-       pie                 logo, lema, contacto; productos, descubrir, empresa, legal; redes
-     EL SELECTOR pone data-producto en <html>: gira la órbita y cambia la frase, los botones y
-     el bloque 3. Con Apps se oculta ENLACE; los precios salen siempre. Con Consola y con Apps,
-     Pro lleva «Recomendado» (con Guía no: a las audiencias solo se les ofrece la guía).
-     MOCKUPS: La Consola y Apps están dibujados (provisionales, «representación conceptual»);
-     La Guía usa capturas reales. Para reemplazar uno: cambiar el contenido de su figura.
-     Estilos: estilo/curaduria.css. Guion (órbita, selector, acciones, simular): estilo/curaduria.js. -->
+<body class="l27">
+<!-- LA CURADURÍA 2027 · landing (14 dic 2026). Guion de Nicolás: vender el resultado antes que el
+     ecosistema. Promesa: una infraestructura de crecimiento colaborativo para las industrias
+     culturales. Ocho partes, en su orden:
+       01 hero          «Crece tu proyecto sin volverte influencer.» + muestra de La Consola
+       02 qué es        Growth para las industrias culturales · cuatro pilares
+       03 ecosistema    pestañas La Consola · La Guía · ENLACE, cada una con su promesa
+       04 diferencial   Deja de competir por atención. Empieza a construir alianzas.
+       05 qué puedes    Quiero… / La Curaduría me ayuda a…
+       06 planes        preventa fundadores: Lista · Pro · Lista Pro, y Básico gratis
+       07 propósito     Queremos que vivir de la cultura sea posible.
+       08 cierre        Hagamos crecer la cultura.
+     Lo que aún no está disponible va marcado «Pronto». La muestra del hero es una representación
+     conceptual: se reemplaza por capturas reales de La Consola.
+     Estilos: el bloque «LANDING 2027» al final de estilo/curaduria.css. Guion: estilo/landing-2027.js. -->
 
 <header class="tope">
-  <!-- El logo completo a la izquierda: el ícono y el logotipo en dos filas (img/logo-lc.svg,
-       con la letra en el color de la tinta para que se lea sobre el marfil). -->
   <a class="tope-logo" href="/curaduria" aria-label="La Curaduría"><svg class="logo-svg" viewBox="0 0 1795 244" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M210.859 70.1488H84.9397C76.8361 70.1488 70.2807 76.7083 70.2807 84.7802V140.298H126.693C134.368 140.298 140.578 146.512 140.578 154.156V210.463H70.2972C31.4592 210.463 0 179.063 0 140.314V70.1652C0 31.4001 31.4756 0 70.2807 0H210.859C249.664 0 281.139 31.4165 281.139 70.1488H210.842H210.859ZM280.843 70.3132H281.156V140.462C242.351 140.462 210.875 171.878 210.875 210.611H140.43C140.43 133.13 203.233 70.4447 280.859 70.2967L280.843 70.3132Z" fill="#FF6A62"/><path d="M276.495 244C297.499 244 314.526 227.005 314.526 206.04C314.526 185.076 297.499 168.081 276.495 168.081C255.491 168.081 238.464 185.076 238.464 206.04C238.464 227.005 255.491 244 276.495 244Z" fill="#FF6A62"/><path d="M427.103 115.917H350.58V1.36438H388.842V77.7438H503.626C503.626 98.8361 486.497 115.934 465.365 115.934H427.103V115.917Z"/><path d="M627.503 1.36443H665.765V115.934H627.503V77.7439C627.503 98.8362 610.373 115.934 589.241 115.934H512.718V77.7439C512.718 35.4606 547.06 1.28223 589.324 1.28223H627.585L627.503 1.38087V1.36443ZM627.602 77.7439V39.5542H589.34C568.208 39.5542 551.079 56.6516 551.079 77.7439H627.602Z"/><path d="M427.153 204.446H503.626V242.619H427.153C384.889 242.619 350.58 208.391 350.58 166.19C350.58 145.065 367.726 128.017 388.825 128.017H503.544C503.544 149.142 486.398 166.19 465.299 166.19H388.825L388.908 166.272C388.908 187.398 406.054 204.446 427.153 204.446Z"/><path d="M512.735 166.24V128.05H550.996V166.24C550.996 187.332 568.126 204.429 589.258 204.429H627.52V128.05H665.781V242.619H589.258L589.357 242.718C547.093 242.718 512.751 208.539 512.751 166.256L512.735 166.24Z"/><path d="M713.283 128.116H789.756C810.921 128.116 828.001 145.229 828.001 166.289C828.001 187.348 810.855 204.462 789.756 204.462H751.511C730.346 204.462 713.266 221.576 713.266 242.635H675.021C675.021 200.451 709.313 166.207 751.594 166.207H675.12V128.033L675.037 128.116H713.283ZM828.067 242.701H789.822V204.528C810.987 204.528 828.067 221.642 828.067 242.701Z"/><path d="M951.96 128.05H990.222V242.619H951.96V204.429C951.96 225.522 934.831 242.619 913.699 242.619H837.176V204.429C837.176 162.146 871.517 127.968 913.781 127.968H952.043L951.96 128.066V128.05ZM952.043 204.429V166.24H913.781C892.649 166.24 875.52 183.337 875.52 204.429H952.043Z"/><path d="M1037.59 128.033H1075.84C1118.12 128.033 1152.41 162.245 1152.41 204.462C1152.41 225.604 1135.26 242.635 1114.16 242.635H999.429V128.116L999.347 128.033H1037.59ZM1037.66 166.207V204.38H1114.13C1114.13 183.238 1097 166.207 1075.89 166.207H1037.64H1037.66Z"/><path d="M1155.37 166.24V128.05H1193.64V166.24C1193.64 187.332 1210.77 204.429 1231.9 204.429H1270.16V128.05H1308.42V242.619H1231.9L1232 242.718C1189.73 242.718 1155.39 208.539 1155.39 166.256L1155.37 166.24Z"/><path d="M1355.76 128.116H1432.23C1453.4 128.116 1470.48 145.229 1470.48 166.289C1470.48 187.348 1453.33 204.462 1432.23 204.462H1393.99C1372.82 204.462 1355.74 221.576 1355.74 242.635H1317.5C1317.5 200.451 1351.79 166.207 1394.07 166.207H1317.59V128.033L1317.51 128.116H1355.76ZM1470.56 242.701H1432.31V204.528C1453.48 204.528 1470.56 221.642 1470.56 242.701Z"/><path d="M1518.06 242.619H1479.82V204.446H1556.29V166.272H1518.04C1496.94 166.272 1479.8 149.241 1479.8 128.099H1594.6V204.429H1632.85V242.603H1518.04L1518.06 242.619Z"/><path d="M1756.74 128.05H1795V242.619H1756.74V204.429C1756.74 225.522 1739.61 242.619 1718.48 242.619H1641.95V204.429C1641.95 162.146 1676.3 127.968 1718.56 127.968H1756.82L1756.74 128.066V128.05ZM1756.84 204.429V166.24H1718.58C1697.44 166.24 1680.31 183.337 1680.31 204.429H1756.84Z"/></svg></a>
-  <!-- El índice: las partes de la landing como pestañas de solo texto, en gris; la parte que se
-       está viendo se enciende (curaduria.js). -->
-  <nav class="indice" id="indice" aria-label="Partes de la página">
-    <a href="#oportunidad">Propuesta</a>
-    <a href="#conectando">La escena</a>
-    <a href="#accion">Demo</a>
-    <a href="#enlace">ENLACE</a>
-    <a href="#escena">Cómo funciona</a>
+  <nav class="indice" aria-label="Principal">
+    <a href="https://lacuraduria.net">Explorar</a>
     <a href="#planes">Planes</a>
   </nav>
   <div class="tope-acciones">
-    <a class="btn btn-ch btn-gris tope-planes" href="#planes">Planes</a>
     <a class="btn btn-ch tope-entrar" href="https://lacuraduria.net/login"><span class="largo">Iniciar sesión / Registrarse</span><span class="corto">Entrar</span></a>
   </div>
 </header>
 
 <main>
-  <!-- 1 · HERO clásico (12 dic, Nicolás: «más clásico. Imagen ocupando toda la pantalla pero con la
-       izquierda una sombra donde está el hero»): fotos de fiestas a pantalla completa que se
-       funden una en otra, sombra a la izquierda y el texto alineado ahí. -->
-  <section class="hero hero-fotos">
+  <!-- 01 · HERO -->
+  <section class="hero hero-fotos h27">
     <div class="hero-galeria" aria-hidden="true" style="--n:6">
       <img src="/img/fiestas/fiesta-04.jpg" alt="" style="--i:0" fetchpriority="high">
       <img src="/img/fiestas/fiesta-08.jpg" alt="" style="--i:1" loading="lazy">
@@ -72,340 +52,247 @@
       <img src="/img/fiestas/fiesta-02.jpg" alt="" style="--i:4" loading="lazy">
       <img src="/img/fiestas/fiesta-06.jpg" alt="" style="--i:5" loading="lazy">
     </div>
-    <h1 class="hero-titulo">Una red para conectar el circuito de música, arte y entretenimiento.</h1>
-    <p class="hero-bajada">Tecnología y comunicaciones para los circuitos locales de música, arte y entretenimiento.</p>
-    <!-- Botones cuadrados con la estética de SpeedlyLab/client (12 dic): coral = acción, blanco = secundario. -->
-    <div class="hero-botones">
-      <a class="hb-boton hb-coral" href="https://lacuraduria.net/login">Empieza gratis</a>
-      <a class="hb-boton hb-blanco" href="#planes">Ver planes</a>
+    <div class="h27-texto">
+      <p class="h27-ceja">La Curaduría 2027</p>
+      <h1 class="hero-titulo">Crece tu proyecto sin volverte influencer.</h1>
+      <p class="hero-bajada">Una plataforma de crecimiento colaborativo para los circuitos de música, arte y cultura.</p>
+      <div class="hero-botones">
+        <a class="btn btn-coral" href="https://lacuraduria.net/login">Crea tu perfil gratis</a>
+        <a class="btn btn-explorar" href="https://lacuraduria.net">Explora la plataforma</a>
+      </div>
     </div>
+    <!-- Muestra de La Consola: representación conceptual, sin cifras. -->
+    <figure class="muestra" aria-label="La Consola (representación conceptual)">
+      <div class="muestra-marco">
+        <div class="muestra-lado">
+          <p class="muestra-nombre">La Consola</p>
+          <ul>
+            <li class="activo"><i style="--ic:url('/iconos/airplane-tilt.svg')"></i>Circulación</li>
+            <li><i style="--ic:url('/iconos/megaphone-simple.svg')"></i>Campañas</li>
+            <li><i style="--ic:url('/iconos/address-book.svg')"></i>Contactos</li>
+            <li><i style="--ic:url('/iconos/article.svg')"></i>Presskit</li>
+            <li><i style="--ic:url('/iconos/chart-bar.svg')"></i>Analítica</li>
+            <li><i style="--ic:url('/iconos/sparkle.svg')"></i>Copiloto</li>
+          </ul>
+        </div>
+        <div class="muestra-centro">
+          <p class="muestra-titulo">Crecimiento de tu proyecto</p>
+          <svg class="muestra-curva" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+            <g class="rejilla"><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="75" x2="320" y2="75"/><line x1="0" y1="120" x2="320" y2="120"/></g>
+            <path class="area" d="M0 132 C40 128 60 118 95 112 S150 96 185 84 S245 52 280 38 S310 24 320 20 L320 150 L0 150 Z"/>
+            <path class="linea" pathLength="1" d="M0 132 C40 128 60 118 95 112 S150 96 185 84 S245 52 280 38 S310 24 320 20"/>
+            <circle cx="320" cy="20" r="4"/>
+          </svg>
+          <div class="muestra-filas">
+            <p><span>Audiencia</span><b style="--w:.78"></b></p>
+            <p><span>Alianzas</span><b style="--w:.56"></b></p>
+            <p><span>Oportunidades</span><b style="--w:.64"></b></p>
+          </div>
+          <p class="muestra-lema">Desarrollamos audiencias. Consolidamos comunidades.</p>
+        </div>
+      </div>
+      <figcaption>Representación conceptual de La Consola</figcaption>
+    </figure>
   </section>
 
-  <!-- La órbita: tres productos en círculo. El de adelante es el elegido; los otros dos esperan
-       detrás, a los lados. Se gira con el selector, tocando un producto de atrás, deslizando
-       con el dedo o con las flechas del teclado. -->
-  <section class="orbita" id="orbita" aria-label="Los tres productos de La Curaduría">
-    <div class="orb" data-producto="guia" data-lugar="izq">
-      <p class="orb-nombre">La Guía</p>
-      <div class="orb-equipo">
-        <figure class="telefono" data-captura="guia-inicio"><img src="/img/producto/movil-inicio.jpg" alt="La Guía: inicio" width="780" height="1688" decoding="async"></figure>
-        <figure class="telefono t2" data-captura="guia-eventos"><img src="/img/producto/guia-eventos.jpg" alt="La Guía: eventos" width="585" height="5064" decoding="async"></figure>
-      </div>
+  <!-- 02 · ¿QUÉ ES LA CURADURÍA? -->
+  <section class="seccion l27-que" id="que-es">
+    <p class="ceja">¿Qué es La Curaduría?</p>
+    <h2 class="titulo">Growth para las industrias culturales.</h2>
+    <div class="l27-dos">
+      <p>La Curaduría es un sistema de crecimiento colaborativo que integra un software de gestión profesional con una red cultural especializada.</p>
+      <p>Conectamos artistas, espacios, promotores, medios y audiencias para desarrollar circuitos culturales más grandes, sostenibles e independientes.</p>
     </div>
-    <div class="orb" data-producto="consola" data-lugar="frente">
-      <p class="orb-nombre">La Consola</p>
-      <div class="orb-equipo">
-        <figure class="escritorio" data-captura="consola-campana" aria-label="La Consola, en escritorio">
-          <div class="vent-barra"><i></i><i></i><i></i><span>lacuraduria.net/pro</span></div>
-          <div class="consola">
-            <aside><b>La Consola</b><span>Proyecto</span><span class="sel">Campañas</span><span>Contactos</span><span>Prensa</span><span>Calendario</span><span>ENLACE</span></aside>
-            <div class="consola-centro">
-              <p class="c-ceja">Campaña</p>
-              <p class="c-tit">Mi campaña de prensa</p>
-              <i class="c-avance"><i></i></i>
-              <div class="c-tres">
-                <div><span>Objetivo</span><i class="sk" style="width:80%"></i><i class="sk" style="width:56%"></i></div>
-                <div><span>Acciones</span><i class="sk" style="width:72%"></i><i class="sk" style="width:84%"></i><i class="sk" style="width:48%"></i></div>
-                <div><span>Seguimiento</span><i class="sk" style="width:64%"></i><i class="sk cian" style="width:40%"></i></div>
-              </div>
-              <ul class="c-filas"><li><i class="pt"></i><i class="sk" style="width:34%"></i><em>Medio</em></li><li><i class="pt"></i><i class="sk" style="width:42%"></i><em>Festival</em></li><li><i class="pt"></i><i class="sk" style="width:28%"></i><em>Promotor/a</em></li></ul>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </div>
-    <div class="orb" data-producto="apps" data-lugar="der">
-      <p class="orb-nombre">Apps</p>
-      <div class="orb-equipo">
-        <figure class="telefono dibujado" data-captura="app-festival" aria-label="Una miniapp de festival (composición de ejemplo)">
-          <span class="ap-ceja">Festival</span><i class="ap-foto"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:52%"></i><span class="ap-ceja">Programa</span><i class="ap-fila"></i><i class="ap-fila"></i><i class="ap-fila"></i>
-        </figure>
-        <div class="agenda" aria-hidden="true">
-          <div><small>10:00 · Auditorio</small>Conversaciones</div>
-          <div><small>14:00 · Encuentro</small>Participantes</div>
-          <div><small>19:00 · Escenario</small>Programación</div>
-        </div>
-      </div>
-    </div>
+    <ul class="pilares">
+      <li><i style="--ic:url('/iconos/users-three.svg')"></i><h3>Colaboración</h3><p>Conecta equipos, recursos, contactos y oportunidades.</p></li>
+      <li><i style="--ic:url('/iconos/rocket-launch.svg')"></i><h3>Automatización</h3><p>Optimiza tus procesos y concentra tu tiempo en lo importante.</p></li>
+      <li><i style="--ic:url('/iconos/shopping-bag.svg')"></i><h3>Monetización</h3><p>Desarrolla nuevas fuentes de ingresos para tu proyecto.</p></li>
+      <li><i style="--ic:url('/iconos/chart-bar.svg')"></i><h3>Data</h3><p>Toma mejores decisiones a partir de información y resultados.</p></li>
+    </ul>
   </section>
 
-  <div class="cuerpo">
-    <!-- El selector de vidrio. Nace bajo la órbita y se queda arriba mientras se recorre la página. -->
-    <div class="selector" id="selector">
-      <div class="selector-caja" role="tablist" aria-label="Producto">
-        <button type="button" role="tab" data-producto="guia" aria-selected="false">Guía</button>
-        <button type="button" role="tab" data-producto="consola" aria-selected="true">Consola</button>
-        <button type="button" role="tab" data-producto="apps" aria-selected="false">Apps</button>
-        <i class="selector-marca" aria-hidden="true"></i>
-      </div>
+  <!-- 03 · UN ECOSISTEMA PARA CRECER JUNTOS: pestañas -->
+  <section class="seccion l27-eco" id="ecosistema">
+    <p class="ceja">Productos</p>
+    <h2 class="titulo">Un ecosistema para crecer juntos.</h2>
+    <div class="pestanas" role="tablist" aria-label="Productos de La Curaduría">
+      <button type="button" role="tab" id="tab-consola" aria-controls="panel-consola" aria-selected="true">La Consola</button>
+      <button type="button" role="tab" id="tab-guia" aria-controls="panel-guia" aria-selected="false" tabindex="-1">La Guía</button>
+      <button type="button" role="tab" id="tab-enlace" aria-controls="panel-enlace" aria-selected="false" tabindex="-1">ENLACE</button>
     </div>
-    <div class="hero-pie">
-      <p class="hero-frase" id="orbita-frase" aria-live="polite">Organiza tu proyecto. Consolida tu comunidad.</p>
-      <div class="hero-acciones">
-        <a class="btn btn-coral" id="accion-1" href="https://lacuraduria.net/login">Inicia gratis</a>
-        <a class="btn btn-gris" id="accion-2" href="#planes">Conocer los planes</a>
-      </div>
-    </div>
-
-    <!-- 2 · LA PROPUESTA DE VALOR (12 dic, con la investigación de Artist Growth y Gigwell):
-         · Un verbo por producto, como los «descubrir · reservar · seguir» de Gigwell. Las frases
-           son las de Nicolás. La tarjeta del producto elegido se enciende; tocar otra lo elige.
-         · La diferencia frente al software de gestión musical de Estados Unidos: ellos venden
-           herramientas; La Curaduría, herramientas y audiencia. Los datos de la columna de
-           afuera salen de la investigación (precios publicados de Artist Growth y Gigwell).
-         · El botón abre el simulador en una capa. -->
-    <section class="seccion propuesta" id="oportunidad">
-      <p class="ceja">Propuesta de valor</p>
-      <h2 class="titulo">Herramientas y audiencia, en un solo lugar.</h2>
-      <p class="frase">Otras plataformas te dan software. La Curaduría también te da a quién mostrarle lo que haces.</p>
-      <div class="trio" id="trio">
-        <button type="button" class="trio-carta" data-producto="guia"><span class="trio-verbo">Descubre</span><b>La Guía</b><span class="trio-texto">Decide qué hacer con toda la información a la mano.</span><span class="trio-precio">Gratis</span></button>
-        <button type="button" class="trio-carta" data-producto="consola"><span class="trio-verbo">Gestiona</span><b>La Consola</b><span class="trio-texto">Construye comunidad sin volverte creador de contenido.</span><span class="trio-precio">Pro · $200.000 al año</span></button>
-        <button type="button" class="trio-carta" data-producto="apps"><span class="trio-verbo">Conecta</span><b>Apps</b><span class="trio-texto">Expande tu evento y crea canales de comunicación con tu audiencia.</span><span class="trio-precio">Con demo, por evento</span></button>
-      </div>
-      <div class="cmp" role="table" aria-label="La Curaduría frente al software de gestión musical de Estados Unidos">
-        <div class="cmp-fila cmp-cab" role="row"><span></span><span>Software de gestión musical de EE. UU.</span><span>La Curaduría</span></div>
-          <div class="cmp-fila" role="row"><span>Audiencia propia: guía, radio y revista</span><span>No</span><span>Sí</span></div>
-          <div class="cmp-fila" role="row"><span>Booking y prensa en el mismo lugar</span><span>Por separado</span><span>Sí</span></div>
-          <div class="cmp-fila" role="row"><span>En español, en pesos, con Mercado Pago y PSE</span><span>No</span><span>Sí</span></div>
-          <div class="cmp-fila" role="row"><span>Para empezar</span><span>Prueba de 7 días, o nada</span><span>Plan Básico gratis</span></div>
-          <div class="cmp-fila" role="row"><span>Precio</span><span>De US$22 a US$99 al mes</span><span>$200.000 al año</span></div>
-      </div>
-      <p class="oport-accion"><a class="btn btn-gris" href="#simulador">Calcula cuánto podrías ganar</a></p>
-    </section>
-
-
-    <!-- 2b · LA ESCENA SE CONSTRUYE CONECTANDO: la animación de ecosistema.html, incrustada
-         (?incrustado=1: sin fondo, sin cabecera ni rótulos, sin cierre). Va sobre el fondo, sin
-         recuadro; debajo, sus seis escenas en una línea de tiempo que avanza con ella y salta al
-         tocarla. Solo corre mientras se ve (curaduria.js le habla por postMessage). -->
-    <section class="seccion" id="conectando">
-      <p class="ceja">La escena</p>
-      <h2 class="titulo">La escena se construye conectando.</h2>
-      <figure class="eco">
-        <iframe id="eco-marco" src="/ecosistema.html?incrustado=1" title="Animación: los cinco actores de la escena se conectan sobre La Curaduría" loading="lazy" tabindex="-1"></iframe>
-        <ol class="linea-t" id="eco-pasos" style="--n:6">
-          <li><button type="button"><b>Una escena fragmentada</b><span>Cinco actores de la cultura que todavía no se encuentran.</span></button></li>
-          <li><button type="button"><b>Descubrimiento</b><span>El artista publica. Los periodistas lo cuentan y le abren audiencias.</span></button></li>
-          <li><button type="button"><b>Comunidad</b><span>La audiencia lo sigue y se ordena alrededor de lo que comparte.</span></button></li>
-          <li><button type="button"><b>Del público al vivo</b><span>Los promotores encuentran artistas y comunidades, y los vuelven fechas.</span></button></li>
-          <li><button type="button"><b>Gestión</b><span>Los gestores manejan La Consola: conectan artistas, promotores y medios.</span></button></li>
-          <li><button type="button"><b>La plataforma</b><span>La retícula que hace las relaciones fáciles de encontrar y sostener.</span></button></li>
-        </ol>
-      </figure>
-    </section>
-
-
-    <!-- 2c · LA ESCENA, EN FOTOS: fotos de fiestas de Nicolás en marcos (12 dic). Se desliza de lado. -->
-    <section class="seccion fotos-escena" aria-label="Fotos de la escena">
-      <ul class="fe-lista">
-        <li><figure><img src="/img/fiestas/fiesta-04.jpg" alt="Público en una bodega con luces de neón rosadas" loading="lazy"><figcaption>Bodega · neón</figcaption></figure></li>
-        <li><figure><img src="/img/fiestas/fiesta-07.jpg" alt="Banda en tarima bajo luces moradas y público con celulares" loading="lazy"><figcaption>En vivo</figcaption></figure></li>
-        <li><figure><img src="/img/fiestas/fiesta-03.jpg" alt="Dúo de música electrónica frente a un muro de ladrillo" loading="lazy"><figcaption>Electrónica</figcaption></figure></li>
-        <li><figure><img src="/img/fiestas/fiesta-11.jpg" alt="Bola de espejos entre humo verde" loading="lazy"><figcaption>Pista</figcaption></figure></li>
-        <li><figure><img src="/img/fiestas/fiesta-01.jpg" alt="Banda de guitarras en un cuarto rojo" loading="lazy"><figcaption>Rock</figcaption></figure></li>
-        <li><figure><img src="/img/fiestas/fiesta-08.jpg" alt="Público frente a una tarima magenta" loading="lazy"><figcaption>Festival</figcaption></figure></li>
-      </ul>
-    </section>
-
-    <!-- 3 · LA DEMO: lista a la izquierda, mockup a la derecha. Todo lo pone curaduria.js según
-         el producto elegido. PROVISIONAL: se termina con pantallazos de la web app. -->
-    <section class="seccion" id="accion">
-      <div class="accion">
-        <div class="accion-texto">
-          <p class="ceja" id="ac-ceja">La Consola en acción</p>
-          <h2 class="titulo-izq" id="ac-titulo">Tu próximo paso, organizado.</h2>
-          <p class="bajada-izq" id="ac-bajada" hidden></p>
-          <div class="lista" id="ac-lista" role="tablist" aria-orientation="vertical" aria-label="Acciones"></div>
+    <div class="paneles">
+      <div class="panel-prod" role="tabpanel" id="panel-consola" aria-labelledby="tab-consola">
+        <div class="panel-texto">
+          <p class="panel-ceja">Software de gestión cultural</p>
+          <h3>Crece tu proyecto.</h3>
+          <p>Gestiona tus oportunidades profesionales, desarrolla campañas, integra tu equipo y monetiza tu trabajo desde una sola plataforma.</p>
+          <a class="btn btn-coral" href="https://lacuraduria.net/pro">Explora La Consola</a>
         </div>
-        <div class="accion-vista">
-          <figure class="marco" id="ac-marco" aria-live="polite"></figure>
-          <div class="accion-pie">
-            <p class="accion-frase" id="ac-frase"></p>
-            <span id="ac-boton"></span>
-          </div>
-          <p class="nota" id="ac-nota"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 · ENLACE -->
-    <!-- 4 · ENLACE: traído de consola.html. El título, la frase del wireframe y el carrusel:
-         artículos, cartillas y videos. Se mueve solo, despacio; se detiene al pasar el cursor
-         o al tocarlo, y también se arrastra o se mueve con las flechas. Las portadas son
-         dibujos animados (CSS), no imágenes. Los títulos de los recursos son EJEMPLOS. -->
-    <section class="enlace" id="enlace">
-      <div class="seccion enlace-cab">
-        <p class="ceja">ENLACE, nuestro manual de supervivencia <em class="pronto">Pronto</em></p>
-        <h2 class="enlace-titulo">No tienes que descubrirlo todo desde cero.</h2>
-        <div class="enlace-fila">
-          <p class="enlace-bajada">Hazlo de la mano de un programa de profesionalización, con recursos teóricos y prácticos para hacer proyectos sostenibles.</p>
-          <div class="carrusel-flechas">
-            <button class="flecha-boton" id="tomos-antes" type="button" aria-label="Recurso anterior"><i class="ic" style="--i:url(/iconos/caret-left.svg)"></i></button>
-            <button class="flecha-boton" id="tomos-despues" type="button" aria-label="Recurso siguiente"><i class="ic ic-volteado" style="--i:url(/iconos/caret-left.svg)"></i></button>
-          </div>
-        </div>
-      </div>
-      <ul class="tomos" id="tomos">
-        <li class="tomo tomo-video">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
-          <span class="tomo-tipo">Video</span>
-          <b>Ponle precio a tu show sin regalarte.</b>
-          <p>Cuánto cuesta tocar, cuánto pedir y cómo decirlo.</p>
-        </li>
-        <li class="tomo tomo-articulo">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Lanzamos Lanzamos</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
-          <span class="tomo-tipo">Artículo</span>
-          <b>Lanzamos sin plan y esto fue lo que pasó.</b>
-          <p>Los errores que ya cometimos, para que no los repitas.</p>
-        </li>
-        <li class="tomo tomo-cartilla">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
-          <span class="tomo-tipo">Cartilla</span>
-          <b>El presupuesto de tu lanzamiento, en una sola hoja.</b>
-          <p>Qué entra, qué sale y cuánto necesitas vender.</p>
-        </li>
-        <li class="tomo tomo-video">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-ondas"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i></span><span class="tapa-play"><i></i></span><span class="tapa-avance"><i></i></span></div>
-          <span class="tomo-tipo">Video</span>
-          <b>El correo que un periodista sí contesta.</b>
-          <p>Un tema que le sirva a su audiencia y dos horarios concretos.</p>
-        </li>
-        <li class="tomo tomo-cartilla">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-hojas"><i></i><i></i><i><b></b><u></u><u></u><u></u></i></span></div>
-          <span class="tomo-tipo">Cartilla</span>
-          <b>Tu press kit, en un solo enlace.</b>
-          <p>Lo que un periodista o un programador espera encontrar.</p>
-        </li>
-        <li class="tomo tomo-articulo">
-          <div class="tomo-tapa" aria-hidden="true"><span class="tapa-letra">Diez Diez</span><span class="tapa-renglones"><i></i><i></i><i></i><i></i></span></div>
-          <span class="tomo-tipo">Artículo</span>
-          <b>Diez contactos bien elegidos valen más que cien al azar.</b>
-          <p>Cómo encontrar medios afines a tu proyecto.</p>
-        </li>
-      </ul>
-      <p class="seccion enlace-nota">Recursos de ejemplo: la biblioteca de ENLACE está en preparación.</p>
-    </section>
-
-
-    <!-- 5 · CÓMO FUNCIONA: una animación en lienzo (curaduria.js), en cuatro tiempos.
-         Colaboración: los agentes se juntan y nace el núcleo. Atracción: su gravedad trae
-         audiencias. Conexión: las audiencias se enlazan. Crecimiento: el núcleo crece y el
-         circuito se cierra. La animación va sobre el fondo, sin recuadro; debajo, los cuatro
-         pasos en una línea de tiempo que avanza con ella. Las frases de los pasos son de RELLENO. -->
-    <section class="seccion" id="escena">
-      <p class="ceja">Cómo funciona</p>
-      <h2 class="titulo titulo-m">La escena crece, genera más oportunidades y se multiplica la inversión.</h2>
-      <figure class="gravedad" id="gravedad" data-fase="0" aria-label="Animación: artistas, periodistas, promotores y gestores colaboran y forman un núcleo. Su gravedad atrae audiencias, que se conectan entre sí. El núcleo crece y queda un circuito más sostenible.">
-        <canvas id="gravedad-lienzo" aria-hidden="true"></canvas>
-        <ol class="gravedad-pasos" id="gravedad-pasos">
-          <li><button type="button"><b>Colaboración</b><span>Artistas, periodistas, promotores/as y gestores/as hacen cosas juntos.</span></button></li>
-          <li><button type="button"><b>Atracción</b><span>Lo que hacen juntos tiene gravedad: atrae audiencias.</span></button></li>
-          <li><button type="button"><b>Conexión</b><span>Las audiencias se conectan entre sí y con la escena.</span></button></li>
-          <li><button type="button"><b>Crecimiento</b><span>El núcleo crece y queda un circuito más sostenible.</span></button></li>
-        </ol>
-      </figure>
-    </section>
-  </div>
-
-  <!-- 6 · PRECIOS. Los precios y los regulares son los definidos por Nicolás. Sin cuotas.
-       Pro es la tarjeta destacada (borde cian) y tiene el único botón coral del bloque. -->
-  <!-- 6 · PRECIOS: el pricing completo de consola.html. Precios y regulares: los definidos por
-       Nicolás. Pro es la tarjeta destacada (borde cian) y tiene el único botón coral del bloque.
-       OJO: la nota de pagos («hasta 12 cuotas») viene de la landing anterior; confirmar. -->
-  <section class="seccion" id="planes">
-    <p class="ceja">Planes</p>
-    <h2 class="titulo">Un plan para cada quien.</h2>
-    <!-- El periodo de gracia (Nicolás, 2 dic): se compra ya y se usa desde ya; diciembre, enero y
-         febrero son de gracia y el año empieza a contar en marzo, con la app. -->
-    <div class="gracia">
-      <span class="gracia-punto" aria-hidden="true"></span>
-      <p><b>Compras hoy y accedes desde ya.</b> Diciembre, enero y febrero son de gracia: tu año empieza a contar en marzo de 2027, con la app.</p>
-    </div>
-    <p class="planes-calcula"><a class="btn btn-gris" href="#simulador">Calcular mi retorno</a></p>
-    <div class="planes">
-      <article class="plan">
-        <h3>Básico</h3>
-        <p class="plan-para">Para descubrir cultura y tener tu página.</p>
-        <p class="precio"><b>$0</b><span>siempre</span></p>
-        <p class="regular">&nbsp;</p>
-        <a class="btn btn-gris" href="https://lacuraduria.net/login">Crear mi cuenta</a>
-        <ul>
-          <li>Tu página de artista, espacio o colectivo.</li>
-          <li>Publicación de eventos y contenidos.</li>
-          <li>Envío de música a la radio.</li>
-          <li>Acceso a la radio, el catálogo y la revista.</li>
+        <ul class="funciones">
+          <li><i style="--ic:url('/iconos/calendar-dots.svg')"></i>Booking</li>
+          <li><i style="--ic:url('/iconos/article.svg')"></i>Presskit</li>
+          <li><i style="--ic:url('/iconos/megaphone-simple.svg')"></i>Campañas</li>
+          <li><i style="--ic:url('/iconos/address-book.svg')"></i>CRM</li>
+          <li><i style="--ic:url('/iconos/sparkle.svg')"></i>Inteligencia artificial</li>
+          <li><i style="--ic:url('/iconos/chart-bar.svg')"></i>Analítica</li>
         </ul>
-      </article>
+      </div>
+      <div class="panel-prod" role="tabpanel" id="panel-guia" aria-labelledby="tab-guia" hidden>
+        <div class="panel-texto">
+          <p class="panel-ceja">Circulación y descubrimiento</p>
+          <h3>Vive más la cultura.</h3>
+          <p>Decide qué hacer con toda la información a la mano: eventos, espacios y artistas de tu ciudad, en un solo lugar.</p>
+          <a class="btn btn-coral" href="https://lacuraduria.net">Explora La Guía</a>
+        </div>
+        <ul class="funciones">
+          <li><i style="--ic:url('/iconos/calendar-dots.svg')"></i>Agenda</li>
+          <li><i style="--ic:url('/iconos/map-pin.svg')"></i>Mapa</li>
+          <li><i style="--ic:url('/iconos/bookmark-simple.svg')"></i>Selecciones</li>
+          <li><i style="--ic:url('/iconos/play.svg')"></i>Radio</li>
+          <li><i style="--ic:url('/iconos/ticket.svg')"></i>Ofertas</li>
+          <li><i style="--ic:url('/iconos/newspaper.svg')"></i>Revista</li>
+        </ul>
+      </div>
+      <div class="panel-prod" role="tabpanel" id="panel-enlace" aria-labelledby="tab-enlace" hidden>
+        <div class="panel-texto">
+          <p class="panel-ceja">Conocimiento <em class="pronto">Pronto</em></p>
+          <h3>Aprende del circuito.</h3>
+          <p>Guías, cartillas, bibliografía, podcasts, plantillas y bases de datos para profesionalizar tu proyecto.</p>
+          <span class="btn btn-pronto" aria-disabled="true">Pronto</span>
+        </div>
+        <ul class="funciones">
+          <li><i style="--ic:url('/iconos/graduation-cap.svg')"></i>Guías y cartillas</li>
+          <li><i style="--ic:url('/iconos/play.svg')"></i>Podcasts</li>
+          <li><i style="--ic:url('/iconos/clipboard-text.svg')"></i>Plantillas</li>
+          <li><i style="--ic:url('/iconos/sparkle.svg')"></i>Prompts</li>
+          <li><i style="--ic:url('/iconos/address-book.svg')"></i>Bases de datos</li>
+          <li><i style="--ic:url('/iconos/article.svg')"></i>Bibliografía</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · NUESTRO DIFERENCIAL -->
+  <section class="seccion l27-dif" id="diferencial">
+    <div class="dif-texto">
+      <p class="ceja">Nuestro diferencial</p>
+      <h2 class="titulo-izq">Deja de competir por atención. Empieza a construir alianzas.</h2>
+      <p>El crecimiento de un proyecto cultural no debería depender exclusivamente de su capacidad para generar contenido en redes sociales.</p>
+      <p>Construye equipos, desarrolla alianzas, comparte audiencias y conecta con profesionales que puedan ayudarte a crecer.</p>
+    </div>
+    <figure class="dif-foto">
+      <img src="/img/fiestas/fiesta-07.jpg" alt="" loading="lazy">
+      <figcaption><b>No tienes que hacerlo todo solo.</b> Una red de crecimiento colaborativo.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 05 · ¿QUÉ PUEDES HACER? -->
+  <section class="seccion l27-hacer" id="que-puedes">
+    <p class="ceja">Resultados</p>
+    <h2 class="titulo">¿Qué puedes hacer con La Curaduría?</h2>
+    <div class="quiero" role="table" aria-label="Qué puedes hacer con La Curaduría">
+      <div class="quiero-cab" role="row"><span role="columnheader">Quiero…</span><span role="columnheader">La Curaduría me ayuda a…</span></div>
+      <div role="row"><b role="cell">Conseguir bookings</b><span role="cell">Encontrar espacios y oportunidades de circulación.</span></div>
+      <div role="row"><b role="cell">Promocionar un lanzamiento</b><span role="cell">Desarrollar campañas de prensa y comunicación.</span></div>
+      <div role="row"><b role="cell">Profesionalizar mi proyecto</b><span role="cell">Construir mi perfil, portafolio y presskit.</span></div>
+      <div role="row"><b role="cell">Construir una comunidad</b><span role="cell">Gestionar contactos y desarrollar audiencias.</span></div>
+      <div role="row"><b role="cell">Conseguir nuevos aliados</b><span role="cell">Conectar con profesionales del circuito cultural.</span></div>
+      <div role="row"><b role="cell">Monetizar mi trabajo</b><span role="cell">Explorar nuevas oportunidades comerciales.</span></div>
+      <div role="row"><b role="cell">Optimizar mi tiempo</b><span role="cell">Integrar herramientas de automatización e IA.</span></div>
+      <div role="row"><b role="cell">Salir y descubrir cultura</b><span role="cell">Encontrar eventos, espacios y artistas.</span></div>
+    </div>
+  </section>
+
+  <!-- 06 · PLANES Y SUSCRIPCIONES -->
+  <section class="seccion" id="planes">
+    <p class="ceja">Planes y suscripciones</p>
+    <h2 class="titulo">Haz parte del circuito.</h2>
+    <p class="l27-bajada">Elige cómo quieres participar en La Curaduría.</p>
+    <div class="preventa">
+      <p class="preventa-ceja">Preventa fundadores · Diciembre 2026</p>
+      <h3>Comienza a crecer.</h3>
+      <p>Tres meses de gracia y precios especiales de lanzamiento: compras hoy y accedes desde ya; tu año empieza a contar en marzo de 2027.</p>
+    </div>
+    <div class="planes planes-3">
       <article class="plan">
-        <h3>Lista <span>100 cupos de fundadores</span></h3>
-        <p class="plan-para">Para vivir la cultura con acceso especial.</p>
-        <p class="precio"><b>$100.000</b><span>/ año</span></p>
+        <h3>Lista <span>100 cupos</span></h3>
+        <p class="plan-para">Sal más y gasta menos.</p>
+        <p class="precio"><b>$100.000</b><span>COP / año</span></p>
         <p class="regular">Regular <s>$200.000</s> <b>50 % menos</b></p>
-        <a class="btn btn-gris" href="https://lacuraduria.net/pricing">Comprar Lista</a>
+        <a class="btn" href="https://lacuraduria.net/pricing">Comprar Lista</a>
         <ul>
-          <li>Entradas con descuento.</li>
-          <li>Acceso a listas de invitados.</li>
-          <li>Preventas y anuncios exclusivos.</li>
-          <li>Invitaciones especiales.</li>
-          <li>Contenido exclusivo.</li>
+          <li>Beneficios culturales.</li>
+          <li>Acceso a descuentos.</li>
+          <li>Experiencias del circuito.</li>
         </ul>
         <p class="plan-nota">Entradas e invitaciones sujetas a cupos, disponibilidad y condiciones de cada evento.</p>
       </article>
       <article class="plan destacado">
         <p class="plan-reco">Recomendado</p>
-        <h3>Pro <span>50 cupos de fundadores</span></h3>
-        <p class="plan-para">Para gestionar y hacer crecer tu proyecto.</p>
-        <p class="precio"><b>$200.000</b><span>/ año</span></p>
+        <h3>Pro <span>Fundadores</span></h3>
+        <p class="plan-para">Crece tu proyecto.</p>
+        <p class="precio"><b>$200.000</b><span>COP / año</span></p>
         <p class="regular">Regular <s>$400.000</s> <b>50 % menos</b></p>
         <a class="btn btn-coral" href="https://lacuraduria.net/pricing">Comprar Pro</a>
         <ul>
-          <li>La Consola para gestionar tu proyecto con tu equipo.</li>
-          <li>Campañas con objetivos, indicadores y acciones.</li>
-          <li>Herramientas para campañas de prensa y búsqueda de fechas.</li>
-          <li>Bases de datos de medios, festivales, promotores y artistas.</li>
-          <li>Plan de publicaciones para tus redes.</li>
-          <li>Correos a tu comunidad y métricas.</li>
-          <li>Tienda en tu perfil y Link Corp.</li>
-          <li>Acceso a todo el programa <b>ENLACE</b>: guías, cartillas, bibliografía, podcasts, plantillas y prompts. <em class="pronto">Pronto</em></li>
+          <li>Herramientas profesionales.</li>
+          <li>Circulación y booking.</li>
+          <li>Recursos de <b>ENLACE</b>. <em class="pronto">Pronto</em></li>
         </ul>
-        <p class="plan-nota">Accedes desde el día de la compra; tu año empieza a contar en marzo de 2027. Pagas en Mercado Pago: tarjeta, PSE o efectivo. Con tarjeta, hasta 12 cuotas. Tienes 5 días hábiles para retractarte.</p>
       </article>
       <article class="plan">
-        <h3>Lista Pro</h3>
-        <p class="plan-para">La Consola y los beneficios de Lista, juntos.</p>
-        <p class="precio"><b>$230.000</b><span>/ año</span></p>
+        <h3>Lista Pro <span>Fundadores</span></h3>
+        <p class="plan-para">Haz parte activa del circuito.</p>
+        <p class="precio"><b>$230.000</b><span>COP / año</span></p>
         <p class="regular">Regular <s>$500.000</s> <b>54 % menos</b></p>
-        <a class="btn btn-gris" href="https://lacuraduria.net/pricing">Comprar Lista Pro</a>
+        <a class="btn" href="https://lacuraduria.net/pricing">Comprar Lista Pro</a>
         <ul>
-          <li>Todo el software y las herramientas de <b>Pro</b>.</li>
-          <li>Acceso completo a <b>ENLACE</b> y las bases de datos. <em class="pronto">Pronto</em></li>
-          <li>Todos los beneficios de <b>Lista</b>.</li>
+          <li>Beneficios de <b>Lista</b>.</li>
+          <li>Herramientas <b>Pro</b>.</li>
+          <li>Experiencia integral.</li>
         </ul>
-        <p class="plan-nota">Cuenta como uno de los 50 cupos de fundadores de Pro.</p>
       </article>
     </div>
-    <p class="planes-sostiene"><b>Tu suscripción también sostiene La Curaduría.</b> Contribuyes al desarrollo de nuestras herramientas y al periodismo cultural independiente.</p>
-    <p class="nota centro">Diciembre, enero y febrero son de gracia: el año del plan empieza a contar en marzo de 2027. Tienes 5 días hábiles para retractarte. Quienes entran como fundadores renuevan con 30 % de descuento. Precios en COP.</p>
+    <article class="plan-basico">
+      <div>
+        <h3>Básico</h3>
+        <p>Crea tu perfil y empieza a explorar la red cultural.</p>
+      </div>
+      <p class="basico-precio">Gratis</p>
+      <a class="btn" href="https://lacuraduria.net/login">Crea tu perfil gratis</a>
+    </article>
+    <p class="cupos"><b>100 cupos Lista. 50 cupos fundadores compartidos entre Pro y Lista Pro.</b></p>
+    <p class="planes-calcula"><a class="btn btn-coral btn-xl" href="https://lacuraduria.net/pricing">Haz parte de La Curaduría</a></p>
+    <p class="nota centro">Pagas en Mercado Pago: tarjeta, PSE o efectivo. Tienes 5 días hábiles para retractarte. Quienes entran como fundadores renuevan con 30 % de descuento. Precios en COP.</p>
   </section>
 
-  <!-- 7 · CIERRE: el único bloque coral de la página. -->
+  <!-- 07 · NUESTRO PROPÓSITO -->
+  <section class="seccion l27-proposito" id="proposito">
+    <p class="ceja">Nuestro propósito</p>
+    <h2 class="titulo">Queremos que vivir de la cultura sea posible.</h2>
+    <div class="l27-dos">
+      <p>Creemos en el potencial de las escenas independientes, en el valor de las comunidades y en la capacidad de la tecnología para transformar las economías culturales.</p>
+      <p>Construimos infraestructura para que los artistas puedan dedicarse a crear, los gestores puedan desarrollar proyectos sostenibles y las audiencias puedan participar activamente en la vida cultural de sus ciudades.</p>
+    </div>
+    <p class="proposito-lema">Desarrollamos audiencias. Consolidamos comunidades.</p>
+  </section>
+
+  <!-- 08 · CIERRE: el único bloque coral de la página. -->
   <section class="cierre">
     <div class="cierre-panel">
       <img class="cierre-foto" src="/img/fiestas/fiesta-02.jpg" alt="" aria-hidden="true" loading="lazy">
       <span class="cierre-icono" aria-hidden="true"><svg class="icono-svg" viewBox="0 0 315 244" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M210.859 70.1488H84.9397C76.8361 70.1488 70.2807 76.7083 70.2807 84.7802V140.298H126.693C134.368 140.298 140.578 146.512 140.578 154.156V210.463H70.2972C31.4592 210.463 0 179.063 0 140.314V70.1652C0 31.4001 31.4756 0 70.2807 0H210.859C249.664 0 281.139 31.4165 281.139 70.1488H210.842H210.859ZM280.843 70.3132H281.156V140.462C242.351 140.462 210.875 171.878 210.875 210.611H140.43C140.43 133.13 203.233 70.4447 280.859 70.2967L280.843 70.3132Z"/><path d="M276.495 244C297.499 244 314.526 227.005 314.526 206.04C314.526 185.076 297.499 168.081 276.495 168.081C255.491 168.081 238.464 185.076 238.464 206.04C238.464 227.005 255.491 244 276.495 244Z"/></svg></span>
-      <h2 class="cierre-titulo">Cambia el algoritmo<br>por La Curaduría.</h2>
+      <p class="cierre-ceja">La Curaduría 2027</p>
+      <h2 class="cierre-titulo">Hagamos crecer la cultura.</h2>
+      <p class="cierre-bajada">Una red. Mejores herramientas. Nuevas oportunidades.</p>
       <div class="cierre-acciones">
-        <a class="btn btn-xl btn-negro" href="https://lacuraduria.net/pricing">Separa tu cupo</a>
-        <a class="btn btn-xl btn-linea" href="https://lacuraduria.net/login">Inicia gratis</a>
+        <a class="btn btn-xl btn-negro" href="https://lacuraduria.net/login">Crea tu perfil gratis</a>
       </div>
+      <a class="cierre-dominio" href="https://lacuraduria.net">lacuraduria.net</a>
     </div>
   </section>
 </main>
 
-<!-- PIE DE PÁGINA, con el estilo del de Shotgun Pro. Los enlaces son los que ya existen: los de
-     la portada (/nosotros, /contacto, /camiseta, /terminos, /privacidad, que lacuraduria.com
-     resuelve), las secciones de lacuraduria.net y las redes oficiales que lista prensa.html. -->
 <footer class="pie">
   <div class="pie-int">
     <div class="pie-marca">
@@ -417,10 +304,9 @@
       <div class="pie-col">
         <p class="pie-titulo">Productos</p>
         <ul>
+          <li><a href="https://lacuraduria.net/pro">La Consola</a></li>
           <li><a href="https://lacuraduria.net">La Guía</a></li>
-          <li><a href="https://lacuraduria.net/pricing">La Consola</a></li>
-          <li><a href="?producto=apps">Apps</a></li>
-          <li><a href="#enlace">ENLACE</a></li>
+          <li><a href="#ecosistema">ENLACE</a></li>
           <li><a href="#planes">Planes</a></li>
         </ul>
       </div>
@@ -460,71 +346,6 @@
   </div>
 </footer>
 
-<!-- EL SIMULADOR: una capa que se abre encima de la página desde cualquier enlace a #simulador
-     (el botón de la propuesta de valor y el de precios). Traído de consola.html. Todo sale de
-     los números de la persona y de su propio supuesto: no promete resultados. -->
-<dialog class="capa" id="simulador" aria-labelledby="sim-titulo">
-  <div class="capa-cab">
-    <h2 class="sim-titulo" id="sim-titulo">Calcula cuánto podrías ganar usando La Curaduría.</h2>
-    <form method="dialog"><button class="capa-cerrar" aria-label="Cerrar el simulador"><i class="ic" style="--i:url(/iconos/x.svg)" aria-hidden="true"></i></button></form>
-  </div>
-    <div class="sim" id="sim">
-      <form class="sim-datos" id="sim-form" novalidate>
-        <fieldset class="sim-modo">
-          <legend>Cómo recibes ingresos</legend>
-          <label><input type="radio" name="modo" value="entradas" checked><span>Vendo entradas</span></label>
-          <label><input type="radio" name="modo" value="fechas"><span>Me contratan por fecha</span></label>
-        </fieldset>
-        <div class="sim-campo">
-          <label for="sim-eventos"><span id="sim-eventos-rotulo">Eventos al año</span><output id="sim-eventos-valor" for="sim-eventos">6</output></label>
-          <input id="sim-eventos" type="range" min="1" max="40" step="1" value="6">
-        </div>
-        <div class="sim-campo" id="sim-cantidad-campo">
-          <label for="sim-cantidad"><span>Entradas que vendes por evento</span><output id="sim-cantidad-valor" for="sim-cantidad">80</output></label>
-          <input id="sim-cantidad" type="range" min="10" max="2000" step="10" value="80">
-        </div>
-        <div class="sim-campo">
-          <label for="sim-precio"><span id="sim-precio-rotulo">Precio promedio de la entrada</span><output id="sim-precio-valor" for="sim-precio">$40.000</output></label>
-          <input id="sim-precio" type="range" min="10000" max="300000" step="5000" value="40000">
-        </div>
-        <div class="sim-campo">
-          <label for="sim-pct"><span id="sim-pct-rotulo">Cuánto más crees que puedes vender</span><output id="sim-pct-valor" for="sim-pct">15 %</output></label>
-          <input id="sim-pct" type="range" min="0" max="50" step="1" value="15">
-          <small>Es tu supuesto. Muévelo y mira qué cambia.</small>
-        </div>
-      </form>
-      <div class="sim-resultado" aria-live="polite">
-        <span class="sim-rotulo">Ingresos adicionales al año</span>
-        <p class="sim-cifra" id="sim-adicional">$0</p>
-        <p class="sim-frase" id="sim-frase"></p>
-        <div class="sim-barras" id="sim-barras" aria-hidden="true">
-          <div class="sim-barra"><span>Suscripción Pro</span><i id="sim-barra-costo"></i><b id="sim-costo"></b></div>
-          <div class="sim-barra sim-barra-gana"><span>Lo que vendes de más</span><i id="sim-barra-gana"></i><b id="sim-gana"></b></div>
-        </div>
-        <dl class="sim-detalle">
-          <div><dt>Hoy, al año</dt><dd id="sim-base"></dd></div>
-          <div><dt>Con tu supuesto</dt><dd id="sim-total"></dd></div>
-          <div id="sim-retorno-fila"><dt>Retorno</dt><dd id="sim-retorno"></dd></div>
-        </dl>
-        <p class="sim-aviso">Es una estimación con tus propios números, no una promesa de resultados.</p>
-      </div>
-    </div>
-</dialog>
-
-<!-- Pedir un demo de Apps. Como en el wireframe: no envía nada; deja copiar un brief.
-     PENDIENTE: conectar el canal de contacto (correo o formulario) cuando Nicolás lo defina. -->
-<dialog class="demo" id="demo" aria-labelledby="demo-titulo">
-  <form method="dialog"><button class="demo-cerrar" aria-label="Cerrar">Cerrar</button></form>
-  <h2 id="demo-titulo">Conversemos sobre tu evento.</h2>
-  <p>Copia este brief y compártelo con el equipo de La Curaduría.</p>
-  <textarea id="demo-brief" aria-label="Brief para pedir un demo">Evento o proyecto:
-Fecha y ciudad:
-Tipo de encuentro:
-Qué necesitas organizar:
-Contacto profesional:</textarea>
-  <div class="demo-pie"><button type="button" class="btn" id="demo-copiar">Copiar brief</button><p id="demo-estado" aria-live="polite"></p></div>
-</dialog>
-
-<script src="/estilo/curaduria.js?v=20261215e"></script>
+<script src="/estilo/landing-2027.js?v=20261214a"></script>
 </body>
 </html>
