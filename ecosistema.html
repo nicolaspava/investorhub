@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La escena se construye conectando · La Curaduría</title>
+<meta name="robots" content="noindex">
+<!-- ANIMACIÓN «La escena se construye conectando», versión 2 (5 dic 2026), dentro del manual
+     de marca de La Curaduría:
+       · Retícula modular de 12 columnas, esquinas a 90°, divisiones precisas.
+       · Negro para el fondo y la estructura; blanco para el texto; coral para la acción, la
+         selección y lo destacado; cian para los datos, las señales y los estados.
+       · Cada actor con su color de perfil (el mismo de la landing): audiencias amarillo,
+         periodistas cian, artistas marfil, gestores rosado, promotores verde.
+       · Títulos en Space Grotesk, texto en Geist, datos y rótulos en Geist Mono.
+     La red vive a la izquierda, en cinco carriles ordenados como la cadena de valor:
+       audiencias · periodistas · gestores · artistas · promotores
+     Los gestores van al centro porque manejan el software; puede haber artistas gestores.
+     Los nodos empiezan sueltos y torcidos (escena fragmentada) y se alinean a la retícula a
+     medida que se conectan. Las conexiones son trazos a 90° con señales cian que los recorren.
+     A la derecha, la plataforma: las pantallas reales de La Curaduría (perfil, teléfono,
+     cartelera, evento, La Consola y el mosaico de todo), unidas a la red con una línea coral.
+       01 fragmentado (0–6 s) · 02 descubrimiento (6–13) · 03 comunidad (13–19)
+       04 del vivo (19–26) · 05 gestión (26–32) · 06 la plataforma (32–37) · cierre (37–42)
+     Controles: espacio pausa; la barra de abajo salta de escena; ?t=20 empieza en ese segundo.
+     ?incrustado=1 (la usa curaduria.html dentro de un iframe): sin fondo, sin cabecera, sin
+     rótulos de escena, sin controles y sin el cierre; recorta el alto vacío de arriba y abajo.
+     Habla con la página por postMessage: recibe {eco:'saltar', t} y {eco:'pausa', v} y
+     manda {eco:'t', t} cuatro veces por segundo.
+     Para grabar: ?captura=1 apaga el reloj y window.renderAt(t) dibuja el segundo t.
+     Todo es determinista: siempre sale igual. La versión 1 (la red libre, lima y lavanda)
+     quedó en el historial de git. -->
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url('/fuentes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: block; }
+  @font-face { font-family: 'Geist Mono'; src: url('/fuentes/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'Geist'; src: url('/fuentes/geist.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .ctl { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(720px, calc(100% - 32px)); display: flex; align-items: center; gap: 16px; opacity: .3; transition: opacity .3s; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; color: #FFFFF6; }
+  .ctl:hover, .ctl:focus-within { opacity: 1; }
+  .ctl button { all: unset; cursor: pointer; padding: 6px 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 246, .3); }
+  .ctl button:focus-visible, .linea:focus-visible { outline: 2px solid #FF6A62; outline-offset: 2px; }
+  .linea { position: relative; flex: 1; height: 20px; cursor: pointer; }
+  .linea::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: rgba(255, 255, 246, .16); }
+  .linea i { position: absolute; left: 0; top: 9px; height: 2px; background: #FF6A62; }
+  .linea b { position: absolute; top: 6px; width: 1px; height: 8px; background: rgba(255, 255, 246, .5); }
+  .captura .ctl { display: none; }
+  .incrustado, .incrustado body { background: transparent; }
+  .incrustado .ctl { display: none; }
+</style>
+</head>
+<body>
+<canvas id="lienzo" role="img" aria-label="Animación: los cinco actores de la escena (audiencias, periodistas, artistas, gestores y promotores) empiezan sueltos y se ordenan en una retícula a medida que se conectan: el artista publica su página, los periodistas lo amplifican, las audiencias lo siguen y forman comunidad, los promotores lo llevan a un evento en vivo y los gestores organizan la gira en La Consola. Todo corre sobre La Curaduría. Cierre: La escena se construye conectando. La Curaduría, el sistema para mover la cultura."></canvas>
+<div class="ctl" id="ctl" aria-label="Controles de la animación">
+  <button type="button" id="pausa">Pausa</button>
+  <div class="linea" id="linea" role="slider" aria-label="Momento de la animación" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0" tabindex="0"><i id="avance"></i></div>
+  <span id="reloj">00:00</span>
+</div>
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var CAPTURA = Q.has('captura');
+  if (CAPTURA) document.documentElement.classList.add('captura');
+  var INC = Q.has('incrustado');
+  if (INC) document.documentElement.classList.add('incrustado');
+  var DUR = INC ? 37.4 : 42;
+
+  // ── Marca ───────────────────────────────────────────────────────────────────────────
+  var C = {
+    negro: '#000000', panel: [10, 10, 11], panel2: [16, 16, 18], tinta: [255, 255, 246], tinta2: [184, 184, 176], tinta3: [133, 133, 125],
+    coral: [255, 106, 98], cian: [117, 230, 249]
+  };
+  var F = { titulo: '"Space Grotesk", sans-serif', texto: '"Geist", sans-serif', mono: '"Geist Mono", ui-monospace, monospace' };
+  var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; };
+
+  // ── Utilidades ──────────────────────────────────────────────────────────────────────
+  var semilla = 7;
+  var az = function () { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
+  var rnd = function (a, b) { return a + (b - a) * az(); };
+  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var suave = function (x) { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var sale = function (x) { x = cl(x); return 1 - Math.pow(1 - x, 4); };   // frena al llegar
+  var tramo = function (t, a, b) { return cl((t - a) / (b - a)); };
+  var lerp = function (a, b, u) { return a + (b - a) * u; };
+  var loma = function (t, a, b, c, d) { return t < a || t > d ? 0 : t < b ? suave(tramo(t, a, b)) : t < c ? 1 : 1 - suave(tramo(t, c, d)); };
+
+  // ── La retícula ─────────────────────────────────────────────────────────────────────
+  // 1920 × 1080, 12 columnas, márgenes de 96 y canales de 24 (columna de 122).
+  var MARGEN = 96, CANAL = 24, COL = (1920 - 2 * MARGEN - 11 * CANAL) / 12;
+  var colX = function (i) { return MARGEN + i * (COL + CANAL); };
+  var FILA0 = 312, PASO = 48, FILAS = 10;            // filas de la red: 312 … 744
+  var filaY = function (f) { return FILA0 + f * PASO; };
+  var EVENTO_Y = 816;                                 // la fila de los eventos en vivo
+
+  // ── Los carriles (la cadena de valor, de izquierda a derecha) ──────────────────────
+  var CARRILES = [
+    { k: 'publico', nombre: 'Audiencias', sub: 'fans · oyentes', color: [255, 195, 53], x: 180, filas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], doble: true, alinea: 13.4 },
+    { k: 'medios', nombre: 'Periodistas', sub: 'medios · radio · podcasts', color: [117, 230, 249], x: 372, filas: [1, 3, 5, 7], alinea: 7.6 },
+    // Los gestores van al centro: son quienes manejan el software. Algunos son artistas que
+    // gestionan su propio proyecto (el «artista gestor», mitad marfil y mitad rosado).
+    { k: 'gestores', nombre: 'Gestores/as', sub: 'managers · bookers', color: [255, 124, 152], x: 564, filas: [2, 5, 8], alinea: 26.2 },
+    { k: 'artistas', nombre: 'Artistas', sub: 'músicos · bandas · DJs', color: [237, 237, 230], x: 756, filas: [0, 2, 4, 6, 8], alinea: 6.4 },
+    { k: 'promotores', nombre: 'Promotores/as', sub: 'espacios · festivales', color: [0, 170, 116], x: 948, filas: [1, 4, 7], alinea: 19.4 }
+  ];
+  var nodos = [], de = {};
+  CARRILES.forEach(function (c, ci) {
+    de[c.k] = [];
+    var xs = c.doble ? [c.x - 14, c.x + 14] : [c.x];
+    c.filas.forEach(function (f) {
+      xs.forEach(function (x, j) {
+        var n = { c: c, ci: ci, x: x, y: filaY(f), fila: f, lado: j, tam: c.doble ? 8 : 12,
+          // Sueltos: corridos, torcidos y a la deriva, hasta que se alinean a la retícula.
+          dx: rnd(-54, 54), dy: rnd(-30, 30), giro: rnd(-0.8, 0.8), f: rnd(0.3, 0.7), ph: rnd(0, 6.28),
+          aparece: rnd(0.8, 4.4), alinea: c.alinea + rnd(0, c.doble ? 1.8 : 0.6) };
+        nodos.push(n); de[c.k].push(n);
+      });
+    });
+  });
+  var lanzamiento = de.artistas[2];                // el artista que publica (fila 4)
+  var artistaGestor = de.gestores[2];              // un gestor que también es artista (fila 8)
+  var EVENTO = { x: 660, y: EVENTO_Y };
+
+  // Cuánto se ha alineado un nodo (0 suelto, 1 en la retícula) y dónde está.
+  var orden = function (n, t) { return sale(tramo(t, n.alinea, n.alinea + 1.1)); };
+  var donde = function (n, t) {
+    var u = orden(n, t), suelto = 1 - u;
+    var x = n.x + (n.dx + Math.sin(t * n.f + n.ph) * 6) * suelto, y = n.y + (n.dy + Math.cos(t * n.f * 0.8 + n.ph) * 5) * suelto;
+    // En el evento en vivo, una parte de la audiencia se acerca al evento y vuelve.
+    if (n.c.k === 'publico') {
+      var v = loma(t, 21.9, 22.7, 23.3, 24.6) * (n.lado ? 0.34 : 0.2);
+      x = lerp(x, EVENTO.x, v * 0.25); y = lerp(y, EVENTO.y, v);
+    }
+    return [x, y];
+  };
+
+  // ── Las conexiones: trazos a 90° ────────────────────────────────────────────────────
+  var conexiones = [];
+  var orto = function (a, b, k) {
+    // De un nodo a otro de otro carril: sale en horizontal, sube o baja por el canal entre
+    // carriles (corrido según k para que los trazos no se monten) y llega en horizontal.
+    return function (t) {
+      var p = donde(a, t), q = donde(b, t), s = q[0] > p[0] ? 1 : -1;
+      var xm = (p[0] + q[0]) / 2 + ((k % 5) - 2) * 6;
+      return [[p[0] + s * 8, p[1]], [xm, p[1]], [xm, q[1]], [q[0] - s * 8, q[1]]];
+    };
+  };
+  var aEvento = function (a, k) {
+    return function (t) {
+      var p = donde(a, t);
+      if (a.c.k === 'publico') {
+        var xr = a.lado ? a.x + 26 : a.x - 26;
+        return [[p[0] + (a.lado ? 6 : -6), p[1]], [xr, p[1]], [xr, EVENTO.y], [EVENTO.x - 12, EVENTO.y]];
+      }
+      var lado = p[0] < EVENTO.x ? -1 : 1, dy = ((k % 3) - 1) * 6;
+      return [[p[0], p[1] + 8], [p[0], EVENTO.y + dy], [EVENTO.x - lado * -12, EVENTO.y + dy]];
+    };
+  };
+  var unir = function (o) { o.dura = o.dura || 0.7; o.alfa = o.alfa == null ? 0.42 : o.alfa; conexiones.push(o); return o; };
+  var k = 0;
+  // 01 · intentos que no llegan: trazos punteados que se quedan a mitad y se apagan.
+  [[de.artistas[0], de.promotores[0]], [de.medios[1], de.artistas[3]], [de.gestores[1], de.promotores[2]], [de.publico[6], de.medios[2]], [de.artistas[4], de.gestores[2]], [de.publico[13], de.artistas[1]]]
+    .forEach(function (par, i) { unir({ ruta: orto(par[0], par[1], k++), t0: 1.6 + i * 0.55, dura: 1, hasta: 0.45, roto: true, fin: 2.6 + i * 0.55 + 1.2, alfa: 0.5 }); });
+  // 02 · el artista publica: llega a los periodistas, y los periodistas a las audiencias.
+  de.medios.forEach(function (m, i) { unir({ ruta: orto(lanzamiento, m, k++), t0: 7.4 + i * 0.25, senal: { vel: 0.7 }, color: C.cian }); });
+  de.publico.forEach(function (n) {
+    var m = de.medios[Math.min(3, Math.floor(n.fila / 2.5))];
+    n.llega = 8.9 + n.fila * 0.2 + n.lado * 0.25;
+    unir({ ruta: orto(m, n, k++), t0: n.llega - 0.5, dura: 0.5, alfa: 0.3, senal: { vel: 0.55, n: 1 }, color: C.cian, apaga: [13.2, 0.16] });
+  });
+  // 03 · comunidad: la audiencia va y vuelve con artistas y periodistas.
+  de.artistas.forEach(function (a, i) {
+    [0, 1].forEach(function (j) { unir({ ruta: orto(de.publico[(i * 4 + j * 9) % 20], a, k++), t0: 14.2 + i * 0.22 + j * 0.3, senal: { vel: 0.4, dos: true, n: 2 }, color: C.cian, apaga: [32, 0.6] }); });
+  });
+  de.medios.forEach(function (m, i) { unir({ ruta: orto(m, de.artistas[(i + 1) % 5], k++), t0: 15.4 + i * 0.25, senal: { vel: 0.35, dos: true }, color: C.cian, apaga: [32, 0.6] }); });
+  // 04 · del vivo: los promotores encuentran artistas y audiencias; todo llega al evento.
+  de.promotores.forEach(function (p, i) {
+    unir({ ruta: orto(p, de.artistas[i * 2], k++), t0: 19.9 + i * 0.25, senal: { vel: 0.45, dos: true }, color: C.cian, apaga: [32, 0.6] });
+  });
+  [de.promotores[2], de.artistas[3]].forEach(function (a, i) { unir({ ruta: aEvento(a, k++), t0: 21.1 + i * 0.3, senal: { vel: 0.6, n: 2 }, color: C.coral, apaga: [26, 0.45] }); });
+  de.publico.filter(function (n, i) { return i % 4 === 1 || i % 4 === 2; }).forEach(function (n, i) {
+    unir({ ruta: aEvento(n, k++), t0: 21.6 + i * 0.08, dura: 0.5, alfa: 0.28, senal: { vel: 0.7, n: 1 }, color: C.coral, apaga: [26, 0.25] });
+  });
+  // 05 · gestión: los gestores conectan artistas con promotores, festivales y medios.
+  de.gestores.forEach(function (g, i) {
+    unir({ ruta: orto(de.artistas[Math.min(4, i * 2 + 1)], g, k++), t0: 26.6 + i * 0.25, senal: { vel: 0.5, dos: true, n: 2 }, color: C.cian });
+    unir({ ruta: orto(g, de.promotores[i], k++), t0: 27.1 + i * 0.25, senal: { vel: 0.55, dos: true, n: 2 }, color: C.cian });
+    if (i !== 1) unir({ ruta: orto(g, de.medios[i + 1], k++), t0: 27.6 + i * 0.25, senal: { vel: 0.45, dos: true }, color: C.cian });
+  });
+
+  unir({ ruta: orto(artistaGestor, de.artistas[4], k++), t0: 28.2, senal: { vel: 0.5, dos: true }, color: C.cian });
+
+  // Largo de un trazo y el punto que queda a una fracción u de su largo.
+  var medirRuta = function (pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]); return L; };
+  var enRuta = function (pts, u) {
+    var L = medirRuta(pts), falta = L * cl(u);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+      if (falta <= d || i === pts.length - 1) { var f = d ? cl(falta / d) : 0; return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; }
+      falta -= d;
+    }
+    return pts[pts.length - 1];
+  };
+  var trazarHasta = function (pts, u) {
+    var L = medirRuta(pts), falta = L * cl(u);
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) {
+      var d = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+      if (falta >= d) { ctx.lineTo(pts[i][0], pts[i][1]); falta -= d; }
+      else { var f = d ? falta / d : 0; ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); break; }
+    }
+    ctx.stroke();
+  };
+
+  // ── La plataforma: pantallas reales de La Curaduría ────────────────────────────────
+  var img = function (src) { var i = new Image(); i.src = src; return i; };
+  var IMG = {
+    perfil: img('/img/producto/perfil-escritorio.jpg'), movil: img('/img/producto/movil-perfil.jpg'), cartelera: img('/img/producto/cartelera.jpg'),
+    evento: img('/img/producto/evento.jpg'), mapa: img('/img/producto/mapa.jpg'), logo: img('/img/logo-lc.svg')
+  };
+  // Cada pantalla: cuándo se ve, el marco (x, y, ancho, alto del contenido), la imagen y el
+  // recorte (en píxeles de la captura), la dirección, de qué nodo sale la línea coral y lo
+  // que se señala (una caja coral con su rótulo, en coordenadas de la captura).
+  var PANTALLAS = [
+    { t0: 6.2, t1: 13, marco: [1080, 248, 744, 465], im: 'perfil', rec: [0, 0, 1800, 1125], url: 'lacuraduria.net/la-payara', nodo: function () { return lanzamiento; },
+      marca: { t0: 7.0, t1: 10.1, caja: [180, 410, 900, 280], rotulo: 'el artista publica su página' }, marca2: { t0: 10.3, t1: 12.8, caja: [641, 625, 138, 56], rotulo: 'seguir' } },
+    { t0: 13, t1: 19, marco: [1312, 196, 316, 684], im: 'movil', rec: [0, 0, 780, 1688], url: '', telefono: true, nodo: function () { return de.publico[19]; },
+      marca: { t0: 14.4, t1: 18.6, caja: [346, 1424, 306, 88], rotulo: 'la audiencia sigue' } },
+    { t0: 19, t1: 22.4, marco: [1080, 248, 744, 512], im: 'cartelera', rec: [0, 0, 1600, 1100], url: 'lacuraduria.net/eventos', nodo: function () { return de.promotores[1]; },
+      marca: { t0: 19.8, t1: 22.2, caja: [646, 556, 308, 520], rotulo: 'el promotor publica la fecha' } },
+    { t0: 22.4, t1: 26, marco: [1080, 248, 744, 465], im: 'evento', rec: [0, 0, 1400, 875], url: 'lacuraduria.net/evento/el-vuelo-sinfonico', nodo: function () { return null; },
+      marca: { t0: 23, t1: 25.8, caja: [718, 354, 204, 50], rotulo: 'entradas' } },
+    { t0: 26, t1: 32, marco: [1080, 248, 744, 465], consola: true, url: 'lacuraduria.net/pro', nodo: function () { return de.gestores[1]; } },
+    { t0: 32, t1: 37.4, marco: [1080, 248, 744, 465], mosaico: true, url: 'lacuraduria.net', nodo: function () { return null; } }
+  ];
+  var pantallaEn = function (t) { for (var i = 0; i < PANTALLAS.length; i++) if (t < PANTALLAS[i].t1) return i; return PANTALLAS.length - 1; };
+
+  // ── El lienzo ───────────────────────────────────────────────────────────────────────
+  var lienzo = document.getElementById('lienzo'), ctx = lienzo.getContext('2d');
+  var W = 0, H = 0, dpr = 1, S = 1;
+  var medir = function () {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    S = Math.min(W / 1920, H / (INC ? 790 : 1080));
+  };
+  var marco = function () { ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * (W / 2 - 960 * S), dpr * (H / 2 - (INC ? 530 : 540) * S)); };
+  var texto = function (s, x, y, fuente, c, alfa, alinear, espaciado, base) {
+    if (alfa <= 0.01 || !s) return;
+    ctx.font = fuente; ctx.textAlign = alinear || 'left'; ctx.textBaseline = base || 'alphabetic'; ctx.fillStyle = rgba(c, alfa);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (espaciado || 0) + 'px';
+    ctx.fillText(s, x, y);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  };
+  var cuadrado = function (x, y, lado, c, alfa, giro) {
+    if (alfa <= 0.01) return;
+    ctx.save(); ctx.translate(x, y); if (giro) ctx.rotate(giro);
+    ctx.fillStyle = rgba(c, alfa); ctx.fillRect(-lado / 2, -lado / 2, lado, lado); ctx.restore();
+  };
+  // Recorte que cubre un rectángulo (como object-fit: cover, pegado arriba).
+  var recorte = function (rec, w, h) {
+    var sx = rec[0], sy = rec[1], sw = rec[2], sh = rec[3], r = w / h;
+    if (sw / sh > r) { var nw = sh * r; sx += (sw - nw) / 2; sw = nw; } else { sh = sw / r; }
+    return [sx, sy, sw, sh];
+  };
+  var cubrir = function (im, rec, x, y, w, h, alfa) {
+    if (!im.complete || !im.naturalWidth || alfa <= 0.01) return;
+    var r = recorte(rec, w, h);
+    ctx.globalAlpha = alfa; ctx.drawImage(im, r[0], r[1], r[2], r[3], x, y, w, h); ctx.globalAlpha = 1;
+  };
+  var aPantalla = function (rec, x, y, w, h, p) { var r = recorte(rec, w, h); return [x + (p[0] - r[0]) / r[2] * w, y + (p[1] - r[1]) / r[3] * h]; };
+
+  var ESCENAS = [
+    [0, '01', 'Una escena fragmentada', 'Cinco actores de la cultura que todavía no se encuentran.'],
+    [6, '02', 'Descubrimiento', 'El artista publica. Los periodistas lo cuentan y le abren audiencias.'],
+    [13, '03', 'Comunidad', 'La audiencia lo sigue y se ordena alrededor de lo que comparte.'],
+    [19, '04', 'Del público al vivo', 'Los promotores encuentran artistas y comunidades, y los vuelven fechas.'],
+    [26, '05', 'Gestión', 'Los gestores manejan el software: conectan artistas, promotores y medios desde La Consola.'],
+    [32, '06', 'La plataforma', 'No un centro: la retícula que hace las relaciones fáciles de encontrar y sostener.'],
+    [37.4, '', '', '']
+  ];
+  var guia = function (c) { return c.x + (c.doble ? -26 : -12); };   // la línea vertical de cada carril
+
+  var tAhora = 0;
+  var dibujar = function (t) {
+    tAhora = t;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (INC) ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+    else { ctx.fillStyle = C.negro; ctx.fillRect(0, 0, lienzo.width, lienzo.height); }
+    marco();
+    var cierre = suave(tramo(t, 37.2, 38.2));          // todo se apaga para el cierre
+    var red = 1 - 0.85 * cierre;
+    var capa = suave(tramo(t, 32, 33.4)) * (1 - cierre); // 06: la retícula se enciende
+
+    // ── La retícula de fondo: columnas y filas finas que se dibujan al empezar ──
+    var traza = sale(tramo(t, 0.2, 1.8));
+    ctx.lineWidth = 1;
+    for (var i = 0; i < 12; i++) {
+      [colX(i), colX(i) + COL].forEach(function (x) {
+        ctx.strokeStyle = rgba(C.tinta, 0.04 + 0.045 * capa);
+        ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, 1080 * traza); ctx.stroke();
+      });
+    }
+    for (var f = 0; f < FILAS; f++) {
+      ctx.strokeStyle = rgba(C.tinta, 0.03 + 0.04 * capa);
+      ctx.beginPath(); ctx.moveTo(MARGEN, filaY(f) + 0.5); ctx.lineTo(MARGEN + (1032 - MARGEN) * traza, filaY(f) + 0.5); ctx.stroke();
+    }
+    // Las líneas de estructura (arriba, abajo) con sus cruces.
+    [176, 880].forEach(function (yl) {
+      ctx.strokeStyle = rgba(C.tinta, 0.14 * traza);
+      ctx.beginPath(); ctx.moveTo(MARGEN, yl + 0.5); ctx.lineTo(MARGEN + (1920 - 2 * MARGEN) * traza, yl + 0.5); ctx.stroke();
+      [0, 4, 8, 12].forEach(function (c) {
+        var x = c === 12 ? 1920 - MARGEN : colX(c);
+        ctx.strokeStyle = rgba(C.tinta, 0.45 * traza);
+        ctx.beginPath(); ctx.moveTo(x - 6, yl + 0.5); ctx.lineTo(x + 6, yl + 0.5); ctx.moveTo(x + 0.5, yl - 6); ctx.lineTo(x + 0.5, yl + 6); ctx.stroke();
+      });
+    });
+    // 06 · el barrido coral que enciende la retícula.
+    if (t > 32 && t < 34.4) {
+      var bx = lerp(MARGEN, 1920 - MARGEN, sale(tramo(t, 32, 34.2)));
+      var g = ctx.createLinearGradient(bx - 160, 0, bx, 0);
+      g.addColorStop(0, rgba(C.coral, 0)); g.addColorStop(1, rgba(C.coral, 0.14));
+      ctx.fillStyle = g; ctx.fillRect(bx - 160, 176, 160, 704);
+      ctx.fillStyle = rgba(C.coral, 0.9); ctx.fillRect(bx, 176, 1.5, 704);
+    }
+
+    // ── Cabecera ──
+    var cab = INC ? 0 : suave(tramo(t, 0.6, 1.6)) * (1 - cierre);
+    texto('LA CURADURÍA', MARGEN, 128, '600 13px ' + F.mono, C.tinta, cab, 'left', 2);
+    texto('/  SISTEMA DE LA ESCENA', MARGEN + 136, 128, '500 13px ' + F.mono, C.tinta3, cab, 'left', 2);
+    var esc = ESCENAS.filter(function (e) { return e[1] && e[0] <= t; }).pop();
+    if (esc) {
+      texto(esc[1] + ' / 06', 1920 - MARGEN, 128, '500 13px ' + F.mono, C.cian, cab, 'right', 2);
+      for (var s2 = 0; s2 < 6; s2++) {
+        var on = s2 < +esc[1];
+        ctx.fillStyle = rgba(on ? C.cian : C.tinta, (on ? 0.9 : 0.2) * cab);
+        ctx.fillRect(1920 - MARGEN - 236 + s2 * 18, 122, 12, 2);
+      }
+    }
+
+    // ── Los carriles: su nombre arriba, con el cuadro de color del perfil ──
+    CARRILES.forEach(function (c, ci) {
+      var a = suave(tramo(t, 0.9 + ci * 0.15, 1.9 + ci * 0.15)) * red;
+      var foco = c.k === 'artistas' ? loma(t, 6, 6.4, 8, 9) : c.k === 'medios' ? loma(t, 7.4, 7.8, 12, 13) : c.k === 'publico' ? loma(t, 9, 9.6, 18.4, 19) : c.k === 'promotores' ? loma(t, 19.2, 19.6, 25.4, 26) : c.k === 'gestores' ? loma(t, 26, 26.4, 31.4, 32) : 0;
+      var xL = guia(c);
+      cuadrado(xL + 4, 216, 8, c.color, a);
+      texto(c.nombre.toUpperCase(), xL + 16, 220, '600 13px ' + F.mono, C.tinta, a * (0.7 + 0.3 * foco), 'left', 1.5);
+      texto(c.sub, xL, 240, '400 11px ' + F.mono, C.tinta3, a, 'left', 0.3);
+      // La guía vertical del carril, que aparece cuando el carril se ordena.
+      ctx.strokeStyle = rgba(c.color, (0.14 + 0.5 * foco) * a * sale(tramo(t, c.alinea, c.alinea + 1.2)));
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xL + 0.5, 288); ctx.lineTo(xL + 0.5, 768); ctx.stroke();
+      if (foco > 0.01) { ctx.fillStyle = rgba(C.coral, foco * a); ctx.fillRect(xL, 194, 34 * foco, 2); }
+    });
+
+    // ── Las conexiones ──
+    conexiones.forEach(function (o) {
+      var u = sale(tramo(t, o.t0, o.t0 + o.dura)) * (o.hasta || 1);
+      if (u <= 0.001) return;
+      var alfa = o.alfa * red;
+      if (o.roto) alfa *= 1 - tramo(t, o.fin - 0.6, o.fin);
+      if (o.apaga) alfa *= lerp(1, o.apaga[1], suave(tramo(t, o.apaga[0] - 0.8, o.apaga[0])));
+      if (alfa <= 0.01) return;
+      var pts = o.ruta(t);
+      ctx.lineWidth = 1; ctx.lineJoin = 'miter';
+      if (o.roto) ctx.setLineDash([3, 5]);
+      ctx.strokeStyle = rgba(C.tinta, alfa);
+      trazarHasta(pts, u);
+      ctx.setLineDash([]);
+      // La punta mientras se dibuja; si es un intento roto, una × donde se queda.
+      if (u < (o.hasta || 1) - 0.001) { var p = enRuta(pts, u); cuadrado(p[0], p[1], 4, o.roto ? C.tinta : (o.color || C.cian), cl(alfa * 2)); }
+      if (o.roto && u >= o.hasta - 0.01) { var pr = enRuta(pts, u); texto('×', pr[0] + 6, pr[1] + 4, '500 13px ' + F.mono, C.tinta3, cl(alfa * 1.6)); }
+      // Las señales que recorren el trazo (datos: cian; hacia el evento: coral).
+      if (o.senal && u >= 0.999) {
+        var n = o.senal.n || 1, L = medirRuta(pts) || 1;
+        for (var q = 0; q < n; q++) {
+          var v = ((t - o.t0 - o.dura) * o.senal.vel * 300 / L + q / n) % 1;
+          if (o.senal.dos && q % 2) v = 1 - v;
+          var ps = enRuta(pts, v);
+          cuadrado(ps[0], ps[1], 4, o.color || C.cian, cl(alfa * 2.2));
+        }
+      }
+    });
+
+    // ── El evento en vivo ──
+    var ev = suave(tramo(t, 20.8, 21.6)) * red;
+    if (ev > 0.01) {
+      var pico = loma(t, 22.6, 22.9, 23.4, 24.4);
+      cuadrado(EVENTO.x, EVENTO.y, 14 + 4 * pico, C.coral, ev);
+      for (var r = 0; r < 3; r++) {
+        var fr = ((t - 22.8) * 0.9 + r / 3) % 1;
+        if (t > 22.8 && t < 25.4) {
+          var ld = 16 + 90 * fr;
+          ctx.strokeStyle = rgba(C.coral, 0.6 * (1 - fr) * cl(25.4 - t)); ctx.lineWidth = 1;
+          ctx.strokeRect(EVENTO.x - ld / 2, EVENTO.y - ld / 2, ld, ld);
+        }
+      }
+      texto('EVENTO EN VIVO', EVENTO.x + 20, EVENTO.y + 4, '600 12px ' + F.mono, C.coral, ev, 'left', 1.5);
+      texto('concierto · festival · fiesta', EVENTO.x + 20, EVENTO.y + 22, '400 11px ' + F.mono, C.tinta3, ev, 'left', 0.3);
+    }
+
+    // ── Los nodos: cuadros del color de su perfil, torcidos hasta que se alinean ──
+    nodos.forEach(function (n) {
+      var aparece = suave(tramo(t, n.aparece, n.aparece + 0.9));
+      var u = orden(n, t), p = donde(n, t);
+      var luz = 0.35 + 0.65 * u;
+      if (n.llega) luz = Math.max(luz, 0.35 + 0.65 * sale(tramo(t, n.llega, n.llega + 0.4)));
+      cuadrado(p[0], p[1], n.tam, n.c.color, aparece * luz * red, n.giro * (1 - u));
+      if (n === artistaGestor) {
+        // La mitad izquierda en marfil (artista) sobre el rosado (gestor).
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(n.giro * (1 - u));
+        ctx.fillStyle = rgba([237, 237, 230], aparece * luz * red); ctx.fillRect(-n.tam / 2, -n.tam / 2, n.tam / 2, n.tam); ctx.restore();
+        var ag = loma(t, 26.8, 27.3, 31.4, 32) * red;
+        if (ag > 0.01) {
+          ctx.strokeStyle = rgba(C.coral, ag); ctx.lineWidth = 1.5; ctx.strokeRect(p[0] - 12, p[1] - 12, 24, 24);
+          texto('ARTISTA GESTOR/A', p[0] - 12, p[1] + 30, '600 11px ' + F.mono, C.coral, ag, 'left', 1.2);
+        }
+      }
+      // El artista que publica: marco coral y un pulso cuadrado.
+      if (n === lanzamiento) {
+        var pl = loma(t, 6.3, 6.6, 12.6, 13) * red;
+        if (pl > 0.01) {
+          ctx.strokeStyle = rgba(C.coral, pl); ctx.lineWidth = 1.5; ctx.strokeRect(p[0] - 12, p[1] - 12, 24, 24);
+          var fr2 = tramo(t, 6.4, 7.8);
+          if (fr2 > 0 && fr2 < 1) { var l2 = 24 + 60 * fr2; ctx.strokeStyle = rgba(C.coral, 0.7 * (1 - fr2)); ctx.strokeRect(p[0] - l2 / 2, p[1] - l2 / 2, l2, l2); }
+          texto('NUEVO PROYECTO', p[0] - 12, p[1] - 22, '600 11px ' + F.mono, C.coral, pl, 'left', 1.2);
+        }
+      }
+    });
+    // 03 · la comunidad: un corchete coral que agrupa la columna de la audiencia ya ordenada.
+    var com = suave(tramo(t, 15, 16)) * red * (1 - 0.5 * suave(tramo(t, 31.5, 32.5)));
+    if (com > 0.01) {
+      var x1 = 180 - 40, y1 = filaY(0) - 14, y2 = filaY(9) + 14, lc = (y2 - y1) * com;
+      ctx.strokeStyle = rgba(C.coral, 0.85 * com); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x1 + 8, y1); ctx.lineTo(x1, y1); ctx.lineTo(x1, y1 + lc); if (com > 0.98) ctx.lineTo(x1 + 8, y2); ctx.stroke();
+      ctx.save(); ctx.translate(x1 - 12, (y1 + y2) / 2); ctx.rotate(-Math.PI / 2);
+      texto('COMUNIDAD', 0, 0, '600 11px ' + F.mono, C.coral, com, 'center', 2, 'middle'); ctx.restore();
+    }
+
+    // ── 06 · La Curaduría como retícula: un riel que une los cinco carriles ──
+    if (capa > 0.01) {
+      var ry = 278, rx0 = guia(CARRILES[0]), rx1 = guia(CARRILES[4]) + 84, ur = sale(tramo(t, 32.3, 33.6));
+      ctx.strokeStyle = rgba(C.coral, 0.85 * capa); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(lerp(rx0, rx1, ur), ry); ctx.stroke();
+      CARRILES.forEach(function (c, ci) {
+        var ud = sale(tramo(t, 33 + ci * 0.15, 33.7 + ci * 0.15)), xd = guia(c);
+        ctx.strokeStyle = rgba(C.coral, 0.5 * capa); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(xd + 0.5, ry); ctx.lineTo(xd + 0.5, ry + (768 - ry) * ud); ctx.stroke();
+        cuadrado(xd, ry, 6, C.coral, capa * ud);
+        if (t > 33.6) cuadrado(xd, ry + (768 - ry) * (((t - 33.6) * 0.45 + ci * 0.21) % 1), 4, C.coral, capa);
+      });
+      ['comunidades', 'contenidos', 'campañas', 'perfiles', 'fechas'].forEach(function (s, i) {
+        var a3 = loma(t, 33.4 + i * 0.25, 33.9 + i * 0.25, 36.8, 37.4);
+        texto(s, guia(CARRILES[i]) + 10, ry - 7, '500 11px ' + F.mono, C.cian, a3, 'left', 0.3);
+      });
+    }
+
+    // ── La plataforma: la pantalla de la derecha ──
+    var ip = pantallaEn(t), P = PANTALLAS[ip], Pa = ip > 0 ? PANTALLAS[ip - 1] : null;
+    var entraP = suave(tramo(t, 6.2, 7.0)) * (1 - cierre);
+    if (entraP > 0.01) {
+      // El marco cambia de tamaño entre pantallas (0,7 s); el contenido se funde.
+      var cambio = Pa ? sale(tramo(t, P.t0, P.t0 + 0.7)) : 1;
+      var m = Pa ? P.marco.map(function (v, j) { return lerp(Pa.marco[j], v, cambio); }) : P.marco;
+      var bar = 32, X = m[0], Y = m[1] - bar + (1 - entraP) * 24, Wp = m[2], Hp = m[3] + bar;
+      // La ventana: negro, filo fino, esquinas a 90°, barra con la dirección.
+      ctx.fillStyle = rgba(C.panel, entraP); ctx.fillRect(X, Y, Wp, Hp);
+      ctx.fillStyle = rgba(C.panel2, entraP); ctx.fillRect(X, Y, Wp, bar);
+      ctx.strokeStyle = rgba(C.tinta, 0.16 * entraP); ctx.lineWidth = 1; ctx.strokeRect(X + 0.5, Y + 0.5, Wp - 1, Hp - 1);
+      ctx.beginPath(); ctx.moveTo(X, Y + bar + 0.5); ctx.lineTo(X + Wp, Y + bar + 0.5); ctx.stroke();
+      [0, 1, 2].forEach(function (d) { ctx.fillStyle = rgba(d === 0 ? C.coral : C.tinta, (d === 0 ? 0.9 : 0.25) * entraP); ctx.fillRect(X + 14 + d * 14, Y + 13, 6, 6); });
+      var url = cambio < 0.5 && Pa ? Pa.url : P.url;
+      texto(url, X + 64, Y + 20, '500 12px ' + F.mono, C.tinta3, entraP, 'left', 0.3);
+      var cY = Y + bar, cH = Hp - bar;
+      ctx.save(); ctx.beginPath(); ctx.rect(X, cY, Wp, cH); ctx.clip();
+      var aN = sale(tramo(t, P.t0 + 0.2, P.t0 + 0.8));
+      if (Pa && aN < 0.99) contenido(Pa, X, cY, Wp, cH, (1 - aN) * entraP, t);
+      contenido(P, X, cY, Wp, cH, (Pa ? aN : 1) * entraP, t);
+      ctx.restore();
+      // La línea coral que une el nodo con la pantalla (a 90°), con su pulso.
+      var n0 = P.nodo && P.nodo();
+      var al = loma(t, P.t0 + 0.4, P.t0 + 1.2, P.t1 - 0.5, P.t1) * entraP;
+      if (n0 && al > 0.01) {
+        var pn = donde(n0, t), xm = 1048 - n0.ci * 4, yP = cY + Math.min(cH * 0.3, 160);
+        var ptsL = [[pn[0] + 12, pn[1]], [xm, pn[1]], [xm, yP], [X, yP]];
+        ctx.strokeStyle = rgba(C.coral, 0.85 * al); ctx.lineWidth = 1.5;
+        trazarHasta(ptsL, sale(tramo(t, P.t0 + 0.4, P.t0 + 1.3)));
+        cuadrado(X, yP, 6, C.coral, al);
+        if (t > P.t0 + 1.3) { var pv = enRuta(ptsL, ((t - P.t0) * 0.6) % 1); cuadrado(pv[0], pv[1], 4, C.coral, al); }
+      }
+      // El evento también se une a su pantalla.
+      if (P.im === 'evento') {
+        var al2 = loma(t, 22.6, 23.2, 25.5, 26) * entraP, yE = cY + 140;
+        // Sale por debajo del evento para no cruzar su nombre.
+        var ptsE = [[EVENTO.x, EVENTO.y + 12], [EVENTO.x, 856], [1040, 856], [1040, yE], [X, yE]];
+        ctx.strokeStyle = rgba(C.coral, 0.85 * al2); ctx.lineWidth = 1.5;
+        trazarHasta(ptsE, sale(tramo(t, 22.6, 23.4)));
+        cuadrado(X, yE, 6, C.coral, al2);
+      }
+    }
+
+    // ── El rótulo de la escena, abajo a la izquierda ──
+    ESCENAS.forEach(function (e, i) {
+      if (!e[1] || INC) return;
+      var fin = ESCENAS[i + 1][0];
+      var a = loma(t, e[0] + 0.2, e[0] + 0.8, fin - 0.6, fin), y = 948 + (1 - sale(tramo(t, e[0] + 0.2, e[0] + 0.9))) * 12;
+      ctx.fillStyle = rgba(C.coral, a); ctx.fillRect(MARGEN, y - 33, 34 * a, 2);
+      texto('ESCENA ' + e[1], MARGEN + 46, y - 32, '600 12px ' + F.mono, C.tinta3, a, 'left', 2, 'middle');
+      texto(e[2], MARGEN, y + 12, '700 40px ' + F.titulo, C.tinta, a, 'left', -1);
+      texto(e[3], MARGEN, y + 46, '400 18px ' + F.texto, C.tinta2, a);
+    });
+
+    // ── El cierre ──
+    if (t > 37.4 && !INC) {
+      var f1 = sale(tramo(t, 37.8, 38.9)), f2 = sale(tramo(t, 39.4, 40.3)), f3 = sale(tramo(t, 39.9, 40.8));
+      ctx.fillStyle = rgba(C.coral, f1); ctx.fillRect(colX(2), 383, 34 * f1, 2);
+      texto('LA CURADURÍA', colX(2) + 46, 384, '600 13px ' + F.mono, C.tinta3, f1, 'left', 2, 'middle');
+      texto('La escena se construye', colX(2), 500 + 14 * (1 - f1), '700 104px ' + F.titulo, C.tinta, f1, 'left', -4);
+      texto('conectando.', colX(2), 612 + 14 * (1 - f1), '700 104px ' + F.titulo, C.coral, f1, 'left', -4);
+      if (IMG.logo.complete && IMG.logo.naturalWidth && f2 > 0.01) {
+        ctx.globalAlpha = f2;
+        var lw = 260, lh = lw * IMG.logo.naturalHeight / IMG.logo.naturalWidth;
+        ctx.drawImage(IMG.logo, colX(2), 712 + 8 * (1 - f2), lw, lh);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = rgba(C.tinta, 0.2 * f3); ctx.fillRect(colX(2) + lw + 32, 712 + lh * 0.1, 1, lh * 0.8);
+        texto('El sistema para mover la cultura.', colX(2) + lw + 64, 712 + lh / 2 + 8 * (1 - f3), '400 26px ' + F.texto, C.tinta2, f3, 'left', 0, 'middle');
+      }
+      texto('lacuraduria.net', 1920 - MARGEN, 960, '500 13px ' + F.mono, C.cian, f3, 'right', 2);
+    }
+    // Fundido al negro al principio y al final, para que la vuelta no tenga corte.
+    var negro = Math.max(1 - tramo(t, 0, 0.5), INC ? tramo(t, 36.6, 37.4) : tramo(t, 41.3, 42));
+    // Incrustada no hay negro que pintar: se desvanece el lienzo entero.
+    if (INC) lienzo.style.opacity = String(1 - negro);
+    else if (negro > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(0,0,0,' + negro + ')'; ctx.fillRect(0, 0, lienzo.width, lienzo.height); }
+  };
+
+  // El contenido de una pantalla: captura real, La Consola (en código) o el mosaico.
+  var contenido = function (P, x, y, w, h, alfa, t) {
+    if (alfa <= 0.01) return;
+    if (P.im) {
+      cubrir(IMG[P.im], P.rec, x, y, w, h, alfa);
+      [P.marca, P.marca2].forEach(function (mk) {
+        if (!mk) return;
+        var a = loma(t, mk.t0, mk.t0 + 0.4, mk.t1 - 0.3, mk.t1) * alfa;
+        if (a <= 0.01) return;
+        var p0 = aPantalla(P.rec, x, y, w, h, [mk.caja[0], mk.caja[1]]), p1 = aPantalla(P.rec, x, y, w, h, [mk.caja[0] + mk.caja[2], mk.caja[1] + mk.caja[3]]);
+        var bx = p0[0] - 4, by = p0[1] - 4, bw = p1[0] - p0[0] + 8, bh = p1[1] - p0[1] + 8;
+        ctx.strokeStyle = rgba(C.coral, a); ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, bh);
+        // Esquinas marcadas, a 90°.
+        ctx.lineWidth = 3;
+        [[bx, by, 1, 1], [bx + bw, by, -1, 1], [bx, by + bh, 1, -1], [bx + bw, by + bh, -1, -1]].forEach(function (e) {
+          ctx.beginPath(); ctx.moveTo(e[0] + e[2] * 10, e[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0], e[1] + e[3] * 10); ctx.stroke();
+        });
+        ctx.font = '600 11px ' + F.mono; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+        var etiqueta = mk.rotulo.toUpperCase(), tw = ctx.measureText(etiqueta).width + 16;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+        var ly = by - 24 < y + 4 ? by + bh + 4 : by - 24, lx = Math.max(x + 8, Math.min(bx, x + w - tw - 8));
+        ctx.fillStyle = rgba(C.coral, a); ctx.fillRect(lx, ly, tw, 20);
+        texto(etiqueta, lx + 8, ly + 10.5, '600 11px ' + F.mono, [10, 10, 11], a, 'left', 1, 'middle');
+      });
+    } else if (P.consola) consola(x, y, w, h, alfa, t);
+    else if (P.mosaico) {
+      var piezas = [['perfil', [0, 0, 1800, 1125], 'perfiles'], ['cartelera', [0, 0, 1600, 1100], 'cartelera'], ['evento', [0, 0, 1400, 875], 'eventos'], ['mapa', [0, 0, 1400, 875], 'atlas cultural']];
+      var gap = 8, tw2 = (w - gap * 3) / 2, th = (h - gap * 3) / 2;
+      ctx.fillStyle = rgba([4, 4, 5], alfa); ctx.fillRect(x, y, w, h);
+      piezas.forEach(function (pz, i) {
+        var a = sale(tramo(t, 32.4 + i * 0.25, 33.1 + i * 0.25)) * alfa;
+        var px = x + gap + (i % 2) * (tw2 + gap), py = y + gap + Math.floor(i / 2) * (th + gap) + (1 - a) * 10;
+        cubrir(IMG[pz[0]], pz[1], px, py, tw2, th, a);
+        ctx.fillStyle = rgba([0, 0, 0], 0.55 * a); ctx.fillRect(px, py + th - 30, tw2, 30);
+        ctx.strokeStyle = rgba(C.tinta, 0.14 * a); ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, tw2 - 1, th - 1);
+        cuadrado(px + 14, py + th - 15, 6, C.coral, a);
+        texto(pz[2].toUpperCase(), px + 24, py + th - 11, '600 11px ' + F.mono, C.tinta, a, 'left', 1.2);
+      });
+    }
+  };
+
+  // La Consola, dibujada con el sistema: barra lateral, la campaña y sus filas.
+  var consola = function (x, y, w, h, alfa, t) {
+    ctx.fillStyle = rgba(C.panel, alfa); ctx.fillRect(x, y, w, h);
+    var sb = 184;
+    ctx.fillStyle = rgba([6, 6, 7], alfa); ctx.fillRect(x, y, sb, h);
+    ctx.strokeStyle = rgba(C.tinta, 0.08 * alfa); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + sb + 0.5, y); ctx.lineTo(x + sb + 0.5, y + h); ctx.stroke();
+    texto('La Consola', x + 20, y + 40, '700 20px ' + F.titulo, C.tinta, alfa, 'left', -0.4);
+    texto('DE LA CURADURÍA', x + 20, y + 60, '500 10px ' + F.mono, C.tinta3, alfa, 'left', 1.4);
+    ['Inicio', 'Campañas', 'Calendario', 'Contactos', 'Prensa', 'Tienda'].forEach(function (s, i) {
+      var yy = y + 104 + i * 36, sel = i === 1;
+      if (sel) { ctx.fillStyle = rgba(C.tinta, 0.06 * alfa); ctx.fillRect(x + 8, yy - 14, sb - 16, 28); ctx.fillStyle = rgba(C.coral, alfa); ctx.fillRect(x + 8, yy - 14, 2, 28); }
+      texto(s, x + 24, yy + 5, (sel ? '600 ' : '400 ') + '14px ' + F.texto, sel ? C.tinta : C.tinta2, alfa);
+    });
+    var mx = x + sb + 28, my = y + 36;
+    ctx.fillStyle = rgba(C.coral, alfa); ctx.fillRect(mx, my - 1, 34, 2);
+    texto('CAMPAÑA', mx + 46, my, '600 11px ' + F.mono, C.tinta3, alfa, 'left', 1.6, 'middle');
+    texto('Gira de lanzamiento', mx, my + 44, '700 30px ' + F.titulo, C.tinta, alfa, 'left', -0.8);
+    texto('Objetivo: tres fechas y prensa en cada ciudad', mx, my + 72, '400 14px ' + F.texto, C.tinta2, alfa);
+    // El avance del objetivo: una barra cian que se llena.
+    var av = sale(tramo(t, 27.2, 31.2));
+    ctx.fillStyle = rgba(C.tinta, 0.1 * alfa); ctx.fillRect(mx, my + 92, w - sb - 56, 4);
+    ctx.fillStyle = rgba(C.cian, alfa); ctx.fillRect(mx, my + 92, (w - sb - 56) * (0.15 + 0.65 * av), 4);
+    // Las filas: con quién, qué y en qué estado va.
+    var FILAS2 = [
+      [[0, 170, 116], 'PROMOTOR', 'Propuesta de fecha', 26.9, 28.6, 'confirmada'],
+      [[0, 170, 116], 'FESTIVAL', 'Propuesta de fecha', 27.4, 29.6, 'confirmada'],
+      [[117, 230, 249], 'MEDIO', 'Entrevista y reseña', 27.9, 30.4, 'agendada'],
+      [[255, 195, 53], 'COMUNIDAD', 'Aviso a quienes te siguen', 28.4, 31.0, 'enviado']
+    ];
+    FILAS2.forEach(function (fr, i) {
+      var a = sale(tramo(t, fr[3], fr[3] + 0.5)) * alfa, yy = my + 124 + i * 52;
+      if (a <= 0.01) return;
+      ctx.strokeStyle = rgba(C.tinta, 0.08 * a); ctx.beginPath(); ctx.moveTo(mx, yy + 0.5); ctx.lineTo(x + w - 28, yy + 0.5); ctx.stroke();
+      cuadrado(mx + 4, yy + 26, 8, fr[0], a);
+      texto(fr[1], mx + 18, yy + 30, '600 11px ' + F.mono, C.tinta2, a, 'left', 1.4);
+      texto(fr[2], mx + 128, yy + 31, '400 15px ' + F.texto, C.tinta, a);
+      var hecho = t > fr[4], estado = (hecho ? fr[5] : 'en curso').toUpperCase();
+      ctx.font = '600 11px ' + F.mono; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+      var ew = ctx.measureText(estado).width + 30; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      var ex = x + w - 28 - ew;
+      ctx.strokeStyle = rgba(hecho ? C.cian : C.tinta, (hecho ? 0.6 : 0.2) * a); ctx.strokeRect(ex + 0.5, yy + 16.5, ew - 1, 20);
+      cuadrado(ex + 11, yy + 26.5, 5, hecho ? C.cian : C.tinta3, a);
+      texto(estado, ex + 20, yy + 27, '600 11px ' + F.mono, hecho ? C.cian : C.tinta3, a, 'left', 1, 'middle');
+    });
+    // La acción principal, en coral.
+    var ab = sale(tramo(t, 29.2, 29.8)) * alfa, bw = 176, bx2 = x + w - 28 - bw, by2 = y + h - 56;
+    ctx.fillStyle = rgba(C.coral, ab); ctx.fillRect(bx2, by2, bw, 36);
+    texto('Enviar propuestas', bx2 + bw / 2, by2 + 18.5, '600 14px ' + F.texto, [10, 10, 11], ab, 'center', 0, 'middle');
+    texto('EJEMPLO', mx, by2 + 18.5, '500 10px ' + F.mono, C.tinta3, alfa * 0.8, 'left', 1.6, 'middle');
+  };
+
+  // ── Reloj y controles ───────────────────────────────────────────────────────────────
+  medir();
+  window.addEventListener('resize', function () { medir(); if (pausa) dibujar(tAhora); });
+  window.renderAt = function (t) { dibujar(((t % DUR) + DUR) % DUR); return true; };
+  // Incrustada: avisa a la página en qué segundo va, y obedece sus órdenes.
+  var ultimo = -1;
+  var contar = function (t) {
+    if (!INC || parent === window) return;
+    var k = Math.floor(t * 4);
+    if (k !== ultimo) { ultimo = k; parent.postMessage({ eco: 't', t: t }, location.origin); }
+  };
+  var pausa = false, t0 = null, inicio = Number(Q.get('t')) || 0, avance = document.getElementById('avance'), reloj = document.getElementById('reloj');
+  var linea = document.getElementById('linea');
+  ESCENAS.forEach(function (e) { var b = document.createElement('b'); b.style.left = (e[0] / DUR * 100) + '%'; linea.appendChild(b); });
+  var poner = function (t) { inicio = t; t0 = null; };
+  var saltar = function (t) { var e = ESCENAS.filter(function (x) { return x[0] <= t; }).pop(); poner(e ? e[0] : 0); if (pausa) dibujar(inicio); };
+  linea.addEventListener('click', function (ev) { var r = linea.getBoundingClientRect(); saltar((ev.clientX - r.left) / r.width * DUR); });
+  linea.addEventListener('keydown', function (ev) {
+    var i = ESCENAS.findIndex(function (e, j) { return j === ESCENAS.length - 1 || ESCENAS[j + 1][0] > tAhora; });
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); saltar(ESCENAS[Math.min(i + 1, ESCENAS.length - 1)][0]); }
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); saltar(ESCENAS[Math.max(i - 1, 0)][0]); }
+  });
+  var alternar = function () { pausa = !pausa; document.getElementById('pausa').textContent = pausa ? 'Seguir' : 'Pausa'; if (!pausa) { poner(tAhora); requestAnimationFrame(cuadro); } };
+  document.getElementById('pausa').addEventListener('click', alternar);
+  document.addEventListener('keydown', function (ev) { if (ev.code === 'Space' && ev.target === document.body) { ev.preventDefault(); alternar(); } });
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cuadro = function (ahora) {
+    if (pausa) return;
+    if (t0 === null) t0 = ahora - inicio * 1000;
+    var t = ((ahora - t0) / 1000) % DUR;
+    dibujar(t);
+    contar(t);
+    avance.style.width = (t / DUR * 100) + '%';
+    linea.setAttribute('aria-valuenow', String(Math.floor(t)));
+    reloj.textContent = '00:' + String(Math.floor(t)).padStart(2, '0');
+    requestAnimationFrame(cuadro);
+  };
+  var arrancar = function () {
+    if (CAPTURA) { dibujar(inicio); return; }
+    if (quieto) { pausa = true; document.getElementById('pausa').textContent = 'Seguir'; dibujar(INC ? 34.5 : 40.5); contar(INC ? 34.5 : 40.5); return; }
+    requestAnimationFrame(cuadro);
+  };
+  if (INC) window.addEventListener('message', function (ev) {
+    if (ev.origin !== location.origin || !ev.data || ev.source !== parent) return;
+    if (ev.data.eco === 'saltar') { poner(Number(ev.data.t) || 0); if (pausa) { dibujar(inicio); contar(inicio); } }
+    if (ev.data.eco === 'pausa' && !quieto && !!ev.data.v !== pausa) alternar();
+  });
+  // El lienzo no pide letras ni imágenes por sí solo: se cargan antes del primer cuadro.
+  var cargas = [];
+  if (document.fonts && document.fonts.load) ['700 40px "Space Grotesk"', '600 13px "Geist Mono"', '500 13px "Geist Mono"', '400 18px "Geist"', '600 14px "Geist"'].forEach(function (f) { cargas.push(document.fonts.load(f)); });
+  Object.keys(IMG).forEach(function (k2) { var im = IMG[k2]; cargas.push(new Promise(function (ok) { if (im.complete) ok(); else { im.onload = ok; im.onerror = ok; } })); });
+  window.listo = Promise.all(cargas).then(function () { arrancar(); return true; }, function () { arrancar(); return true; });
+})();
+</script>
+</body>
+</html>
